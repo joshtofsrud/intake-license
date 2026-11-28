@@ -888,6 +888,8 @@
       <input type="text" id="refundGiftCode" placeholder="Scan the customer's card, or leave blank" style="font-family:var(--ia-font-mono)">
       <div style="font-size:11.5px;color:var(--ia-text-dim);margin-top:6px">Leave blank to issue a new card for the refund amount — the code appears on the receipt screen.</div>
     </div>
+    {{-- MARKER-REFUND-EMAIL --}}
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:14px;cursor:pointer"><input type="checkbox" id="refundEmailTick" checked style="width:16px;height:16px;accent-color:var(--ia-accent)"> Email the customer about the refund</label>
     <div class="reg-modal-actions">
       <button type="button" class="reg-btn-secondary" data-close-modal="refundTenderModal">Cancel</button>
       <button type="button" class="reg-btn-primary" id="refundTenderConfirmBtn" disabled>Continue</button>
@@ -1240,6 +1242,7 @@
         <label style="display:block;font-size:12px;color:var(--ia-text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Reason</label>
         <input type="text" id="nsrReason" maxlength="500" placeholder="e.g. goodwill, price match">
       </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer"><input type="checkbox" id="nsrEmail" checked style="width:16px;height:16px;accent-color:var(--ia-accent)"> <span id="nsrEmailLabel">Email the customer</span></label>
       <div id="nsrMsg" style="font-size:12.5px;color:#F09595;min-height:16px;margin-top:8px"></div>
     </div>
     <div class="reg-modal-actions">
@@ -4107,9 +4110,11 @@ function renderTotals() {
     $('nsrFields').style.display = c ? '' : 'none';
     $('nsrGo').style.display = c ? '' : 'none';
     $('nsrCardHint').style.display = $('nsrMethod').value === 'card' ? '' : 'none';
+    const em = c && c.email; $('nsrEmail').disabled = !em; if (!em) $('nsrEmail').checked = false;
+    $('nsrEmailLabel').textContent = em ? 'Email the customer · ' + em : 'No email on file, so the customer won’t be emailed';
   }
   $('noSaleRefundBtn').addEventListener('click', () => {
-    $('nsrAmount').value = ''; $('nsrReason').value = ''; $('nsrMsg').textContent = ''; $('nsrMethod').value = 'cash';
+    $('nsrAmount').value = ''; $('nsrReason').value = ''; $('nsrMsg').textContent = ''; $('nsrMethod').value = 'cash'; $('nsrEmail').checked = true;
     paint(); openModal('noSaleRefundModal');
     if (cart.customer) setTimeout(() => $('nsrAmount').focus(), 30);
   });
@@ -4123,7 +4128,7 @@ function renderTotals() {
     const btn = $('nsrGo'); btn.disabled = true; btn.textContent = 'Refunding…';
     try {
       const r = await fetch(URL_NSR, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
-        body: JSON.stringify({ customer_id: cart.customer.id, amount_cents: cents, refund_method: $('nsrMethod').value, reason: reason }) });
+        body: JSON.stringify({ customer_id: cart.customer.id, amount_cents: cents, refund_method: $('nsrMethod').value, reason: reason, notify: $('nsrEmail').checked }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.ok) {
         closeModal('noSaleRefundModal');
@@ -4578,6 +4583,7 @@ document.getElementById('payBtn').addEventListener('click', () => {
     document.querySelectorAll('#refundTenderModal .reg-tender-btn').forEach(b => b.classList.remove('selected'));
     document.getElementById('refundTenderLede').textContent =
       'Customer is owed ' + fmt(Math.abs(net)) + '. How is the refund being given?';
+    { const t = document.getElementById('refundEmailTick'); if (t) t.checked = true; } // MARKER-REFUND-EMAIL: on each time
     openModal('refundTenderModal');
     return;
   }
@@ -5650,6 +5656,7 @@ async function commitTransaction(opts = {}) {
           })),
           item_ids: cart.refund_lines.map(r => r.original_item_id),
           refund_method: cart.payment_method,
+          notify: !!(document.getElementById('refundEmailTick') || {}).checked, // MARKER-REFUND-EMAIL
           gift_card_code: (cart.payment_method === 'gift_card'
             ? (document.getElementById('refundGiftCode')?.value || '').trim() || null
             : null),

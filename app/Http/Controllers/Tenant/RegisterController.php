@@ -1895,6 +1895,7 @@ class RegisterController extends Controller
             'amount_cents'  => 'required|integer|min:1',
             'refund_method' => 'required|string|in:cash,card,check,store_credit,mark_paid',
             'reason'        => 'required|string|max:500',
+            'notify'        => 'nullable|boolean',
         ]);
 
         // Customer must belong to this tenant (defense against cross-tenant ids).
@@ -1921,6 +1922,10 @@ class RegisterController extends Controller
             ]);
             return response()->json(['ok' => false, 'error' => 'Could not record refund.'], 500);
         }
+
+        // MARKER-REFUND-EMAIL
+        \App\Services\Tenant\RefundNotice::send($tenant, $customer, (int) abs($payment->amount_cents), $validated['refund_method'],
+            '', $request->boolean('notify', true), 'payment', (string) $payment->id);
 
         return response()->json([
             'ok'            => true,
@@ -2001,6 +2006,7 @@ class RegisterController extends Controller
             'refund.items.*.disposition'   => 'nullable|string|in:' . implode(',', \App\Services\Tenant\SaleService::DISPOSITIONS),
             'refund.refund_method'         => 'required|string|in:cash,card,check,store_credit,mark_paid,even_exchange,gift_card',
             'refund.gift_card_code'        => 'nullable|string|max:40',
+            'refund.notify'                => 'nullable|boolean', // MARKER-REFUND-EMAIL
         ]);
 
         try {
@@ -2065,6 +2071,12 @@ class RegisterController extends Controller
                         'transaction_id' => $result['transaction_id'],
                     ], 422);
                 }
+            }
+
+            // MARKER-REFUND-EMAIL: until now a register return told nobody, online orders included
+            if ($refund && ! empty($validated['refund']['original_sale_id'])) {
+                $this->notifyRegisterRefund($tenant, $validated['refund']['original_sale_id'], $refund,
+                    (string) ($validated['refund']['refund_method'] ?? ''), (bool) ($validated['refund']['notify'] ?? true));
             }
 
             return response()->json([
@@ -3381,12 +3393,8 @@ class RegisterController extends Controller
                 $stripeRefundError = $this->fireStripeRefund($tenant, $refund);
             }
 
-            // MARKER-SHIPMENT-WORKFLOW: an online order's customer hears about their refund
-            try {
-                \App\Services\Tenant\ShipmentService::forTenant($tenant)->notifyRefund(
-                    $validated['original_sale_id'], (int) abs($refund->total_cents), $validated['refund_method']
-                );
-            } catch (\Throwable $e) { \Log::warning('order refund email skipped: ' . $e->getMessage()); }
+            // MARKER-SHIPMENT-WORKFLOW / MARKER-REFUND-EMAIL: the customer hears about their refund
+            $this->notifyRegisterRefund($tenant, $validated['original_sale_id'], $refund, $validated['refund_method'], $request->boolean('notify', true));
 
             return response()->json([
                 'ok'                  => true,
@@ -3435,6 +3443,29 @@ class RegisterController extends Controller
     }
 
     /**
+     * MARKER-REFUND-EMAIL: tell the customer about a register refund. An online
+     * order's shopper gets the order's own "Refund issued" email; anyone else the
+     * shop's "Refund issued" email.
+     */
+    private function notifyRegisterRefund($tenant, string $originalSaleId, $refund, string $method, bool $wanted): void
+    {
+        try {
+            $isOrder = \App\Models\Tenant\TenantOrder::where('tenant_id', $tenant->id)->where('sale_id', $originalSaleId)->exists();
+            if ($isOrder) {
+                if ($wanted) {
+                    \App\Services\Tenant\ShipmentService::forTenant($tenant)->notifyRefund($originalSaleId, (int) abs($refund->total_cents), $method);
+                }
+                return;
+            }
+            $orig = TenantSale::where('tenant_id', $tenant->id)->with('customer')->find($originalSaleId);
+            \App\Services\Tenant\RefundNotice::send($tenant, $orig?->customer, (int) abs($refund->total_cents), $method,
+                $orig?->sale_number ? 'receipt #' . $orig->sale_number : '', $wanted, 'sale', (string) $refund->id);
+        } catch (\Throwable $e) {
+            Log::warning('refund email skipped: ' . $e->getMessage());
+        }
+    }
+
+    /**
      * MARKER-WORK-ORDER-REFUND: give back any part of what was paid on a work order.
      *
      * Work order money sits on the job's sales as deposits, so the register's refund
@@ -3454,6 +3485,7 @@ class RegisterController extends Controller
             'amount_cents'   => 'required|integer|min:1',
             'method'         => 'required|string|in:cash,check,store_credit,mark_paid,card',
             'notes'          => 'nullable|string|max:500',
+            'notify'         => 'nullable|boolean',
         ]);
 
         $appointment = \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
@@ -3530,6 +3562,11 @@ class RegisterController extends Controller
 
         $appointment->refresh()->load('payments');
         $newPaid = $appointment->paidCentsFromLedger();
+
+        // MARKER-REFUND-EMAIL
+        \App\Services\Tenant\RefundNotice::send($tenant, $appointment->customer, $amount, $validated['method'],
+            $appointment->ra_number ? 'work order ' . $appointment->ra_number : 'work order', $request->boolean('notify', true),
+            'appointment', (string) $appointment->id);
 
         Log::info('work_order_refund.recorded', [
             'tenant_id' => $tenant->id, 'appointment_id' => $appointment->id, 'amount_cents' => $amount,

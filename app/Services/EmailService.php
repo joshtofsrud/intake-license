@@ -765,6 +765,15 @@ HTML;
 <p style='margin-top:14px'><a href='{{order_url}}' style='color:#111'>View your order</a></p>
 <p>— The {$shop} team</p>",
             ],
+            // MARKER-REFUND-EMAIL: work order refunds, register returns, refunds without a sale
+            'refund_issued' => [
+                'subject'   => 'Your refund from {{shop_name}}',
+                'body_html' => "<p>Hi {{first_name}},</p>
+<p>We've refunded <strong>{{amount}}</strong>{{for_line}} on {{date}}.</p>
+<p>{{money_line}}</p>
+<p>Reply to this email if you have any questions.</p>
+<p>— The {$shop} team</p>",
+            ],
             'order_refund_issued' => [
                 'subject'   => 'Your refund — {{order_number}}',
                 'body_html' => "<p>Hi {{first_name}},</p>

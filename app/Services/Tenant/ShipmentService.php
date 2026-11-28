@@ -124,7 +124,7 @@ class ShipmentService
                 'amount' => self::money($cents), 'shop_name' => $this->tenant->name,
                 'money_line' => match ($method) {
                     'card'         => 'It goes back to your card and can take 5–10 business days to show up.',
-                    'store_credit' => 'It was added to your store credit.',
+                    'store_credit' => 'It was issued as store credit.', // there is no store credit balance to add it to
                     'cash'         => 'It was refunded in cash.',
                     default        => 'It was refunded to you.',
                 },

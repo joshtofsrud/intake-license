@@ -13,7 +13,7 @@
   .wor h3{font-size:16px;font-weight:600;margin:0 0 4px}
   .wor .sub{font-size:12.5px;color:var(--ia-text-muted);margin-bottom:16px}
   .wor label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ia-text-muted);margin:0 0 6px}
-  .wor input,.wor select{width:100%;box-sizing:border-box;padding:9px 12px;background:var(--ia-surface-2);border:.5px solid var(--ia-border);border-radius:8px;color:var(--ia-text);font:inherit;font-size:14px;margin-bottom:14px}
+  .wor input:not([type=checkbox]),.wor select{width:100%;box-sizing:border-box;padding:9px 12px;background:var(--ia-surface-2);border:.5px solid var(--ia-border);border-radius:8px;color:var(--ia-text);font:inherit;font-size:14px;margin-bottom:14px}
   .wor .amt{display:flex;align-items:center;gap:6px}
   .wor .amt span{opacity:.5;margin-bottom:14px}
   .wor .quick{display:flex;gap:6px;margin:-8px 0 14px}
@@ -45,6 +45,12 @@
     <div class="hint" id="woRefundCardHint" hidden>{{ $woHasCard ? 'Goes back to the card it was paid with, through Stripe.' : 'No card charge on this work order, so this only records it. Return the money on your card terminal.' }}</div>
     <label for="woRefundNote">Reason <span id="woRefundOpt" style="text-transform:none;letter-spacing:0">(optional)</span></label>
     <input id="woRefundNote" type="text" maxlength="500" placeholder="e.g. part didn't fit, labor adjusted">
+    @php $woEmail = $appointment->customer?->email; @endphp
+    @if($woEmail)
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 12px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ia-text)"><input type="checkbox" id="woRefundEmail" checked style="width:16px;height:16px;margin:0;accent-color:var(--ia-accent)"> Email the customer <span style="color:var(--ia-text-muted)">{{ $woEmail }}</span></label>
+    @else
+      <div style="font-size:12px;color:var(--ia-text-muted);margin:0 0 12px">No email on file, so the customer won't be emailed.</div>
+    @endif
     <div class="msg" id="woRefundMsg"></div>
     <div class="foot">
       <button type="button" class="ia-btn ia-btn--ghost" onclick="woRefundClose()">Cancel</button>
@@ -66,7 +72,7 @@
   window.woRefundMethod = function () { $('woRefundCardHint').hidden = $('woRefundMethod').value !== 'card'; };
   window.woRefundOpen = function (c) {
     woRefundSet(typeof c === 'number' ? c : (OVER > 0 ? OVER : PAID));
-    $('woRefundNote').value = ''; woRefundMethod();
+    $('woRefundNote').value = ''; woRefundMethod(); if ($('woRefundEmail')) $('woRefundEmail').checked = true;
     $('woRefund').classList.add('on'); setTimeout(function () { $('woRefundAmt').focus(); }, 30);
   };
   window.woRefundClose = function () { $('woRefund').classList.remove('on'); };
@@ -79,7 +85,7 @@
     if (cents > OVER && !note) { msg.textContent = 'Add a reason. It goes on the payment record.'; $('woRefundNote').focus(); return; }
     var btn = $('woRefundGo'); btn.disabled = true; btn.textContent = 'Refunding…';
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': (document.querySelector('meta[name=csrf-token]') || {}).content || '' },
-      body: JSON.stringify({ appointment_id: APPT, amount_cents: cents, method: $('woRefundMethod').value, notes: note }) })
+      body: JSON.stringify({ appointment_id: APPT, amount_cents: cents, method: $('woRefundMethod').value, notes: note, notify: $('woRefundEmail') ? $('woRefundEmail').checked : false }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, b: b }; }); })
       .then(function (res) {
         if (res.ok && res.b.ok) { location.reload(); return; }
