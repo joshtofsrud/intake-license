@@ -213,7 +213,7 @@
 
       <div class="ia-form-group">
         <label class="ia-form-label">
-          <input type="checkbox" name="allow_oversell" value="1" {{ old('allow_oversell', '1') === '1' ? 'checked' : '' }}>
+          <input type="hidden" name="allow_oversell" value="0" data-marker="MARKER-CHECKBOX-OFF"><input type="checkbox" name="allow_oversell" value="1" {{ old('allow_oversell', '1') === '1' ? 'checked' : '' }}>
           Allow selling below zero stock (recommended)
         </label>
         <div class="ia-form-hint">When on, sales go through even if stock count is 0. We log oversold sales for you to reconcile later.</div>

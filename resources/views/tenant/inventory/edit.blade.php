@@ -252,7 +252,7 @@
 
       <div class="ia-form-group">
         <label class="ia-form-label">
-          <input type="checkbox" name="allow_oversell" value="1" {{ old('allow_oversell', $item->allow_oversell) ? 'checked' : '' }}>
+          <input type="hidden" name="allow_oversell" value="0" data-marker="MARKER-CHECKBOX-OFF"><input type="checkbox" name="allow_oversell" value="1" {{ old('allow_oversell', $item->allow_oversell) ? 'checked' : '' }}>
           Allow selling below zero stock
         </label>
         <div class="ia-form-hint">When on, sales go through even if stock count is 0.</div>
@@ -260,7 +260,7 @@
 
       <div class="ia-form-group">
         <label class="ia-form-label">
-          <input type="checkbox" name="is_active" value="1" {{ old('is_active', $item->is_active) ? 'checked' : '' }}>
+          <input type="hidden" name="is_active" value="0" data-marker="MARKER-CHECKBOX-OFF"><input type="checkbox" name="is_active" value="1" {{ old('is_active', $item->is_active) ? 'checked' : '' }}>
           Active
         </label>
         <div class="ia-form-hint">Inactive items don't show on the register or in reports.</div>
