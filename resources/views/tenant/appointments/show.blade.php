@@ -654,9 +654,10 @@
     <div style="flex:1">
       <div style="font-weight:500;font-size:13px;color:var(--ia-text)">Customer owed {{ format_money($bannerOverage) }}</div>
       <div style="font-size:12px;color:var(--ia-text-muted);margin-top:2px">
-        Customer paid more than the final total. Refund the difference through the register.
+        Customer paid more than the final total.
       </div>
     </div>
+    <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" onclick="woRefundOpen()">Refund</button>
   </div>
 @endif
 
@@ -1098,6 +1099,7 @@ document.addEventListener('DOMContentLoaded', function () {
       @endif
     </div>
 
+    @include('tenant.appointments._refund-modal')
     {{-- Payment ledger · LAYOUT-B-PROMOTE-ORDER 80 (order applies to the wrapping ia-card div below) --}}
     @php
       $payments      = $appointment->payments;
@@ -1187,7 +1189,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       <div class="sidebar-stat" style="margin-top:8px">
         <span class="sidebar-stat-label">Paid so far</span>
-        <span class="sidebar-stat-value" style="color:#A8D670">{{ format_money($appointment->paid_cents) }}</span>
+        <span class="sidebar-stat-value" style="color:#A8D670">{{ format_money($appointment->paid_cents) }}
+          @if((int) $appointment->paid_cents > 0)<button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" style="margin-left:8px;padding:2px 10px" onclick="woRefundOpen()">Refund</button>@endif
+        </span>
       </div>
 
       @if(\App\Support\AppointmentStatus::isTerminal($appointment->status))
@@ -1197,7 +1201,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <span class="sidebar-stat-value">None, job {{ strtolower($statusLabels[$appointment->status] ?? 'closed') }}</span>
         </div>
         @if((int) $appointment->paid_cents > 0)
-          <p class="ap-fine">{{ format_money($appointment->paid_cents) }} was paid on this job. Refund it through the register if the shop isn't keeping it.</p>
+          <p class="ap-fine">{{ format_money($appointment->paid_cents) }} was paid on this job. Use Refund if the shop isn't keeping it.</p>
         @endif
       @elseif($balanceDue > 0)
         <div class="sidebar-stat">

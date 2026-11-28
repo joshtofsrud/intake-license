@@ -683,6 +683,8 @@ Route::post('webhooks/twilio/inbound', [\App\Http\Controllers\Webhooks\TwilioInb
 
                 // record an appointment overage refund (overage_refund ledger row + paid-cache cascade)
                 Route::post('/register/appointment-overage-refund', [TenantControllers\RegisterController::class, 'recordAppointmentOverageRefund'])->name('register.appointment-overage-refund');
+                // MARKER-WORK-ORDER-REFUND: any part of what was paid on a work order
+                Route::post('/register/appointment-refund', [TenantControllers\RegisterController::class, 'recordAppointmentRefund'])->name('register.appointment-refund');
 
                 // patch-100a oversell actions — register cart buttons that
                 // create a transfer request or a special order when staff

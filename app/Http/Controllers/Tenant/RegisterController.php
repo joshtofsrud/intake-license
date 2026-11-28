@@ -3431,6 +3431,22 @@ class RegisterController extends Controller
      */
     public function recordAppointmentOverageRefund(Request $request): JsonResponse
     {
+        return $this->recordAppointmentRefund($request);
+    }
+
+    /**
+     * MARKER-WORK-ORDER-REFUND: give back any part of what was paid on a work order.
+     *
+     * Work order money sits on the job's sales as deposits, so the register's refund
+     * search (which looks for sales to return items from) never finds it. This takes
+     * an amount up to what's been paid, spreads it over the job's sales (most paid
+     * first, card charges first for a card refund), sends a real Stripe refund where
+     * a sale has a charge, and records a negative payment on each sale, which keeps
+     * the job's paid amount and balance right. Up to the overage it is recorded as an
+     * overage refund, as before; past it, as a refund, and a reason is required.
+     */
+    public function recordAppointmentRefund(Request $request): JsonResponse
+    {
         $tenant = tenant();
 
         $validated = $request->validate([
@@ -3444,119 +3460,89 @@ class RegisterController extends Controller
             ->where('id', $validated['appointment_id'])
             ->first();
         if (! $appointment) {
-            return response()->json(['ok' => false, 'error' => 'Appointment not found.'], 404);
+            return response()->json(['ok' => false, 'error' => 'Work order not found.'], 404);
         }
 
-        // Authoritative overage from the ledger, not the cached column.
         $appointment->load('payments');
         $paid    = $appointment->paidCentsFromLedger();
         $total   = (int) $appointment->total_cents;
-        $overage = $paid - $total;
+        $overage = max(0, $paid - $total);
+        $amount  = (int) $validated['amount_cents'];
+        $notes   = trim((string) ($validated['notes'] ?? ''));
 
-        if ($overage <= 0) {
-            return response()->json(['ok' => false, 'error' => 'This appointment has no overage to refund.'], 422);
+        if ($paid <= 0) {
+            return response()->json(['ok' => false, 'error' => 'Nothing has been paid on this work order.'], 422);
         }
-        if ((int) $validated['amount_cents'] > $overage) {
-            return response()->json([
-                'ok'    => false,
-                'error' => 'Refund exceeds the overage of $' . number_format($overage / 100, 2) . '.',
-            ], 422);
+        if ($amount > $paid) {
+            return response()->json(['ok' => false, 'error' => 'That is more than the $' . number_format($paid / 100, 2) . ' paid on this work order.'], 422);
+        }
+        $kind = $amount <= $overage ? \App\Models\Tenant\TenantSalePayment::KIND_OVERAGE_REFUND : \App\Models\Tenant\TenantSalePayment::KIND_REFUND;
+        if ($kind === \App\Models\Tenant\TenantSalePayment::KIND_REFUND && $notes === '') {
+            return response()->json(['ok' => false, 'error' => 'Add a reason. It goes on the payment record.'], 422);
         }
 
-        // The sale holding the money: highest net-paid, non-cancelled.
         $paymentSvc = app(\App\Services\Tenant\SalePaymentService::class);
-        $sale = $appointment->sales()
-            ->where('status', '!=', 'cancelled')
-            ->get()
-            ->sortByDesc(fn ($s) => $paymentSvc->paidCents($s))
-            ->first();
-        if (! $sale) {
-            return response()->json(['ok' => false, 'error' => 'No sale found to refund against.'], 422);
+        $useStripe  = $validated['method'] === 'card' && $tenant->direct_payments_enabled;
+        $sales = $appointment->sales()->where('status', '!=', 'cancelled')->get()
+            ->map(fn ($s) => ['sale' => $s, 'paid' => $paymentSvc->paidCents($s)])
+            ->filter(fn ($r) => $r['paid'] > 0)
+            ->sortBy([
+                fn ($a, $b) => $useStripe ? ((int) ! $a['sale']->stripe_payment_intent_id) <=> ((int) ! $b['sale']->stripe_payment_intent_id) : 0,
+                fn ($a, $b) => $b['paid'] <=> $a['paid'],
+            ])->values();
+        if ($sales->sum('paid') < $amount) {
+            return response()->json(['ok' => false, 'error' => 'The payments on this work order don\'t add up to that amount. Nothing was refunded.'], 422);
         }
 
-        // card refund: fire a real Stripe refund when the sale
-        // has a charge to reverse; otherwise fall through and record a manual
-        // 'card' refund (operator returned it out-of-band — terminal, manual key).
-        $stripeRefundId = null;
-        if ($validated['method'] === 'card'
-            && $tenant->direct_payments_enabled
-            && $sale->stripe_payment_intent_id) {
-            try {
-                $direct = new DirectPaymentsService($tenant);
-                $stripeRefund = $direct->refundCharge(
-                    $sale->stripe_payment_intent_id,
-                    (int) $validated['amount_cents'],
-                    [
-                        'intake_overage_refund_appointment_id' => $appointment->id,
-                        'intake_sale_id'                       => $sale->id,
-                    ]
-                );
-                $stripeRefundId = $stripeRefund->id;
-            } catch (\Throwable $e) {
-                Log::error('overage_refund.stripe_failed', [
-                    'tenant_id'      => $tenant->id,
-                    'appointment_id' => $appointment->id,
-                    'sale_id'        => $sale->id,
-                    'error'          => $e->getMessage(),
-                ]);
-                return response()->json(['ok' => false, 'error' => 'Stripe refund failed: ' . $e->getMessage()], 422);
+        $left = $amount;
+        $done = [];
+        foreach ($sales as $r) {
+            if ($left <= 0) break;
+            $sale = $r['sale'];
+            $part = min($left, $r['paid']);
+
+            $stripeRefundId = null;
+            if ($useStripe && $sale->stripe_payment_intent_id) {
+                try {
+                    $stripeRefundId = (new DirectPaymentsService($tenant))->refundCharge($sale->stripe_payment_intent_id, $part, [
+                        'intake_work_order_refund_appointment_id' => $appointment->id,
+                        'intake_sale_id'                          => $sale->id,
+                    ])->id;
+                } catch (\Throwable $e) {
+                    Log::error('work_order_refund.stripe_failed', ['tenant_id' => $tenant->id, 'appointment_id' => $appointment->id, 'sale_id' => $sale->id, 'error' => $e->getMessage()]);
+                    $already = $done ? ' $' . number_format(array_sum(array_column($done, 'cents')) / 100, 2) . ' was already refunded and recorded.' : ' Nothing was refunded.';
+                    return response()->json(['ok' => false, 'error' => 'Stripe refund failed: ' . $e->getMessage() . '.' . $already], 422);
+                }
             }
-        }
 
-        // Refund chain: point at the most recent inbound payment on this sale.
-        $referencePaymentId = \App\Models\Tenant\TenantSalePayment::where('sale_id', $sale->id)
-            ->where('amount_cents', '>', 0)
-            ->orderByDesc('recorded_at')
-            ->value('id');
-
-        try {
-            $payment = $paymentSvc->record(
-                $sale,
-                -1 * (int) $validated['amount_cents'],
-                \App\Models\Tenant\TenantSalePayment::KIND_OVERAGE_REFUND,
-                \App\Models\Tenant\TenantSalePayment::SOURCE_MANUAL_ENTRY,
-                $validated['method'],
-                $referencePaymentId,
-                $stripeRefundId,
-                $validated['notes'] ?? null,
-            );
-        } catch (\Throwable $e) {
-            Log::error('overage_refund.record_failed', [
-                'tenant_id'        => $tenant->id,
-                'appointment_id'   => $appointment->id,
-                'sale_id'          => $sale->id,
-                'stripe_refund_id' => $stripeRefundId,
-                'error'            => $e->getMessage(),
-            ]);
-            $tail = $stripeRefundId
-                ? ' (Stripe refund ' . $stripeRefundId . ' DID fire — reconcile manually)'
-                : '';
-            return response()->json(['ok' => false, 'error' => 'Could not record the refund' . $tail . ': ' . $e->getMessage()], 500);
+            $reference = \App\Models\Tenant\TenantSalePayment::where('sale_id', $sale->id)->where('amount_cents', '>', 0)->orderByDesc('recorded_at')->value('id');
+            try {
+                $payment = $paymentSvc->record($sale, -1 * $part, $kind, \App\Models\Tenant\TenantSalePayment::SOURCE_MANUAL_ENTRY,
+                    $validated['method'], $reference, $stripeRefundId, $notes !== '' ? $notes : null);
+            } catch (\Throwable $e) {
+                Log::error('work_order_refund.record_failed', ['tenant_id' => $tenant->id, 'appointment_id' => $appointment->id, 'sale_id' => $sale->id, 'stripe_refund_id' => $stripeRefundId, 'error' => $e->getMessage()]);
+                $tail = $stripeRefundId ? ' (Stripe refund ' . $stripeRefundId . ' DID go through. Reconcile it by hand.)' : '';
+                return response()->json(['ok' => false, 'error' => 'Could not record the refund' . $tail . ': ' . $e->getMessage()], 500);
+            }
+            $done[] = ['payment_id' => $payment->id, 'sale_id' => $sale->id, 'cents' => $part, 'stripe_refund_id' => $stripeRefundId];
+            $left -= $part;
         }
 
         $appointment->refresh()->load('payments');
-        $newPaid    = $appointment->paidCentsFromLedger();
-        $newOverage = max(0, $newPaid - $total);
+        $newPaid = $appointment->paidCentsFromLedger();
 
-        Log::info('overage_refund.recorded', [
-            'tenant_id'      => $tenant->id,
-            'appointment_id' => $appointment->id,
-            'sale_id'        => $sale->id,
-            'amount_cents'   => (int) $validated['amount_cents'],
-            'method'         => $validated['method'],
-            'stripe_refund'  => $stripeRefundId,
-            'by'             => auth('tenant')->id(),
+        Log::info('work_order_refund.recorded', [
+            'tenant_id' => $tenant->id, 'appointment_id' => $appointment->id, 'amount_cents' => $amount,
+            'method' => $validated['method'], 'kind' => $kind, 'parts' => $done, 'by' => auth('tenant')->id(),
         ]);
 
         return response()->json([
-            'ok'               => true,
-            'payment_id'       => $payment->id,
-            'paid_cents'       => $newPaid,
-            'overage_cents'    => $newOverage,
-            'stripe_refund_id' => $stripeRefundId,
+            'ok'            => true,
+            'paid_cents'    => $newPaid,
+            'overage_cents' => max(0, $newPaid - $total),
+            'parts'         => $done,
         ]);
     }
-
 
     /**
      * allowed payment_method values: built-ins plus any

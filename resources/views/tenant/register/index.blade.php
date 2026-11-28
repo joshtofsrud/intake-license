@@ -811,6 +811,8 @@
 
       <button type="button" class="reg-open-item" id="addOpenItemBtn">+ Add custom item</button>
       @if(tenant()->gift_cards_enabled)<button type="button" class="reg-open-item" id="sellGiftCardBtn">+ Sell gift card</button>@endif
+      {{-- MARKER-NO-SALE-REFUND --}}
+      <button type="button" class="reg-open-item" id="noSaleRefundBtn">+ Refund without a sale</button>
     </div>
 
     <div class="reg-panel">
@@ -1206,6 +1208,43 @@
     <div class="reg-modal-actions">
       <button type="button" class="reg-btn-secondary" id="discClearBtn">Remove discount</button>
       <button type="button" class="reg-btn-primary" id="discApplyBtn">Apply discount</button>
+    </div>
+  </div>
+</div>
+
+{{-- MARKER-NO-SALE-REFUND: money back to a customer with no sale to return items from --}}
+<div class="reg-modal-bg" id="noSaleRefundModal">
+  <div class="reg-modal" style="max-width:420px">
+    <h2>Refund without a sale</h2>
+    <div class="lede" id="nsrWho"></div>
+    <div id="nsrNoCust" style="display:none;margin-bottom:12px">
+      <button type="button" class="reg-btn-secondary" id="nsrPickCust" style="width:100%">Choose the customer</button>
+    </div>
+    <div id="nsrFields">
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:12px;color:var(--ia-text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Amount</label>
+        <input type="text" id="nsrAmount" placeholder="0.00" inputmode="decimal">
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:12px;color:var(--ia-text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">How it goes back</label>
+        <select id="nsrMethod">
+          <option value="cash">Cash from drawer</option>
+          <option value="card">Card</option>
+          <option value="check">Check</option>
+          <option value="store_credit">Store credit</option>
+          <option value="mark_paid">Already handled (record only)</option>
+        </select>
+        <div id="nsrCardHint" style="display:none;font-size:11.5px;color:#FBBF24;margin-top:6px">With no sale there's no card charge to reverse, so this only records it. Return the money on your card terminal.</div>
+      </div>
+      <div style="margin-bottom:6px">
+        <label style="display:block;font-size:12px;color:var(--ia-text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Reason</label>
+        <input type="text" id="nsrReason" maxlength="500" placeholder="e.g. goodwill, price match">
+      </div>
+      <div id="nsrMsg" style="font-size:12.5px;color:#F09595;min-height:16px;margin-top:8px"></div>
+    </div>
+    <div class="reg-modal-actions">
+      <button type="button" class="reg-btn-secondary" data-close-modal="noSaleRefundModal">Cancel</button>
+      <button type="button" class="reg-btn-primary" id="nsrGo">Refund</button>
     </div>
   </div>
 </div>
@@ -4056,6 +4095,46 @@ function renderTotals() {
   else { document.getElementById('tipRow').style.display = 'none'; }
   queueDisplayMirror();
 }
+
+// MARKER-NO-SALE-REFUND
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const URL_NSR = @json(route('tenant.register.refunds.standalone'));
+  function paint() {
+    const c = cart.customer;
+    $('nsrWho').textContent = c ? ('To ' + (c.name || [c.first_name, c.last_name].filter(Boolean).join(' ') || 'this customer') + '. Recorded against them, with the reason.') : 'A refund is always recorded against a customer.';
+    $('nsrNoCust').style.display = c ? 'none' : '';
+    $('nsrFields').style.display = c ? '' : 'none';
+    $('nsrGo').style.display = c ? '' : 'none';
+    $('nsrCardHint').style.display = $('nsrMethod').value === 'card' ? '' : 'none';
+  }
+  $('noSaleRefundBtn').addEventListener('click', () => {
+    $('nsrAmount').value = ''; $('nsrReason').value = ''; $('nsrMsg').textContent = ''; $('nsrMethod').value = 'cash';
+    paint(); openModal('noSaleRefundModal');
+    if (cart.customer) setTimeout(() => $('nsrAmount').focus(), 30);
+  });
+  $('nsrMethod').addEventListener('change', paint);
+  $('nsrPickCust').addEventListener('click', () => { closeModal('noSaleRefundModal'); openModal('customerModal'); });
+  $('nsrGo').addEventListener('click', async () => {
+    const cents = Math.round(parseFloat(String($('nsrAmount').value).replace(/[^0-9.]/g, '')) * 100);
+    const reason = $('nsrReason').value.trim();
+    if (!(cents > 0)) { $('nsrMsg').textContent = 'Enter an amount greater than zero.'; return; }
+    if (!reason) { $('nsrMsg').textContent = 'Add a reason. It goes on the refund record.'; $('nsrReason').focus(); return; }
+    const btn = $('nsrGo'); btn.disabled = true; btn.textContent = 'Refunding…';
+    try {
+      const r = await fetch(URL_NSR, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+        body: JSON.stringify({ customer_id: cart.customer.id, amount_cents: cents, refund_method: $('nsrMethod').value, reason: reason }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.ok) {
+        closeModal('noSaleRefundModal');
+        if (window.IntakeToast) IntakeToast.success(fmt(d.amount_cents) + ' refunded to ' + (d.customer || 'the customer') + '.');
+      } else {
+        $('nsrMsg').textContent = d.error || d.message || 'That didn’t go through. Nothing was refunded.';
+      }
+    } catch (e) { $('nsrMsg').textContent = 'Couldn’t reach the server. Nothing was refunded.'; }
+    btn.disabled = false; btn.textContent = 'Refund';
+  });
+})();
 
 document.getElementById('addOpenItemBtn').addEventListener('click', () => {
   document.getElementById('openItemName').value = '';

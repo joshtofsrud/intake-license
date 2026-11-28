@@ -1532,83 +1532,12 @@ input.ma-asset-name-edit:focus {
         <div class="ma-sale-banner-sub">Refund the overage or adjust the total.</div>
       </div>
       {{-- record an overage refund (writes overage_refund row + cascades paid cache) --}}
-      <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" onclick="maOpenOverageRefund()">Record refund</button>
+      <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" onclick="woRefundOpen()">Refund</button>
     </div>
 
-    {{-- overage refund modal (only present when an overage exists) --}}
-    <div id="ma-overage-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)maCloseOverageRefund()">
-      <div style="background:#1a1a1a;border:0.5px solid rgba(255,255,255,.12);border-radius:14px;max-width:420px;width:100%;padding:22px;font-family:inherit;color:#f0f0f0;">
-        <div style="font-size:16px;font-weight:600;margin-bottom:4px;">Record overage refund</div>
-        <div style="font-size:12.5px;color:rgba(255,255,255,.5);margin-bottom:16px;">Customer overpaid by ${{ number_format($bannerOverage / 100, 2) }}. Return all or part of it.</div>
-
-        <label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.5);margin-bottom:6px;">Amount</label>
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;">
-          <span style="opacity:.5;">$</span>
-          <input id="ma-overage-amount" type="number" min="0.01" step="0.01" max="{{ number_format($bannerOverage / 100, 2, '.', '') }}" value="{{ number_format($bannerOverage / 100, 2, '.', '') }}"
-                 style="flex:1;padding:9px 12px;background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.12);border-radius:8px;color:#f0f0f0;font-size:14px;font-family:inherit;">
-        </div>
-
-        <label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.5);margin-bottom:6px;">Method</label>
-        <select id="ma-overage-method" onchange="maOverageMethodChanged()" style="width:100%;padding:9px 12px;background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.12);border-radius:8px;color:#f0f0f0;font-size:14px;font-family:inherit;margin-bottom:8px;">
-          <option value="cash">Cash</option>
-          <option value="check">Check</option>
-          <option value="store_credit">Store credit</option>
-          <option value="mark_paid">Mark paid (bookkeeping only)</option>
-          <option value="card">Card</option>
-        </select>
-        <div id="ma-overage-card-hint" style="display:none;font-size:11.5px;color:#FBBF24;margin:0 0 14px;line-height:1.4;">No card charge on file for this appointment — this records a card refund without sending money through Stripe.</div>
-
-        <label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.5);margin-bottom:6px;">Note (optional)</label>
-        <input id="ma-overage-note" type="text" maxlength="500" placeholder="e.g. returned cash at pickup"
-               style="width:100%;padding:9px 12px;background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.12);border-radius:8px;color:#f0f0f0;font-size:14px;font-family:inherit;margin-bottom:8px;">
-
-        <div id="ma-overage-msg" style="font-size:12.5px;min-height:16px;margin-bottom:10px;"></div>
-
-        <div style="display:flex;gap:10px;">
-          <button type="button" class="ia-btn ia-btn--ghost" style="flex:1;" onclick="maCloseOverageRefund()">Cancel</button>
-          <button type="button" id="ma-overage-submit" class="ia-btn ia-btn--primary" style="flex:1;" onclick="maSubmitOverageRefund()">Record refund</button>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      (function(){
-        var OVERAGE_CENTS = {{ (int) $bannerOverage }};
-        var HAS_STRIPE = {{ $bannerHasStripeCharge ? 'true' : 'false' }};
-        var TOKEN = {!! json_encode(csrf_token()) !!};
-        var URL = {!! json_encode(route('tenant.register.appointment-overage-refund')) !!};
-        var APPT = {!! json_encode($appointment->id) !!};
-        window.maOverageMethodChanged = function(){
-          var m = document.getElementById('ma-overage-method').value;
-          document.getElementById('ma-overage-card-hint').style.display = (m === 'card' && !HAS_STRIPE) ? 'block' : 'none';
-        };
-        window.maOpenOverageRefund  = function(){ document.getElementById('ma-overage-modal').style.display = 'flex'; window.maOverageMethodChanged(); };
-        window.maCloseOverageRefund = function(){ document.getElementById('ma-overage-modal').style.display = 'none'; };
-        window.maSubmitOverageRefund = function(){
-          var msg = document.getElementById('ma-overage-msg');
-          var btn = document.getElementById('ma-overage-submit');
-          msg.style.color = 'rgba(255,255,255,.6)';
-          var dollars = parseFloat(document.getElementById('ma-overage-amount').value);
-          if (isNaN(dollars) || dollars <= 0) { msg.style.color = '#F09595'; msg.textContent = 'Enter an amount greater than zero.'; return; }
-          var cents = Math.round(dollars * 100);
-          if (cents > OVERAGE_CENTS) { msg.style.color = '#F09595'; msg.textContent = 'That is more than the overage.'; return; }
-          var method = document.getElementById('ma-overage-method').value;
-          var notes  = document.getElementById('ma-overage-note').value;
-          btn.disabled = true; msg.textContent = 'Recording…';
-          fetch(URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': TOKEN, 'Accept': 'application/json' },
-            body: JSON.stringify({ appointment_id: APPT, amount_cents: cents, method: method, notes: notes })
-          }).then(function(r){ return r.json().then(function(b){ return { ok: r.ok, b: b }; }); })
-            .then(function(res){
-              if (res.ok && res.b.ok) { window.location.reload(); return; }
-              btn.disabled = false; msg.style.color = '#F09595';
-              msg.textContent = (res.b && res.b.error) ? res.b.error : 'Something went wrong.';
-            }).catch(function(){ btn.disabled = false; msg.style.color = '#F09595'; msg.textContent = 'Network error. Try again.'; });
-        };
-      })();
-    </script>
   @endif
+
+  @include('tenant.appointments._refund-modal')
 
   {{-- Top row: status pipeline (left) + customer/resource/actions tile (right) --}}
   @php
@@ -2554,7 +2483,9 @@ input.ma-asset-name-edit:focus {
 
           <div class="ma-rail-row" style="margin-top: 8px;">
             <span class="k">Paid so far</span>
-            <span class="v" style="color: #A8D670;">${{ number_format(($appointment->paid_cents ?? 0) / 100, 2) }}</span>
+            <span class="v" style="color: #A8D670;">${{ number_format(($appointment->paid_cents ?? 0) / 100, 2) }}
+              @if((int) ($appointment->paid_cents ?? 0) > 0)<button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" style="margin-left:8px;padding:2px 10px" onclick="woRefundOpen()">Refund</button>@endif
+            </span>
           </div>
 
           @if($isTerminal)
@@ -2564,7 +2495,7 @@ input.ma-asset-name-edit:focus {
               <span class="v ap-plain">None, job {{ strtolower($statusLabels[$appointment->status] ?? 'closed') }}</span>
             </div>
             @if((int) ($appointment->paid_cents ?? 0) > 0)
-              <p class="ap-fine">{{ format_money($appointment->paid_cents) }} was paid on this job. Refund it through the register if the shop isn't keeping it.</p>
+              <p class="ap-fine">{{ format_money($appointment->paid_cents) }} was paid on this job. Use Refund if the shop isn't keeping it.</p>
             @endif
           @elseif($balanceDue > 0)
             <div class="ma-rail-row" style="font-weight: 500;">
