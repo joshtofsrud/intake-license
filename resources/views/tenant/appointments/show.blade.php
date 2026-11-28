@@ -1928,7 +1928,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="ia-input-grid-2" style="margin-bottom:10px">
           <div class="ia-form-group" style="margin-bottom:0">
             <label class="ia-form-label">Description <span class="ia-required">*</span></label>
-            <input type="text" name="description" class="ia-input" placeholder="e.g. New brake cable" required>
+            <input type="text" name="description" class="ia-input" placeholder="e.g. Replacement part" required>
           </div>
           <div class="ia-form-group" style="margin-bottom:0">
             <label class="ia-form-label">Amount ($) <span class="ia-required">*</span></label>

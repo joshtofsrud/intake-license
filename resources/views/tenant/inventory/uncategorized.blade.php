@@ -25,7 +25,7 @@
     {{-- bucket tools: search + top/all switch, client-side
          over the chips already on the page. --}}
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
-      <input type="text" id="ucBkSearch" class="ia-input" placeholder="Search buckets — e.g. tires, forks, gloves" style="width:300px">
+      <input type="text" id="ucBkSearch" class="ia-input" placeholder="Search buckets — e.g. parts, accessories, apparel" style="width:300px">
       <span style="display:inline-flex;border:.5px solid var(--ia-border);border-radius:100px;overflow:hidden">
         <button type="button" class="uc-bkmode on" data-mode="top" style="padding:5px 12px;font-size:12px">Top 30</button>
         <button type="button" class="uc-bkmode" data-mode="all" style="padding:5px 12px;font-size:12px">All {{ count($buckets) }}</button>

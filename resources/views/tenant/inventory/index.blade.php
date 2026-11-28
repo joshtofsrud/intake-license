@@ -269,7 +269,7 @@
 @if(!$hasCategories)
   <div class="ia-card" style="border-left: 4px solid var(--ia-accent); margin-bottom: 20px">
     <div class="ia-card-body">
-      <strong>Get started:</strong> Create at least one category before adding items. Categories help you organize and filter your inventory — Drivetrain, Tubes, Lubes, Tools, etc.
+      <strong>Get started:</strong> Create at least one category before adding items. Categories help you organize and filter your inventory — Parts, Accessories, Supplies, etc.
     </div>
   </div>
 @else

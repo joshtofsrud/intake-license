@@ -30,22 +30,22 @@
 
     <div class="pb2-field">
       <label class="pb2-field-label">Eyebrow</label>
-      <input type="text" class="pb2-input" data-field="eyebrow" value="{{ $get('eyebrow') }}" placeholder="e.g. SUSPENSION SPECIALTY">
+      <input type="text" class="pb2-input" data-field="eyebrow" value="{{ $get('eyebrow') }}" placeholder="e.g. WHAT WE DO">
     </div>
 
     <div class="pb2-field">
       <label class="pb2-field-label">Heading</label>
-      <textarea class="pb2-input pb2-textarea" data-field="heading" rows="2" placeholder="Forks, shocks &amp; dropper posts.">{{ $get('heading') }}</textarea>
+      <textarea class="pb2-input pb2-textarea" data-field="heading" rows="2" placeholder="What we do best.">{{ $get('heading') }}</textarea>
     </div>
 
     <div class="pb2-field">
       <label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">rendered in accent / muted color</span></label>
-      <input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}" placeholder="e.g. dropper posts.">
+      <input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}" placeholder="e.g. do best.">
     </div>
 
     <div class="pb2-field">
       <label class="pb2-field-label">Body text</label>
-      <textarea class="pb2-input pb2-textarea" data-field="subheading" rows="3" placeholder="Out-of-area suspension shipments welcome — we'll send you a label.">{{ $get('subheading') }}</textarea>
+      <textarea class="pb2-input pb2-textarea" data-field="subheading" rows="3" placeholder="A sentence about what sets you apart.">{{ $get('subheading') }}</textarea>
     </div>
   </div>
 
@@ -61,7 +61,7 @@
           <div class="pb2-feat-head">
             <span class="pb2-navlist-handle">⋮⋮</span>
             <input type="text" class="pb2-input pb2-input-sm pb2-feat-icon" data-feat-field="icon" value="{{ $f['icon'] ?? '' }}" placeholder="✓" maxlength="4">
-            <input type="text" class="pb2-input pb2-input-sm" data-feat-field="title" value="{{ $f['title'] ?? '' }}" placeholder="Title (e.g. Lower service)">
+            <input type="text" class="pb2-input pb2-input-sm" data-feat-field="title" value="{{ $f['title'] ?? '' }}" placeholder="Title (e.g. Standard service)">
             <button type="button" class="pb2-navlist-remove" data-feat-remove title="Remove">×</button>
           </div>
           <div class="pb2-feat-fields">
@@ -75,7 +75,7 @@
                         {{ (string)($f['service_id'] ?? '') === (string)$svc->id ? 'selected' : '' }}>{{ $svc->name }}</option>
               @endforeach
             </select>
-            <input type="text" class="pb2-input pb2-input-sm" data-feat-field="price" value="{{ $f['price'] ?? '' }}" placeholder="Price (optional, e.g. $90 & up)">
+            <input type="text" class="pb2-input pb2-input-sm" data-feat-field="price" value="{{ $f['price'] ?? '' }}" placeholder="Price (optional, e.g. $50 & up)">
             <textarea class="pb2-input pb2-input-sm pb2-textarea" data-feat-field="body" rows="2" placeholder="Description">{{ $f['body'] ?? '' }}</textarea>
             <div class="pb2-feat-cta-row">
               <input type="text" class="pb2-input pb2-input-sm" data-feat-field="cta_label" value="{{ $f['cta_label'] ?? '' }}" placeholder="Optional CTA label">

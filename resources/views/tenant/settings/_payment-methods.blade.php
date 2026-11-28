@@ -74,7 +74,7 @@
         @if(in_array($pm->method_key, ['venmo', 'cash_app']) || $pm->is_custom)
           <div class="pmx-row"><label>{{ $pm->method_key === 'venmo' ? 'Venmo handle' : ($pm->method_key === 'cash_app' ? 'Cashtag' : 'Handle / account') }}</label>
             <input class="pmx-inp" type="text" name="handle" value="{{ $pm->handle }}" maxlength="120"
-                   placeholder="{{ $pm->method_key === 'venmo' ? 'GroundControl-Bikes' : ($pm->method_key === 'cash_app' ? '$GroundControlBikes' : 'optional') }}"></div>
+                   placeholder="{{ $pm->method_key === 'venmo' ? 'YourShop-Name' : ($pm->method_key === 'cash_app' ? '$YourShopName' : 'optional') }}"></div>
         @endif
 
         @if($pm->kind === 'manual' && $pm->method_key !== 'cash' && $pm->method_key !== 'store_credit')

@@ -97,6 +97,18 @@
     <div class="pb2-field-hint" style="margin-top:6px">Lets customers sign in to see their bookings, orders, rentals and messages.</div>
   </div>
 
+  {{-- MARKER-NAV-SEARCH-TOGGLE --}}
+  <div class="pb2-group">
+    <div class="pb2-group-title">Shop search</div>
+
+    <label class="pb2-checkbox-row">
+      <input type="checkbox" data-field="show_search" value="1" {{ $get('show_search', true) ? 'checked' : '' }}>
+      <span>Show shop search</span>
+    </label>
+
+    <div class="pb2-field-hint" style="margin-top:6px">Only appears while your online store is open.</div>
+  </div>
+
   {{-- MARKER-SHOP-LOCATIONS: the strip above the bar --}}
   @unless($isMarketing ?? false)
   <div class="pb2-group">

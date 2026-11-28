@@ -492,7 +492,7 @@
       <label class="ia-form-label">Subject line</label>
       <input type="text" name="subject" class="ia-input"
         value="{{ old('subject', $campaign->subject) }}"
-        placeholder="It's time for your spring tune-up"
+        placeholder="It's time for your spring service"
         required {{ $campaign->status !== 'draft' ? 'readonly' : '' }}>
     </div>
   </div>

@@ -20,8 +20,12 @@ class EditTenant extends EditRecord
     protected function getHeaderActions(): array
     {
         $url = route('admin.impersonate', $this->record->id);
-        $js  = "const f=document.createElement('form');f.method='POST';f.action='" . e($url) . "';"
-             . "const t=document.createElement('input');t.type='hidden';t.name='_token';t.value='" . csrf_token() . "';"
+        // MARKER-IMPERSONATE-NOQUOTES: the old handler carried quoted strings,
+        // and the attribute was escaped twice on the way out, so Alpine got
+        // &#039; where it expected a quote and threw before doing anything.
+        // Every string now comes from a data attribute; the handler has no quotes.
+        $js  = 'const d=$el.dataset,f=document.createElement(d.impForm),t=document.createElement(d.impInput);'
+             . 'f.method=d.impMethod;f.action=d.impUrl;t.type=d.impType;t.name=d.impName;t.value=d.impToken;'
              . 'f.appendChild(t);document.body.appendChild(f);f.submit();';
 
         return [
@@ -29,7 +33,16 @@ class EditTenant extends EditRecord
                 ->label('Impersonate')
                 ->icon('heroicon-o-user')
                 ->color('gray')
-                ->extraAttributes(['x-on:click.prevent' => $js]),
+                ->extraAttributes([
+                    'x-on:click.prevent' => $js,
+                    'data-imp-form'      => 'form',
+                    'data-imp-input'     => 'input',
+                    'data-imp-method'    => 'POST',
+                    'data-imp-type'      => 'hidden',
+                    'data-imp-name'      => '_token',
+                    'data-imp-url'       => $url,
+                    'data-imp-token'     => csrf_token(),
+                ]),
             $this->sendResetLinkAction(),
             $this->setPasswordAction(),
             ...parent::getHeaderActions(),

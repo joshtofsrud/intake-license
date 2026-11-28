@@ -31,7 +31,7 @@
       <div class="ia-form-group">
         <label class="ia-form-label">Name <span class="ia-required">*</span></label>
         <input type="text" name="name" class="ia-input" required value="{{ old('name') }}"
-          placeholder="e.g. Drivetrain, Tubes, Lubes, Tools" style="max-width:400px">
+          placeholder="e.g. Parts, Accessories, Supplies" style="max-width:400px">
       </div>
       <div class="ia-form-group">
         <label class="ia-form-label">Parent category</label>

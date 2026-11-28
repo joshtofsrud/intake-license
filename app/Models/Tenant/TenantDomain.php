@@ -161,6 +161,30 @@ class TenantDomain extends Model
      * as the primary recommendation. Returns the same shape as
      * preferredDcvRecord(), or null when no TXT fallback is available.
      */
+    /**
+     * MARKER-DCV-ALL-TXT: every TXT record the certificate authority is asking
+     * for. Cloudflare can send more than one value for the same name and needs
+     * all of them. preferredDcvRecord() and dcvTxtFallbackRecord() are unchanged
+     * and still return the first; this is what the extra rows are drawn from.
+     *
+     * @return array<int, array{type:string, name:string, value:string}>
+     */
+    public function dcvTxtRecords(): array
+    {
+        $out = [];
+        $seen = [];
+        foreach ((array) ($this->cf_validation_records ?? []) as $r) {
+            $name  = is_array($r) ? (string) ($r['txt_name'] ?? '') : '';
+            $value = is_array($r) ? (string) ($r['txt_value'] ?? '') : '';
+            if ($name === '' || $value === '' || isset($seen[$name . '|' . $value])) {
+                continue;
+            }
+            $seen[$name . '|' . $value] = true;
+            $out[] = ['type' => 'TXT', 'name' => $name, 'value' => $value];
+        }
+        return $out;
+    }
+
     public function dcvTxtFallbackRecord(): ?array
     {
         $validation = $this->cf_validation_records ?? [];

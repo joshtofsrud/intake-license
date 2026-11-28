@@ -38,7 +38,10 @@ class DemoBuildTemplate extends Command
     private const DEMO_PHONE     = '(509) 555-0142';
 
     /** Tables with tenant_id that must never be copied. */
-    private const EXCLUDE = '/session|debug_log|password_reset|failed_job|webhook|_export|telescope/i';
+    // MARKER-DEMO-NO-DOMAINS: tenant_domains is excluded too. The copy kept the
+    // source shop's real Cloudflare hostname id under a scrambled hostname, so
+    // pressing Remove on the demo's row would have deleted the real shop's domain.
+    private const EXCLUDE = '/session|debug_log|password_reset|failed_job|webhook|_export|telescope|^tenant_domains$/i';
 
     /**
      * bulk derived data: enormous, regenerable, and

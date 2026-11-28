@@ -2137,7 +2137,7 @@ input.ma-asset-name-edit:focus {
           <div style="display: grid; grid-template-columns: 1fr 140px; gap: 10px; margin-bottom: 10px;">
             <div>
               <label class="ma-form-label">Description</label>
-              <input type="text" name="description" class="ia-input" placeholder="e.g. New brake cable" required>
+              <input type="text" name="description" class="ia-input" placeholder="e.g. Replacement part" required>
             </div>
             <div>
               <label class="ma-form-label">Amount ($)</label>

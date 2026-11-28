@@ -411,7 +411,8 @@
           $navShopSearch = $navSearchTenant
               && $navSearchTenant->online_store_enabled
               && (bool) (($navSearchTenant->settings['storefront']['enabled'] ?? true))
-              && \App\Support\Launch\Launch::visible($navSearchTenant, 'ecom');
+              && \App\Support\Launch\Launch::visible($navSearchTenant, 'ecom')
+              && (bool) ($c['show_search'] ?? true); // MARKER-NAV-SEARCH-TOGGLE
         @endphp
         @if($navShopSearch)
           @include('public._shop-search', ['ssId' => $instId . '-search', 'ssLink' => $linkColor])

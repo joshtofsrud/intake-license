@@ -138,6 +138,10 @@ class DemoReset extends Command
                 // confirmed what; the demo's copy of the source shop's claims (its
                 // owner's IPs under a made-up name) is never loaded.
                 if ($table === 'tenant_consent_attestations') continue;
+                // MARKER-DEMO-NO-DOMAINS: a template frozen before the build
+                // stopped copying custom domains still carries the source
+                // shop's; never load them (the wipe above clears the old row).
+                if ($table === 'tenant_domains') continue;
                 $row   = $this->shiftRow($table, $entry['row'], $shiftDays);
 
                 if ($current !== null && $table !== $current) {

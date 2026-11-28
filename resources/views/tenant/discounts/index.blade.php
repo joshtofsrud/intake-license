@@ -74,7 +74,7 @@
       </div>
       <div class="dc-f">
         <label>Label (internal)</label>
-        <input type="text" name="label" placeholder="Spring tune-up promo">
+        <input type="text" name="label" placeholder="Spring promo">
       </div>
     </div>
 

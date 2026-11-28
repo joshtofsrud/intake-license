@@ -779,7 +779,7 @@
       <div class="ia-form-group">
         <label class="ia-form-label">Tagline</label>
         <input type="text" name="tagline" class="ia-input" value="{{ old('tagline', $currentTenant->tagline) }}"
-          placeholder="e.g. Expert bike service since 2010">
+          placeholder="e.g. Expert service since 2010">
       </div>
     </div>
 

@@ -363,7 +363,7 @@
         <div style="display:flex;flex-direction:column;gap:6px;min-width:260px">
           <label style="display:flex;gap:6px;font-size:13px"><input type="radio" name="popular_mode" value="top" @checked($display['popular_mode'] === 'top') @disabled(! $canEdit)> Your top searches</label>
           <label style="display:flex;gap:6px;font-size:13px"><input type="radio" name="popular_mode" value="list" @checked($display['popular_mode'] === 'list') @disabled(! $canEdit)> A list you choose</label>
-          <textarea class="ia-input" name="popular_list" rows="2" placeholder="e.g. gift card, helmets, tubes" @disabled(! $canEdit)>{{ implode(', ', $display['popular_list']) }}</textarea>
+          <textarea class="ia-input" name="popular_list" rows="2" placeholder="e.g. gift card, accessories, parts" @disabled(! $canEdit)>{{ implode(', ', $display['popular_list']) }}</textarea>
         </div></div>
       <div class="sr-row"><div><div class="t">Words in the empty search box</div></div>
         <input class="ia-input" name="placeholder" value="{{ $display['placeholder'] }}" maxlength="60" style="width:260px" @disabled(! $canEdit)></div>

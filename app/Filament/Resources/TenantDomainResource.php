@@ -100,6 +100,49 @@ class TenantDomainResource extends Resource
                     ->helperText('Demotes other primary domains for this tenant.'),
             ])->columns(2),
 
+            // MARKER-DCV-ALL-TXT: the same records the shop sees under
+            // Settings > Domains, so a stuck domain can be helped from here.
+            Forms\Components\Section::make('DNS records')
+                ->description('What the shop is asked to add at their DNS. Read-only.')
+                ->schema([
+                    Forms\Components\Placeholder::make('dns_records_help')
+                        ->hiddenLabel()
+                        ->content(function (?TenantDomain $record) {
+                            if (! $record) {
+                                return '';
+                            }
+                            $rows = [
+                                ['1. Ownership', 'TXT', $record->verificationRecordName(), $record->verificationRecordValue()],
+                                ['2. Routing', 'CNAME', $record->hostname, (string) config('services.cloudflare.fallback_origin', 'link.intake.works')],
+                            ];
+                            $dcv = $record->preferredDcvRecord();
+                            if ($dcv && $dcv['type'] === 'CNAME') {
+                                $rows[] = ['3. Certificate', 'CNAME', $dcv['name'], $dcv['value']];
+                            }
+                            foreach ($record->dcvTxtRecords() as $i => $t) {
+                                $rows[] = [
+                                    ($dcv && $dcv['type'] === 'CNAME') ? '3. Certificate (TXT instead of the CNAME)' : '3. Certificate',
+                                    'TXT', $t['name'], $t['value'],
+                                ];
+                            }
+                            $html = '<div style="overflow-x:auto"><table style="width:100%;font-size:12.5px;border-collapse:collapse">'
+                                . '<tr style="text-align:left;opacity:.6"><th style="padding:4px 10px 4px 0">Step</th><th style="padding:4px 10px">Type</th><th style="padding:4px 10px">Name</th><th style="padding:4px 10px">Value</th></tr>';
+                            foreach ($rows as [$step, $type, $name, $value]) {
+                                $html .= '<tr style="border-top:1px solid rgba(128,128,128,.25)">'
+                                    . '<td style="padding:6px 10px 6px 0;white-space:nowrap">' . e($step) . '</td>'
+                                    . '<td style="padding:6px 10px">' . e($type) . '</td>'
+                                    . '<td style="padding:6px 10px;font-family:monospace;word-break:break-all">' . e($name) . '</td>'
+                                    . '<td style="padding:6px 10px;font-family:monospace;word-break:break-all">' . e($value) . '</td></tr>';
+                            }
+                            $html .= '</table></div>';
+                            if (! $dcv && ! $record->dcvTxtRecords()) {
+                                $html .= '<p style="font-size:12px;opacity:.7;margin-top:8px">No certificate record from Cloudflare yet. It appears a few minutes after steps 1 and 2 are in place; press Sync on the list to look sooner.</p>';
+                            }
+                            return new \Illuminate\Support\HtmlString($html);
+                        }),
+                ])
+                ->visible(fn (?TenantDomain $record): bool => $record !== null && $record->status !== 'active'),
+
             Forms\Components\Section::make('Status (read-only)')
                 ->schema([
                     Forms\Components\TextInput::make('status')->disabled(),

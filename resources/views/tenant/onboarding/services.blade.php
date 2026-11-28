@@ -98,7 +98,7 @@
     <div class="field">
       <label class="label" for="ob-name">Service name</label>
       <input type="text" class="input" id="ob-name"
-             placeholder="e.g., Standard Tune-up" maxlength="100">
+             placeholder="e.g., Standard service" maxlength="100">
       <div class="helper">What customers will see when booking.</div>
     </div>
 

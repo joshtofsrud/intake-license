@@ -5163,7 +5163,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
           <span class="pb2-navlist-handle">⋮⋮</span>
           <div class="pb2-statrow-fields">
             <input type="text" class="pb2-input pb2-input-sm" data-stat-field="number" placeholder="200+">
-            <input type="text" class="pb2-input pb2-input-sm" data-stat-field="label" placeholder="Bikes serviced">
+            <input type="text" class="pb2-input pb2-input-sm" data-stat-field="label" placeholder="Jobs completed">
             <input type="text" class="pb2-input pb2-input-sm" data-stat-field="description" placeholder="Description (optional)">
           </div>
           <button type="button" class="pb2-navlist-remove" data-stat-remove title="Remove">×</button>

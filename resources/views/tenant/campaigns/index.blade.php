@@ -109,7 +109,7 @@
   </div>
   <form method="POST" action="{{ route('tenant.campaigns.store') }}" class="cm-new-form">
     @csrf
-    <input type="text" name="name" placeholder="e.g. Spring tune-up reminder" required>
+    <input type="text" name="name" placeholder="e.g. Spring service reminder" required>
     <button type="submit" class="ia-btn ia-btn--primary">Create draft</button>
   </form>
   <p style="font-size:11px;opacity:.4;margin-top:8px">

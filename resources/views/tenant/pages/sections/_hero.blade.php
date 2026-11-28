@@ -50,7 +50,7 @@
 
     <div class="pb2-field">
       <label class="pb2-field-label">Eyebrow <span class="pb2-field-hint">small label above the headline</span></label>
-      <input type="text" class="pb2-input" data-field="eyebrow" value="{{ $get('eyebrow') }}" placeholder="e.g. Now booking weekly pickups">
+      <input type="text" class="pb2-input" data-field="eyebrow" value="{{ $get('eyebrow') }}" placeholder="e.g. Now booking for spring">
     </div>
 
     <div class="pb2-field">
@@ -60,7 +60,7 @@
 
     <div class="pb2-field">
       <label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">rendered in accent color inside headline</span></label>
-      <input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}" placeholder="e.g. We come to you">
+      <input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}" placeholder="e.g. done right">
     </div>
 
     <div class="pb2-field">
@@ -70,7 +70,7 @@
 
     <div class="pb2-field">
       <label class="pb2-field-label">Footnote <span class="pb2-field-hint">small text below buttons</span></label>
-      <input type="text" class="pb2-input" data-field="note" value="{{ $get('note') }}" placeholder="e.g. Free local pickup · 24h turnaround">
+      <input type="text" class="pb2-input" data-field="note" value="{{ $get('note') }}" placeholder="e.g. Free estimates · Fast turnaround">
     </div>
   </div>
 

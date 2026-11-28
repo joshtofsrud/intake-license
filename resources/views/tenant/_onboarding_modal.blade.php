@@ -259,7 +259,7 @@
             <div class="ob-field">
               <label class="ob-label" for="ob-item">First service</label>
               <input type="text" class="ob-input" id="ob-item"
-                     placeholder="Basic tune-up">
+                     placeholder="Basic service">
             </div>
             <div class="ob-field">
               <label class="ob-label" for="ob-price">Price</label>

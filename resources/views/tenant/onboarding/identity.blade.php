@@ -161,7 +161,7 @@
     <div class="ai-banner-form" id="ai-form">
       <div class="field">
         <label class="label">Tell me about your business</label>
-        <textarea class="textarea" id="ai-prompt" placeholder="e.g., I run a small bike repair shop. We do tune-ups, brake work, and drivetrain service. Tune-ups are $89-169. Open Tue-Sat 10-6."></textarea>
+        <textarea class="textarea" id="ai-prompt" placeholder="e.g., I run a small repair shop. We do standard service, repairs, and custom work. Standard service is $89-169. Open Tue-Sat 10-6."></textarea>
         <div class="helper">The more specific, the better. Include actual service names, prices, and your real hours (e.g., "Mon-Sat 8-5"). Vague descriptions get industry-typical defaults.</div>
       </div>
       <div class="ai-meta-row">

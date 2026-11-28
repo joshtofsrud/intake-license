@@ -59,7 +59,7 @@
           <span class="pb2-navlist-handle">⋮⋮</span>
           <div class="pb2-statrow-fields">
             <input type="text" class="pb2-input pb2-input-sm" data-stat-field="number" value="{{ $s['number'] ?? '' }}" placeholder="200+">
-            <input type="text" class="pb2-input pb2-input-sm" data-stat-field="label" value="{{ $s['label'] ?? '' }}" placeholder="Bikes serviced">
+            <input type="text" class="pb2-input pb2-input-sm" data-stat-field="label" value="{{ $s['label'] ?? '' }}" placeholder="Jobs completed">
             <input type="text" class="pb2-input pb2-input-sm" data-stat-field="description" value="{{ $s['description'] ?? '' }}" placeholder="Description (optional)">
           </div>
           <button type="button" class="pb2-navlist-remove" data-stat-remove title="Remove">×</button>

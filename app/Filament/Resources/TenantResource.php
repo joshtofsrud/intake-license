@@ -121,6 +121,7 @@ class TenantResource extends Resource
                 ->schema([
                 Forms\Components\TextInput::make('owner_name')
                     ->label('Owner name')
+                    ->required(fn (string $operation): bool => $operation === 'create') // MARKER-OWNER-REQUIRED
                     ->dehydrated(false)
                     ->afterStateHydrated(function ($state, $record, $set) {
                         if ($record) {
@@ -133,6 +134,7 @@ class TenantResource extends Resource
                     }),
                 Forms\Components\TextInput::make('owner_email')
                     ->label('Owner email')
+                    ->required(fn (string $operation): bool => $operation === 'create') // MARKER-OWNER-REQUIRED
                     ->email()
                     ->helperText('This is their sign-in address.')
                     ->dehydrated(false),

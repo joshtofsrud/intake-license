@@ -178,6 +178,8 @@
     };
     $dsDcv    = $domain->preferredDcvRecord();
     $dsDcvTxt = $domain->dcvTxtFallbackRecord();
+    // MARKER-DCV-ALL-TXT: rows after the first, only when Cloudflare sent several
+    $dsDcvTxtMore = array_slice($domain->dcvTxtRecords(), 1);
     $dsWww    = 'www.' . $dsRoot;
     $dsWwwHas = \App\Models\Tenant\TenantDomain::where('tenant_id', $domain->tenant_id)->where('hostname', $dsWww)->exists();
   @endphp
@@ -312,7 +314,21 @@
                   <div class="ds-dns-mono ds-dns-value">{{ $dsDcv['value'] }}</div>
                   <button type="button" class="ds-copy-btn" data-copy="{{ $dsDcv['value'] }}">Copy</button>
                 </div>
+                {{-- MARKER-DCV-ALL-TXT --}}
+                @if($dsDcv['type'] === 'TXT')
+                  @foreach($dsDcvTxtMore as $dsMore)
+                    <div class="ds-dns-row">
+                      <div><span class="dm-pill verifying" style="padding:2px 8px">TXT</span></div>
+                      <div class="ds-dns-mono ds-dns-value">{{ $dsType($dsMore['name']) }}<div style="opacity:.45;font-size:10.5px;margin-top:2px">{{ $dsMore['name'] }}</div></div>
+                      <div class="ds-dns-mono ds-dns-value">{{ $dsMore['value'] }}</div>
+                      <button type="button" class="ds-copy-btn" data-copy="{{ $dsMore['value'] }}">Copy</button>
+                    </div>
+                  @endforeach
+                @endif
               </div>
+              @if($dsDcv['type'] === 'TXT' && $dsDcvTxtMore)
+                <p style="font-size:11.5px;color:var(--ia-text-3,#888);margin:8px 0 0;line-height:1.55">Add every row. They share one name; each value is its own TXT record.</p>
+              @endif
               @if($dsDcv['type'] === 'CNAME' && $dsDcvTxt)
                 <details style="margin-top:10px">
                   <summary style="cursor:pointer;font-size:12px;color:var(--ia-text-3,#888)">Your registrar won't accept this CNAME? Use the TXT version instead.</summary>
@@ -324,7 +340,19 @@
                       <div class="ds-dns-mono ds-dns-value">{{ $dsDcvTxt['value'] }}</div>
                       <button type="button" class="ds-copy-btn" data-copy="{{ $dsDcvTxt['value'] }}">Copy</button>
                     </div>
+                    {{-- MARKER-DCV-ALL-TXT --}}
+                    @foreach($dsDcvTxtMore as $dsMore)
+                    <div class="ds-dns-row">
+                      <div><span class="dm-pill verifying" style="padding:2px 8px">TXT</span></div>
+                      <div class="ds-dns-mono ds-dns-value">{{ $dsType($dsMore['name']) }}<div style="opacity:.45;font-size:10.5px;margin-top:2px">{{ $dsMore['name'] }}</div></div>
+                      <div class="ds-dns-mono ds-dns-value">{{ $dsMore['value'] }}</div>
+                      <button type="button" class="ds-copy-btn" data-copy="{{ $dsMore['value'] }}">Copy</button>
+                    </div>
+                    @endforeach
                   </div>
+                  @if($dsDcvTxtMore)
+                    <p style="font-size:11.5px;color:var(--ia-text-3,#888);margin:8px 0 0;line-height:1.55">Add every row. They share one name; each value is its own TXT record.</p>
+                  @endif
                 </details>
               @endif
             @else

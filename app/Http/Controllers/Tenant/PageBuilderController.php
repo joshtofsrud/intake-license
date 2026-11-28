@@ -42,6 +42,7 @@ class PageBuilderController extends Controller
             'logo_size'       => 'medium',   // small | medium | large | xl
             // Customer account
             'show_account'    => true,
+            'show_search'     => true,       // MARKER-NAV-SEARCH-TOGGLE
             // MARKER-SHOP-LOCATIONS: the strip above the bar
             'strip_on'        => false,
             'strip_today'     => true,
@@ -460,9 +461,9 @@ class PageBuilderController extends Controller
             'accent_words'     => '',
             'subheading'       => '',
             'features'         => [
-                ['icon'=>'','title'=>'Lower service','price'=>'$90 & up','body'=>'Legs/sleeve off, cleaned, new wipers & oil.','cta_label'=>'','cta_url'=>''],
-                ['icon'=>'','title'=>'Full rebuild','price'=>'$180 & up','body'=>'Teardown, damper rebuild, air spring service.','cta_label'=>'','cta_url'=>''],
-                ['icon'=>'','title'=>'Dropper post','price'=>'$120 & up','body'=>'Teardown, all new o-rings, seals, & oil.','cta_label'=>'','cta_url'=>''],
+                ['icon'=>'','title'=>'Standard service','price'=>'$50 & up','body'=>'A short description of what is included.','cta_label'=>'','cta_url'=>''],
+                ['icon'=>'','title'=>'Premium service','price'=>'$120 & up','body'=>'What makes this one worth the upgrade.','cta_label'=>'','cta_url'=>''],
+                ['icon'=>'','title'=>'Custom work','price'=>'Ask for a quote','body'=>'Something out of the ordinary? Tell us what you need.','cta_label'=>'','cta_url'=>''],
             ],
             // Layout
             'layout'           => 'grid',     // grid | intro_split
@@ -496,10 +497,10 @@ class PageBuilderController extends Controller
             'accent_words'     => '',
             'subheading'       => '',
             'steps' => [
-                ['title' => 'Drop off', 'desc' => 'Bring your bike in or schedule a pickup.',  'icon' => ''],
-                ['title' => 'Diagnose', 'desc' => 'We assess what your bike needs and quote.', 'icon' => ''],
-                ['title' => 'Service',  'desc' => 'Repairs and tuning done by our techs.',     'icon' => ''],
-                ['title' => 'Ride',     'desc' => 'Pick up and roll out. Better than new.',    'icon' => ''],
+                ['title' => 'Book',     'desc' => 'Pick a time online or give us a call.',      'icon' => ''],
+                ['title' => 'Check in', 'desc' => 'Tell us what you need and we confirm the details.', 'icon' => ''],
+                ['title' => 'Service',  'desc' => 'Our team gets the work done.',              'icon' => ''],
+                ['title' => 'Done',     'desc' => 'We let you know the moment it is ready.',   'icon' => ''],
             ],
             // Layout
             'layout'           => 'horizontal',  // horizontal | vertical | cards
