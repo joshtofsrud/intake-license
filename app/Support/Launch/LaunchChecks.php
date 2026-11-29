@@ -190,6 +190,8 @@ class LaunchChecks
         if ($cfg['tax_mode'] === 'stripe') return ['s' => 'ok', 'line' => 'Worked out from the shipping address by Stripe'];
         $rate = (float) ($t->default_tax_rate ?? 0);
         if ($rate > 0) return ['s' => 'ok', 'line' => rtrim(rtrim(number_format($rate, 3), '0'), '.') . '% on every order'];
+        // MARKER-LAUNCH-ZERO-TAX: 0% saved on purpose is a real answer; only blank (null) is unset
+        if ($t->default_tax_rate !== null && $rate == 0.0) return ['s' => 'ok', 'line' => 'No sales tax collected (0% saved)'];
         return ['s' => 'bad', 'line' => 'No tax rate is saved and Stripe is not working it out.'];
     }
 
