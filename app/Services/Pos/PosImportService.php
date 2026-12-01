@@ -55,6 +55,8 @@ class PosImportService
     private array $catById = [];
     /** @var array<string, array<string, string>> connection id => [category key => target] */
     private array $maps = [];
+    /** @var array<string, list<string>> MARKER-CONNECTED-DISTRIBUTORS: tenant => distributors it holds */
+    private array $held = [];
     /** @var array<string, string> */
     private array $vendors = [];
 
@@ -570,8 +572,11 @@ class PosImportService
     {
         $sku = $this->freeSku($tenantId, $p->sku ?: 'POS-' . strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', (string) $p->external_id), 0, 12)));
         $code = $p->upc ?: $p->ean;
-        // the shared catalog's content (photos, specs) when the barcode is one it knows
-        $catalogId = $code ? DB::table('platform_distributor_catalogs')->where('upc', $code)->where('is_active', true)->value('id') : null;
+        // the shared catalog's content (photos, specs) when the barcode is one it knows, from a
+        // distributor this shop holds. MARKER-CONNECTED-DISTRIBUTORS: never from one it doesn't.
+        $held = $this->held[$tenantId] ??= \App\Support\ConnectedDistributors::codes($tenantId); // once per run, not per item
+        $catalogId = $code && $held ? DB::table('platform_distributor_catalogs')->where('upc', $code)->where('is_active', true)
+            ->whereIn('distributor_code', $held)->value('id') : null;
 
         $item = new TenantInventoryItem([
             'tenant_id'              => $tenantId,

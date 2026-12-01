@@ -69,7 +69,8 @@
           @if($cpConn)
             {{ \App\Models\PlatformPosAdapter::forCode($cpConn->adapter_code)->displayLabel() }} · {{ $cpConn->status === 'connected' ? 'connected' : 'needs attention' }} · {{ $cpConn->modeLabel() }}
             · {{ number_format(\Illuminate\Support\Facades\DB::table('tenant_pos_items')->where('tenant_id', tenant()->id)->whereNull('removed_at')->whereNotNull('inventory_item_id')->count()) }} linked,
-            {{ number_format(\Illuminate\Support\Facades\DB::table('tenant_pos_items')->where('tenant_id', tenant()->id)->whereNull('removed_at')->whereNull('inventory_item_id')->count()) }} waiting in Import
+            {{-- MARKER-CONNECTED-DISTRIBUTORS: the same waiting count the Connected POS pages show --}}
+            {{ number_format(($cposConn = \App\Models\Tenant\TenantPosConnection::where('tenant_id', tenant()->id)->first()) ? app(\App\Services\Pos\PosImportService::class)->counts($cposConn)['waiting'] : 0) }} waiting in Import
           @else
             The POS your shop already uses. Not connected yet.
           @endif

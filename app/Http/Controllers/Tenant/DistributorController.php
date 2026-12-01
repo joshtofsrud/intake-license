@@ -1045,31 +1045,15 @@ class DistributorController extends Controller
      */
     public function importableCodes(): array
     {
-        $supported = \App\Support\BrandDirect::visibleCodes((string) tenant()->id);
-
-        // only distributors THIS shop has connected. The
-        // platform catalog is shared, so without this a shop was offered
-        // catalogs (and dealer cost, MAP and MSRP) for accounts it does not
-        // hold. Credentials as well as the toggle: the switch alone is the
-        // shop's intent, the key is the evidence.
-        $connected = \App\Models\Tenant\TenantDistributorCatalogSubscription::query()
-            ->where('tenant_id', tenant()->id)
-            ->where('is_active', true)
-            ->get(['distributor_code', 'credentials_encrypted'])
-            ->filter(function ($s) {
-                $creds = (array) ($s->credentials_encrypted ?? []);
-                return filled($creds['api_key'] ?? null);
-            })
-            ->pluck('distributor_code')
-            ->map(fn ($c) => strtoupper($c))
-            ->all();
+        // only distributors THIS shop has connected (switched on, with its key).
+        // MARKER-CONNECTED-DISTRIBUTORS: the rule lives in one place, shared with the Connected POS importer.
+        $connected = \App\Support\ConnectedDistributors::codes((string) tenant()->id);
 
         if (! $connected) {
             return [];
         }
 
         return \App\Models\PlatformDistributorCatalog::query()
-            ->whereIn('distributor_code', $supported)
             ->whereIn('distributor_code', $connected)
             ->where('is_active', true)
             ->select('distributor_code')->distinct()
