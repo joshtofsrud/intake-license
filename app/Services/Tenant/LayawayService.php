@@ -49,7 +49,8 @@ class LayawayService
     {
         $policy = LayawaySettings::for($tenant);
 
-        return DB::transaction(function () use ($tenant, $cart, $openingPaymentCents, $method, $reference, $userId, $policy) {
+        // MARKER-LAYAWAY-OPEN-LEGS: $legs has to come into the closure, or every opening 500s
+        return DB::transaction(function () use ($tenant, $cart, $openingPaymentCents, $method, $reference, $userId, $policy, $legs) {
             $cart['tenant_id'] = $tenant->id;
 
             // if the register already autosaved this
