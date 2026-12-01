@@ -760,6 +760,12 @@ class ReceiveShipmentController extends Controller
         $tenantUser = auth('tenant')->user();
         $tenantUserId = $tenantUser?->id;
 
+        // MARKER-POS-STOCK-OWNED: lines whose stock comes from the Connected POS still commit (cost,
+        // serials, special orders), but their count follows the Connected POS, so say so
+        $posOwned = count(\App\Models\Tenant\TenantPosConnection::stockOwnedItems($tenant->id,
+            $shipment->items->filter(fn ($l) => $l->inventory_item_id && $l->received_quantity > 0)->pluck('inventory_item_id')->map(fn ($v) => (string) $v)->unique()->values()->all()));
+        $posNote = $posOwned ? ' ' . $posOwned . ' ' . ($posOwned === 1 ? 'item takes its' : 'items take their') . ' stock from your Connected POS: receive ' . ($posOwned === 1 ? 'it' : 'them') . ' there too, or the count here goes back to your Connected POS\'s at the next read.' : '';
+
         try {
             $arrivedForPeople = []; // MARKER-SO-HANDOVER: orders to tell people about
             DB::transaction(function () use ($tenant, $shipment, $tenantUser, $tenantUserId, &$arrivedForPeople) {
@@ -966,7 +972,7 @@ class ReceiveShipmentController extends Controller
 
         return redirect()
             ->route('tenant.inventory.receiving.show', ['id' => $shipment->id])
-            ->with('flash', ['type' => 'success', 'message' => 'Shipment committed.'])
+            ->with('flash', ['type' => 'success', 'message' => 'Shipment committed.' . $posNote])
             ->with('so_notify', $notify ? array_values(array_unique($arrivedForPeople)) : []); // opens "Tell customers" on the shipment page
     }
 

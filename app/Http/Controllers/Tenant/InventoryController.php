@@ -1776,9 +1776,12 @@ class InventoryController extends Controller
                 ->first()?->expected_arrival_date,
         ];
 
+        // MARKER-POS-STOCK-OWNED: its count comes from the Connected POS
+        $posStock = (bool) \App\Models\Tenant\TenantPosConnection::stockOwnedItems($tenant->id, [(string) $item->id]);
+
         return view('tenant.inventory.show', compact(
             'item', 'recentMovements', 'locations', 'vendors',
-            'currentLocation', 'soSummary'
+            'currentLocation', 'soSummary', 'posStock'
         ));
     }
 
@@ -1945,6 +1948,11 @@ class InventoryController extends Controller
         $this->assertRetailEnabled($tenant);
 
         $item = TenantInventoryItem::where('tenant_id', $tenant->id)->findOrFail($id);
+
+        // MARKER-POS-STOCK-OWNED: the next read would overwrite it, so it isn't taken here
+        if (\App\Models\Tenant\TenantPosConnection::stockOwnedItems($tenant->id, [(string) $item->id])) {
+            return back()->with('flash', ['type' => 'error', 'message' => 'This item\'s stock comes from your Connected POS. Change the count there and it updates here within a minute.']);
+        }
 
         $data = $request->validate([
             'location_id' => ['required', 'uuid', \Illuminate\Validation\Rule::exists('tenant_locations', 'id')

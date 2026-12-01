@@ -68,6 +68,7 @@ class PosConnectionService
         $acct = $adapter->account($tok['access_token'], $ctx);
 
         $conn = TenantPosConnection::firstOrNew(['tenant_id' => $pending['tenant_id']]);
+        $fresh = ! $conn->exists; // MARKER-POS-STOCK-OWNED
         $conn->fill([
             'adapter_code'          => $code,
             'status'                => 'connected',
@@ -83,6 +84,17 @@ class PosConnectionService
         ])->save();
 
         $this->discover($conn);
+
+        // MARKER-POS-STOCK-OWNED: a new 2 Way Data connection follows its Connected POS from the
+        // start. One outlet and one Intake location are mapped to each other; with a mapping in
+        // place, price and stock sync is on. More than one of either is the shop's to map.
+        if ($fresh && $conn->isTwoWay() && empty($conn->location_map)) {
+            $outlets = collect($conn->locations ?? [])->pluck('id')->filter()->values();
+            $mine = \App\Models\Tenant\TenantLocation::where('tenant_id', $conn->tenant_id)->where('is_active', true)->pluck('id');
+            if ($outlets->count() === 1 && $mine->count() === 1) {
+                $conn->forceFill(['location_map' => [(string) $outlets[0] => (string) $mine[0]], 'sync_enabled' => true])->save();
+            }
+        }
 
         return $conn;
     }

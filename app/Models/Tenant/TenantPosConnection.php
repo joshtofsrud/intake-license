@@ -75,6 +75,28 @@ class TenantPosConnection extends Model
         return $this->isTwoWay() ? '2 Way Data' : 'Reading Only';
     }
 
+    /**
+     * MARKER-POS-STOCK-OWNED: of these items, the ones whose stock comes from the shop's
+     * Connected POS (linked, while it owns price and stock). Their counts are set by each
+     * read, so an Intake adjustment would be overwritten.
+     *
+     * @param  list<string> $itemIds
+     * @return list<string>
+     */
+    public static function stockOwnedItems(string $tenantId, array $itemIds): array
+    {
+        if (! $itemIds) {
+            return [];
+        }
+        $conn = self::where('tenant_id', $tenantId)->first();
+        if (! $conn || ! $conn->ownsPriceAndStock()) {
+            return [];
+        }
+
+        return \Illuminate\Support\Facades\DB::table('tenant_pos_items')->where('tenant_id', $tenantId)->whereNull('removed_at')
+            ->whereIn('inventory_item_id', $itemIds)->distinct()->pluck('inventory_item_id')->map(fn ($v) => (string) $v)->all();
+    }
+
     /** The Connected POS sets price and stock on linked items: only in 2 Way Data, with sync on. */
     public function ownsPriceAndStock(): bool
     {

@@ -206,7 +206,11 @@
       {{-- MARKER-LABELS --}}
       <button type="button" class="ia-btn ia-btn--secondary" onclick="openLabels({ items: [@js((string) $item->id)] })">Print labels</button>
       <a href="{{ route('tenant.inventory.edit', $item->id) }}" class="ia-btn ia-btn--secondary">Edit</a>
+      @if($posStock ?? false){{-- MARKER-POS-STOCK-OWNED --}}
+        <span class="ia-btn ia-btn--secondary" style="cursor:default;opacity:.8">Stock from Connected POS <button type="button" class="ia-tip" aria-label="What this means">i</button><span class="ia-tip-text" hidden>Change the count in your Connected POS. It updates here within a minute.</span></span>
+      @else
       <button type="button" class="ia-btn ia-btn--primary" onclick="iaShowAdjust()">Adjust stock</button>
+      @endif
     @endif
   </div>
 </div>
@@ -702,7 +706,11 @@
         @if($item->catalog_msrp_cents !== null)
           <div class="ia-sum-msrp">MSRP {{ $money($item->catalog_msrp_cents) }} <span style="opacity:.6">(catalog)</span></div>
         @endif
+        @if($posStock ?? false){{-- MARKER-POS-STOCK-OWNED --}}
+          <div style="margin-top:14px;font-size:12.5px;color:var(--ia-text-muted);text-align:center">Stock from your Connected POS <button type="button" class="ia-tip" aria-label="What this means">i</button><span class="ia-tip-text" hidden>Change the count in your Connected POS. It updates here within a minute.</span></div>
+        @else
         <button type="button" class="ia-btn ia-btn--primary" style="width:100%;justify-content:center;margin-top:14px" onclick="iaShowAdjust()">Adjust stock</button>
+        @endif
       </div>
     </div>
 

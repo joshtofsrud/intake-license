@@ -37,6 +37,9 @@
       <div><div class="t">{{ $twoWay ? 'Keep price and stock in sync' : 'Keep reading the catalog' }} <button type="button" class="ia-tip" aria-label="What this does">i</button><span class="ia-tip-text" hidden>@if($twoWay) For linked items only. The Connected POS price replaces the Intake sell price, and its count replaces Intake's at each mapped location. Also keeps the Import list current. About every minute, with a full read each night. @else Keeps the Import list current, about every minute. No Intake item is changed: in Reading Only, Intake owns price and stock. @endif</span></div></div>
       <div class="ctl"><label class="tg"><input type="hidden" name="sync_enabled" value="0"><input type="checkbox" name="sync_enabled" value="1" @checked($pc->sync_enabled)><i></i></label></div>
     </div>
+    @if($twoWay && ! $pc->sync_enabled){{-- MARKER-POS-STOCK-OWNED --}}
+      <p class="ec-note" style="color:#fbbf24;margin:-2px 0 8px">Off: linked items keep Intake's price and stock, which aren't your Connected POS's.</p>
+    @endif
     <div class="ec-row">
       <div><div class="t">Link matches on their own <button type="button" class="ia-tip" aria-label="What this does">i</button><span class="ia-tip-text" hidden>When a Connected POS product is plainly an item you already carry: same barcode, or same part number. A product that only shares a SKU with an item waits in Import for you to check. Off: nothing links until you say so in Import.</span></div></div>
       <div class="ctl"><label class="tg"><input type="hidden" name="auto_link" value="0"><input type="checkbox" name="auto_link" value="1" @checked($pc->auto_link)><i></i></label></div>
