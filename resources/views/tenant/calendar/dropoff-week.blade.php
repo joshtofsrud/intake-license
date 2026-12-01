@@ -109,7 +109,8 @@
           @php
             $key   = $day->format('Y-m-d') . '|' . $r->id;
             $items = $byCell[$key] ?? [];
-            $count = count($items);
+            // MARKER-CAPACITY-SPOTS: spots taken, not bookings — a two-item booking takes two
+            $count = collect($items)->sum(fn ($a) => max(1, (int) ($a->slot_weight ?? 1)));
             $cap   = $r->max_appointments_per_day;
             $atCap = ($cap !== null && $count >= $cap);
           @endphp
@@ -123,7 +124,7 @@
             @if($count > 0)
               <div class="cal-week-cell-count">{{ $count }}@if($cap !== null)<span class="cap-of">/{{ $cap }}</span>@endif</div>
               @foreach($items as $appt)
-                <div class="cal-week-card" data-appointment-id="{{ $appt->id }}" data-status="{{ $appt->status }}">
+                <div class="cal-week-card" data-appointment-id="{{ $appt->id }}" data-status="{{ $appt->status }}" data-weight="{{ max(1, (int) ($appt->slot_weight ?? 1)) }}">
                   <div class="cal-week-card-ra">{{ $appt->ra_number }}</div>
                   <div class="cal-week-card-name">{{ $appt->customer_first_name }} {{ $appt->customer_last_name }}</div>
                 </div>

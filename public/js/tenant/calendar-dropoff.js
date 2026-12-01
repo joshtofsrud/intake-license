@@ -173,7 +173,11 @@
     var stray = cellEl.querySelectorAll( ':scope > .cal-dropoff-empty' );
     for ( var i = 0; i < stray.length; i++ ) { stray[ i ].remove(); }
 
-    var count   = cellEl.querySelectorAll( ':scope > .cal-week-card' ).length;
+    // MARKER-CAPACITY-SPOTS: spots, not cards — a two-item booking takes two
+    var count   = 0;
+    cellEl.querySelectorAll( ':scope > .cal-week-card' ).forEach( function ( c ) {
+      count += Math.max( 1, parseInt( c.getAttribute( 'data-weight' ) || '1', 10 ) || 1 );
+    } );
     var spacer  = cellEl.querySelector( ':scope > .cal-week-cell-empty' );
     var badge   = cellEl.querySelector( ':scope > .cal-week-cell-count' );
     var capAttr = cellEl.getAttribute( 'data-cap' );

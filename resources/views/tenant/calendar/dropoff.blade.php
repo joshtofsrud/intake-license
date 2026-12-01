@@ -94,7 +94,8 @@
       @php
         $cellKey  = $r->id;
         $items    = $appointments->get($cellKey, collect());
-        $count    = $items->count();
+        // MARKER-CAPACITY-SPOTS: spots taken, not bookings — a two-item booking takes two
+        $count    = $items->sum(fn ($a) => max(1, (int) ($a->slot_weight ?? 1)));
         $cap      = $r->max_appointments_per_day;
         $atCap    = ($cap !== null && $count >= $cap);
       @endphp
@@ -134,7 +135,7 @@
             </div>
           @else
             @foreach($items as $appt)
-              <div class="cal-dropoff-card" data-appointment-id="{{ $appt->id }}" data-status="{{ $appt->status }}">
+              <div class="cal-dropoff-card" data-appointment-id="{{ $appt->id }}" data-status="{{ $appt->status }}" data-weight="{{ max(1, (int) ($appt->slot_weight ?? 1)) }}">
                 <div class="cal-dropoff-card-head">
                   <span class="cal-dropoff-card-ra">{{ $appt->ra_number }}</span>
                   <span class="cal-dropoff-card-status status-{{ $appt->status }}">{{ ucfirst(str_replace('_', ' ', $appt->status)) }}</span>

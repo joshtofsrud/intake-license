@@ -123,7 +123,9 @@ class DashboardStudioData
             $used = (int) ($load['used'] ?? 0);
             $max  = $load['max'] ?? null;
             $tile['chart'] = ['type' => 'meter', 'used' => $used, 'max' => $max,
-                'label' => $max ? $used . ' of ' . $max . ' spots taken' : $used . ' booked · no daily limit set'];
+                'label' => ($max ? $used . ' of ' . $max . ' spots taken' : $used . ' booked · no daily limit set')
+                    // MARKER-CAPACITY-SPOTS: say why the spots and the bookings differ
+                    . ($max && $used !== $appts->count() ? ' · ' . $appts->count() . ' ' . Str::plural('booking', $appts->count()) : '')];
         }
 
         return $tile;
