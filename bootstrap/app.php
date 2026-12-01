@@ -37,6 +37,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // in the stack so it sees the real response status.
         $middleware->append(\App\Http\Middleware\LogRequests::class);
 
+        // MARKER-DEMO-OWN-SESSION: demo hosts get their own session cookie, set
+        // before the session starts, so the demo can't sign anyone out of master admin.
+        $middleware->web(prepend: [\App\Http\Middleware\IsolateDemoSession::class]);
+
         // verify a signed-in customer belongs to the tenant
         // being served. Appended globally rather than pinned to the account
         // routes so it also covers every portal page, present and future.
