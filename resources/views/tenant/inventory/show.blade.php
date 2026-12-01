@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php
   // Option A (buy-box) item page, now live. Media + specs
   // left, sticky summary (status / price / margin / stock / identity) right,
@@ -921,7 +922,7 @@
                 <td>{{ $so->quantity }}</td>
                 <td>{{ $so->customer ? $so->customer->fullName() : 'Stock' }}</td>
                 <td><span class="so-status so-status--{{ $so->status }}">{{ $so->statusLabel() }}</span></td>
-                <td style="color:var(--ia-text-muted);font-size:12px">{{ $so->updated_at->format('M j, Y') }}</td>
+                <td style="color:var(--ia-text-muted);font-size:12px">{{ tlocal($so->updated_at, 'M j, Y') }}</td>
               </tr>
             @endforeach
           </tbody>

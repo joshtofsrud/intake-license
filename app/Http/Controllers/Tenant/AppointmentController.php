@@ -1,4 +1,5 @@
 <?php
+// MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC
 
 namespace App\Http\Controllers\Tenant;
 
@@ -1038,7 +1039,7 @@ class AppointmentController extends Controller
             ? \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
                 ->where('customer_id', $appointment->customer_id)->count()
             : null;
-        $customerSince = $appointment->customer?->created_at?->format('M Y');
+        $customerSince = tlocal($appointment->customer?->created_at, 'M Y');
 
         // Intake answers (exclude the identifier field; only answered ones).
         $workOrder = $appointment->workOrderResponses
@@ -1174,7 +1175,7 @@ class AppointmentController extends Controller
                 'total_display' => format_money($appointment->total_cents),
                 'paid_display' => format_money($appointment->paid_cents),
                 'subtotal_display' => format_money($appointment->subtotal_cents),
-                'created_at' => $appointment->created_at->format('M j, Y g:i a'),
+                'created_at' => tlocal($appointment->created_at, 'M j, Y g:i a'),
                 'slot_weight' => $appointment->slot_weight ?? 1,
                 'resource' => $appointment->resource ? [
                     'id' => $appointment->resource->id,

@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php
   $pageTitle = 'Vendors';
   $sortLabels = [
@@ -160,7 +161,7 @@
               @endif
             </td>
             <td>{{ $v->account_number ?: '—' }}</td>
-            <td class="ia-text-muted" style="font-size:12px">{{ $v->created_at->format('M j, Y') }}</td>
+            <td class="ia-text-muted" style="font-size:12px">{{ tlocal($v->created_at, 'M j, Y') }}</td>
           </tr>
         @endforeach
       </tbody>

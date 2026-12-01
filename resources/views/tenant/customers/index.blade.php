@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php
   $pageTitle = 'Customers';
   $sortLabels = [
@@ -318,7 +319,7 @@
               {{ $stat?->last_service_date ? \Carbon\Carbon::parse($stat->last_service_date)->format('M j, Y') : '—' }}
             </td>
             <td class="ia-num">{{ format_money((int)($stat?->total_spend_cents ?? 0)) }}</td>
-            <td class="ia-muted-cell">{{ $c->created_at->format('M j, Y') }}</td>
+            <td class="ia-muted-cell">{{ tlocal($c->created_at, 'M j, Y') }}</td>
             {{-- the row is a link, so this cell swallows
                  its own clicks. --}}
             <td onclick="event.stopPropagation()">
@@ -365,7 +366,7 @@
         @endif
         <div class="cust-card-meta">
           @if($lastSvc)Last service {{ $lastSvc }} · @endif
-          Added {{ $c->created_at->format('M j, Y') }}
+          Added {{ tlocal($c->created_at, 'M j, Y') }}
           @if($c->password) · Account @endif
         </div>
       </button>

@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php $pageTitle = 'Transfer request'; @endphp
 
 @section('content')
@@ -152,7 +153,7 @@
       </tr>
       <tr>
         <td>Requested</td>
-        <td>{{ $tr->created_at?->format('M j, Y g:i a') }} ({{ $tr->created_at?->diffForHumans() }})</td>
+        <td>{{ tlocal($tr->created_at, 'M j, Y g:i a') }} ({{ $tr->created_at?->diffForHumans() }})</td>
       </tr>
       @if($tr->sent_at)
         <tr>

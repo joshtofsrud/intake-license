@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php $pageTitle = $so->so_number; @endphp
 
 @section('content')
@@ -234,7 +235,7 @@
           <div class="so-note {{ $note->is_system ? 'system' : '' }}">
             <div class="so-note-meta">
               <strong>{{ $note->is_system ? 'System' : ($note->user?->name ?? 'Staff') }}</strong>
-              · {{ $note->created_at->format('M j, g:i a') }}
+              · {{ tlocal($note->created_at, 'M j, g:i a') }}
             </div>
             <div class="so-note-body">{{ $note->body }}</div>
           </div>
@@ -391,12 +392,12 @@
           </div>
           <div>
             <div class="so-detail-label">Created</div>
-            <div class="so-detail-value" style="font-size:12px">{{ $so->created_at->format('M j, Y g:i a') }}</div>
+            <div class="so-detail-value" style="font-size:12px">{{ tlocal($so->created_at, 'M j, Y g:i a') }}</div>
           </div>
           @if($so->ordered_at)
             <div>
               <div class="so-detail-label">Ordered</div>
-              <div class="so-detail-value" style="font-size:12px">{{ $so->ordered_at->format('M j, Y g:i a') }}</div>
+              <div class="so-detail-value" style="font-size:12px">{{ tlocal($so->ordered_at, 'M j, Y g:i a') }}</div>
             </div>
           @endif
           @if($so->arrived_at)
@@ -416,7 +417,7 @@
           @if($so->cancelled_at)
             <div>
               <div class="so-detail-label">Cancelled</div>
-              <div class="so-detail-value" style="font-size:12px">{{ $so->cancelled_at->format('M j, Y g:i a') }}</div>
+              <div class="so-detail-value" style="font-size:12px">{{ tlocal($so->cancelled_at, 'M j, Y g:i a') }}</div>
             </div>
           @endif
         </div>

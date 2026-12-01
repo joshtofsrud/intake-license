@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php $pageTitle = 'Contacts & consent'; @endphp
 
 @push('styles')
@@ -79,7 +80,7 @@
           <tr>
             <td>{{ number_format($a->contact_count) }}</td>
             <td>{{ $a->confirmed_by_name }}@if($a->confirmed_by_role) ({{ $a->confirmed_by_role }})@endif</td>
-            <td>{{ $a->created_at->format('M j, Y g:ia') }}@if($a->ip) · {{ $a->ip }}@endif</td>
+            <td>{{ tlocal($a->created_at, 'M j, Y g:ia') }}@if($a->ip) · {{ $a->ip }}@endif</td>
           </tr>
         @endforeach
         </tbody>

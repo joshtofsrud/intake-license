@@ -1,3 +1,4 @@
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 {{-- print styling only; dompdf ignores most modern CSS,
      so this is tables and inline styles on purpose. --}}
 <!doctype html>
@@ -46,7 +47,7 @@
       @if($run->charged_at)
         Charged {{ \Carbon\Carbon::parse($run->charged_at)->format('F j, Y') }}
       @else
-        Issued {{ $run->created_at->format('F j, Y') }}
+        Issued {{ tlocal($run->created_at, 'F j, Y') }}
       @endif
     </div>
     @if($period['from'])

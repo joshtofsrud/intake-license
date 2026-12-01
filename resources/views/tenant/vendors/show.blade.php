@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php $pageTitle = $vendor->name; @endphp
 @section('content')
 
@@ -248,7 +249,7 @@
             <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:0.5px solid var(--ia-border);font-size:13px">
               <div>
                 <a href="{{ route('tenant.purchase-orders.show', ['id' => $p->id]) }}" style="font-weight:600;color:var(--ia-text);text-decoration:none">{{ $p->po_number }}</a>
-                <div class="ia-text-muted" style="font-size:11.5px">{{ $p->statusLabel() }} · placed {{ $p->placed_at?->format('M j') }}{{ $days !== null ? ' · ' . $days . ' ' . Str::plural('day', $days) : '' }}</div>
+                <div class="ia-text-muted" style="font-size:11.5px">{{ $p->statusLabel() }} · placed {{ tlocal($p->placed_at, 'M j') }}{{ $days !== null ? ' · ' . $days . ' ' . Str::plural('day', $days) : '' }}</div>
               </div>
               <div class="ia-text-muted" style="font-size:12px;text-align:right">
                 @if(in_array($p->status, ['received', 'closed_short'], true) && $ord) {{ (int) round($got / $ord * 100) }}% filled @elseif($p->isOpen()) {{ $p->owedUnits() }} still owed @endif

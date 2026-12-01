@@ -1,4 +1,5 @@
 <?php
+// MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC
 
 namespace App\Http\Controllers\Tenant;
 
@@ -551,7 +552,7 @@ class CustomerController extends Controller
                 'name' => $customer->fullName(), 'email' => $customer->email,
                 'phone' => $customer->phone, 'address_line1' => $customer->address_line1,
                 'city' => $customer->city, 'state' => $customer->state, 'postcode' => $customer->postcode,
-                'country' => $customer->country, 'created_at' => $customer->created_at->format('M j, Y'),
+                'country' => $customer->country, 'created_at' => tlocal($customer->created_at, 'M j, Y'),
                 'total_spend' => format_money($totalSpend),
                 'last_service' => $lastService ? \Carbon\Carbon::parse($lastService)->format('M j, Y') : null,
                 'total_appts' => $totalAppts,
@@ -564,7 +565,7 @@ class CustomerController extends Controller
             ]),
             'notes' => $notes->map(fn($n) => [
                 'id' => $n->id, 'note' => $n->note, 'author' => $n->user?->name ?? 'Staff',
-                'created_at' => $n->created_at->format('M j, g:i a'),
+                'created_at' => tlocal($n->created_at, 'M j, g:i a'),
             ]),
         ]);
     }
@@ -611,7 +612,7 @@ class CustomerController extends Controller
             if (!$note) return response()->json(['ok' => false, 'message' => 'Note is required.'], 422);
             $n = TenantCustomerNote::create(['tenant_id' => $tenant->id, 'customer_id' => $customer->id, 'user_id' => Auth::guard('tenant')->id(), 'note' => $note, 'created_at' => now()]);
             $user = Auth::guard('tenant')->user();
-            return response()->json(['ok' => true, 'id' => $n->id, 'note' => $n->note, 'author' => $user->name, 'created_at' => $n->created_at->format('M j, g:i a')]);
+            return response()->json(['ok' => true, 'id' => $n->id, 'note' => $n->note, 'author' => $user->name, 'created_at' => tlocal($n->created_at, 'M j, g:i a')]);
         }
         if ($op === 'delete_note') {
             TenantCustomerNote::where('customer_id', $customer->id)->where('id', $request->input('note_id'))->delete();

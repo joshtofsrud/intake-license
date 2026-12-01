@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php $pageTitle = 'Communication'; @endphp
 
 {{-- Communication Center --}}
@@ -448,7 +449,7 @@
           <tr>
             <td>{{ $s->email }}</td>
             <td style="opacity:.6">{{ $s->reason ?: '—' }}</td>
-            <td style="opacity:.6">{{ $s->created_at?->format('M j, Y') }}</td>
+            <td style="opacity:.6">{{ tlocal($s->created_at, 'M j, Y') }}</td>
             <td style="text-align:right">
               <form method="POST" action="{{ route('tenant.suppressions.destroy', $s->id) }}" onsubmit="return false" data-supp-remove>
                 @csrf @method('DELETE')

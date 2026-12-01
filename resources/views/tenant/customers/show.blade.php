@@ -1,3 +1,4 @@
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 {{-- asset labels read tenant()->asset_label_* --}}
 @extends('layouts.tenant.app')
 @php
@@ -944,7 +945,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
     <p class="ia-page-subtitle">
       {{ $customer->email }}
       @if($customer->phone) · {{ $customer->phone }} @endif
-      · Added {{ $customer->created_at->format('M j, Y') }}
+      · Added {{ tlocal($customer->created_at, 'M j, Y') }}
     </p>
     {{-- portal account state + staff actions. The
          button emails a link; staff never set a customer's password. --}}
@@ -1859,7 +1860,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
                       <td><strong>{{ $so->so_number }}</strong></td>
                       <td>{{ $so->item_name_snapshot }} <span style="color:var(--ia-text-muted)">×{{ $so->quantity }}</span></td>
                       <td><span class="so-status so-status--{{ $so->status }}">{{ $so->statusLabel() }}</span></td>
-                      <td style="color:var(--ia-text-muted);font-size:12px">{{ $so->updated_at->format('M j, Y') }}</td>
+                      <td style="color:var(--ia-text-muted);font-size:12px">{{ tlocal($so->updated_at, 'M j, Y') }}</td>
                     </tr>
                   @endforeach
                 </tbody>
@@ -2005,7 +2006,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
       </div>
       <div class="cust-stat">
         <span class="cust-stat-label">Customer since</span>
-        <span class="cust-stat-value">{{ $customer->created_at->format('M j, Y') }}</span>
+        <span class="cust-stat-value">{{ tlocal($customer->created_at, 'M j, Y') }}</span>
       </div>
     </div>
 

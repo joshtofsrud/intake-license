@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php
   $pageTitle = 'Editing ' . $shipment->shipment_number;
   $statusOptions = [
@@ -505,7 +506,7 @@
     search:     '{{ route("tenant.inventory.items.search") }}',
   };
   // MARKER-PO: open POs that can be pulled onto this shipment
-  var PULLABLE = {{ \Illuminate\Support\Js::from($pullable->map(fn ($p) => ['id' => $p->id, 'po_number' => $p->po_number, 'units' => $p->owedUnits(), 'placed' => $p->placed_at?->format('M j')])->values()) }};
+  var PULLABLE = {{ \Illuminate\Support\Js::from($pullable->map(fn ($p) => ['id' => $p->id, 'po_number' => $p->po_number, 'units' => $p->owedUnits(), 'placed' => tlocal($p->placed_at, 'M j')])->values()) }};
 
   function jsonReq(method, url, body) {
     var opts = {

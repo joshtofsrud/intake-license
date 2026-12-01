@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php
   $pageTitle = $order->order_number;
   $money = fn ($c) => '$' . number_format(($c ?? 0) / 100, 2);
@@ -182,7 +183,7 @@
             @endif
             @if($sh->cost_cents !== null)<span style="font-size:12px;color:var(--ia-text-muted)">cost you ${{ number_format($sh->cost_cents / 100, 2) }}</span>@endif
             @if($sh->shipped_at)<span style="font-size:12px;color:var(--ia-text-muted)">shipped {{ $sh->shipped_at->format('M j') }}</span>@endif
-            @if($sh->delivered_at)<span style="font-size:12px;color:var(--ia-text-muted)">delivered {{ $sh->delivered_at->format('M j') }}</span>@endif
+            @if($sh->delivered_at)<span style="font-size:12px;color:var(--ia-text-muted)">delivered {{ tlocal($sh->delivered_at, 'M j') }}</span>@endif
             @if($st !== 'cancelled')
               @php
                 $shipCtx = $printCtx;

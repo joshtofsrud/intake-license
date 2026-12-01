@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php
   $pageTitle  = $customer->fullName();
   $updateUrl  = route('tenant.customers.update', $customer->id);
@@ -63,7 +64,7 @@
     <p class="ia-page-subtitle">
       {{ $customer->email }}
       @if($customer->phone) · {{ $customer->phone }} @endif
-      · Added {{ $customer->created_at->format('M j, Y') }}
+      · Added {{ tlocal($customer->created_at, 'M j, Y') }}
     </p>
   </div>
   <div class="ia-page-actions">
@@ -398,7 +399,7 @@
       </div>
       <div class="cust-stat">
         <span class="cust-stat-label">Customer since</span>
-        <span class="cust-stat-value">{{ $customer->created_at->format('M j, Y') }}</span>
+        <span class="cust-stat-value">{{ tlocal($customer->created_at, 'M j, Y') }}</span>
       </div>
     </div>
 

@@ -1,4 +1,5 @@
 <?php
+// MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC
 
 namespace App\Http\Controllers\Tenant;
 
@@ -149,7 +150,7 @@ class ReceiveShipmentController extends Controller
             ->map(fn ($g, $name) => count($g) . ' ship' . (count($g) === 1 ? 's' : '') . " to {$name}")->values() : collect();
 
         return response()->json(['ok' => true, 'pos' => $rows->map(fn ($po) => [
-            'id' => $po->id, 'po_number' => $po->po_number, 'placed' => $po->placed_at?->format('M j'),
+            'id' => $po->id, 'po_number' => $po->po_number, 'placed' => tlocal($po->placed_at, 'M j'),
             'lines' => $po->lines->filter(fn ($l) => $l->owed() > 0)->count(), 'units' => $po->owedUnits(),
             'expected' => $po->lines->filter(fn ($l) => $l->owed() > 0)->map(fn ($l) => ($l->expected_date ?? $po->expected_date)?->format('M j'))->filter()->unique()->implode(' · '),
         ])->values(), 'elsewhere' => $elsewhere]);

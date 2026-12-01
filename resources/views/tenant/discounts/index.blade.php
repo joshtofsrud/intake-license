@@ -1,4 +1,5 @@
 @extends('layouts.tenant.app')
+{{-- MARKER-TZ-LOCAL: stamps shown in the shop's time zone, not UTC --}}
 @php $pageTitle = 'Discounts'; @endphp
 
 @push('styles')
@@ -207,7 +208,7 @@
         <div class="dc-code">{{ $r->code }}</div>
         <div>${{ number_format($r->amount_cents / 100, 2) }}</div>
         <div>${{ number_format($r->subtotal_cents / 100, 2) }}</div>
-        <div style="color:var(--ia-text-dim)">{{ $r->created_at->format('M j, g:ia') }}</div>
+        <div style="color:var(--ia-text-dim)">{{ tlocal($r->created_at, 'M j, g:ia') }}</div>
       </div>
     @endforeach
   @endif
