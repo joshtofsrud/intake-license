@@ -51,6 +51,7 @@
     'feature_grid'           => 'Feature grid',
     'feature_groups'         => 'Feature groups with index',
     'step_timeline'          => 'Step timeline',
+    'screen_guide'           => 'Screen guide', // MARKER-SCREEN-GUIDE
     'pricing_table'          => 'Pricing table',
     'rentals_showcase'       => 'Rentals showcase',
     'rental_spotlight'       => 'Rental spotlight',

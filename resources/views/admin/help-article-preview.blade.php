@@ -15,6 +15,7 @@
   .gp-note{font-size:12px;color:rgba(232,235,238,.5);padding:10px 20px;
     border-bottom:1px solid rgba(255,255,255,.08);letter-spacing:.02em}
   .gp-wrap{max-width:820px;margin:0 auto;padding:28px 20px 80px}
+  .gp-wrap.is-wide{max-width:1240px} /* MARKER-SCREEN-GUIDE */
   .gp-wrap h1{font-size:26px;font-weight:800;letter-spacing:-.025em;margin:0 0 18px}
   .hlp-body{
 {!! \App\Support\DesignTokens::cssVars(\App\Support\DesignTokens::resolve($tenant), '    ') !!}
@@ -47,7 +48,7 @@
 <body>
 <div class="gp-note">Guide preview · rendered the way a shop's Help page shows it</div>
 
-<div class="gp-wrap">
+<div class="gp-wrap {{ $sections->contains('section_type', 'screen_guide') ? 'is-wide' : '' }}">
   <h1>{{ $page->title }}</h1>
   <div class="hlp-body">
     @php $dt = \App\Support\DesignTokens::resolve($tenant); @endphp

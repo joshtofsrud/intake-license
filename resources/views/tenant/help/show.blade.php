@@ -11,6 +11,7 @@
 
 <style>
   .hlp-art{max-width:820px}
+  .hlp-art.is-wide{max-width:1240px} /* MARKER-SCREEN-GUIDE */
   .hlp-back{display:inline-block;color:var(--ia-text-3,#888);text-decoration:none;font-size:13px;margin-bottom:14px}
   .hlp-back:hover{color:inherit}
   .hlp-art h1{font-size:26px;font-weight:800;letter-spacing:-0.025em;margin:0 0 18px}
@@ -38,7 +39,7 @@
   .hlp-rel a span{margin-left:auto;color:var(--ia-text-3,#888)}
 </style>
 
-<div class="hlp-art">
+<div class="hlp-art {{ ($sections ?? collect())->contains('section_type', 'screen_guide') ? 'is-wide' : '' }}">
   <a class="hlp-back" href="{{ route('tenant.help.index') }}#guides">← All guides</a>
   <h1>{{ $article->title }}</h1>
 

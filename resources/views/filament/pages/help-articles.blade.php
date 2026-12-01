@@ -149,6 +149,8 @@
                     wire:loading.attr="disabled" wire:target="setPublished">
               {{ $live ? 'Unpublish' : 'Publish' }}
             </button>
+            {{-- MARKER-SCREEN-GUIDE --}}
+            <a class="hc-btn hc-btn--go" href="{{ \App\Filament\Pages\HelpGuideEditor::getUrl(['article' => $sel->id]) }}">Edit guide</a>
             <a class="hc-btn" href="{{ route('admin.marketing-pages.edit-content', $sel->id) }}">Open in builder</a>
           </div>
         </div>

@@ -489,6 +489,14 @@ class PageBuilderController extends Controller
             'hide_on_mobile'   => false,
             'hide_on_desktop'  => false,
         ],
+        // MARKER-SCREEN-GUIDE: help guides drawn on one screenshot (edited in HelpGuideEditor)
+        'screen_guide' => [
+            'image_url' => '',
+            'image_w'   => 0,
+            'image_h'   => 0,
+            'intro'     => '',
+            'steps'     => [],
+        ],
         // step_timeline v2 fields (Phase 2)
         'step_timeline' => [
             // Content

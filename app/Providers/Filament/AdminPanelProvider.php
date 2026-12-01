@@ -99,6 +99,7 @@ class AdminPanelProvider extends PanelProvider
                 // not auto-discover, so an unregistered page class has no route
                 // at all. This has bitten at least five times; do not remove.
                 \App\Filament\Pages\HelpArticles::class,
+                \App\Filament\Pages\HelpGuideEditor::class, // MARKER-SCREEN-GUIDE: hidden, reached from Help articles
                 // fully qualified
                 // on purpose: there is no `use App\Filament\Pages` in this file, so a
                 // bare Pages\ prefix resolves into Filament's own namespace and kills

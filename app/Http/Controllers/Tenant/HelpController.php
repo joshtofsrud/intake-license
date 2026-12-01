@@ -24,6 +24,7 @@ class HelpController extends Controller
         'hero', 'text_image', 'step_timeline', 'faq_accordion',
         'image_gallery', 'image_carousel', 'custom_html', 'stats_row',
         'feature_grid', 'cta_banner', 'logo_bar',
+        'screen_guide', // MARKER-SCREEN-GUIDE
     ];
 
     /**
