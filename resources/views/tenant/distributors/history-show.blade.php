@@ -36,7 +36,7 @@
             <div class="ch-field">
               <span class="ch-field-k">Connected POS product</span>
               <span class="ch-now">{{ ($row->before ?? [])['product'] ?? '' }}</span>
-              <span class="ch-note">{{ ['created' => 'This import made the item.', 'moved' => 'Your item was moved to follow this copy of the product.'][$posRow] ?? 'Linked to an item you already had.' }}</span>
+              <span class="ch-note">{{ ['created' => 'This import made the item.', 'moved' => 'Your item was moved to follow this copy of the product.', 'settled' => 'Your item already followed this copy; the other copies were set aside.'][$posRow] ?? 'Linked to an item you already had.' }}</span>
             </div>
           @endif
           @foreach($posRow ? [] : ($row->before ?? []) as $field => $was)

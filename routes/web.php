@@ -609,6 +609,11 @@ Route::post('webhooks/twilio/inbound', [\App\Http\Controllers\Webhooks\TwilioInb
                 Route::post('/inventory-import/connected-pos/run',     [TenantControllers\PosImportController::class, 'run'])->name('inventory.cpos.run');
                 Route::post('/inventory-import/connected-pos/stop',    [TenantControllers\PosImportController::class, 'stop'])->name('inventory.cpos.stop');
                 Route::post('/inventory-import/connected-pos/resume',  [TenantControllers\PosImportController::class, 'resume'])->name('inventory.cpos.resume');
+                // MARKER-POS-CATEGORY-MAP
+                Route::post('/inventory-import/connected-pos/category-map',   [TenantControllers\PosImportController::class, 'saveMap'])->name('inventory.cpos.map');
+                Route::post('/inventory-import/connected-pos/create-missing', [TenantControllers\PosImportController::class, 'createMissing'])->name('inventory.cpos.map_create');
+                Route::post('/inventory-import/connected-pos/remove-out',     [TenantControllers\PosImportController::class, 'removeOut'])->name('inventory.cpos.remove_out');
+                Route::post('/inventory-import/connected-pos/settle',         [TenantControllers\PosImportController::class, 'settle'])->name('inventory.cpos.settle');
                 // MARKER-ECOM-AVAILABILITY: what is for sale online / may be oversold
                 Route::get('/storefront/availability/summary',    [TenantControllers\StorefrontAvailabilityController::class, 'summaryJson'])->name('storefront.availability.summary'); // MARKER-ECOM-FAST-LOAD
                 Route::get('/storefront/availability/items',      [TenantControllers\StorefrontAvailabilityController::class, 'items'])->name('storefront.availability.items');

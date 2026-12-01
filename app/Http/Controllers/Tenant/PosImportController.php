@@ -33,9 +33,10 @@ class PosImportController extends Controller
         return TenantPosConnection::where('tenant_id', tenant()->id)->first();
     }
 
-    private function planKey(array $filters): string
+    private function planKey(array $filters, ?TenantPosConnection $conn = null): string
     {
-        return 'pos_import_plan:' . tenant()->id . ':' . sha1(json_encode($filters));
+        // MARKER-POS-CATEGORY-MAP: a change to the map is a different preview
+        return 'pos_import_plan:' . tenant()->id . ':' . sha1(json_encode($filters) . '|' . json_encode($conn?->category_map));
     }
 
     private function mine(string $key): bool
@@ -61,13 +62,19 @@ class PosImportController extends Controller
             'plan'        => null,
             'state'       => (array) ($conn->import_state ?? []),
             'batches'     => CatalogChangeBatch::where('tenant_id', $tenant->id)->where('action', 'pos_import')->orderByDesc('created_at')->limit(5)->get(),
+            // MARKER-POS-CATEGORY-MAP
+            'catRows'     => $conn ? $svc->categoryRows($conn) : [],
+            'catChoices'  => $conn ? $svc->categoryChoices($tenant->id) : [],
+            'settle'      => null,
         ];
+        $view['outWaiting'] = array_sum(array_map(fn ($r) => $r['how'] === 'out' ? $r['waiting'] : 0, $view['catRows']));
 
         $key = (string) $request->query('key', '');
         if ($conn && $key !== '' && $this->mine($key) && is_array($cached = Cache::get($key))) {
             $view['planKey'] = $key;
-            $view['plan'] = $cached['counts'];
+            $view['plan'] = $cached['counts'] + ['out' => 0, 'settled' => 0];
             $view['filters'] = $cached['filters'];
+            $view['settle'] = $cached['settle'] ?? null;
         } elseif ($key !== '') {
             $view['expired'] = true;
         } elseif ($request->boolean('new')) {
@@ -85,13 +92,16 @@ class PosImportController extends Controller
         if (! $conn) {
             return redirect()->route('tenant.inventory.cpos');
         }
-        $f = PosImportService::filters($request->only(['brand', 'category', 'in_stock', 'new_only', 'include_removed']));
+        $f = PosImportService::filters($request->only(['brand', 'category', 'in_stock', 'new_only', 'include_removed', 'include_out']));
         $plan = $svc->plan($conn, $f);
         if (! $plan['rows']) {
             return redirect()->route('tenant.inventory.cpos')->with('error', 'Nothing in your Connected POS matches those filters. Widen the brand or category, or untick a box.')->withInput();
         }
-        $key = $this->planKey($f);
-        Cache::put($key, ['rows' => $plan['rows'], 'counts' => $plan['counts'], 'filters' => $f], now()->addMinutes(30));
+        $key = $this->planKey($f, $conn);
+        Cache::put($key, [
+            'rows' => $plan['rows'], 'counts' => $plan['counts'], 'filters' => $f,
+            'settle' => $plan['counts']['twin'] ? $svc->settlePlan($conn) : null, // MARKER-POS-CATEGORY-MAP
+        ], now()->addMinutes(30));
 
         return redirect()->route('tenant.inventory.cpos', ['key' => $key]);
     }
@@ -112,10 +122,14 @@ class PosImportController extends Controller
         $qd  = preg_replace('/[^a-z0-9]/', '', $q);
 
         $rows = array_values(array_filter($cached['rows'], function ($r) use ($tab, $q, $qd) {
-            if ($tab === 'todo' && $r['action'] === 'linked') {
+            // MARKER-POS-CATEGORY-MAP: left-out and settled rows are not "to bring in"
+            if ($tab === 'todo' && in_array($r['action'], ['linked', 'settled', 'out'], true)) {
                 return false;
             }
-            if (in_array($tab, ['new', 'merge', 'linked', 'twin'], true) && $r['action'] !== $tab) {
+            if ($tab === 'linked' && ! in_array($r['action'], ['linked', 'settled'], true)) {
+                return false;
+            }
+            if (in_array($tab, ['new', 'merge', 'twin', 'out'], true) && $r['action'] !== $tab) {
                 return false;
             }
             if ($q === '') {
@@ -183,7 +197,7 @@ class PosImportController extends Controller
             if (! empty($data['as'])) {
                 // a choice about one copy changes what its twins' rows say, so work the preview out again
                 $plan = $svc->plan($conn, (array) $cached['filters']);
-                $cached = ['rows' => $plan['rows'], 'counts' => $plan['counts'], 'filters' => $cached['filters']];
+                $cached = ['rows' => $plan['rows'], 'counts' => $plan['counts'], 'filters' => $cached['filters'], 'settle' => $cached['settle'] ?? null];
                 $replan = true;
             } else {
                 foreach ($cached['rows'] as &$r) {
@@ -270,6 +284,98 @@ class PosImportController extends Controller
         \App\Jobs\PosImportJob::dispatch($conn->id);
 
         return back()->with('success', 'Resumed from ' . number_format((int) ($st['done'] ?? 0)) . ' of ' . number_format((int) ($st['total'] ?? 0)) . '.');
+    }
+
+    // ── MARKER-POS-CATEGORY-MAP ─────────────────────────────────
+
+    private function idle(TenantPosConnection $conn): bool
+    {
+        return ! ((($conn->import_state ?? [])['running'] ?? false) && $conn->updated_at?->gt(now()->subMinutes(15)));
+    }
+
+    /** POST — save where each Connected POS category lands. */
+    public function saveMap(Request $request, PosImportService $svc): RedirectResponse
+    {
+        $this->guard();
+        $conn = $this->conn();
+        abort_unless($conn, 404);
+        $data = $request->validate([
+            'rows'        => ['required', 'array', 'max:1000'],
+            'rows.*.cat'  => ['required', 'string', 'max:190'],
+            'rows.*.to'   => ['nullable', 'string', 'max:64'],
+        ]);
+        if (! $this->idle($conn)) {
+            return redirect()->route('tenant.inventory.cpos')->with('error', 'An import is running. Change the map when it finishes.');
+        }
+        $pairs = [];
+        foreach ($data['rows'] as $r) {
+            $pairs[(string) $r['cat']] = (string) ($r['to'] ?? '');
+        }
+        $res = $svc->saveMap($conn, $pairs);
+
+        return redirect()->route('tenant.inventory.cpos')->with('success', 'Saved.'
+            . ($res['created'] ? ' ' . number_format($res['created']) . ' ' . ($res['created'] === 1 ? 'category' : 'categories') . ' made.' : '')
+            . ($res['moved'] ? ' ' . number_format($res['moved']) . ' ' . ($res['moved'] === 1 ? 'item' : 'items') . ' moved out of Uncategorized.' : '')
+            . ' Press Preview to see what Import does now.');
+    }
+
+    /** POST — make a category for every Connected POS category that lands nowhere. */
+    public function createMissing(PosImportService $svc): RedirectResponse
+    {
+        $this->guard();
+        $conn = $this->conn();
+        abort_unless($conn, 404);
+        if (! $this->idle($conn)) {
+            return redirect()->route('tenant.inventory.cpos')->with('error', 'An import is running. Make categories when it finishes.');
+        }
+        $res = $svc->createMissing($conn);
+
+        return redirect()->route('tenant.inventory.cpos')->with('success', $res['created']
+            ? number_format($res['created']) . ' ' . ($res['created'] === 1 ? 'category' : 'categories') . ' made'
+              . ($res['moved'] ? ', and ' . number_format($res['moved']) . ' ' . ($res['moved'] === 1 ? 'item' : 'items') . ' moved out of Uncategorized' : '') . '.'
+            : 'Every Connected POS category already lands somewhere.');
+    }
+
+    /** POST — for a category set to Leave out, take back the items Import already made from it. */
+    public function removeOut(Request $request, PosImportService $svc): RedirectResponse
+    {
+        $this->guard();
+        $conn = $this->conn();
+        abort_unless($conn, 404);
+        $cat = (string) $request->validate(['cat' => ['required', 'string', 'max:190']])['cat'];
+        if (! in_array($cat, $svc->outCategories($conn), true)) {
+            return redirect()->route('tenant.inventory.cpos')->with('error', 'Set that category to Leave out and save first.');
+        }
+        if (! $this->idle($conn)) {
+            return redirect()->route('tenant.inventory.cpos')->with('error', 'An import is running. Try again when it finishes.');
+        }
+        $res = $svc->removeImported($conn, $cat);
+
+        return redirect()->route('tenant.inventory.cpos')->with('success', number_format($res['removed']) . ' ' . ($res['removed'] === 1 ? 'item' : 'items') . ' from ' . $cat . ' removed.'
+            . ($res['kept'] ? ' ' . number_format($res['kept']) . " kept because they've been sold or adjusted since." : '')
+            . ($res['linked'] ? ' ' . number_format($res['linked']) . ' were items you already had, and stay linked.' : '')
+            . ($res['left'] ? ' ' . number_format($res['left']) . ' more to go: press Remove again.' : ''));
+    }
+
+    /** POST — settle every product the Connected POS has more than once, in the background. */
+    public function settle(PosImportService $svc): RedirectResponse
+    {
+        $this->guard();
+        $conn = $this->conn();
+        abort_unless($conn, 404);
+        if (! $this->idle($conn)) {
+            return redirect()->route('tenant.inventory.cpos')->with('success', 'An import is already running — progress is shown below.');
+        }
+        $n = $svc->settleStart($conn, Auth::guard('tenant')->user()?->email);
+        if ($n === 0) {
+            $svc->step($conn);
+            CatalogChangeBatch::where('id', $conn->import_state['batch_id'] ?? '')->delete();
+
+            return redirect()->route('tenant.inventory.cpos')->with('success', 'Nothing to settle: no product is in your Connected POS more than once.');
+        }
+        \App\Jobs\PosImportJob::dispatch($conn->id);
+
+        return redirect()->route('tenant.inventory.cpos')->with('success', 'Settling ' . number_format($n) . ' ' . ($n === 1 ? 'product' : 'products') . ' — progress is shown below.');
     }
 
     /** GET — live progress. */

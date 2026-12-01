@@ -26,6 +26,7 @@ class TenantPosConnection extends Model
         'orders_out', 'order_setup', 'setup_options', 'items_create', 'items_edits', // MARKER-CONNECTED-POS-PUSH
         'mode', 'auto_link', 'import_state', 'items_marked_at', 'switched_at', // MARKER-CONNECTED-POS-SECTION
         'sales_in', 'sales_options', 'sales_state', // MARKER-POS-SALES-HISTORY
+        'category_map', // MARKER-POS-CATEGORY-MAP
     ];
 
     protected $hidden = ['access_token', 'refresh_token'];
@@ -56,6 +57,7 @@ class TenantPosConnection extends Model
         'sales_in'         => 'boolean',
         'sales_options'    => 'array',
         'sales_state'      => 'array',
+        'category_map'     => 'array', // MARKER-POS-CATEGORY-MAP
     ];
 
     // MARKER-CONNECTED-POS-SECTION: the two modes a connection can be in.

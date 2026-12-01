@@ -6,9 +6,10 @@
   $running = (bool) ($st['running'] ?? false);
   $stalled = $running && $conn && $conn->updated_at && $conn->updated_at->lt(now()->subMinutes(15));
   $stopped = ! $running && ! empty($st['stopped']);
+  $settling = ($st['mode'] ?? 'import') === 'settle'; // MARKER-POS-CATEGORY-MAP
   $pct = ($st['total'] ?? 0) ? min(100, (int) round(100 * ($st['done'] ?? 0) / $st['total'])) : 0;
   $todo = $plan ? $plan['new'] + $plan['merge'] : 0;
-  $planJs = $plan ?: ['new' => 0, 'merge' => 0, 'check' => 0, 'linked' => 0, 'twin' => 0]; // built here: @json can't take a nested array inline
+  $planJs = $plan ?: ['new' => 0, 'merge' => 0, 'check' => 0, 'linked' => 0, 'twin' => 0, 'out' => 0, 'settled' => 0]; // built here: @json can't take a nested array inline
 @endphp
 
 @push('styles')
@@ -40,7 +41,7 @@
       <li><b>Nothing comes in unless you add it here.</b> Reading your Connected POS only fills this list.</li>
       <li>A product that is plainly an item you already carry (same barcode, or same part number) is <b>linked</b> to that item, never duplicated. Only its blank fields are filled.</li>
       <li>A product that only shares a <b>SKU</b> with one of your items is a suggestion. It is linked when you press Link on its row or tick it; "import everything" leaves those for you to check.</li>
-      <li>Anything else becomes a <b>new item</b>, off the online store, with your Connected POS's name, identifiers, brand, supplier, cost, price and stock. It takes your category of the same name when you have one; otherwise it lands in Uncategorized.</li>
+      <li>Anything else becomes a <b>new item</b>, off the online store, with your Connected POS's name, identifiers, brand, supplier, cost, price and stock. It lands in the category <b>Where categories land</b> gives it: your choice, or your category of the same name; otherwise Uncategorized. Categories set to Leave out are never brought in.</li>
       <li>@if($conn && $conn->isTwoWay()) <b>2 Way Data:</b> once linked, an item takes your Connected POS's price and stock at each mapped location, and keeps following them. @else <b>Reading Only:</b> a new item starts with the last price and count read from your Connected POS; after that, Intake owns them. An item you already had keeps its own. @endif</li>
       <li>A product your Connected POS has <b>more than once</b> (same barcode, or same part number and brand) is never decided for you, because each copy can hold its own stock. You pick which copy your item follows, or make a copy an item of its own. "Import everything" leaves those alone.</li>
       <li>Every run lands on one batch you can <b>undo</b>, below and in catalog history. Nothing is ever changed in your Connected POS by importing.</li>
@@ -68,9 +69,11 @@
           <div style="flex:1;min-width:260px">
             <h2 class="im-h">
               @if($stalled) This import stopped responding at {{ number_format($st['done'] ?? 0) }} of {{ number_format($st['total'] ?? 0) }}
+              @elseif($running && $settling) Settling duplicates · <span data-k="done">{{ number_format($st['done'] ?? 0) }}</span> of {{ number_format($st['total'] ?? 0) }}
               @elseif($running) Importing from Connected POS · <span data-k="done">{{ number_format($st['done'] ?? 0) }}</span> of {{ number_format($st['total'] ?? 0) }}
               @elseif($stopped) Stopped at {{ number_format($st['done'] ?? 0) }} of {{ number_format($st['total'] ?? 0) }}
               @elseif(! empty($st['error'])) The import stopped with an error at {{ number_format($st['done'] ?? 0) }} of {{ number_format($st['total'] ?? 0) }}
+              @elseif($settling) Duplicates settled {{ \Illuminate\Support\Carbon::parse($st['finished_at'])->diffForHumans() }}
               @else Last import finished {{ \Illuminate\Support\Carbon::parse($st['finished_at'])->diffForHumans() }} @endif
             </h2>
             @if($running || $stopped || ! empty($st['error']))<div class="cpx-prog"><i data-bar style="width:{{ $pct }}%"></i></div>@endif
@@ -84,6 +87,24 @@
             @endif
           </div>
         </div>
+        @if($settling){{-- MARKER-POS-CATEGORY-MAP --}}
+        <div class="av-sum" style="margin:10px 0 6px">
+          <div>Copy with stock<b data-k="by_stock">{{ number_format($st['by_stock'] ?? 0) }}</b></div>
+          <div>Copy with a barcode<b data-k="by_barcode">{{ number_format($st['by_barcode'] ?? 0) }}</b></div>
+          <div>Oldest copy<b data-k="by_oldest">{{ number_format($st['by_oldest'] ?? 0) }}</b></div>
+          <div>Already chosen<b data-k="held">{{ number_format($st['held'] ?? 0) }}</b></div>
+          <div class="w">Stock on two copies<b data-k="conflict">{{ number_format($st['conflict'] ?? 0) }}</b></div>
+          <div class="w">Couldn't settle<b data-k="errors">{{ number_format($st['errors'] ?? 0) }}</b></div>
+        </div>
+        <p class="im-sub" style="margin:0">
+          @if($running && ! $stalled) Stop keeps everything already settled; Resume carries on from the same product.
+          @elseif($stopped || $stalled) What is settled stays settled. Resume carries on from there.
+          @else
+            @if(($st['conflict'] ?? 0) + ($st['own'] ?? 0) > 0) {{ number_format(($st['conflict'] ?? 0) + ($st['own'] ?? 0)) }} have stock on more than one copy, or are items already: preview, open <b>There more than once</b>, and choose for each. · @endif
+            The other copies stay listed under <b>Already linked</b>. It can be undone under Recent imports below.
+          @endif
+        </p>
+        @else
         <div class="av-sum" style="margin:10px 0 6px">
           <div>New items<b data-k="created">{{ number_format($st['created'] ?? 0) }}</b></div>
           <div>Linked to yours<b data-k="linked">{{ number_format($st['linked'] ?? 0) }}</b></div>
@@ -91,6 +112,7 @@
           <div class="w">Left for you to check<b data-k="check">{{ number_format($st['check'] ?? 0) }}</b></div>
           <div class="w">There more than once<b data-k="twins">{{ number_format($st['twins'] ?? 0) }}</b></div>
           <div class="w">Couldn't bring in<b data-k="errors">{{ number_format($st['errors'] ?? 0) }}</b></div>
+          @if(($st['left_out'] ?? 0) > 0)<div>Left out<b data-k="left_out">{{ number_format($st['left_out']) }}</b></div>@endif
         </div>
         <p class="im-sub" style="margin:0">
           @if($running && ! $stalled) Stop keeps everything already in; Resume carries on from the same product.
@@ -103,6 +125,85 @@
             It can be undone under Recent imports below.
           @endif
         </p>
+        @endif
+      </div>
+    @endif
+
+    {{-- MARKER-POS-CATEGORY-MAP: where each Connected POS category lands --}}
+    @if(count($catRows))
+      @php
+        $cmCount = ['none' => 0, 'map' => 0, 'uncat' => 0, 'name' => 0, 'out' => 0];
+        foreach ($catRows as $r) { $cmCount[$r['how']] = ($cmCount[$r['how']] ?? 0) + 1; }
+        $cmBusy = $running && ! $stalled;
+        $cmShow = 12;
+      @endphp
+      <div class="im-card" id="cmMap">
+        <div class="cm-head">
+          <div>
+            <h2 class="im-h">Where categories land <span class="cm-tip" title="Saved for your shop. Import and every later run use it. Leave out: never imported. Saving also moves items already brought in that are still Uncategorized.">i</span></h2>
+            <div class="cm-sum">
+              <span><b>{{ $cmCount['name'] }}</b> same name</span>
+              @if($cmCount['map'])<span><b>{{ $cmCount['map'] }}</b> you chose</span>@endif
+              @if($cmCount['none'])<span class="cm-warn"><b>{{ $cmCount['none'] }}</b> no match</span>@endif
+              @if($cmCount['uncat'])<span><b>{{ $cmCount['uncat'] }}</b> to Uncategorized</span>@endif
+              @if($cmCount['out'])<span><b>{{ $cmCount['out'] }}</b> left out</span>@endif
+            </div>
+          </div>
+          <div class="cm-acts">
+            <select class="im-input cm-filter" data-cm-filter aria-label="Show">
+              <option value="">All {{ count($catRows) }}</option>
+              @if($cmCount['none'])<option value="none">No match ({{ $cmCount['none'] }})</option>@endif
+              @if($cmCount['map'])<option value="map">You chose ({{ $cmCount['map'] }})</option>@endif
+              @if($cmCount['out'])<option value="out">Left out ({{ $cmCount['out'] }})</option>@endif
+            </select>
+            @if($cmCount['none'])<button type="submit" class="im-btn" form="cmCreate" @disabled($cmBusy)>Create missing ({{ $cmCount['none'] }})</button>@endif
+            <button type="submit" class="im-btn primary" form="cmForm" @disabled($cmBusy)>Save</button>
+          </div>
+        </div>
+        <form method="POST" action="{{ route('tenant.inventory.cpos.map') }}" id="cmForm">
+          @csrf
+          <table class="ip-tbl cm-tbl">
+            <thead><tr><th>Connected POS category</th><th class="r">Products</th><th>Lands in</th><th></th></tr></thead>
+            <tbody>
+              @foreach($catRows as $i => $r)
+                @php
+                  $opts = ['out' => 'Leave out', 'uncat' => 'Uncategorized', 'new' => '+ New category “' . $r['category'] . '”'] + $catChoices;
+                @endphp
+                <tr class="cm-r cm-{{ $r['how'] }} {{ $i >= $cmShow ? 'cm-extra' : '' }}" data-how="{{ $r['how'] }}" @if($i >= $cmShow) hidden @endif>
+                  <td>{{ $r['category'] }}<input type="hidden" name="rows[{{ $i }}][cat]" value="{{ $r['category'] }}"></td>
+                  <td class="r">{{ number_format($r['n']) }}</td>
+                  <td class="cm-to">
+                    <x-tenant.searchable-select name="rows[{{ $i }}][to]" :options="$opts" :assoc="true" :selected="$r['to']" :any="$r['how'] === 'none' ? '— choose —' : ''" noun="categories" />
+                  </td>
+                  <td class="r">
+                    @switch($r['how'])
+                      @case('none')<span class="ip-tag part">no match · Uncategorized</span>@break
+                      @case('map')<span class="ip-tag new">you chose</span>@break
+                      @case('uncat')<span class="ip-tag">Uncategorized</span>@break
+                      @case('out')
+                        <span class="ip-tag">left out</span>
+                        @if($r['linked'] > 0)
+                          <button type="submit" class="im-btn cm-rm" form="cmRm{{ $i }}" @disabled($cmBusy)
+                            data-confirm="Remove the items Import made from {{ $r['category'] }}? Anything sold or adjusted since is kept, and items you already had stay linked. Nothing changes in your Connected POS.">{{ number_format($r['linked']) }} already in · Remove</button>
+                        @endif
+                      @break
+                      @default<span class="ip-tag">same name</span>
+                    @endswitch
+                  </td>
+                </tr>
+              @endforeach
+              @if(count($catRows) > $cmShow)
+                <tr class="cm-morerow" data-cm-more><td colspan="4">{{ count($catRows) - $cmShow }} more · <button type="button" class="cm-lnk" data-cm-showall>show all</button></td></tr>
+              @endif
+            </tbody>
+          </table>
+        </form>
+        <form method="POST" action="{{ route('tenant.inventory.cpos.map_create') }}" id="cmCreate">@csrf</form>
+        @foreach($catRows as $i => $r)
+          @if($r['how'] === 'out' && $r['linked'] > 0)
+            <form method="POST" action="{{ route('tenant.inventory.cpos.remove_out') }}" id="cmRm{{ $i }}">@csrf<input type="hidden" name="cat" value="{{ $r['category'] }}"></form>
+          @endif
+        @endforeach
       </div>
     @endif
 
@@ -124,6 +225,9 @@
         <label class="im-check"><input type="checkbox" name="in_stock" value="1" @checked(old('in_stock', ! empty($filters['in_stock'])))> Only products with stock in your Connected POS</label>
         <label class="im-check"><input type="checkbox" name="new_only" value="1" @checked(old('new_only', ! empty($filters['new_only'])))> Only new since my last import ({{ number_format($counts['new']) }})</label>
         <label class="im-check"><input type="checkbox" name="include_removed" value="1" @checked(old('include_removed', ! empty($filters['include_removed'])))> Include products removed from your Connected POS ({{ number_format($counts['removed']) }})</label>
+        @if($outWaiting > 0){{-- MARKER-POS-CATEGORY-MAP --}}
+          <label class="im-check"><input type="checkbox" name="include_out" value="1" @checked(old('include_out', ! empty($filters['include_out'])))> Include the categories set to Leave out ({{ number_format($outWaiting) }})</label>
+        @endif
         <div style="margin-top:16px;display:flex;gap:10px"><button class="im-btn primary" type="submit">Preview</button></div>
         <p class="im-sub" style="margin:10px 0 0">Leave everything as it is to preview the whole list. Preview changes nothing.</p>
       </form>
@@ -135,8 +239,12 @@
         <div class="im-stats">
           <div class="im-stat"><div class="v">{{ number_format($plan['new']) }}</div><div class="k">New items</div></div>
           <div class="im-stat"><div class="v">{{ number_format($plan['merge']) }}</div><div class="k">Link to yours</div>@if($plan['check'])<div class="s">{{ number_format($plan['check']) }} by SKU only: yours to check</div>@endif</div>
-          <div class="im-stat"><div class="v">{{ number_format($plan['linked']) }}</div><div class="k">Already linked</div></div>
-          @if($plan['twin'])<div class="im-stat"><div class="v">{{ number_format($plan['twin']) }}</div><div class="k">There more than once</div><div class="s">yours to choose, one at a time</div></div>@endif
+          <div class="im-stat"><div class="v">{{ number_format($plan['linked'] + $plan['settled']) }}</div><div class="k">Already linked</div>@if($plan['settled'])<div class="s">{{ number_format($plan['settled']) }} settled copies</div>@endif</div>
+          @if($plan['twin'])<div class="im-stat"><div class="v">{{ number_format($plan['twin']) }}</div><div class="k">There more than once</div>
+            @if($settle && $settle['will'] > 0 && ! ($running && ! $stalled))<button type="button" class="im-btn primary cm-settle" data-cm-open="cmSettle">Settle all</button>
+            @else<div class="s">yours to choose, one at a time</div>@endif
+          </div>@endif
+          @if($plan['out'])<div class="im-stat"><div class="v">{{ number_format($plan['out']) }}</div><div class="k">Left out</div><div class="s"><a class="cm-lnk" href="#cmMap">by your map</a></div></div>@endif
         </div>
 
         <div class="ip-bar">
@@ -145,7 +253,8 @@
             <button type="button" data-tab="new">New {{ number_format($plan['new']) }}</button>
             <button type="button" data-tab="merge">Links to yours {{ number_format($plan['merge']) }}</button>
             @if($plan['twin'])<button type="button" data-tab="twin">There more than once {{ number_format($plan['twin']) }}</button>@endif
-            <button type="button" data-tab="linked">Already linked {{ number_format($plan['linked']) }}</button>
+            @if($plan['out'])<button type="button" data-tab="out">Left out {{ number_format($plan['out']) }}</button>@endif
+            <button type="button" data-tab="linked">Already linked {{ number_format($plan['linked'] + $plan['settled']) }}</button>
           </div>
           <input type="search" class="im-input" style="flex:1;min-width:220px;width:auto" data-ip-q placeholder="Search name, SKU, part number or barcode">
         </div>
@@ -167,6 +276,36 @@
             <span class="im-sub" style="margin:0">@if($plan['check']) "Import all" leaves the {{ number_format($plan['check']) }} SKU-only matches for you to check. @endif @if($plan['twin']) It also leaves the {{ number_format($plan['twin']) }} your Connected POS has more than once. @endif It runs in the background and shows its progress at the top of this page.</span>
           @endif
         </form>
+
+        @if($settle && $settle['will'] > 0)
+          {{-- MARKER-POS-CATEGORY-MAP: settle every product the Connected POS has more than once --}}
+          @php
+            $sw = max(1, $settle['stock'] + $settle['barcode'] + $settle['oldest'] + $settle['held']);
+            $pc = fn ($n) => round(100 * $n / $sw, 1);
+          @endphp
+          <div class="cm-modal" id="cmSettle" hidden>
+            <div class="cm-modal-box" role="dialog" aria-modal="true" aria-labelledby="cmSettleH">
+              <div class="cm-dlg-h" id="cmSettleH">Settle {{ number_format($settle['groups']) }} {{ $settle['groups'] === 1 ? 'product' : 'products' }} your Connected POS has more than once</div>
+              <div class="cm-rule">
+                <div class="cm-step"><span class="cm-n">1</span>Copy with stock <span class="cm-c">{{ number_format($settle['stock']) }}</span></div>
+                <div class="cm-arrow">→</div>
+                <div class="cm-step"><span class="cm-n">2</span>Copy with a barcode <span class="cm-c">{{ number_format($settle['barcode']) }}</span></div>
+                <div class="cm-arrow">→</div>
+                <div class="cm-step"><span class="cm-n">3</span>Oldest copy <span class="cm-c">{{ number_format($settle['oldest']) }}</span></div>
+                @if($settle['held'])<div class="cm-step cm-step-q" title="Your item already follows one copy. The other copies are set aside.">Already chosen <span class="cm-c">{{ number_format($settle['held']) }}</span></div>@endif
+              </div>
+              <div class="cm-bar"><span style="width:{{ $pc($settle['stock']) }}%"></span><span style="width:{{ $pc($settle['barcode']) }}%"></span><span style="width:{{ $pc($settle['oldest']) }}%"></span><span style="width:{{ $pc($settle['held']) }}%"></span></div>
+              <div class="cm-dlg-sub">One item each. The other copies stay listed, set aside.
+                @if($settle['conflict'] + $settle['own'])<span class="cm-warn">{{ number_format($settle['conflict'] + $settle['own']) }} have stock on two copies, or are two items already — left for you.</span>@endif
+              </div>
+              <form method="POST" action="{{ route('tenant.inventory.cpos.settle') }}" class="cm-dlg-act">
+                @csrf
+                <button type="button" class="im-btn" data-cm-close>Cancel</button>
+                <button type="submit" class="im-btn primary">Settle {{ number_format($settle['will']) }}</button>
+              </form>
+            </div>
+          </div>
+        @endif
       </div>
     @endif
 
@@ -180,7 +319,7 @@
             @foreach($batches as $b)
               @php $live = $running && ($st['batch_id'] ?? null) === $b->id; @endphp
               <tr>
-                <td><div>{{ number_format($b->item_count) }} {{ \Illuminate\Support\Str::plural('item', $b->item_count) }} · {{ ! empty($b->filter['picked']) ? 'picked one at a time' : (! empty($b->filter['ids']) ? 'ticked rows' : 'everything matching the filters') }}</div>
+                <td><div>{{ number_format($b->item_count) }} {{ \Illuminate\Support\Str::plural('item', $b->item_count) }} · {{ ! empty($b->filter['settle']) ? 'duplicates settled' : (! empty($b->filter['picked']) ? 'picked one at a time' : (! empty($b->filter['ids']) ? 'ticked rows' : 'everything matching the filters')) }}</div>
                   <div class="m">{{ $b->created_at->diffForHumans() }}@if($b->run_by) · {{ $b->run_by }}@endif</div></td>
                 <td class="ip-out">
                   @if($b->isUndone()) Undone: {{ number_format($b->restored_count) }} removed{{ $b->kept_count ? ', ' . number_format($b->kept_count) . " kept because they've been sold or adjusted since" : '' }}
@@ -249,6 +388,13 @@
   var can = function (r) { return r.action === 'new' || r.action === 'merge'; };
 
   function outcome(r) {
+    /* MARKER-POS-CATEGORY-MAP */
+    if (r.action === 'out') {
+      return 'Left out · <span style="color:var(--ia-text-dim)">' + esc(r.category) + ' is set to Leave out</span> <a href="#cmMap">change</a>';
+    }
+    if (r.action === 'settled') {
+      return 'Settled · ' + (r.item ? 'your item <a href="' + r.item_url + '">' + esc(r.item_name || 'open item') + '</a> follows another copy' : 'another copy was chosen');
+    }
     if (r.action === 'linked') {
       return 'Already linked' + (r.item_url ? ' · <a href="' + r.item_url + '">' + esc(r.item_name || 'open item') + '</a>' : '');
     }
@@ -270,11 +416,15 @@
         + '<span class="ip-tag' + (r.kind === 'sku' ? ' part' : '') + '">' + esc(how[r.kind] || '') + '</span>';
     }
     var cat = r.cat_to ? ' · <span style="color:var(--ia-text-dim)">category: ' + esc(r.cat_to) + '</span>'
-      : ' · <span style="color:#fbbf24">' + (r.category ? 'you have no category called “' + esc(r.category) + '”: lands in Uncategorized' : 'no category there: lands in Uncategorized') + '</span>';
+      : (r.cat_how === 'uncat' ? ' · <span style="color:var(--ia-text-dim)">lands in Uncategorized, as your map says</span>'
+      : ' · <span style="color:#fbbf24">' + (r.category ? 'you have no category called “' + esc(r.category) + '”: lands in Uncategorized' : 'no category there: lands in Uncategorized') + '</span>'
+        + (r.category ? ' <a href="#cmMap">set it</a>' : ''));
     return 'New item' + cat + (r.stock == null ? '<span class="ip-tag">non-stock</span>' : '');
   }
   function button(r) {
     if (r.action === 'linked') { return r.item_url ? '<a class="im-btn" href="' + r.item_url + '">Open</a>' : ''; }
+    if (r.action === 'settled') { return '<button type="button" class="im-btn" data-ip-twin="own" data-id="' + r.id + '">Own item</button>'; }
+    if (r.action === 'out') { return ''; }
     if (r.action === 'twin') {
       return '<button type="button" class="im-btn" data-ip-twin="follow" data-id="' + r.id + '" data-item="' + esc(r.item_name || '') + '" data-held="' + (r.kind === 'held' ? 1 : 0) + '">Use this one</button> '
         + '<button type="button" class="im-btn" data-ip-twin="own" data-id="' + r.id + '">Own item</button>';
@@ -426,6 +576,40 @@
   }
 
   load();
+})();
+</script>
+
+{{-- MARKER-POS-CATEGORY-MAP: the map's filter and "show all", and the Settle dialog --}}
+<script>
+(function () {
+  var map = document.getElementById('cmMap');
+  if (map) {
+    var rows = map.querySelectorAll('.cm-r'), more = map.querySelector('[data-cm-more]'), all = false;
+    function show() {
+      var f = map.querySelector('[data-cm-filter]').value;
+      rows.forEach(function (r) {
+        r.hidden = f ? r.dataset.how !== f : (!all && r.classList.contains('cm-extra'));
+      });
+      if (more) { more.hidden = all || !!f; }
+    }
+    map.querySelector('[data-cm-filter]').addEventListener('change', show);
+    var sa = map.querySelector('[data-cm-showall]');
+    if (sa) { sa.addEventListener('click', function () { all = true; show(); }); }
+    /* a row whose category is changed is marked, so the Save button's job is visible */
+    map.querySelectorAll('.cm-to .ssel-val').forEach(function (inp) {
+      var was = inp.value;
+      inp.addEventListener('change', function () { inp.closest('tr').classList.toggle('cm-dirty', inp.value !== was); });
+    });
+  }
+  document.querySelectorAll('[data-cm-open]').forEach(function (b) {
+    var m = document.getElementById(b.dataset.cmOpen);
+    if (!m) { return; }
+    var close = function () { m.hidden = true; };
+    b.addEventListener('click', function () { m.hidden = false; });
+    m.querySelectorAll('[data-cm-close]').forEach(function (x) { x.addEventListener('click', close); });
+    m.addEventListener('click', function (e) { if (e.target === m) { close(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { close(); } });
+  });
 })();
 </script>
 @endsection
