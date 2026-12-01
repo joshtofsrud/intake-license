@@ -26,6 +26,27 @@ class HelpController extends Controller
         'feature_grid', 'cta_banner', 'logo_bar',
     ];
 
+    /**
+     * MARKER-HELP-READABLE: a guide is read inside the admin, so its sections
+     * take the admin theme's colours, not a public website's. Only fills what
+     * the author left blank; the background is always the admin page's own.
+     */
+    public static function docContent(array $sc): array
+    {
+        $fill = [
+            'text_color'      => 'var(--ia-text, #e8ebee)',
+            'text_color_body' => 'var(--ia-text-muted, rgba(232,235,238,.72))',
+            'accent_color'    => 'var(--ia-accent, #BEF264)',
+        ];
+        foreach ($fill as $k => $v) {
+            if (empty($sc[$k])) $sc[$k] = $v;
+        }
+        $sc['bg_mode']  = 'none';
+        $sc['bg_color'] = 'transparent';
+
+        return $sc;
+    }
+
     public function index(Request $request)
     {
         $tenant = tenant();

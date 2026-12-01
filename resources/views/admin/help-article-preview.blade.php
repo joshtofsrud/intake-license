@@ -20,6 +20,8 @@
 {!! \App\Support\DesignTokens::cssVars(\App\Support\DesignTokens::resolve($tenant), '    ') !!}
   }
   .hlp-body section{padding-left:0 !important;padding-right:0 !important}
+  /* MARKER-HELP-READABLE: FAQ lines drawn for a light page, redrawn for the admin */
+  .hlp-body .p-faq-item{border-color:var(--ia-border, rgba(255,255,255,.10)) !important;background:transparent !important}
   .gp-empty{color:rgba(232,235,238,.5);font-size:14px}
 
   [data-pb-section] { position: relative; cursor: pointer; }
@@ -48,7 +50,7 @@
         $allowed = in_array($type, \App\Http\Controllers\Tenant\HelpController::DOC_SECTIONS, true);
         $partial = 'public.sections._' . $type;
         $sc      = $section->content ?? [];
-        $sc['bg_color'] = \App\Support\DesignTokens::sectionBg($sc['bg_color'] ?? null, $type, $dt);
+        $sc      = \App\Http\Controllers\Tenant\HelpController::docContent($sc); // MARKER-HELP-READABLE
       @endphp
       <div data-pb-section="{{ $section->id }}" data-pb-type="{{ $type }}">
         @if($allowed && view()->exists($partial))

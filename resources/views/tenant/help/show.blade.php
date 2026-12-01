@@ -18,6 +18,8 @@
 {!! \App\Support\DesignTokens::cssVars($dt, '    ') !!}
   }
   .hlp-body section{padding-left:0 !important;padding-right:0 !important}
+  /* MARKER-HELP-READABLE: FAQ lines drawn for a light page, redrawn for the admin */
+  .hlp-body .p-faq-item{border-color:var(--ia-border, rgba(255,255,255,.10)) !important;background:transparent !important}
   .hlp-locked-box{border:1px solid rgba(190,242,100,.35);background:rgba(190,242,100,.08);border-radius:14px;padding:20px 22px}
   .hlp-locked-box h2{font-size:15px;font-weight:700;margin:0 0 6px}
   .hlp-locked-box p{margin:0 0 4px;font-size:13.5px;color:var(--ia-text-2,#aaa);line-height:1.6}
@@ -49,7 +51,7 @@
           $allowed = in_array($type, \App\Http\Controllers\Tenant\HelpController::DOC_SECTIONS, true);
           $partial = 'public.sections._' . $type;
           $sc      = $section->content ?? [];
-          $sc['bg_color'] = \App\Support\DesignTokens::sectionBg($sc['bg_color'] ?? null, $type, $dt);
+          $sc      = \App\Http\Controllers\Tenant\HelpController::docContent($sc); // MARKER-HELP-READABLE
         @endphp
         @if($allowed && view()->exists($partial))
           @include($partial, [
