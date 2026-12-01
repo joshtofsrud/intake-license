@@ -19,8 +19,11 @@
   .sg-intro{margin:0 0 6px;color:var(--sg-mut);font-size:14px}
   .sg-meta{font-size:12px;color:var(--sg-mut);opacity:.8;margin-bottom:14px}
   .sg-grid{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
-  @media(max-width:1000px){.sg-grid{grid-template-columns:1fr}.sg-steps{order:2;position:static !important}}
-  .sg-steps{position:sticky;top:16px;display:flex;flex-direction:column}
+  @media(max-width:1000px){.sg-grid{grid-template-columns:1fr}.sg-steps{order:2}.sg-main{position:static !important}}
+  /* MARKER-HELP-CLEAN: the picture stays in view while the step list scrolls past it */
+  .sg-steps{display:flex;flex-direction:column}
+  .sg-main{position:sticky;top:16px}
+  .sg-view{max-width:calc((100vh - 150px) * var(--sg-ar, 1.5));margin:0 auto}
   .sg-scr{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--sg-mut);opacity:.75;padding:12px 10px 4px}
   .sg-scr:first-child{padding-top:2px}
   .sg-step{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px;border-radius:10px;cursor:pointer;color:var(--sg-mut);
@@ -32,7 +35,7 @@
   .sg-sd{grid-column:2;font-size:13px;line-height:1.55;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s,opacity .3s}
   .sg-step.on{background:rgba(127,127,127,.1);color:var(--sg-txt)}
   .sg-step.on .sg-n{background:var(--sg-acc);border-color:var(--sg-acc);color:#0a0a0a}
-  .sg-step.on .sg-sd{max-height:120px;opacity:1}
+  .sg-step.on .sg-sd{max-height:200px;opacity:1}
   .sg-step.done .sg-n{border-color:var(--sg-mut)}
   .sg-nav{display:flex;gap:8px;align-items:center;margin-top:12px;padding:0 10px}
   .sg-btn{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:8px;border:1px solid var(--sg-line);background:transparent;color:var(--sg-txt);cursor:pointer}
@@ -81,7 +84,7 @@
   </div>
   <div class="sg-grid">
     <div class="sg-steps" data-sg-list></div>
-    <div>
+    <div class="sg-main" data-sg-main style="--sg-ar:{{ ($sgFirst['w'] && $sgFirst['h']) ? round($sgFirst['w'] / $sgFirst['h'], 4) : '1.3333' }}">
       @if($sgMulti)<div class="sg-tabs" data-sg-tabs></div>@endif
       <div class="sg-view">
         <div class="sg-stage" data-sg-stage style="aspect-ratio:{{ ($sgFirst['w'] && $sgFirst['h']) ? $sgFirst['w'] . '/' . $sgFirst['h'] : '4/3' }}">
@@ -111,7 +114,8 @@
     var multi = SC.length > 1;
     var list = root.querySelector('[data-sg-list]'), stage = root.querySelector('[data-sg-stage]'), layer = root.querySelector('[data-sg-layer]'),
         img = root.querySelector('[data-sg-img]'), spot = root.querySelector('[data-sg-spot]'), cap = root.querySelector('[data-sg-cap]'),
-        all = root.querySelector('[data-sg-all]'), flipNote = root.querySelector('[data-sg-flip]'), tabs = root.querySelector('[data-sg-tabs]');
+        all = root.querySelector('[data-sg-all]'), flipNote = root.querySelector('[data-sg-flip]'), tabs = root.querySelector('[data-sg-tabs]'),
+        main = root.querySelector('[data-sg-main]');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cur = -1, shown = 0, rows = [], pins = [], tabEls = [], busy = false;
     function label(k) { return SC[k].l || ('Screen ' + (k + 1)); }
@@ -175,6 +179,7 @@
       setTimeout(function () {
         layer.classList.add('snap'); layer.style.transform = 'none';
         img.src = SC[k].u; stage.style.aspectRatio = ratio(k); shown = k; pinsFor(k);
+        if (main && SC[k].w && SC[k].h) main.style.setProperty('--sg-ar', (SC[k].w / SC[k].h).toFixed(4));
         stage.classList.remove('out'); stage.classList.add('pre');
         void stage.offsetWidth;                       // commit the pre-flip angle before turning back
         stage.classList.remove('pre'); layer.classList.remove('snap');
@@ -187,6 +192,7 @@
       if (busy) return;
       cur = Math.max(-1, Math.min(S.length - 1, i));
       rows.forEach(function (b, k) { b.classList.toggle('on', k === cur); b.classList.toggle('done', cur > -1 && k < cur); });
+      if (cur >= 0 && rows[cur] && rows[cur].scrollIntoView) { rows[cur].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       prev.disabled = cur < 0;
       next.textContent = cur < 0 ? 'Start' : (cur === S.length - 1 ? 'Done' : 'Next');
       prog.style.width = ((cur + 1) / S.length * 100) + '%';

@@ -45,7 +45,7 @@ class ScreenGuide
                 if (count($r) !== 4 || $r[2] <= 0 || $r[3] <= 0) continue;
                 $steps[] = [
                     't' => mb_substr((string) ($st['t'] ?? ''), 0, 60),
-                    'd' => mb_substr((string) ($st['d'] ?? ''), 0, 140),
+                    'd' => mb_substr((string) ($st['d'] ?? ''), 0, 220), // MARKER-HELP-CLEAN: was 140, cut sentences mid-word
                     'r' => $r,
                     's' => max(0, min($last, (int) ($st['s'] ?? 0))),
                 ];

@@ -40,7 +40,8 @@
 </style>
 
 <div class="hlp-art {{ ($sections ?? collect())->contains('section_type', 'screen_guide') ? 'is-wide' : '' }}">
-  <a class="hlp-back" href="{{ route('tenant.help.index') }}#guides">← All guides</a>
+  {{-- MARKER-HELP-CLEAN --}}
+  <a class="hlp-back" href="{{ route('tenant.help.index') }}{{ ! empty($category) ? '#cat-' . $category->id : '' }}">← Help &amp; Guides{{ ! empty($category) ? ' · ' . $category->name : '' }}</a>
   <h1>{{ $article->title }}</h1>
 
   @if($locked)
@@ -50,6 +51,9 @@
       @foreach($missing as $addon)
         <p><strong>{{ $addon->name }}</strong>@if($addon->description) — {{ $addon->description }}@endif</p>
       @endforeach
+      @if(\Illuminate\Support\Facades\Route::has('tenant.feature_addons.index'))
+        <p style="margin-top:12px"><a href="{{ route('tenant.feature_addons.index') }}" class="ia-btn ia-btn--primary">See add-ons</a></p>
+      @endif
     </div>
   @else
     <div class="hlp-body">

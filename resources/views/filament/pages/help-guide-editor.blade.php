@@ -217,8 +217,8 @@
         '<span class="t' + (s.t ? '' : ' empty') + '">' + (s.t ? esc(s.t) : 'Needs a title') + '</span>' +
         '<button class="x" title="Remove step" type="button">×</button>' +
         '<div class="f"><input maxlength="60" placeholder="Short title" value="' + esc(s.t) + '">' +
-        '<textarea maxlength="140" placeholder="One or two lines — what it is and what clicking it does">' + esc(s.d) + '</textarea>' +
-        '<div class="cnt">' + s.d.length + ' / 140</div></div>';
+        '<textarea maxlength="220" placeholder="One or two lines — what it is and what clicking it does">' + esc(s.d) + '</textarea>' +
+        '<div class="cnt">' + s.d.length + ' / 220</div></div>'; // MARKER-HELP-CLEAN
       r.addEventListener('click', function (e) {
         if (e.target.closest('.f')) return;
         if (e.target.classList.contains('x')) { S.splice(i, 1); sel = Math.min(sel, S.length - 1); mark(true); all(); toast('Step removed — Save to keep it'); return; }
@@ -226,7 +226,7 @@
       });
       var inp = r.querySelector('input'), ta = r.querySelector('textarea'), tt = r.querySelector('.t');
       inp.addEventListener('input', function () { s.t = inp.value; tt.textContent = s.t || 'Needs a title'; tt.classList.toggle('empty', !s.t); mark(true); });
-      ta.addEventListener('input', function () { s.d = ta.value; r.querySelector('.cnt').textContent = s.d.length + ' / 140'; mark(true); });
+      ta.addEventListener('input', function () { s.d = ta.value; r.querySelector('.cnt').textContent = s.d.length + ' / 220'; mark(true); });
       r.addEventListener('dragstart', function () { r.classList.add('drag'); window._sgeDrag = i; });
       r.addEventListener('dragend', function () { r.classList.remove('drag'); });
       r.addEventListener('dragover', function (e) { e.preventDefault(); r.classList.add('over'); });

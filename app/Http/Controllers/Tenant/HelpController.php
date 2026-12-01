@@ -12,9 +12,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * the hand-written Help & Guides page stays as the
- * landing screen; articles written in master admin appear underneath it,
- * gated per shop. Articles live on the PLATFORM tenant; the current tenant is
+ * MARKER-HELP-CLEAN: the Help page is the guides written in master admin,
+ * gated per shop (the hand-written tour that used to sit above them is retired). Articles live on the PLATFORM tenant; the current tenant is
  * only ever the subject of the gate, never the owner.
  */
 class HelpController extends Controller
@@ -72,7 +71,7 @@ class HelpController extends Controller
         // Gate every article before it reaches the view.
         $visible = $articles->map(function ($a) use ($tenant) {
             $state = $a->visibilityFor($tenant);
-            return $state === 'hidden' ? null : ['article' => $a, 'state' => $state];
+            return $state === 'hidden' ? null : ['article' => $a, 'state' => $state, 'meta' => $this->meta($a)];
         })->filter()->values();
 
         return view('tenant.help.index', [
@@ -108,6 +107,7 @@ class HelpController extends Controller
             'missing'  => Addon::whereIn('code', $article->missingAddonsFor($tenant))->get(),
             'sections' => $state === 'read' ? $article->sections : collect(),
             'related'  => $this->related($article, $tenant),
+            'category' => $article->help_category_id ? HelpCategory::find($article->help_category_id) : null,
         ]);
     }
 
@@ -151,7 +151,22 @@ class HelpController extends Controller
             ->where('is_published', true)
             ->orderBy('help_sort')
             ->orderBy('title')
+            ->with('sections')
             ->get();
+    }
+
+    /** "12 steps · 4 screens" for a screen guide; nothing for an older article. */
+    protected function meta(TenantPage $a): string
+    {
+        $steps = 0; $screens = 0;
+        foreach ($a->sections as $s) {
+            if ($s->section_type !== 'screen_guide') continue;
+            $g = \App\Support\ScreenGuide::normalize((array) ($s->content ?? []));
+            $steps += count($g['steps']); $screens += count($g['screens']);
+        }
+        if (! $steps) return '';
+        return $steps . ' ' . ($steps === 1 ? 'step' : 'steps')
+            . ($screens > 1 ? ' · ' . $screens . ' screens' : '');
     }
 
     protected function related(TenantPage $article, Tenant $tenant): Collection
