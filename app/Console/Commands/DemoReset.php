@@ -193,6 +193,7 @@ class DemoReset extends Command
         }
 
         $this->realignAppointments($tenantId);
+        $this->stockShelves($tenantId);
 
         // sessions from before this moment are stale; the banner middleware
         // compares against this and ejects them
@@ -204,6 +205,72 @@ class DemoReset extends Command
         $this->info("demo '{$slug}' reset: {$rows} rows, dates shifted {$shiftDays} days, {$secs}s");
         Log::info('demo-reset: complete', ['slug' => $slug, 'rows' => $rows, 'shift_days' => $shiftDays, 'seconds' => $secs]);
         return self::SUCCESS;
+    }
+
+    /**
+     * MARKER-DEMO-STOCK: put stock on the demo's real catalog items.
+     *
+     * The source shop carries a catalog with no counted stock, so the copy had
+     * 0 on hand everywhere. Only items the shop already sorted into a category
+     * are stocked - real products, nothing invented. The roll is taken from the
+     * item's own SKU and name, so each reset lands on the same shelves. Goes
+     * through InventoryService so the movement ledger and the cached counts
+     * agree. A failure here is reported but never fails the reset.
+     */
+    private function stockShelves(string $tenantId): void
+    {
+        try {
+            $tenant   = Tenant::find($tenantId);
+            $location = \App\Models\Tenant\TenantLocation::where('tenant_id', $tenantId)
+                ->where('is_active', true)->orderByDesc('is_default')->orderBy('name')->first();
+            if (! $tenant || ! $location) {
+                $this->warn('demo stock: no tenant or active location, shelves left empty');
+                return;
+            }
+            if (\App\Models\Tenant\TenantInventoryItem::where('tenant_id', $tenantId)->where('computed_stock_count', '>', 0)->exists()) {
+                $this->line('demo stock: the template already carries stock, left as it is');
+                return;
+            }
+
+            $svc = app(\App\Services\Pos\InventoryService::class);
+            $stocked = 0; $low = 0;
+
+            \App\Models\Tenant\TenantInventoryItem::where('tenant_id', $tenantId)
+                ->where('is_active', true)
+                ->whereNotNull('category_id')
+                ->whereNull('merged_into_id')
+                ->orderBy('id')
+                ->chunkById(200, function ($items) use ($svc, $tenant, $location, &$stocked, &$low) {
+                    foreach ($items as $item) {
+                        $price = $item->effectiveSellPriceCents();
+                        if ($price === null || $price <= 0) {
+                            continue;   // nothing to sell it for
+                        }
+                        $roll = crc32($item->sku . '|' . $item->name) % 100;
+                        if ($roll >= 65) {
+                            continue;   // about a third stay out of stock
+                        }
+                        $qty = $roll < 10 ? 1 : 2 + ($roll % 7);
+                        if ($price > 50000) {
+                            $qty = min($qty, 2);   // nobody shelves eight of a big-ticket item
+                        }
+
+                        $item->forceFill([
+                            'is_stock_tracked'       => true,
+                            'shop_reorder_threshold' => $item->shop_reorder_threshold ?? 2,
+                        ])->saveQuietly();
+
+                        $svc->recordInitialStock($tenant, $item, $location, $qty);
+                        $stocked++;
+                        if ($qty <= 2) { $low++; }
+                    }
+                });
+
+            $this->info("demo stock: {$stocked} items on the shelf at {$location->name} ({$low} at or under their reorder point)");
+        } catch (\Throwable $e) {
+            \App\Support\JobFailureReporter::report(self::class, 'demo:reset restored the demo but could not stock its shelves', $e, [], $tenantId);
+            $this->warn('demo stock: failed, shelves may be empty - ' . $e->getMessage());
+        }
     }
 
     /**
