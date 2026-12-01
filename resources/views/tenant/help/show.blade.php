@@ -20,6 +20,13 @@
   .hlp-body section{padding-left:0 !important;padding-right:0 !important}
   /* MARKER-HELP-READABLE: FAQ lines drawn for a light page, redrawn for the admin */
   .hlp-body .p-faq-item{border-color:var(--ia-border, rgba(255,255,255,.10)) !important;background:transparent !important}
+  /* MARKER-HELP-GUIDE-LAYOUT: guide scale, not website scale — the screenshot leads */
+  .hlp-body section{padding-top:18px !important;padding-bottom:18px !important}
+  .hlp-body .p-ti-grid{grid-template-columns:2fr 3fr !important;gap:28px !important;align-items:start !important}
+  .hlp-body .p-ti-heading{font-size:20px !important;line-height:1.3 !important;letter-spacing:-.01em !important;margin-bottom:8px !important}
+  .hlp-body .p-ti-body{font-size:14.5px !important;line-height:1.6 !important}
+  .hlp-body .p-ti-eyebrow{margin-bottom:6px !important}
+  @media (max-width:760px){ .hlp-body .p-ti-grid{grid-template-columns:1fr !important} }
   .hlp-locked-box{border:1px solid rgba(190,242,100,.35);background:rgba(190,242,100,.08);border-radius:14px;padding:20px 22px}
   .hlp-locked-box h2{font-size:15px;font-weight:700;margin:0 0 6px}
   .hlp-locked-box p{margin:0 0 4px;font-size:13.5px;color:var(--ia-text-2,#aaa);line-height:1.6}
