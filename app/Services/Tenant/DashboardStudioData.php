@@ -197,7 +197,9 @@ class DashboardStudioData
         if ($this->tenant->online_store_enabled) {
             $orders = (int) DB::table('tenant_orders')->where('tenant_id', $tid)->whereBetween('created_at', [$from, $to])->count();
         }
-        $pct = $visitors > 0 ? (int) round($booked / $visitors * 100) : 0;
+        // MARKER-STUDIO-ONLINE-PCT: one decimal under 10%, so 0.2% doesn't read as 0%
+        $raw = $visitors > 0 ? $booked / $visitors * 100 : 0;
+        $pct = $raw > 0 && $raw < 10 ? round($raw, 1) : (int) round($raw);
 
         return [
             'key' => 'online', 'title' => 'Online today', 'tone' => 4,
