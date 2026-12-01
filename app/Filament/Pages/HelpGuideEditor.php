@@ -9,7 +9,7 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 
 /**
- * MARKER-SCREEN-GUIDE — draw a help guide on one screenshot.
+ * MARKER-SCREEN-GUIDE — draw a help guide on screenshots (MARKER-SCREEN-GUIDE-FLIP: one or more screens).
  *
  * The screenshot is the editor: drag on it to add a step, drag a box to move
  * it, pull a corner to resize. Steps are titled and described in the list
@@ -89,10 +89,7 @@ class HelpGuideEditor extends Page
         $art     = $this->article();
         $section = $art?->sections()->where('section_type', 'screen_guide')->orderBy('sort_order')->first();
         $content = (array) ($section->content ?? []);
-        $steps   = $content['steps'] ?? [];
-        if (is_string($steps)) {
-            $steps = json_decode($steps, true) ?: [];
-        }
+        $guide   = \App\Support\ScreenGuide::normalize($content); // MARKER-SCREEN-GUIDE-FLIP
 
         $platform = Tenant::where('is_platform', true)->first();
         $tenants  = Tenant::where('is_platform', false)->get();
@@ -101,13 +98,7 @@ class HelpGuideEditor extends Page
         return [
             'art'       => $art,
             'sectionId' => $section?->id,
-            'guide'     => [
-                'image_url' => (string) ($content['image_url'] ?? ''),
-                'image_w'   => (int) ($content['image_w'] ?? 0),
-                'image_h'   => (int) ($content['image_h'] ?? 0),
-                'intro'     => (string) ($content['intro'] ?? ''),
-                'steps'     => array_values(array_filter((array) $steps, 'is_array')),
-            ],
+            'guide'     => $guide,
             'otherSections' => $art ? $art->sections()->where('section_type', '!=', 'screen_guide')->count() : 0,
             'reach'     => $reach,
             'total'     => $tenants->count(),
