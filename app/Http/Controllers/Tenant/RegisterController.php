@@ -721,8 +721,10 @@ class RegisterController extends Controller
 
         return redirect()->route('tenant.register.layaways.index')->with('flash', [
             'type'    => 'success',
+            // MARKER-LAYAWAY-MONEY: say where the money went
             'message' => 'Layaway cancelled. ' . ($result['refund_cents'] > 0
-                ? '$' . number_format($result['refund_cents'] / 100, 2) . ' refunded'
+                ? '$' . number_format($result['refund_cents'] / 100, 2)
+                  . (($result['mode'] ?? '') === 'store_credit' ? ' issued as store credit' : ' refunded')
                   . ($result['fee_cents'] > 0 ? ' after a $' . number_format($result['fee_cents'] / 100, 2) . ' restocking fee' : '')
                   . '.'
                 : 'Nothing to refund.')

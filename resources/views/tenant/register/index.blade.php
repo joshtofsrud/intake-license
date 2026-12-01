@@ -915,6 +915,9 @@
     </div>
 
     <div class="tend-body">
+      {{-- MARKER-LAYAWAY-MONEY: the opening payment, asked for before the tender --}}
+      <div id="layawayOpenPanel" style="display:none"></div>
+
       <div class="tend-label">Payment method</div>
 
       {{-- The two used almost every time, given the weight they earn. --}}
@@ -1480,6 +1483,8 @@
 // condition out literally here would inject a real unclosed directive.
 window.CAN_LINE_PRICE = @json($canLinePrice ?? false);
 window.CAN_LAYAWAY = @json($canLayaway ?? false);
+@php $layPol = \App\Support\LayawaySettings::for(tenant()); @endphp
+window.LAYAWAY_POLICY = { min_first_pct: {{ (float) $layPol['min_first_pct'] }}, term_days: {{ (int) $layPol['term_days'] }}, frequency: @json($layPol['frequency']) };
 window.QUICK_SERVICES = @json($quickServices ?? []);
 window.CAN_OVERRIDE_RESERVE = @json($canOverrideReserve ?? false);
 
@@ -3638,12 +3643,155 @@ async function handOverLayaway(planId) {
   } catch (e) { if (window.IntakeToast) IntakeToast.error('Could not complete.'); }
 }
 
-document.getElementById('layawayBtn')?.addEventListener('click', async () => {
+// MARKER-LAYAWAY-MONEY: opening a layaway is its own step.
+// "Move to layaway" used to open the plan straight away with whatever the
+// hidden split box held — which, for cash, was the whole total. So a layaway
+// took the full price as its "deposit" and nobody was asked. Now the button
+// asks for the opening payment first (the shop's minimum is filled in), the
+// amount due becomes that figure, and the main button says what it will take.
+function layPolicy() { return window.LAYAWAY_POLICY || { min_first_pct: 20, term_days: 90, frequency: 'biweekly' }; }
+function layMinCents() { return Math.round((cart.layawayTotal || 0) * ((parseFloat(layPolicy().min_first_pct) || 0) / 100)); }
+function layCents(v) { const n = Math.round(parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, '')) * 100); return isNaN(n) ? 0 : n; }
+
+function layExit() {
+  cart.layawayOpening = null; cart.layawayTotal = null; cart.layawayDone = false;
+  const p = document.getElementById('layawayOpenPanel'); if (p) { p.style.display = 'none'; p.innerHTML = ''; }
+  const lb = document.getElementById('layawayBtn'); if (lb) { lb.textContent = 'Move to layaway'; lb.disabled = false; }
+  const sl = document.getElementById('tenderSplitLink'); if (sl) { sl.style.display = ''; }
+  const cb = document.getElementById('tenderConfirmBtn'); if (cb) { cb.style.display = ''; }
+}
+
+function layPaint(keepCash) {
+  const total = cart.layawayTotal || 0, open = cart.layawayOpening || 0, pol = layPolicy();
+  const t = document.getElementById('layTerms');
+  if (t) {
+    const every = ({ weekly: 'weekly', biweekly: 'every 2 weeks', monthly: 'monthly' })[pol.frequency];
+    t.textContent = fmt(Math.max(0, total - open)) + ' left to pay' + (every ? ' · ' + every : '') + ' · ' + pol.term_days + ' days to collect';
+  }
+  document.querySelectorAll('#layQuick button').forEach(b => b.classList.toggle('on', parseInt(b.dataset.lay, 10) === open));
+  if (!keepCash) { resetCashTender(); }
+  tenderModalError('');
+  tenderPaint();
+}
+
+function layEnter() {
+  const total = tenderDueCents();           // read before the mode changes what "due" means
+  cart.layawayTotal = total;
+  cart.layawayOpening = Math.min(total, layMinCents());
+  const min = layMinCents();
+  const chips = [[min, 'Minimum'], [Math.round(total / 2), 'Half'], [total, 'All']]
+    .filter((c, i, a) => c[0] > 0 && c[0] >= min && a.findIndex(x => x[0] === c[0]) === i);
+  const p = document.getElementById('layawayOpenPanel');
+  p.style.display = '';
+  p.innerHTML = '<div class="tend-label">Opening payment' + (min > 0 ? ' · ' + fmt(min) + ' or more' : '') + '</div>'
+    + '<div class="tend-cash-input"><b>$</b><input type="text" id="layOpenInput" inputmode="decimal" value="' + (cart.layawayOpening / 100).toFixed(2) + '"></div>'
+    + '<div class="tend-quick" id="layQuick" style="grid-template-columns:repeat(' + Math.max(1, chips.length) + ',1fr)">'
+    + chips.map(c => '<button type="button" data-lay="' + c[0] + '">' + c[1] + ' ' + fmt(c[0]) + '</button>').join('')
+    + '</div><div id="layTerms" style="font-size:12px;color:var(--ia-text-dim);margin:0 0 14px"></div>';
+  const inp = document.getElementById('layOpenInput');
+  inp.addEventListener('input', () => { cart.layawayOpening = layCents(inp.value); layPaint(); });
+  p.querySelectorAll('[data-lay]').forEach(b => b.addEventListener('click', () => {
+    cart.layawayOpening = parseInt(b.dataset.lay, 10);
+    inp.value = (cart.layawayOpening / 100).toFixed(2);
+    layPaint();
+  }));
+  const lb = document.getElementById('layawayBtn'); if (lb) { lb.textContent = 'Back to the sale'; }
+  const sl = document.getElementById('tenderSplitLink'); if (sl) { sl.style.display = 'none'; }
+  const lr = document.getElementById('layawayResult'); if (lr) { lr.style.display = 'none'; lr.innerHTML = ''; }
+  layPaint();
+  setTimeout(() => { inp.focus(); inp.select(); }, 30);
+}
+
+// The checks a person can fix, said before anything is sent.
+function layOpenNow() {
+  const total = cart.layawayTotal || 0, open = cart.layawayOpening || 0, min = layMinCents();
+  if (open < min) { tenderModalError('The opening payment is at least ' + fmt(min) + ' (' + layPolicy().min_first_pct + '% of the total).'); return; }
+  if (open > total) { tenderModalError('That is more than the ' + fmt(total) + ' total.'); return; }
+  let change = 0;
+  if (open > 0) {
+    if (!cart.payment_method) { tenderModalError('Pick how they are paying the ' + fmt(open) + '.'); return; }
+    if (!['cash', 'check', 'store_credit', 'mark_paid'].includes(cart.payment_method)) {
+      tenderModalError('Take the opening payment by cash, check, store credit or already paid.'); return;
+    }
+    if (cart.payment_method === 'cash') {
+      const got = layCents(document.getElementById('tenderCashInput').value);
+      if (got > 0 && got < open) { tenderModalError('Cash received is less than the ' + fmt(open) + ' opening payment.'); return; }
+      change = got > open ? got - open : 0;
+    }
+  }
+  layOpenRequest({
+    opening_amount_cents: open,
+    payment_method: open > 0 ? cart.payment_method : 'mark_paid',   // not used when nothing is taken
+    payment_reference: document.getElementById('tenderRefInput').value.trim() || null,
+  }, change);
+}
+
+async function layOpenRequest(money, changeCents) {
+  const btn = document.getElementById('layawayBtn');
+  const go  = document.getElementById('tenderConfirmBtn');
+  btn.disabled = true; go.disabled = true;
+
+  // the plan converts the cart's draft, so make sure one exists.
+  try { await flushDraftSave(true); } catch (e) {}
+
+  try {
+    const r = await fetch(ROUTES.layawayOpen, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF, Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({
+        customer_id: cart.customer.id,
+        draft_id: cart.draft_id || null,
+        payments: null,
+        // every line the cart shows. A gift card is refused before this point.
+        items: cart.items.map(serializeLine),
+      }, money))
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      tenderModalError(d.error || d.message || 'Could not open the layaway. Nothing was taken.');
+      btn.disabled = false; go.disabled = false; return;
+    }
+    tenderModalError('');
+
+    const p = document.getElementById('layawayOpenPanel'); if (p) { p.style.display = 'none'; p.innerHTML = ''; }
+    cart.layawayOpening = null; cart.layawayTotal = null;
+    const lr = document.getElementById('layawayResult');
+    lr.style.display = '';
+    lr.innerHTML = '<div style="padding:12px;border:0.5px solid rgba(126,224,129,.4);border-radius:8px;font-size:13px">'
+      + '<div style="font-weight:650">' + escapeHtml(d.label) + ' opened</div>'
+      + '<div style="color:var(--ia-text-dim);margin-top:4px;line-height:1.6">'
+      + d.held + ' unit' + (d.held === 1 ? '' : 's') + ' held on the shelf · ' + d.ordered + ' on special order<br>'
+      + fmt(d.paid_cents) + ' taken · ' + fmt(d.balance_cents) + ' to go'
+      + (d.scheduled_cents ? ' · next ' + fmt(d.scheduled_cents) + ' due ' + (d.next_due_on || '') : '')
+      + (changeCents > 0 ? '<br><strong style="color:var(--ia-text)">Change due ' + fmt(changeCents) + '</strong>' : '')
+      + '</div></div>';
+    go.style.display = 'none';
+    cart.layawayDone = true;
+    btn.textContent = 'Done'; btn.disabled = false;
+  } catch (e) {
+    tenderModalError('Could not reach the server, so it is not certain the layaway opened. Check the Layaways tab before trying again.');
+    btn.disabled = false; go.disabled = false;
+  }
+}
+
+document.getElementById('layawayBtn')?.addEventListener('click', () => {
+  // after a plan opens this button is "Done": a full reset, so the next sale
+  // does not begin as this customer's or write into the layaway's own sale row.
+  if (cart.layawayDone) {
+    closeModal('tenderModal');
+    cart.items = []; cart.payments = []; cart.payment_method = null;
+    cart.customer = null; cart.draft_id = null; cart.payment_reference = null;
+    cart.tipCents = 0; cart.discountCents = 0; cart.discountCode = null;
+    layExit();
+    renderCart();
+    return;
+  }
+
+  // already choosing the opening payment: this button goes back to the sale.
+  if (cart.layawayOpening != null) { layExit(); resetCashTender(); tenderModalError(''); tenderPaint(); return; }
+
   if (!cart.customer) { tenderModalError('Attach a customer first — a layaway holds goods for someone.'); return; }
 
-  // refuse, do not filter. This used to strip
-  // gift-card lines out of the payload silently, so the plan quietly covered
-  // less than the cart on screen. Name the line and let the person decide.
+  // refuse, do not filter: name the line and let the person decide.
   const gcLines = cart.items.filter(i => i.type === 'gift_card');
   if (gcLines.length) {
     tenderModalError(
@@ -3654,89 +3802,14 @@ document.getElementById('layawayBtn')?.addEventListener('click', async () => {
     return;
   }
 
-  // legs already added ARE the opening payment.
-  // Adding a split leg clears cart.payment_method so the next tender can be
-  // picked, so checking that field told someone who had just paid $500 to
-  // pick how they were paying.
-  const legs = (cart.payments || []).map(p => ({
-    method: p.method,
-    amount_cents: p.amount_cents,
-    reference: p.reference || null,
-  }));
-
-  const amtEl = document.getElementById('splitAmountInput');
-  const typed = amtEl && amtEl.value ? Math.round(parseFloat(String(amtEl.value).replace(/[^0-9.]/g, '')) * 100) : null;
-
-  if (!legs.length) {
-    // Nothing tendered yet — the old path, unchanged.
-    if (!cart.payment_method) { tenderModalError('Pick how the opening payment is being made, or add one above.'); return; }
-    if (!['cash', 'check', 'store_credit', 'mark_paid'].includes(cart.payment_method)) {
-      tenderModalError('Card on a layaway is coming; use cash, check, store credit or mark paid for the opening payment.'); return;
-    }
-  } else {
-    const bad = legs.filter(l => !['cash', 'check', 'store_credit', 'mark_paid'].includes(l.method));
-    if (bad.length) {
-      tenderModalError('A layaway cannot open on ' + bad[0].method.replace('_', ' ')
-        + ' yet — remove that payment, or use cash, check, store credit or mark paid.');
-      return;
-    }
+  // payments already taken on this cart are on the sale's ledger. They ARE
+  // the opening payment; the server counts them and records nothing twice.
+  if ((cart.payments || []).length) {
+    layOpenRequest({ opening_amount_cents: 0, payment_method: 'mark_paid', payment_reference: null }, 0);
+    return;
   }
-  const btn = document.getElementById('layawayBtn'); btn.disabled = true;
 
-  // the plan converts the cart's draft, so make sure
-  // one exists. Opening a layaway is as deliberate as it gets.
-  try { await flushDraftSave(true); } catch (e) {}
-
-  try {
-    const r = await fetch(ROUTES.layawayOpen, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF, Accept: 'application/json' },
-      body: JSON.stringify({
-        customer_id: cart.customer.id,
-        draft_id: cart.draft_id || null,
-        // legs when a split has begun, otherwise
-        // the single typed amount as before.
-        payments: legs.length ? legs : null,
-        opening_amount_cents: legs.length ? null : typed,
-        payment_method: legs.length ? legs[0].method : cart.payment_method,
-        payment_reference: legs.length ? null : (document.getElementById('tenderRefInput').value.trim() || null),
-        // no filter here any more. A gift card in
-        // the cart is refused above, with a reason; silently sending fewer
-        // lines than the cart shows is how a total stops matching the goods.
-        items: cart.items.map(serializeLine),
-      })
-    });
-    const d = await r.json();
-    if (!d.ok) { tenderModalError(d.error || 'Could not open the layaway.'); btn.disabled = false; return; }
-    // clear the failed-attempt error. It was sitting
-    // above the success panel saying the opening payment was too small, on a
-    // layaway that had just opened.
-    tenderModalError('');
-
-    const lr = document.getElementById('layawayResult');
-    lr.style.display = '';
-    lr.innerHTML = `<div style="padding:12px;border:0.5px solid rgba(126,224,129,.4);border-radius:8px;font-size:13px">
-      <div style="font-weight:650">${escapeHtml(d.label)} opened</div>
-      <div style="color:var(--ia-text-dim);margin-top:4px;line-height:1.6">
-        ${d.held} unit${d.held === 1 ? '' : 's'} held on the shelf · ${d.ordered} on special order<br>
-        ${fmt(d.paid_cents)} taken · ${fmt(d.balance_cents)} to go${d.scheduled_cents ? ' · next ' + fmt(d.scheduled_cents) + ' due ' + (d.next_due_on || '') : ''}
-      </div></div>`;
-    document.getElementById('tenderConfirmBtn').style.display = 'none';
-    btn.textContent = 'Done'; btn.disabled = false;
-    btn.onclick = () => {
-      closeModal('tenderModal');
-      // a full reset. The customer stayed attached, so
-      // the next sale silently began as theirs; and draft_id still pointed at
-      // the layaway's own sale row, so the next autosave would have written
-      // into it.
-      cart.items = []; cart.payments = []; cart.payment_method = null;
-      cart.customer = null; cart.draft_id = null; cart.payment_reference = null;
-      cart.tipCents = 0; cart.discountCents = 0; cart.discountCode = null;
-      renderCart();
-      document.getElementById('tenderConfirmBtn').style.display = '';
-      btn.textContent = 'Put on layaway'; btn.onclick = null;
-      if (cart.customer) loadCustomerOpen(cart.customer.id);
-    };
-  } catch (e) { tenderModalError('Could not open the layaway.'); btn.disabled = false; }
+  layEnter();
 });
 // ---------------------------------------------------------------------------
 
@@ -3835,6 +3908,11 @@ function tenderButtonLabel(due) {
   const btn = document.getElementById('tenderConfirmBtn');
   if (!btn) { return; }
   if (cart.layaway_target) { btn.textContent = 'Take payment'; return; }
+  if (cart.layawayOpening != null) {
+    btn.textContent = cart.layawayOpening > 0 ? 'Open layaway · take ' + fmt(cart.layawayOpening) : 'Open layaway';
+    btn.disabled = cart.layawayOpening > 0 && !cart.payment_method;
+    return;
+  }
   if (!cart.payment_method) { btn.textContent = 'Continue'; return; }
 
   const typed = (() => {
@@ -4611,6 +4689,7 @@ document.getElementById('payBtn').addEventListener('click', () => {
   // button shows when this could be a layaway: a customer, product lines,
   // no refunds, no split already started.
   cart.layaway_target = null;
+  if (typeof layExit === 'function') { layExit(); }
   { const lb = document.getElementById('layawayBtn'), lr = document.getElementById('layawayResult');
     if (lr) { lr.style.display = 'none'; lr.innerHTML = ''; }
     if (lb) {
@@ -5193,6 +5272,8 @@ function computeTotalsForCommit() {
 function tenderDueCents() {
   // pointed at a plan, the amount due is the plan's.
   if (cart.layaway_target) { return cart.layaway_target.scheduled_cents || cart.layaway_target.balance_cents; }
+  // opening a layaway: what is due now is the opening payment, not the total.
+  if (cart.layawayOpening != null && document.getElementById('tenderModal').classList.contains('open')) { return cart.layawayOpening; }
   return (calcSubtotal() - cart.discountCents + calcTax() + calcSurcharge() + cart.tipCents)
        - (calcRefundSubtotal() + calcRefundTax());
 }
@@ -5243,6 +5324,9 @@ document.getElementById('tenderConfirmBtn').addEventListener('click', () => {
     });
     return;
   }
+
+  // opening a layaway is not a sale: take the opening payment and stop.
+  if (cart.layawayOpening != null) { layOpenNow(); return; }
 
   // a typed amount that does not cover what is due is
   // a split leg, not a full payment. Collect used to ignore this field and

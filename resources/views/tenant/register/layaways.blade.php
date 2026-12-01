@@ -245,9 +245,10 @@
           <tr style="cursor:pointer" onclick="window.location='{{ route('tenant.register.layaways.show', $p->id) }}'">
             <td>
               <strong>{{ $p->sale->sale_number ?: Str::substr($p->id, 0, 8) }}</strong>
-              <div style="font-size:11.5px;color:var(--ia-text-dim)">{{ $p->created_at?->format('M j') }}</div>
+              {{-- MARKER-LAYAWAY-MONEY: the shop's date, and the customer's real name --}}
+              <div style="font-size:11.5px;color:var(--ia-text-dim)">{{ $p->created_at?->timezone(tenant()->timezone())->format('M j') }}</div>
             </td>
-            <td>{{ $p->customer?->name ?: '—' }}</td>
+            <td>{{ $p->customer?->fullName() ?: '—' }}</td>
             <td>
               {{ $p->sale->items->first()?->name_snapshot ?: '—' }}
               @if($p->sale->items->count() > 1)

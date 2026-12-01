@@ -180,7 +180,8 @@
   <div class="ia-page-head-left">
     <h1 class="ia-page-title">{{ $sale->sale_number ?: 'Layaway' }}</h1>
     <p class="ia-page-subtitle">
-      {{ $plan->customer?->name ?: 'No customer' }} · opened {{ $plan->created_at?->format('M j, Y') }}
+      {{-- MARKER-LAYAWAY-MONEY: the shop's dates, and the customer's real name --}}
+      {{ $plan->customer?->fullName() ?: 'No customer' }} · opened {{ $plan->created_at?->timezone(tenant()->timezone())->format('M j, Y') }}
       @if($plan->collect_by) · collect by {{ $plan->collect_by->format('M j, Y') }}@endif
     </p>
   </div>
@@ -194,10 +195,10 @@
               padding:12px 15px;margin-bottom:16px;font-size:13px">
     This plan is <strong>{{ $plan->status }}</strong>
     @if($plan->status === 'cancelled' && $plan->cancelled_at)
-      — {{ $plan->cancelled_at->format('M j, Y') }}, {{ $money($plan->refund_cents) }} refunded
+      — {{ $plan->cancelled_at->timezone(tenant()->timezone())->format('M j, Y') }}, {{ $money($plan->refund_cents) }} refunded
       @if($plan->restocking_fee_cents) after a {{ $money($plan->restocking_fee_cents) }} restocking fee @endif .
     @elseif($plan->completed_at)
-      — handed over {{ $plan->completed_at->format('M j, Y') }}.
+      — handed over {{ $plan->completed_at->timezone(tenant()->timezone())->format('M j, Y') }}.
     @endif
   </div>
 @endif
@@ -252,7 +253,7 @@
       <div class="ia-card-body">
         @forelse($sale->payments as $pay)
           <div style="display:flex;gap:12px;padding:8px 0;border-bottom:0.5px solid var(--ia-border);font-size:12.5px">
-            <span style="color:var(--ia-text-dim)">{{ $pay->created_at?->format('M j, Y') }}</span>
+            <span style="color:var(--ia-text-dim)">{{ $pay->created_at?->timezone(tenant()->timezone())->format('M j, Y') }}</span>
             <span style="flex:1">{{ ucfirst(str_replace('_', ' ', $pay->method ?: 'payment')) }}
               @if($pay->external_reference)<span style="color:var(--ia-text-dim)"> · {{ $pay->external_reference }}</span>@endif
             </span>
@@ -291,7 +292,7 @@
               Take a payment at the register
             </a>
             <div style="font-size:11.5px;color:var(--ia-text-dim)">
-              Attach {{ $plan->customer?->name ?: 'the customer' }} at the register and their open plans appear with a Pay on this button.
+              Attach {{ $plan->customer?->fullName() ?: 'the customer' }} at the register and their open plans appear with a Pay on this button.
             </div>
           </div>
         @endif

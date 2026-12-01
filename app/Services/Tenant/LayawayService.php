@@ -75,19 +75,40 @@ class LayawayService
 
             $sale = $this->sales->saveDraft($cart);
             $sale->forceFill(['payment_status' => 'layaway'])->save();
+
+            // MARKER-LAYAWAY-MONEY: a plan has a number from the day it opens, so
+            // the list, the receipts and the handover all name the same thing.
+            if (! $sale->sale_number) {
+                $sale->forceFill(['sale_number' => $this->sales->nextSaleNumber($tenant->id)])->save();
+            }
             $sale->load('items');
 
-            // the legs together are the opening
-            // payment, so the minimum is judged on their sum, not on any one.
-            if ($legs) {
-                $openingPaymentCents = array_sum(array_column($legs, 'amount_cents'));
+            // MARKER-LAYAWAY-MONEY: split payments taken at the register are written
+            // to the ledger as they are taken. They are already on this sale, so
+            // they count toward the opening and are NOT recorded a second time.
+            $onLedger = $this->payments->paidCents($sale);
+            if ($onLedger > 0) {
+                $legs = null;
             }
 
+            $newCents = $legs
+                ? (int) array_sum(array_column($legs, 'amount_cents'))
+                : (int) ($openingPaymentCents ?? 0);
+            $openingPaymentCents = $legs ? null : $newCents;
+            $openingTotal = $onLedger + $newCents;
+
+            // The minimum applies to every opening, including one with nothing typed.
             $minFirst = (int) round($sale->total_cents * ($policy['min_first_pct'] / 100));
-            if ($openingPaymentCents !== null && $openingPaymentCents < $minFirst) {
+            if ($openingTotal < $minFirst) {
                 throw new SaleValidationException(
                     'Opening payment must be at least ' . number_format($minFirst / 100, 2)
                     . ' (' . $policy['min_first_pct'] . '% of the total).'
+                    . ($onLedger > 0 ? ' ' . number_format($onLedger / 100, 2) . ' has been taken so far.' : '')
+                );
+            }
+            if ($openingTotal > (int) $sale->total_cents) {
+                throw new SaleValidationException(
+                    'That is more than the ' . number_format($sale->total_cents / 100, 2) . ' total.'
                 );
             }
 
@@ -148,7 +169,7 @@ class LayawayService
                 'frequency'   => $policy['frequency'],
                 'grace_days'  => (int) $policy['grace_days'],
                 'policy'      => $policy,
-                'collect_by'  => now()->addDays((int) $policy['term_days'])->toDateString(),
+                'collect_by'  => now($this->tz($tenant->id))->addDays((int) $policy['term_days'])->toDateString(),
             ]);
 
             if ($legs) {
@@ -161,6 +182,9 @@ class LayawayService
             } elseif ($openingPaymentCents) {
                 $this->pay($plan, $openingPaymentCents, $method, $reference, $userId);
                 $plan->refresh();
+            } elseif ($this->balanceCents($plan) === 0) {
+                // paid in full by payments already on the sale
+                $plan->forceFill(['status' => TenantLayawayPlan::READY, 'next_due_on' => null, 'scheduled_amount_cents' => null])->save();
             } else {
                 $this->reschedule($plan);
             }
@@ -234,11 +258,15 @@ class LayawayService
                 ->where('status', TenantSpecialOrder::STATUS_ARRIVED)
                 ->update(['status' => TenantSpecialOrder::STATUS_PULLED, 'updated_at' => now()]);
 
+            // MARKER-LAYAWAY-MONEY: the shop's own date, not UTC — an evening handover
+            // was being booked as tomorrow's revenue. Plans opened before numbers
+            // were given at opening get theirs here.
             $sale->forceFill([
                 'payment_status' => 'paid',
                 'status'         => 'completed',
                 'paid_at'        => $sale->paid_at ?? now(),
-                'sale_date'      => now(),   // the day it LEFT — the accounting split
+                'sale_date'      => now($this->tz($sale->tenant_id))->toDateString(),   // the day it LEFT — the accounting split
+                'sale_number'    => $sale->sale_number ?: $this->sales->nextSaleNumber($sale->tenant_id),
             ])->save();
 
             $plan->forceFill(['status' => TenantLayawayPlan::COMPLETED, 'completed_at' => now()])->save();
@@ -266,10 +294,16 @@ class LayawayService
             // Special orders stay open — the shop decides, per the mockup.
             // Their link to this sale is kept so the decision has context.
 
-            if ($preview['refund_cents'] > 0 && $preview['mode'] !== 'store_credit') {
+            if ($preview['refund_cents'] > 0) {
                 // refund(sale, amount, method, referencePaymentId, externalReference, notes)
                 // — verified against the signature, there is no source arg.
-                $this->payments->refund($sale, $preview['refund_cents'], $method, null, null, 'Layaway cancelled: ' . $reason);
+                // MARKER-LAYAWAY-MONEY: a store-credit policy still has to put the
+                // money back on the ledger. It used to record nothing, so what the
+                // customer had paid stayed on a cancelled sale with no trace of
+                // where it went.
+                $refundMethod = $preview['mode'] === 'store_credit' ? 'store_credit' : $method;
+                $this->payments->refund($sale, $preview['refund_cents'], $refundMethod, null, null,
+                    'Layaway cancelled: ' . $reason . ($preview['mode'] === 'store_credit' ? ' (issued as store credit)' : ''));
             }
 
             $sale->forceFill(['status' => 'cancelled'])->save();
@@ -316,6 +350,12 @@ class LayawayService
         ];
     }
 
+    /** The shop's time zone, so due dates and the handover date are the shop's day. */
+    private function tz(string $tenantId): string
+    {
+        return Tenant::find($tenantId)?->timezone() ?: 'UTC';
+    }
+
     public function paidCents(TenantLayawayPlan $plan): int
     {
         return $this->payments->paidCents($plan->sale);
@@ -345,8 +385,9 @@ class LayawayService
             default   => 14,
         };
 
-        $next = Carbon::today()->addDays($step);
-        $end  = $plan->collect_by ? Carbon::parse($plan->collect_by) : Carbon::today()->addDays($plan->term_days);
+        $tz   = $this->tz($plan->tenant_id);
+        $next = Carbon::today($tz)->addDays($step);
+        $end  = $plan->collect_by ? Carbon::parse($plan->collect_by->toDateString(), $tz) : Carbon::today($tz)->addDays($plan->term_days);
         $slots = max(1, (int) floor($next->diffInDays($end, false) / $step) + 1);
 
         $plan->forceFill([
