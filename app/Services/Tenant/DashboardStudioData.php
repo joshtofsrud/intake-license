@@ -151,11 +151,14 @@ class DashboardStudioData
             if ($h <= $nowH) $curPts[] = $sumTo($cur, $h);
         }
         $pct = $lastAtThisTime > 0 ? (int) round(($today - $lastAtThisTime) / $lastAtThisTime * 100) : null;
+        $fmtMoney = fn (int $c) => '$' . number_format($c / 100, ($c % 100 && $c < 10000) ? 2 : 0);
 
         return [
             'key' => 'sales', 'title' => 'Sales today', 'tone' => 2,
             'value' => (int) round($today / 100), 'pre' => '$',
-            'sub' => $pct === null ? ($today ? 'nothing by now last ' . $this->now->format('l') : 'no payments yet today') : (($pct >= 0 ? '+' : '−') . abs($pct) . '% vs last ' . $this->now->format('l')),
+            'sub' => $pct === null ? ($today ? 'nothing by now last ' . $this->now->format('l') : 'no payments yet today')
+                : ($pct > 300 ? 'up from ' . $fmtMoney((int) $lastAtThisTime) . ' by now last ' . $this->now->format('l')   // MARKER-BIG-PCT
+                : (($pct >= 0 ? '+' : '−') . abs($pct) . '% vs last ' . $this->now->format('l'))),
             'link' => route('tenant.reports.money'),
             'say'  => 'Opening Reports › Money',
             'chart' => ['type' => 'spark', 'cur' => $curPts, 'prev' => $prevPts, 'slots' => max(2, $close - $open), 'axis' => ['Open', 'Now']],

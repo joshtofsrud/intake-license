@@ -6,7 +6,7 @@
  * Nothing moves for people whose device asks for less motion.
  *
  * The queue filters, the picked job's details, the multi-asset list, and a
- * quiet refresh every few minutes while the tab is in view (no motion, keeps
+ * quiet refresh every 30 seconds while the tab is in view (no motion, keeps
  * the picked job and filter).
  */
 (function () {

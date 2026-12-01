@@ -140,7 +140,7 @@
   </section>
   @endif
 
-  <p class="sd-legend">Figures are for today in your shop's time zone and refresh every few minutes while this page is open. Revenue is rental payments taken this month, with refunds taken off.</p>
+  <p class="sd-legend">Figures are for today in your shop's time zone and update every 30 seconds while this page is open. Revenue is rental payments taken this month, with refunds taken off.</p>
 </div>
 <div class="sd-pop" id="sdPop" role="tooltip" hidden></div>
 @endsection

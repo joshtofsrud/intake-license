@@ -71,6 +71,7 @@ class RentalDeskData
 
         [$mtd, $prevSpan, $daily, $prevDaily] = $this->revenue();
         $pct = $prevSpan > 0 ? (int) round(($mtd - $prevSpan) / $prevSpan * 100) : null;
+        $fmtMoney = fn (int $c) => '$' . number_format($c / 100, ($c % 100 && $c < 10000) ? 2 : 0);
         $holds = TenantRental::where('tenant_id', $tid)->where('deposit_status', 'authorized')
             ->selectRaw('COUNT(*) as n, COALESCE(SUM(deposit_hold_cents), 0) as c')->first();
 
@@ -90,7 +91,9 @@ class RentalDeskData
              'sub' => 'of ' . $rentable . ' rentable ' . Str::plural('unit', $rentable), 'link' => route('tenant.rentals.bookings.index', ['tab' => 'out']),
              'chart' => ['type' => 'ring', 'pct' => $this->utilization($rentable), 'label' => 'used over the last 7 days']],
             ['key' => 'money', 'title' => 'Rental revenue · ' . $this->local->format('F'), 'tone' => 4, 'value' => (int) round($mtd / 100), 'pre' => '$',
-             'sub' => $pct === null ? 'from the payment ledger' : (($pct >= 0 ? '+' : '−') . abs($pct) . '% vs ' . $this->local->copy()->subMonthNoOverflow()->format('F')),
+             'sub' => $pct === null ? 'from the payment ledger'
+                 : ($pct > 300 ? 'up from ' . $fmtMoney((int) $prevSpan) . ' this far into ' . $this->local->copy()->subMonthNoOverflow()->format('F')
+                 : (($pct >= 0 ? '+' : '−') . abs($pct) . '% vs ' . $this->local->copy()->subMonthNoOverflow()->format('F'))),
              'link' => route('tenant.reports.money'),
              'chart' => ['type' => 'spark', 'cur' => $daily, 'prev' => $prevDaily, 'slots' => max(2, (int) $this->local->daysInMonth),
                  'axis' => ['$' . number_format(((int) ($holds->c ?? 0)) / 100) . ' in deposits held · ' . (int) ($holds->n ?? 0) . ' ' . Str::plural('hold', (int) ($holds->n ?? 0)), '']]],
