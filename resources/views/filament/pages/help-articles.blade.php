@@ -52,6 +52,21 @@
   .hc-reach .who{font-size:11.5px;opacity:.7;margin-top:6px;line-height:1.7}
   .hc-reach .no{opacity:.45;text-decoration:line-through}
   .hc-empty{padding:24px 14px;text-align:center;opacity:.5;font-size:13px}
+  .hc-state{border:1px solid var(--hc-line);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+  .hc-state.is-live{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.08)}
+  .hc-state.is-draft{border-color:rgba(240,196,106,.4);background:rgba(240,196,106,.07)}
+  .hc-state-t{font-size:13px;margin-bottom:8px}
+  .hc-state-a{display:flex;gap:8px}
+  .hc-btn{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:8px;border:1px solid var(--hc-line);
+    background:transparent;color:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .hc-btn--go{background:var(--hc-accent);border-color:var(--hc-accent);color:#fff;font-weight:600}
+  .hc-btn[disabled]{opacity:.5;cursor:wait}
+  .hc-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hc-sec{font-size:11px;text-transform:uppercase;letter-spacing:.07em;opacity:.5;margin:16px 0 8px;
+    padding-top:12px;border-top:1px solid var(--hc-line)}
+  .hc-none{font-size:12px;opacity:.55}
+  .hc-f label[title]{cursor:help}
+  .hc-note[title]{cursor:help}
   .hc-add{padding:10px 12px;border-top:1px solid var(--hc-line)}
   .hc-add input{width:100%;background:transparent;border:1px solid var(--hc-line);border-radius:8px;
     color:inherit;font:inherit;font-size:13px;padding:6px 9px}
@@ -59,12 +74,10 @@
 
 <div class="hc-wrap">
 
-  <div class="hc-note">
-    <b>Who sees what.</b> A shop reads an article only if it holds every add-on the article lists and is on
-    a high enough plan. The count on each row is how many of your {{ $tenants->count() }} shops can read it
-    now, so a wrong gate shows up here rather than in a support message.
-    A locked article names the add-on that unlocks it — and if that add-on has no price configured, the
-    article hides instead, because a shop should never be shown something it has no way to buy.
+  {{-- MARKER-HELP-PUBLISH-CLEAR --}}
+  <div class="hc-note" title="A shop reads an article only if it holds every add-on the article lists and is on a high enough plan. A locked article names the add-on that unlocks it; if that add-on has no price set, the article hides instead, because a shop should never be shown something it has no way to buy.">
+    Shops see an article once it's <b>live</b> and they have its add-ons and plan.
+    The count on each row is how many of your {{ $tenants->count() }} shops can read it. <span style="opacity:.6">ⓘ</span>
   </div>
 
   <div class="hc-cols">
@@ -115,132 +128,129 @@
       </div>
     </div>
 
-    {{-- inspector --}}
+    {{-- inspector: state first, then the article, then who can read it --}}
     <div class="hc-panel">
       <h3>Article</h3>
-      <div class="hc-body">
-        @if($sel)
-          <div class="hc-f">
-            <label>Title</label>
-            <input type="text" value="{{ $sel->title }}"
-                   wire:change="setField('{{ $sel->id }}','title',$event.target.value)">
-          </div>
+      @if($sel)
+      <div class="hc-body" wire:key="insp-{{ $sel->id }}">
 
-          <div class="hc-f">
+        @php $live = (bool) $sel->is_published; @endphp
+        <div class="hc-state {{ $live ? 'is-live' : 'is-draft' }}">
+          <div class="hc-state-t">
+            @if($live)
+              <b>Live</b> · {{ $selReach['count'] }} of {{ $selReach['total'] }} shops can read it
+            @else
+              <b>Draft</b> · no shop can see it
+            @endif
+          </div>
+          <div class="hc-state-a">
+            <button type="button" class="hc-btn {{ $live ? '' : 'hc-btn--go' }}"
+                    wire:click="setPublished('{{ $sel->id }}', {{ $live ? 'false' : 'true' }})"
+                    wire:loading.attr="disabled" wire:target="setPublished">
+              {{ $live ? 'Unpublish' : 'Publish' }}
+            </button>
+            <a class="hc-btn" href="{{ route('admin.marketing-pages.edit-content', $sel->id) }}">Open in builder</a>
+          </div>
+        </div>
+
+        <div class="hc-f">
+          <label>Title</label>
+          <input type="text" value="{{ $sel->title }}"
+                 wire:change="setField('{{ $sel->id }}','title',$event.target.value)">
+        </div>
+
+        <div class="hc-f hc-2">
+          <div>
             <label>Category</label>
             <select wire:change="setField('{{ $sel->id }}','help_category_id',$event.target.value)">
               @foreach($cats as $c)
                 <option value="{{ $c->id }}" @selected($c->id === $sel->help_category_id)>{{ $c->name }}</option>
               @endforeach
             </select>
-            <div class="hc-hint">Or drag it onto a category on the left.</div>
           </div>
-
-          <div class="hc-f">
-            <label>Screen key</label>
-            <input type="text" value="{{ $sel->help_key }}"
+          <div>
+            <label title="The ? help button on that screen opens this article.">Screen key ⓘ</label>
+            <input type="text" value="{{ $sel->help_key }}" placeholder="e.g. register"
                    wire:change="setField('{{ $sel->id }}','help_key',$event.target.value)">
-            <div class="hc-hint">The help button on that screen opens this article.</div>
           </div>
+        </div>
 
-          <div class="hc-f">
-            <label>Lowest plan that can read it</label>
-            <select wire:change="setField('{{ $sel->id }}','help_min_tier',$event.target.value)">
-              <option value="">Every plan</option>
-              @foreach($tiers as $t)
-                <option value="{{ $t }}" @selected($t === $sel->help_min_tier)>{{ ucfirst($t) }}</option>
-              @endforeach
-            </select>
+        <div class="hc-sec">Who can read it</div>
+
+        <div class="hc-f">
+          <label>Lowest plan</label>
+          <select wire:change="setField('{{ $sel->id }}','help_min_tier',$event.target.value)">
+            <option value="">Every plan</option>
+            @foreach($tiers as $t)
+              <option value="{{ $t }}" @selected($t === $sel->help_min_tier)>{{ ucfirst($t) }}</option>
+            @endforeach
+          </select>
+        </div>
+
+        <div class="hc-f">
+          <label title="A shop needs all of them, not any. One-time services and credits can't gate a feature, so they aren't listed.">Add-ons needed ⓘ</label>
+          @php
+            $chosen  = $sel->help_addons ?? [];
+            $labels  = ['communication' => 'Communication', 'operations' => 'Operations',
+                        'feature' => 'Features', 'retail' => 'Retail', 'team' => 'Team'];
+          @endphp
+          <div class="hc-checks" style="margin-bottom:8px">
+            @forelse($addonGroups->flatten(1)->whereIn('code', $chosen) as $ad)
+              <span class="hc-check on" wire:click="toggleAddon('{{ $sel->id }}','{{ $ad->code }}')" title="Click to remove">
+                {{ $ad->name }} ×
+              </span>
+            @empty
+              <span class="hc-none">None — every shop on the plan above</span>
+            @endforelse
           </div>
+          <div class="hc-groups">
+            @foreach($addonGroups as $cat => $list)
+              @php
+                $priced   = $list->filter(fn ($a) => $sellable($a) && ! in_array($a->code, $chosen, true));
+                $unpriced = $list->filter(fn ($a) => ! $sellable($a) && ! in_array($a->code, $chosen, true));
+              @endphp
+              @if($priced->count() || $unpriced->count())
+                <details class="hc-group">
+                  <summary>+ {{ $labels[$cat] ?? ucfirst($cat) }} <span>{{ $priced->count() + $unpriced->count() }}</span></summary>
+                  <div class="hc-checks">
+                    @foreach($priced as $ad)
+                      <span class="hc-check" wire:click="toggleAddon('{{ $sel->id }}','{{ $ad->code }}')">{{ $ad->name }}</span>
+                    @endforeach
+                    @foreach($unpriced as $ad)
+                      <span class="hc-check noprice" wire:click="toggleAddon('{{ $sel->id }}','{{ $ad->code }}')"
+                            title="No price set — an article gated on this hides instead of locking.">{{ $ad->name }} · no price</span>
+                    @endforeach
+                  </div>
+                </details>
+              @endif
+            @endforeach
+          </div>
+        </div>
 
-          <div class="hc-f">
-            <label>Add-ons the shop must have</label>
-            {{-- grouped, filtered, and the unpriced ones
-                 tucked behind a disclosure so the list reads at a glance. --}}
-            @php
-              $chosen  = $sel->help_addons ?? [];
-              $labels  = ['communication' => 'Communication', 'operations' => 'Operations',
-                          'feature' => 'Features', 'retail' => 'Retail', 'team' => 'Team'];
-            @endphp
-            @if(count($chosen))
-              <div class="hc-checks" style="margin-bottom:10px">
-                @foreach($addonGroups->flatten(1)->whereIn('code', $chosen) as $ad)
-                  <span class="hc-check on" wire:click="toggleAddon('{{ $sel->id }}','{{ $ad->code }}')" title="Click to remove">
-                    {{ $ad->name }} ×
-                  </span>
-                @endforeach
-              </div>
+        <div class="hc-f">
+          <label title="Locked shows the title and names the add-on that unlocks it — a quiet upsell. Hidden means the article doesn't exist for them, even by direct link.">Shops without them ⓘ</label>
+          <select wire:change="setField('{{ $sel->id }}','help_locked_mode',$event.target.value)">
+            <option value="lock" @selected($sel->help_locked_mode === 'lock')>See the title, locked</option>
+            <option value="hide" @selected($sel->help_locked_mode === 'hide')>See nothing</option>
+          </select>
+        </div>
+
+        <div class="hc-reach">
+          <div class="big">{{ $selReach['count'] }} of {{ $selReach['total'] }} shops qualify{{ $live ? '' : ' once live' }}</div>
+          <div class="who">
+            {{ implode(', ', array_slice($selReach['can'], 0, 6)) }}
+            @if(count($selReach['can']) > 6) +{{ count($selReach['can']) - 6 }} more @endif
+            @if(count($selReach['cannot']))
+              <br><span class="no">{{ implode(', ', array_slice($selReach['cannot'], 0, 4)) }}</span>
+              @if(count($selReach['cannot']) > 4) +{{ count($selReach['cannot']) - 4 }} more @endif
             @endif
-            <div class="hc-groups">
-              @foreach($addonGroups as $cat => $list)
-                @php
-                  $priced   = $list->filter(fn ($a) => $sellable($a) && ! in_array($a->code, $chosen, true));
-                  $unpriced = $list->filter(fn ($a) => ! $sellable($a) && ! in_array($a->code, $chosen, true));
-                @endphp
-                @if($priced->count() || $unpriced->count())
-                  <details class="hc-group" {{ $loop->first ? 'open' : '' }}>
-                    <summary>{{ $labels[$cat] ?? ucfirst($cat) }} <span>{{ $priced->count() }}</span></summary>
-                    <div class="hc-checks">
-                      @foreach($priced as $ad)
-                        <span class="hc-check" wire:click="toggleAddon('{{ $sel->id }}','{{ $ad->code }}')">{{ $ad->name }}</span>
-                      @endforeach
-                    </div>
-                    @if($unpriced->count())
-                      <details class="hc-unpriced">
-                        <summary>{{ $unpriced->count() }} with no price set</summary>
-                        <div class="hc-checks">
-                          @foreach($unpriced as $ad)
-                            <span class="hc-check noprice" wire:click="toggleAddon('{{ $sel->id }}','{{ $ad->code }}')"
-                                  title="No price configured — an article gated on this hides instead of locking.">{{ $ad->name }}</span>
-                          @endforeach
-                        </div>
-                      </details>
-                    @endif
-                  </details>
-                @endif
-              @endforeach
-            </div>
-            <div class="hc-hint">All of them, not any. One-time services and credits aren't listed — they can't gate a feature.</div>
           </div>
+        </div>
 
-          <div class="hc-f">
-            <label>Shops that don't qualify</label>
-            <select wire:change="setField('{{ $sel->id }}','help_locked_mode',$event.target.value)">
-              <option value="lock" @selected($sel->help_locked_mode === 'lock')>See the title, locked</option>
-              <option value="hide" @selected($sel->help_locked_mode === 'hide')>See nothing</option>
-            </select>
-            <div class="hc-hint">
-              Locked names the add-on that unlocks it — a quiet upsell. Hidden means the article doesn't
-              exist for them, including by direct link.
-            </div>
-          </div>
-
-          <div class="hc-f">
-            <label>Who can read it now</label>
-            <div class="hc-reach">
-              <div class="big">{{ $selReach['count'] }} of {{ $selReach['total'] }} shops</div>
-              <div class="who">
-                {{ implode(', ', array_slice($selReach['can'], 0, 6)) }}
-                @if(count($selReach['can']) > 6) +{{ count($selReach['can']) - 6 }} more @endif
-                @if(count($selReach['cannot']))
-                  <br><span class="no">{{ implode(', ', array_slice($selReach['cannot'], 0, 4)) }}</span>
-                  @if(count($selReach['cannot']) > 4) +{{ count($selReach['cannot']) - 4 }} more @endif
-                @endif
-              </div>
-            </div>
-          </div>
-
-          <div class="hc-f" style="margin-bottom:0;display:flex;gap:8px;align-items:center">
-            <label class="hc-check {{ $sel->is_published ? 'on' : '' }}" style="margin:0">
-              <input type="checkbox" @checked($sel->is_published)
-                     wire:change="setField('{{ $sel->id }}','is_published',$event.target.checked)"> Published
-            </label>
-            <a class="hc-pill" href="{{ route('admin.marketing-pages.edit-content', $sel->id) }}">Open in builder</a>
-          </div>
-        @else
-          <div class="hc-empty">Pick an article, or make one.</div>
-        @endif
       </div>
+      @else
+        <div class="hc-empty">Pick an article, or make one with + New.</div>
+      @endif
     </div>
 
   </div>
@@ -250,6 +260,10 @@
 // drag to organize. Ordering writes as it happens.
 document.addEventListener('DOMContentLoaded', function () {
   var dragArt = null, dragCat = null;
+  function hcComp() {
+    var root = document.getElementById('hcCats').closest('[wire\\:id]');
+    return window.Livewire.find(root.getAttribute('wire:id'));
+  }
 
   function ids(sel, attr) {
     return Array.prototype.map.call(document.querySelectorAll(sel), function (n) { return n.dataset[attr]; });
@@ -280,8 +294,7 @@ document.addEventListener('DOMContentLoaded', function () {
     e.preventDefault();
 
     if (dragArt && t.dataset.cat) {
-      window.Livewire.find(document.querySelector('[wire\\:id]').getAttribute('wire:id'))
-        .call('moveArticle', dragArt, t.dataset.cat);
+      hcComp().call('moveArticle', dragArt, t.dataset.cat);
       return;
     }
 
@@ -294,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var r = t.getBoundingClientRect();
     list.insertBefore(moving, (e.clientY - r.top) < r.height / 2 ? t : t.nextSibling);
 
-    var comp = window.Livewire.find(document.querySelector('[wire\\:id]').getAttribute('wire:id'));
+    var comp = hcComp();
     if (t.dataset.art) comp.call('reorderArticles', ids('#hcArts [data-art]', 'art'));
     else comp.call('reorderCategories', ids('#hcCats [data-cat]', 'cat'));
   });

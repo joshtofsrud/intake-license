@@ -195,7 +195,8 @@ class HelpArticles extends Page
     /** One field at a time, so a half-filled inspector can't lose the rest. */
     public function setField(string $id, string $field, $value): void
     {
-        $allowed = ['title', 'help_key', 'help_min_tier', 'help_locked_mode', 'help_category_id', 'is_published'];
+        // MARKER-HELP-PUBLISH-CLEAR: publishing has its own action (setPublished) with its own checks
+        $allowed = ['title', 'help_key', 'help_min_tier', 'help_locked_mode', 'help_category_id'];
         if (! in_array($field, $allowed, true)) {
             return;
         }
@@ -214,6 +215,36 @@ class HelpArticles extends Page
         }
 
         $art->update([$field => $value]);
+    }
+
+    /**
+     * MARKER-HELP-PUBLISH-CLEAR: the button says what it will do and the server
+     * flips the SAVED state, so the screen can never send the opposite.
+     */
+    public function setPublished(string $id, bool $on): void
+    {
+        $art = TenantPage::where('id', $id)->howTo()->first();
+        if (! $art) {
+            return;
+        }
+
+        if ($on && $art->sections()->count() === 0) {
+            \Filament\Notifications\Notification::make()
+                ->title('Nothing to publish yet')
+                ->body('Add at least one section in the builder first.')
+                ->danger()->send();
+            return;
+        }
+
+        $art->update([
+            'is_published' => $on,
+            'published_at' => $on ? ($art->published_at ?? now()) : null,
+        ]);
+
+        \Filament\Notifications\Notification::make()
+            ->title($on ? $art->title . ' is live' : $art->title . ' is back to a draft')
+            ->body($on ? 'Shops that qualify can read it on their Help page now.' : 'No shop can see it.')
+            ->success()->send();
     }
 
     public function toggleAddon(string $id, string $code): void
