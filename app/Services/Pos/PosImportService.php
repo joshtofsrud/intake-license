@@ -814,7 +814,10 @@ class PosImportService
                 'label'    => $land['cat']['label'] ?? null,
             ];
         }
-        usort($out, fn ($a, $b) => [$order[$a['how']] ?? 9, mb_strtolower($a['category'])] <=> [$order[$b['how']] ?? 9, mb_strtolower($b['category'])]);
+        // MARKER-POS-MAP-OUT-TOP: a left-out category that still has items in Intake sorts to the
+        // top, so its Remove button is never hidden behind "show all"
+        $rank = fn ($r) => $r['how'] === 'out' && $r['linked'] > 0 ? -1 : ($order[$r['how']] ?? 9);
+        usort($out, fn ($a, $b) => [$rank($a), mb_strtolower($a['category'])] <=> [$rank($b), mb_strtolower($b['category'])]);
 
         return $out;
     }
