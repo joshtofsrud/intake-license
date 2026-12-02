@@ -63,6 +63,43 @@ class PlatformInbox
         }
     }
 
+    /**
+     * MARKER-SIGNUP-ALERT: a shop signed up on its own. Lands in the Inbox and
+     * emails the dashboard alert address straight away. Never throws —
+     * a signup must not fail because the alert did.
+     */
+    public static function signupAlert(\App\Models\Tenant $tenant, \App\Models\Tenant\TenantUser $owner, bool $withCard): void
+    {
+        try {
+            if ($tenant->is_demo ?? false) {
+                return;
+            }
+            $plan = ucfirst((string) ($tenant->plan_tier ?: 'starter'));
+            $url  = 'https://' . config('intake.domain', 'intake.works') . '/admin/tenants/' . $tenant->id . '/edit';
+            $subject = 'New shop signed up: ' . $tenant->name;
+            $body = implode("\n", array_filter([
+                'Shop: ' . $tenant->name . ' (' . $tenant->subdomain . '.' . config('intake.domain', 'intake.works') . ')',
+                'Owner: ' . $owner->name,
+                'Email: ' . $owner->email,
+                $owner->phone ? 'Phone: ' . $owner->phone : null,
+                'Plan: ' . $plan . ($withCard ? ' · card on file' : ' · no card'),
+                '',
+                'Open in master admin: ' . $url,
+            ], fn ($l) => $l !== null));
+
+            self::alert([
+                'tenant_id' => $tenant->id,
+                'subject'   => $subject,
+                'body'      => $body,
+                'ref_id'    => 'signup:' . $tenant->id,
+                'meta'      => ['type' => 'signup', 'with_card' => $withCard, 'plan' => $tenant->plan_tier],
+            ]);
+            self::notify('[Intake] ' . $subject, $body);
+        } catch (\Throwable $e) {
+            Log::warning('PlatformInbox signupAlert failed', ['tenant_id' => $tenant->id ?? null, 'error' => $e->getMessage()]);
+        }
+    }
+
     public static function unreadCount(): int
     {
         try {
