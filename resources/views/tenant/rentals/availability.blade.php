@@ -65,7 +65,7 @@
   </div>
 
   <div class="av-scroll sd-in">
-    <div class="av" id="avail-timeline" data-win-start="{{ $winStart->toDateString() }}">
+    <div class="av-tl" id="avail-timeline" data-win-start="{{ $winStart->toDateString() }}">
       <div class="av-row av-h">
         <div class="av-u">Unit</div>
         <div class="av-days">
