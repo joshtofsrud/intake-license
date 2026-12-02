@@ -346,7 +346,7 @@ class TeamController extends Controller
             'updated_at'     => now(),
         ]);
         // the shop's own address (see Tenant::urlTo).
-        $setupUrl = $tenant->urlTo('team/setup', ['token' => $token]);
+        $setupUrl = $tenant->urlTo('admin/team/setup', ['token' => $token]);
 
         $ledger = \App\Services\EmailLedger::begin($tenant->id, 'staff', $member->email, 'team_invite');
         try {
@@ -444,7 +444,7 @@ class TeamController extends Controller
                 $ledger = \App\Services\EmailLedger::begin($tenant->id, 'staff', $member->email, 'team_password_reset');
                 try {
                     \Illuminate\Support\Facades\Mail::to($member->email)->send(
-                        new \App\Mail\TeamPasswordReset($tenant, $member, $newPassword, $tenant->urlTo('login'), (string) ($me->name ?? ''))
+                        new \App\Mail\TeamPasswordReset($tenant, $member, $newPassword, $tenant->urlTo('admin/login'), (string) ($me->name ?? ''))
                     );
                     \App\Services\EmailLedger::markSent($ledger);
                     $emailed = true;

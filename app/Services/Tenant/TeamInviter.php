@@ -27,6 +27,8 @@ class TeamInviter
     public function invite(Tenant $tenant, string $name, string $email, string $role, array $locationIds = []): array
     {
         $me = Auth::guard('tenant')->user();
+        // sign-in matches on the lowercased address, so store it that way
+        $email = strtolower(trim($email));
 
         // several owners have always been supported; granting Owner stays owner-only.
         if ($role === 'owner' && ! ($me && $me->isOwner())) {
@@ -82,7 +84,8 @@ class TeamInviter
             'created_at'     => now(),
             'updated_at'     => now(),
         ]);
-        $setupUrl = $tenant->urlTo('team/setup', ['token' => $token]);
+        // MARKER-INVITE-LINK-FIX: the setup route lives under /admin; /team/setup was a 404
+        $setupUrl = $tenant->urlTo('admin/team/setup', ['token' => $token]);
 
         // Best-effort email; the link is always shown to the inviter as a fallback.
         $ledger = \App\Services\EmailLedger::begin($tenant->id, 'staff', $newUser->email, 'team_invite');
