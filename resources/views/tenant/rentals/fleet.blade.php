@@ -564,7 +564,7 @@
       })();
     });
     var arch = $('[data-archive-model]', d);
-    if (arch) arch.addEventListener('click', function () { del(url, 'Archive this model?', 'Its units must already be archived.', 'Archive', 'Archive failed'); });
+    if (arch) arch.addEventListener('click', function () { del(url, 'Archive this model?', 'Its units must be set to Retired first.', 'Archive', 'Archive failed'); });
   });
 
   /* ---------------------------------------------------------- category drawers */

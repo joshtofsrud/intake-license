@@ -531,7 +531,7 @@ class RentalFleetController extends Controller
             ->whereNull('archived_at')->where('status', '!=', 'retired')->count();
         if ($activeUnits > 0) {
             return response()->json(['success' => false,
-                'message' => "Archive the {$activeUnits} unit(s) under this model first."], 422);
+                'message' => "Set the {$activeUnits} unit(s) under this model to Retired first."], 422);
         }
 
         $model->update(['archived_at' => now()]);
