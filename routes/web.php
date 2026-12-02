@@ -948,6 +948,7 @@ Route::post('webhooks/twilio/inbound', [\App\Http\Controllers\Webhooks\TwilioInb
             Route::post('/reports/search-rules',            [TenantControllers\SearchRulesController::class, 'store'])->name('reports.search-rules.store');
             Route::post('/reports/search-rules/{ruleId}/delete', [TenantControllers\SearchRulesController::class, 'destroy'])->name('reports.search-rules.delete');
             Route::post('/calendar/dropoff/reschedule', [TenantControllers\CalendarController::class, 'dropOffReschedule'])->name('calendar.dropoff.reschedule');
+            Route::post('/calendar/claim', [TenantControllers\CalendarController::class, 'claim'])->name('calendar.claim'); // MARKER-RESOURCE-TYPES
             Route::get('/calendar/quick-book',  [TenantControllers\QuickBookController::class, 'picker'])->name('calendar.quick-book.picker');
             Route::post('/calendar/quick-book', [TenantControllers\QuickBookController::class, 'store'])->name('calendar.quick-book.store');
             Route::post('/calendar/breaks',     [TenantControllers\QuickBookController::class, 'storeBreak'])->name('calendar.breaks.store');
@@ -960,6 +961,7 @@ Route::post('webhooks/twilio/inbound', [\App\Http\Controllers\Webhooks\TwilioInb
             Route::patch('/resources/{id}',     [TenantControllers\ResourceController::class, 'update'])->name('resources.update');
             Route::delete('/resources/{id}',    [TenantControllers\ResourceController::class, 'destroy'])->name('resources.destroy');
             Route::post('/resources/reorder',   [TenantControllers\ResourceController::class, 'reorder'])->name('resources.reorder');
+            Route::post('/resources/{id}/invite', [TenantControllers\ResourceController::class, 'invite'])->name('resources.invite'); // MARKER-RESOURCE-TYPES
 
             Route::get('/receiving-methods',          [TenantControllers\ReceivingMethodController::class, 'index'])->name('receiving-methods.index');
             Route::post('/receiving-methods',         [TenantControllers\ReceivingMethodController::class, 'store'])->name('receiving-methods.store');
@@ -1627,6 +1629,7 @@ Route::post('webhooks/twilio/inbound', [\App\Http\Controllers\Webhooks\TwilioInb
             Route::patch('/team/{id}',                     [TenantControllers\TeamController::class, 'update'])->name('team.update');
             Route::delete('/team/{id}',                    [TenantControllers\TeamController::class, 'destroy'])->name('team.destroy');
             Route::post('/team/{id}/resend-invite',        [TenantControllers\TeamController::class, 'resendInvite'])->name('team.resend-invite');
+            Route::post('/team/{id}/calendar',             [TenantControllers\TeamController::class, 'calendar'])->name('team.calendar'); // MARKER-RESOURCE-TYPES
 
             // Test email send endpoint (settings card)
             // Web analytics settings (GA-4 etc)

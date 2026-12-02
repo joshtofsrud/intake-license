@@ -83,6 +83,53 @@ class TenantResource extends Model
     }
 
     // ------------------------------------------------------------------
+    // MARKER-RESOURCE-TYPES: Person (staff) · Equipment (slot/space) · Pool
+    // ------------------------------------------------------------------
+
+    /** Columns customers and auto-assignment may book into — every type but Pool. */
+    public function scopeBookable(Builder $q): Builder
+    {
+        return $q->where(fn ($w) => $w->whereNull('type')->orWhere('type', '!=', 'pool'));
+    }
+
+    public function scopePools(Builder $q): Builder
+    {
+        return $q->where('type', 'pool');
+    }
+
+    /** UI kind: person | equipment | pool */
+    public function kind(): string
+    {
+        return match ($this->type) {
+            'pool'          => 'pool',
+            'slot', 'space' => 'equipment',
+            default         => 'person',
+        };
+    }
+
+    public function isPool(): bool   { return $this->type === 'pool'; }
+    public function isPerson(): bool { return $this->kind() === 'person'; }
+
+    /** Pool: who may claim — 'anyone' (on the calendar) or 'managers'. */
+    public function claimPolicy(): string
+    {
+        return ($this->metadata['claim'] ?? 'anyone') === 'managers' ? 'managers' : 'anyone';
+    }
+
+    /** Pool: new drop-offs booked with no one picked land here. */
+    public function catchesUnassigned(): bool
+    {
+        return $this->isPool() && (bool) ($this->metadata['catch_unassigned'] ?? false);
+    }
+
+    /** The active pool that catches unassigned drop-offs, if the shop has one. */
+    public static function catchPoolFor(string $tenantId): ?self
+    {
+        return static::where('tenant_id', $tenantId)->where('is_active', true)->pools()
+            ->ordered()->get()->first(fn ($p) => $p->catchesUnassigned());
+    }
+
+    // ------------------------------------------------------------------
     // Display helpers
     // ------------------------------------------------------------------
 

@@ -71,10 +71,12 @@ class CalendarController extends Controller
         $tenant = tenant();
         $date   = $this->resolveDate($request->query('date'), $tenant);
 
+        // MARKER-RESOURCE-TYPES: pools lead, so unclaimed work is seen first
         $resources = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
             ->where('is_active', true)
+            ->orderByRaw("type = 'pool' DESC")
             ->orderBy('sort_order')
-            ->get(['id', 'name', 'subtitle', 'color_hex', 'max_appointments_per_day']);
+            ->get(['id', 'name', 'subtitle', 'color_hex', 'max_appointments_per_day', 'type', 'metadata']);
 
         // Active appointments for the day, all resources at once.
         $appointments = \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
@@ -89,6 +91,15 @@ class CalendarController extends Controller
                 'appointment_date',
             ])
             ->groupBy('resource_id');
+
+        // MARKER-RESOURCE-TYPES: appointments with no column used to be drawn
+        // nowhere. They show in the shop's pool, or in an Unassigned column.
+        $unassigned = $appointments->get('', collect());
+        if ($unassigned->isNotEmpty()) {
+            $appointments->forget('');
+            $home = $this->unassignedHome($resources);
+            $appointments->put($home->id, $appointments->get($home->id, collect())->concat($unassigned)->values());
+        }
 
         return view('tenant.calendar.dropoff', [
             'mode'         => 'drop_off',
@@ -118,10 +129,12 @@ class CalendarController extends Controller
             $days[] = $weekStart->copy()->addDays($i);
         }
 
+        // MARKER-RESOURCE-TYPES: pools lead, so unclaimed work is seen first
         $resources = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
             ->where('is_active', true)
+            ->orderByRaw("type = 'pool' DESC")
             ->orderBy('sort_order')
-            ->get(['id', 'name', 'subtitle', 'color_hex', 'max_appointments_per_day']);
+            ->get(['id', 'name', 'subtitle', 'color_hex', 'max_appointments_per_day', 'type', 'metadata']);
 
         $appointments = \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
             ->whereBetween('appointment_date', [$weekStart->toDateString(), $weekEnd->toDateString()])
@@ -136,9 +149,13 @@ class CalendarController extends Controller
             ]);
 
         // Group by (date, resource) tuple key so the Blade can render cell-by-cell.
+        // MARKER-RESOURCE-TYPES: no column → the shop's pool (or an Unassigned
+        // row). The 'unassigned' key used to match no row, so these never showed.
+        $home = $appointments->contains(fn ($a) => $a->resource_id === null)
+            ? $this->unassignedHome($resources) : null;
         $byCell = [];
         foreach ($appointments as $appt) {
-            $key = $appt->appointment_date->format('Y-m-d') . '|' . ($appt->resource_id ?? 'unassigned');
+            $key = $appt->appointment_date->format('Y-m-d') . '|' . ($appt->resource_id ?? $home->id);
             $byCell[$key][] = $appt;
         }
 
@@ -151,6 +168,66 @@ class CalendarController extends Controller
             'resources'    => $resources,
             'byCell'       => $byCell,
         ]);
+    }
+
+    /**
+     * MARKER-RESOURCE-TYPES: where appointments with no column are drawn —
+     * the pool that catches unassigned drop-offs, else the first pool, else
+     * an "Unassigned" row put in front of the others (it takes no drops).
+     */
+    protected function unassignedHome(\Illuminate\Support\Collection $resources): \App\Models\Tenant\TenantResource
+    {
+        $home = $resources->first(fn ($r) => $r->catchesUnassigned())
+            ?? $resources->first(fn ($r) => $r->isPool());
+        if ($home) {
+            return $home;
+        }
+        $row = new \App\Models\Tenant\TenantResource([
+            'name' => 'Unassigned', 'subtitle' => 'Drag to a column to assign',
+            'color_hex' => '#64748B', 'type' => 'pool',
+        ]);
+        $row->id = 'unassigned';
+        $resources->prepend($row);
+        return $row;
+    }
+
+    /**
+     * MARKER-RESOURCE-TYPES: Claim — move a ticket out of a pool (or out of
+     * Unassigned) into the signed-in person's own column.
+     */
+    public function claim(Request $request)
+    {
+        $tenant = tenant();
+        $request->validate(['appointment_id' => ['required', 'string', 'uuid']]);
+        $me = \Illuminate\Support\Facades\Auth::guard('tenant')->user();
+
+        $appt = \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
+            ->where('id', $request->input('appointment_id'))->firstOrFail();
+
+        $pool = $appt->resource_id
+            ? \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)->find($appt->resource_id)
+            : null;
+        if ($appt->resource_id && (! $pool || ! $pool->isPool())) {
+            $who = $pool?->name ?? 'someone';
+            return response()->json(['ok' => false, 'message' => "Already claimed by {$who}."], 409);
+        }
+        if ($pool && $pool->claimPolicy() === 'managers' && ! $me?->isManager()) {
+            return response()->json(['ok' => false, 'message' => "Only managers and owners can claim from {$pool->name}."], 403);
+        }
+
+        $mine = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
+            ->where('staff_user_id', $me?->id)->where('is_active', true)->first();
+        if (! $mine) {
+            return response()->json([
+                'ok' => false,
+                'message' => "You're not on the calendar yet. Switch your Calendar on in Team, then claim.",
+                'action_url' => route('tenant.team.index'),
+            ], 422);
+        }
+
+        $appt->update(['resource_id' => $mine->id]);
+
+        return response()->json(['ok' => true, 'message' => "{$appt->ra_number} claimed by {$mine->name}."]);
     }
 
     /* ============================================================

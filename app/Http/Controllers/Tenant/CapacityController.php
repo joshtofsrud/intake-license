@@ -86,6 +86,7 @@ class CapacityController extends Controller
         // capacity admin to render the "Resource caps sum: X" summary line.
         $resources = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
             ->where('is_active', true)
+            ->bookable() // MARKER-RESOURCE-TYPES: a pool's cap is not shop capacity
             ->orderBy('sort_order')
             ->get(['id', 'name', 'color_hex', 'max_appointments_per_day']);
 

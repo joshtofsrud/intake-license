@@ -96,10 +96,15 @@
       @endforeach
 
       @foreach($resources as $r)
-        <div class="cal-week-resource-cell" style="border-left: 3px solid {{ $r->color_hex }}">
+        @php $isPool = $r->isPool(); @endphp
+        <div class="cal-week-resource-cell {{ $isPool ? 'is-pool' : '' }}" style="border-left: 3px {{ $isPool ? 'dashed' : 'solid' }} {{ $r->color_hex }}">
           <div class="cal-week-resource-name">{{ $r->name }}</div>
           @if($r->subtitle)
             <div class="cal-week-resource-sub">{{ $r->subtitle }}</div>
+          @endif
+          {{-- MARKER-RESOURCE-TYPES: say what the pool does, since it happens off-screen --}}
+          @if($isPool && $r->catchesUnassigned())
+            <div class="cal-week-resource-sub">New drop-offs with no one assigned land here</div>
           @endif
           @if($r->max_appointments_per_day !== null)
             <div class="cal-week-resource-cap">{{ $r->max_appointments_per_day }}/day max</div>
@@ -117,7 +122,7 @@
           {{-- data-cap so the drag handler can rebuild the
                count badge after a drop. The cap used to live only inside the
                badge's own text, which is gone the moment a cell empties. --}}
-          <div class="cal-week-cell {{ $atCap ? 'is-full' : '' }} {{ $day->isToday() ? 'is-today' : '' }}"
+          <div class="cal-week-cell {{ $atCap ? 'is-full' : '' }} {{ $day->isToday() ? 'is-today' : '' }} {{ $isPool ? 'is-pool' : '' }} {{ $r->id === 'unassigned' ? 'no-drop' : '' }}"
                data-resource-id="{{ $r->id }}"
                data-date="{{ $day->format('Y-m-d') }}"
                data-cap="{{ $cap !== null ? $cap : '' }}">
@@ -127,6 +132,9 @@
                 <div class="cal-week-card" data-appointment-id="{{ $appt->id }}" data-status="{{ $appt->status }}" data-weight="{{ max(1, (int) ($appt->slot_weight ?? 1)) }}">
                   <div class="cal-week-card-ra">{{ $appt->ra_number }}</div>
                   <div class="cal-week-card-name">{{ $appt->customer_first_name }} {{ $appt->customer_last_name }}</div>
+                  @if($isPool)
+                    <button type="button" class="cal-claim-btn" data-claim="{{ $appt->id }}" title="Move to your column">Claim</button>
+                  @endif
                 </div>
               @endforeach
             @else
@@ -180,6 +188,11 @@
 .cal-week-cell-empty{flex:1}
 .cal-week-cell-count{position:absolute;top:4px;right:6px;font-size:10px;color:var(--ia-text-3);font-feature-settings:"tnum"}
 .cap-of{color:var(--ia-text-3);opacity:0.6}
+/* MARKER-RESOURCE-TYPES: pool rows read as a holding area */
+.cal-week-resource-cell.is-pool,.cal-week-cell.is-pool{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 8px,transparent 8px 16px)}
+.cal-claim-btn{margin-top:4px;padding:1px 9px;border:0;border-radius:999px;background:var(--ia-accent);color:var(--ia-accent-text,#0a0a0a);font:600 10.5px/1.6 var(--ia-font);cursor:pointer}
+.cal-claim-btn:hover{filter:brightness(1.08)}
+.cal-claim-btn[disabled]{opacity:.5;cursor:default}
 
 .cal-week-card{background:var(--ia-surface-2,rgba(255,255,255,0.04));border:0.5px solid var(--ia-border);border-radius:4px;padding:4px 6px;cursor:grab;font-size:11px;margin-top:14px}
 .cal-week-card:first-of-type{margin-top:0}
@@ -241,6 +254,7 @@
 window.CAL_DROPOFF_BOOT = {
   csrf:           '{{ csrf_token() }}',
   rescheduleUrl:  '{{ route("tenant.calendar.dropoff.reschedule") }}',
+  claimUrl:       '{{ route("tenant.calendar.claim") }}',
   view:           'week',
   weekStart:      '{{ $weekStart->format("Y-m-d") }}',
 };

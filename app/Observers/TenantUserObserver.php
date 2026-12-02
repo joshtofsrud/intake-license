@@ -55,6 +55,26 @@ class TenantUserObserver
     }
 
     /**
+     * MARKER-RESOURCE-TYPES: a linked calendar column shows the member's name,
+     * so renaming them on Team renames the column too — typed once, never twice.
+     */
+    public function updated(TenantUser $user): void
+    {
+        if (! $user->wasChanged('name')) {
+            return;
+        }
+        try {
+            TenantResource::where('tenant_id', $user->tenant_id)
+                ->where('staff_user_id', $user->id)
+                ->update(['name' => $user->name]);
+        } catch (\Throwable $e) {
+            Log::warning('TenantUserObserver: failed to sync column name', [
+                'user_id' => $user->id, 'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
      * Grant the new owner access to every existing location on their tenant.
      * Idempotent — if any grant already exists, no-ops on duplicates via
      * unique compound index. Direct DB::insert because attach() requires

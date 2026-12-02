@@ -60,7 +60,7 @@ class BookingFormData
 
         $bookingMode = $tenant->booking_mode ?? 'drop_off';
 
-        $resources = $tenant->resources()->where('is_active', true)->get([
+        $resources = $tenant->resources()->where('is_active', true)->bookable()->get([ // MARKER-RESOURCE-TYPES: customers never see a pool
             'id', 'name', 'subtitle', 'color_hex', 'sort_order',
         ])->map(fn($r) => [
             'id'        => $r->id,

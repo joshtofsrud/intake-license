@@ -106,7 +106,8 @@
         $nearCap = ($cap !== null && !$atCap && $count >= (int) ceil($cap * 0.8) && $cap > 0);
         $capPct  = ($cap !== null && $cap > 0) ? min(100, (int) round($count * 100 / $cap)) : 0;
       @endphp
-      <div class="cal-dropoff-col" data-resource-id="{{ $r->id }}" style="--res: {{ $r->color_hex }}">
+      @php $isPool = $r->isPool(); @endphp
+      <div class="cal-dropoff-col {{ $isPool ? 'is-pool' : '' }}" data-resource-id="{{ $r->id }}" style="--res: {{ $r->color_hex }}">
         <div class="cal-dropoff-col-head">
           <div class="cal-dropoff-col-id">
             <span class="cal-res-dot" aria-hidden="true"></span>
@@ -115,18 +116,26 @@
               @if($r->subtitle)
                 <div class="cal-dropoff-col-sub">{{ $r->subtitle }}</div>
               @endif
+              {{-- MARKER-RESOURCE-TYPES --}}
+              @if($isPool && $r->catchesUnassigned())
+                <div class="cal-dropoff-col-sub">New drop-offs with no one assigned land here</div>
+              @endif
             </div>
           </div>
+          @if($r->id !== 'unassigned')
           <a href="{{ route('tenant.appointments.index', ['resource_id' => $r->id, 'date_from' => $date->format('Y-m-d')]) }}"
              class="cal-dropoff-col-cap {{ $atCap ? 'is-full' : ($nearCap ? 'is-near' : '') }}"
              title="See {{ $r->name }}'s appointments">
             {{ $count }}@if($cap !== null)<span class="cap-of">/{{ $cap }}</span>@endif<span class="cap-go" aria-hidden="true">&rarr;</span>
           </a>
+          @else
+          <span class="cal-dropoff-col-cap">{{ $count }}</span>
+          @endif
         </div>
         @if($cap !== null)
           <div class="cal-cap-meter"><i class="{{ $atCap ? 'is-full' : '' }}" style="width: {{ $capPct }}%"></i></div>
         @endif
-        <div class="cal-dropoff-col-body" data-resource-id="{{ $r->id }}" data-date="{{ $date->format('Y-m-d') }}">
+        <div class="cal-dropoff-col-body {{ $r->id === 'unassigned' ? 'no-drop' : '' }}" data-resource-id="{{ $r->id }}" data-date="{{ $date->format('Y-m-d') }}">
           @if($items->isEmpty())
             <div class="cal-dropoff-empty">
               <div>Nothing scheduled</div>
@@ -143,6 +152,9 @@
                 <div class="cal-dropoff-card-customer">{{ $appt->customer_first_name }} {{ $appt->customer_last_name }} @include('partials.asset-count')</div>
                 @if($appt->receiving_method_snapshot)
                   <div class="cal-dropoff-card-method">{{ $appt->receiving_method_snapshot }}</div>
+                @endif
+                @if($isPool)
+                  <button type="button" class="cal-claim-btn" data-claim="{{ $appt->id }}" title="Move to your column">Claim</button>
                 @endif
               </div>
             @endforeach
@@ -320,6 +332,11 @@
 .cal-dropoff-empty-hint-desktop { color: transparent; transition: color 0.15s; }
 .cal-dropoff-col:hover .cal-dropoff-empty-hint-desktop { color: var(--ia-text-3); }
 
+/* MARKER-RESOURCE-TYPES: pool columns read as a holding area */
+.cal-dropoff-col.is-pool .cal-dropoff-col-body{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 8px,transparent 8px 16px)}
+.cal-claim-btn{margin-top:6px;padding:2px 10px;border:0;border-radius:999px;background:var(--ia-accent);color:var(--ia-accent-text,#0a0a0a);font:600 11px/1.6 var(--ia-font);cursor:pointer}
+.cal-claim-btn:hover{filter:brightness(1.08)}
+.cal-claim-btn[disabled]{opacity:.5;cursor:default}
 .cal-dropoff-card {
   background: var(--ia-surface-2, rgba(255,255,255,0.04));
   border: 0.5px solid var(--ia-border);
@@ -499,6 +516,7 @@
 window.CAL_DROPOFF_BOOT = {
   csrf:           '{{ csrf_token() }}',
   rescheduleUrl:  '{{ route("tenant.calendar.dropoff.reschedule") }}',
+  claimUrl:       '{{ route("tenant.calendar.claim") }}',
   view:           'day',
   date:           '{{ $date->format("Y-m-d") }}',
 };

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
-use App\Models\Tenant\TenantLocation;
 use App\Models\Tenant\TenantTrustedDevice;
 use App\Models\Tenant\TenantRole;
 use App\Models\Tenant\TenantUser;
@@ -41,7 +40,89 @@ class TeamController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('tenant.team.index', compact('members'));
+        // MARKER-RESOURCE-TYPES: each member's calendar column, "not on team"
+        // person columns, upcoming work per column (what a take-off must move)
+        $resources = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)->ordered()->get();
+        $columnFor = $resources->whereNotNull('staff_user_id')->keyBy('staff_user_id');
+        $orphans   = $resources->where('is_active', true)->whereNull('staff_user_id')
+            ->filter(fn ($r) => $r->isPerson())->values();
+        $upcoming  = \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
+            ->whereIn('resource_id', $resources->pluck('id'))
+            ->where('appointment_date', '>=', $tenant->localToday()->toDateString())
+            ->whereNotIn('status', ['cancelled', 'refunded', 'completed', 'shipped', 'closed'])
+            ->selectRaw('resource_id, COUNT(*) AS n')->groupBy('resource_id')
+            ->pluck('n', 'resource_id');
+        $moveTargets = $resources->where('is_active', true)->values();
+        $pendingInvites = \Illuminate\Support\Facades\DB::table('tenant_team_invites')
+            ->where('tenant_id', $tenant->id)->whereNull('accepted_at')->where('expires_at', '>', now())
+            ->pluck('tenant_user_id')->map(fn ($x) => (string) $x)->all();
+
+        return view('tenant.team.index', compact('members', 'columnFor', 'orphans', 'upcoming', 'moveTargets', 'pendingInvites'));
+    }
+
+    /**
+     * MARKER-RESOURCE-TYPES: the Calendar switch on the Team list.
+     * On  — reuse the member's column or make one (Person, linked).
+     * Off — hide the column; upcoming work moves to the column picked.
+     * History stays on the column either way.
+     */
+    public function calendar(Request $request, string $id)
+    {
+        $this->requireManager();
+        $tenant = tenant();
+        $member = TenantUser::where('tenant_id', $tenant->id)->where('id', $id)->firstOrFail();
+        $data   = $request->validate([
+            'on'      => ['required', 'boolean'],
+            'move_to' => ['nullable', 'uuid'],
+        ]);
+
+        $column = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
+            ->where('staff_user_id', $member->id)->first();
+
+        if ($request->boolean('on')) {
+            if ($column) {
+                $column->update(['is_active' => true, 'name' => $member->name]);
+            } else {
+                $maxSort = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)->max('sort_order') ?? -1;
+                $column = \App\Models\Tenant\TenantResource::create([
+                    'tenant_id'     => $tenant->id,
+                    'name'          => $member->name,
+                    'color_hex'     => \App\Services\Tenant\TeamInviter::freeColor($tenant->id),
+                    'type'          => 'staff',
+                    'staff_user_id' => $member->id,
+                    'sort_order'    => $maxSort + 1,
+                    'is_active'     => true,
+                ]);
+            }
+            return response()->json(['ok' => true, 'message' => "{$member->name} is on the calendar.",
+                'color' => $column->color_hex, 'label' => $column->subtitle ?: 'On calendar']);
+        }
+
+        if (! $column || ! $column->is_active) {
+            return response()->json(['ok' => true, 'message' => "{$member->name} is off the calendar."]);
+        }
+
+        $upcomingQ = \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
+            ->where('resource_id', $column->id)
+            ->where('appointment_date', '>=', $tenant->localToday()->toDateString())
+            ->whereNotIn('status', ['cancelled', 'refunded', 'completed', 'shipped', 'closed']);
+        $count = (clone $upcomingQ)->count();
+
+        if ($count > 0) {
+            $target = ! empty($data['move_to'])
+                ? \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)->where('is_active', true)
+                    ->where('id', $data['move_to'])->where('id', '!=', $column->id)->first()
+                : null;
+            if (! $target) {
+                return response()->json(['ok' => false, 'message' => "Pick where {$member->name}'s {$count} upcoming " . \Illuminate\Support\Str::plural('appointment', $count) . ' should go.'], 422);
+            }
+            $upcomingQ->update(['resource_id' => $target->id]);
+        }
+
+        $column->update(['is_active' => false]);
+
+        return response()->json(['ok' => true, 'message' => "{$member->name} is off the calendar"
+            . ($count ? " · {$count} moved to {$target->name}" : '') . '. History kept.']);
     }
 
     // ─────────────────────────── Invite ─────────────────────────────
@@ -57,90 +138,45 @@ class TeamController extends Controller
             'role'         => ['required','in:owner,manager,staff'],
             'location_ids' => ['nullable','array'],
             'location_ids.*' => ['uuid'],
+            // MARKER-RESOURCE-TYPES: put them on the calendar, or link the
+            // existing "not on team" column that carries their name
+            'calendar'         => ['nullable','boolean'],
+            'link_resource_id' => ['nullable','uuid'],
         ]);
 
-        // several owners have always been supported (see
-        // the "cannot remove the last owner" guard); the form just never
-        // offered it. Granting Owner stays owner-only, matching change_role.
-        if ($data['role'] === 'owner' && ! Auth::guard('tenant')->user()->isOwner()) {
-            return back()->with('error', 'Only an owner can invite another owner.');
-        }
-
-        // the plan's team size is enforced here, server-side.
-        if (! $tenant->canAddSeat()) {
-            $lim = $tenant->seatLimit();
-            return back()->with('error', "Your plan includes {$lim} team " . ($lim === 1 ? 'member' : 'members') . '. Upgrade your plan to add more.');
-        }
-
-        $exists = TenantUser::where('tenant_id', $tenant->id)
-            ->where('email', $data['email'])->exists();
-        if ($exists) {
-            return back()->with('error', 'A team member with that email already exists.');
-        }
-
-        // invite flow: create the member INACTIVE with an
-        // unusable password. They set their own password via a single-use setup
-        // link, which activates the account (is_active=false blocks login).
-        // new members carry a role_id from day one.
-        TenantRole::ensureDefaults($tenant->id);
-        $systemRole = TenantRole::where('tenant_id', $tenant->id)
-            ->where('is_system', true)
-            ->where('name', ucfirst($data['role']))
-            ->first();
-
-        $newUser = TenantUser::create([
-            'tenant_id' => $tenant->id,
-            'name'      => $data['name'],
-            'email'     => $data['email'],
-            'password'  => Hash::make(Str::random(40)),
-            'role'      => $data['role'],
-            'role_id'   => $systemRole?->id,
-            'is_active' => false,
-        ]);
-
-        // Locations: explicit set if provided, else default location.
-        $locationIds = $data['location_ids'] ?? [];
-        if (empty($locationIds)) {
-            $default = $tenant->locations()
-                ->where('is_active', true)
-                ->orderBy('is_default', 'desc')
-                ->orderBy('sort_order')
-                ->first();
-            if ($default) $locationIds = [$default->id];
-        }
-        $this->syncLocations($newUser, $locationIds);
-
-        // single-use setup token in a real table.
-        // Cache was wiped by every deploy's optimize:clear, killing invites.
-        $token = Str::random(64);
-        \Illuminate\Support\Facades\DB::table('tenant_team_invites')->insert([
-            'tenant_id'      => $tenant->id,
-            'tenant_user_id' => $newUser->id,
-            'token'          => $token,
-            'expires_at'     => now()->addDays(7),
-            'created_at'     => now(),
-            'updated_at'     => now(),
-        ]);
-        // the shop's own address (see Tenant::urlTo).
-        $setupUrl = $tenant->urlTo('team/setup', ['token' => $token]);
-
-        // Best-effort email; the link is always shown to the inviter as a fallback.
-        $ledger = \App\Services\EmailLedger::begin($tenant->id, 'staff', $newUser->email, 'team_invite');
         try {
-            $inviter = (string) (\Illuminate\Support\Facades\Auth::guard('tenant')->user()?->name ?? '');
-            \Illuminate\Support\Facades\Mail::to($newUser->email)->send(
-                new \App\Mail\TeamInvite($tenant, $newUser, $setupUrl, $inviter)
-            );
-            \App\Services\EmailLedger::markSent($ledger);
-        } catch (\Throwable $e) {
-            \App\Services\EmailLedger::void($ledger);
-            \Illuminate\Support\Facades\Log::error('Team invite mail failed: ' . $e->getMessage());
+            [$newUser, $setupUrl] = app(\App\Services\Tenant\TeamInviter::class)
+                ->invite($tenant, $data['name'], $data['email'], $data['role'], $data['location_ids'] ?? []);
+        } catch (\DomainException $e) {
+            return back()->withInput()->with('error', $e->getMessage());
+        }
+
+        $calendarNote = '';
+        $link = ! empty($data['link_resource_id'])
+            ? \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
+                ->where('id', $data['link_resource_id'])->whereNull('staff_user_id')->bookable()->first()
+            : null;
+        if ($link) {
+            \App\Services\Tenant\TeamInviter::linkResource($link, $newUser);
+            $calendarNote = ' Linked to their calendar column.';
+        } elseif ($request->boolean('calendar')) {
+            $maxSort = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)->max('sort_order') ?? -1;
+            \App\Models\Tenant\TenantResource::create([
+                'tenant_id'     => $tenant->id,
+                'name'          => $newUser->name,
+                'color_hex'     => \App\Services\Tenant\TeamInviter::freeColor($tenant->id),
+                'type'          => 'staff',
+                'staff_user_id' => $newUser->id,
+                'sort_order'    => $maxSort + 1,
+                'is_active'     => true,
+            ]);
+            $calendarNote = ' Added to the calendar.';
         }
 
         // structured flash so the team page can render a
         // persistent, copyable link banner (not just a fading toast).
         return back()
-            ->with('success', "Invite sent to {$newUser->name}.")
+            ->with('success', "Invite sent to {$newUser->name}." . $calendarNote)
             ->with('invite_url', $setupUrl)
             ->with('invite_name', $newUser->name)
             ->with('invite_email', $newUser->email);
@@ -481,6 +517,10 @@ class TeamController extends Controller
                 return back()->with('error', 'Cannot remove the last owner.');
             }
         }
+        // MARKER-RESOURCE-TYPES: their column stays (with its history) and reads
+        // "Not on team" on Resources, ready to invite someone back into it
+        \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
+            ->where('staff_user_id', $member->id)->update(['staff_user_id' => null]);
         $member->delete();
 
         // go to the roster, not back(): back() is the member's
@@ -700,24 +740,7 @@ class TeamController extends Controller
      */
     protected function syncLocations(TenantUser $user, array $ids): void
     {
-        $tenant = tenant();
-        $valid = TenantLocation::where('tenant_id', $tenant->id)
-            ->whereIn('id', $ids)->pluck('id')->all();
-
-        $current = $user->locations()->pluck('tenant_locations.id')->all();
-        $toAdd    = array_diff($valid, $current);
-        $toRemove = array_diff($current, $valid);
-
-        foreach ($toAdd as $locId) {
-            $user->locations()->attach($locId, [
-                'id'        => (string) Str::uuid(),
-                'is_active' => true,
-                'tenant_id' => $tenant->id,
-            ]);
-        }
-        if (! empty($toRemove)) {
-            $user->locations()->detach($toRemove);
-        }
+        \App\Services\Tenant\TeamInviter::syncLocations(tenant(), $user, $ids);
     }
 
     // resolve a token to a tenant_user id.

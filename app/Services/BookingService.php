@@ -145,6 +145,10 @@ class BookingService
                 );
             }
 
+            // MARKER-RESOURCE-TYPES: a shop with a catching pool sends drop-offs
+            // nobody picked there, for staff to claim — while the pool has room.
+            $catchPoolId = $this->catchPoolWithRoom($tenantId, $data['date'], $slotWeight);
+
             // Pull caps for candidates in one query, then walk them in
             // sort_order to pick the first with remaining quota.
             $candidates = \App\Models\Tenant\TenantResource::where('tenant_id', $tenantId)
@@ -153,8 +157,8 @@ class BookingService
                 ->orderBy('sort_order')
                 ->get(['id', 'max_appointments_per_day']);
 
-            $picked = null;
-            foreach ($candidates as $cand) {
+            $picked = $catchPoolId;
+            foreach ($picked ? [] : $candidates as $cand) {
                 $cap = $cand->max_appointments_per_day;
                 if ($cap === null) {
                     // Unbounded — always pick first unbounded resource.
@@ -447,8 +451,9 @@ class BookingService
                 ->where('is_active', true)
                 ->orderBy('sort_order')
                 ->get(['id', 'max_appointments_per_day']);
-            $picked = null;
-            foreach ($candidates as $cand) {
+            // MARKER-RESOURCE-TYPES: same catch as the direct-booking path
+            $picked = $this->catchPoolWithRoom($tenantId, $data['date'], $slotWeight);
+            foreach ($picked ? [] : $candidates as $cand) {
                 if ($cand->max_appointments_per_day === null) { $picked = $cand->id; break; }
                 $used = $this->resourceUsedSlotsForDate($tenantId, $cand->id, $data['date']);
                 if (($used + $slotWeight) <= (int) $cand->max_appointments_per_day) { $picked = $cand->id; break; }
@@ -739,6 +744,7 @@ class BookingService
         // of eligible resources for that service.
         $resourceCapQuery = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
             ->where('is_active', true)
+            ->bookable() // MARKER-RESOURCE-TYPES: a pool's cap is not shop capacity
             ->whereNotNull('max_appointments_per_day');
         if ($eligibleResourceIds !== null) {
             $resourceCapQuery->whereIn('id', $eligibleResourceIds);
@@ -818,6 +824,23 @@ class BookingService
      * Returns an array of resource UUIDs (not models) to keep the result
      * cheaply cacheable per request.
      */
+    /**
+     * MARKER-RESOURCE-TYPES: the shop's catching pool, if it has room on $date
+     * for $weight more spots (no cap = always room). Null when there is none.
+     */
+    protected function catchPoolWithRoom(string $tenantId, string $date, int $weight): ?string
+    {
+        $pool = \App\Models\Tenant\TenantResource::catchPoolFor($tenantId);
+        if (! $pool) {
+            return null;
+        }
+        if ($pool->max_appointments_per_day === null) {
+            return $pool->id;
+        }
+        $used = $this->resourceUsedSlotsForDate($tenantId, $pool->id, $date);
+        return ($used + $weight) <= (int) $pool->max_appointments_per_day ? $pool->id : null;
+    }
+
     public function eligibleResourcesForService(string $tenantId, string $serviceId): array
     {
         $rows = \Illuminate\Support\Facades\DB::table('tenant_service_resource_eligibility')
@@ -833,6 +856,7 @@ class BookingService
             return \App\Models\Tenant\TenantResource::where('tenant_id', $tenantId)
                 ->whereIn('id', $rows)
                 ->where('is_active', true)
+                ->bookable() // MARKER-RESOURCE-TYPES: a pool is never offered or auto-picked
                 ->pluck('id')
                 ->all();
         }
@@ -840,6 +864,7 @@ class BookingService
         // Empty eligibility = all active resources are eligible.
         return \App\Models\Tenant\TenantResource::where('tenant_id', $tenantId)
             ->where('is_active', true)
+            ->bookable() // MARKER-RESOURCE-TYPES
             ->pluck('id')
             ->all();
     }
@@ -960,6 +985,7 @@ class BookingService
             $activeResourceCount = \App\Models\Tenant\TenantResource::query()
                 ->where('tenant_id', $tenant->id)
                 ->where('is_active', true)
+                ->bookable() // MARKER-RESOURCE-TYPES
                 ->count();
             // Defensive: at least 1, so a freshly-installed tenant without resources
             // still gets computable slots instead of an empty list.
@@ -1117,6 +1143,7 @@ class BookingService
     ): array {
         $resources = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
             ->where('is_active', true)
+            ->bookable() // MARKER-RESOURCE-TYPES
             ->orderBy('sort_order')->orderBy('name')
             ->get(['id', 'name']);
 
@@ -1218,6 +1245,7 @@ class BookingService
     ): ?string {
         $resources = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
             ->where('is_active', true)
+            ->bookable() // MARKER-RESOURCE-TYPES
             ->orderBy('sort_order')->orderBy('name')
             ->get(['id']);
 
@@ -1835,6 +1863,7 @@ class BookingService
 
         $resourceCapQuery = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
             ->where('is_active', true)
+            ->bookable() // MARKER-RESOURCE-TYPES: a pool's cap is not shop capacity
             ->whereNotNull('max_appointments_per_day');
         if ($eligibleResourceIds !== null) {
             $resourceCapQuery->whereIn('id', $eligibleResourceIds);

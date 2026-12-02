@@ -49,7 +49,8 @@
     var columns = document.querySelectorAll( '.cal-dropoff-col-body' );
     columns.forEach( function ( col ) {
       Sortable.create( col, {
-        group: 'cal-dropoff-day',
+        // MARKER-RESOURCE-TYPES: the Unassigned column hands cards out, takes none back
+        group: col.classList.contains( 'no-drop' ) ? { name: 'cal-dropoff-day', put: false } : 'cal-dropoff-day',
         animation: 150,
         ghostClass: 'sortable-ghost',
         chosenClass: 'sortable-chosen',
@@ -74,7 +75,7 @@
     var cells = document.querySelectorAll( '.cal-week-cell' );
     cells.forEach( function ( cell ) {
       Sortable.create( cell, {
-        group: 'cal-dropoff-week',
+        group: cell.classList.contains( 'no-drop' ) ? { name: 'cal-dropoff-week', put: false } : 'cal-dropoff-week',
         animation: 150,
         ghostClass: 'sortable-ghost',
         chosenClass: 'sortable-chosen',
@@ -111,6 +112,15 @@
       if ( justDragged ) return;
       if ( e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1 ) return;
 
+      // MARKER-RESOURCE-TYPES: Claim moves a pool ticket to your own column
+      var claimBtn = e.target.closest( '[data-claim]' );
+      if ( claimBtn ) {
+        e.preventDefault();
+        e.stopPropagation();
+        claim( claimBtn );
+        return;
+      }
+
       var card = e.target.closest( '.cal-dropoff-card, .cal-week-card' );
       if ( !card ) return;
 
@@ -127,6 +137,40 @@
       var fullUrl = card.dataset.fullUrl || null;
       window.ApptDrawer.open( apptId, fullUrl );
     } );
+  }
+
+  function claim( btn ) {
+    if ( btn.disabled || !boot.claimUrl ) return;
+    btn.disabled = true;
+    btn.textContent = 'Claiming…';
+    var fd = new FormData();
+    fd.append( '_token', boot.csrf );
+    fd.append( 'appointment_id', btn.getAttribute( 'data-claim' ) );
+    fetch( boot.claimUrl, {
+      method:  'POST',
+      body:    fd,
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+    } )
+      .then( function ( r ) { return r.json(); } )
+      .then( function ( resp ) {
+        if ( resp && resp.ok ) {
+          if ( window.IntakeToast ) window.IntakeToast.success( resp.message );
+          setTimeout( function () { window.location.reload(); }, 600 );
+          return;
+        }
+        btn.disabled = false;
+        btn.textContent = 'Claim';
+        var msg = ( resp && resp.message ) ? resp.message : 'Could not claim that ticket.';
+        if ( window.IntakeToast ) window.IntakeToast.error( msg );
+        if ( resp && resp.action_url ) {
+          setTimeout( function () { window.location.href = resp.action_url; }, 1800 );
+        }
+      } )
+      .catch( function () {
+        btn.disabled = false;
+        btn.textContent = 'Claim';
+        if ( window.IntakeToast ) window.IntakeToast.error( 'Network error — try again.' );
+      } );
   }
 
   // Helpers for the empty-state ghost ("No appointments yet"). The column
