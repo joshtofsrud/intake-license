@@ -77,6 +77,10 @@
       default   => '',
   };
   $tiFrameClose = $tiFrame === 'none' ? '' : '</div>';
+
+  // MARKER-TI-NO-IMAGE: no photo means a text-only section for visitors;
+  // the builder preview keeps the empty slot so there's something to fill.
+  $tiNoImg = trim((string) ($c['image_url'] ?? '')) === '' && empty($builderPreview);
 @endphp
 
 <style>
@@ -98,7 +102,10 @@
   gap: clamp(32px, 6vw, 80px);
   align-items: center;
 }
-@if(!$imgRight)
+@if($tiNoImg)
+.{{ $instId }} .p-ti-grid { grid-template-columns: 1fr; }
+.{{ $instId }} .p-ti-text { max-width: 760px; @if($hAlign === 'center') margin: 0 auto; @elseif($hAlign === 'right') margin-left: auto; @endif }
+@elseif(!$imgRight)
 .{{ $instId }} .p-ti-grid { direction: rtl; }
 .{{ $instId }} .p-ti-grid > * { direction: ltr; }
 @endif
@@ -245,6 +252,7 @@
           </div>
         @endif
       </div>
+      @unless($tiNoImg)
       {!! $tiFrameOpen !!}<div class="p-ti-image">
         @if(!empty($c['image_url']))
           <img src="{{ $c['image_url'] }}" alt="{{ $c['image_alt'] ?? $c['heading'] ?? '' }}" loading="lazy">
@@ -252,6 +260,7 @@
           <div class="p-ti-image-empty">No image</div>
         @endif
       </div>{!! $tiFrameClose !!}
+      @endunless
     </div>
     @endif
   </div>

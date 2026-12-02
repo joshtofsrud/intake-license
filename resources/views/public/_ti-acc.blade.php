@@ -25,11 +25,13 @@
   $taDim    = 'color-mix(in srgb, ' . $textColor . ' 45%, transparent)';
   $taSafe   = fn ($u) => preg_match('#^(https?://|/|\#|mailto:|tel:)#i', trim((string) $u)) ? trim((string) $u) : '#';
   $taI      = $instId;
+  // MARKER-TI-NO-IMAGE: no item photos means no image column for visitors
+  $taNoImg  = empty($builderPreview) && ! collect($taItems)->contains(fn ($it) => trim((string) ($it['image_url'] ?? '')) !== '');
 @endphp
 <style>
   .{{ $taI }} .ti-intro { margin-bottom: 36px; }
   .{{ $taI }} .ti-intro .p-ti-body { margin-bottom: 0; @if($hAlign === 'center') margin-left: auto; margin-right: auto; @elseif($hAlign === 'right') margin-left: auto; @endif }
-  .{{ $taI }} .ti-grid { display: grid; grid-template-columns: {{ $ratioCols }}; gap: clamp(28px, 5vw, 64px); align-items: {{ $taMid ? 'center' : 'start' }}; }
+  .{{ $taI }} .ti-grid { display: grid; grid-template-columns: {{ $taNoImg ? '1fr' : $ratioCols }}; gap: clamp(28px, 5vw, 64px); align-items: {{ $taMid ? 'center' : 'start' }}; }
   .{{ $taI }} .ti-grid > .ti-side-img { order: {{ $imgRight ? 2 : 1 }}; }
   .{{ $taI }} .ti-grid > .ti-side-text { order: {{ $imgRight ? 1 : 2 }}; }
   .{{ $taI }} .ti-list { border-top: 1px solid {{ $taLine }}; text-align: left; color: {{ $textColor }}; }
@@ -129,6 +131,7 @@
         </div>
       @endforeach
     </div>
+    @unless($taNoImg)
     <div class="ti-side-img ti-stage">{!! $tiFrameOpen !!}
       <div class="p-ti-image">
         @php $taShown = false; @endphp
@@ -141,6 +144,7 @@
         @if(! $taShown)<div class="p-ti-image-empty is-on">No image</div>@endif
       </div>
     {!! $tiFrameClose !!}</div>
+    @endunless
   </div>
 @endif
 @if($taScroll)</div></div>@endif
