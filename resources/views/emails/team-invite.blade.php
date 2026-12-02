@@ -10,7 +10,7 @@
   You've been added to {{ $tenant->name }}
 </p>
 
-<p style="margin:0 0 24px;color:#444">
+<p class="email-muted" style="margin:0 0 24px;color:#444">
   Hi {{ $user->name }}, {{ $inviter ? $inviter . ' invited you' : 'you\'ve been invited' }} to join the
   {{ $tenant->name }} team. Click below to set your password and finish setting up your account.
 </p>
@@ -27,14 +27,14 @@
   </tr>
 </table>
 
-<p style="font-size:13px;color:#888;margin:0 0 8px">
+<p class="email-dim" style="font-size:13px;color:#888;margin:0 0 8px">
   Or copy this link into your browser:
 </p>
-<p style="font-size:12px;color:#888;word-break:break-all;background:#f8f8f6;padding:10px 12px;border-radius:6px;margin:0 0 24px">
+<p class="email-panel email-dim" style="font-size:12px;color:#888;word-break:break-all;background:#f8f8f6;padding:10px 12px;border-radius:6px;margin:0 0 24px">
   {{ $setupUrl }}
 </p>
 
-<p style="font-size:13px;color:#888;margin:0">
+<p class="email-dim" style="font-size:13px;color:#888;margin:0">
   This link expires in 7 days. If you weren't expecting this, you can safely ignore this email.
 </p>
 

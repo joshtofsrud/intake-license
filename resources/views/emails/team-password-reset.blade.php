@@ -10,7 +10,7 @@
   Your password was reset
 </p>
 
-<p style="margin:0 0 20px;color:#444">
+<p class="email-muted" style="margin:0 0 20px;color:#444">
   Hi {{ $user->name }}, {{ $resetBy ? $resetBy . ' reset' : 'someone on the team reset' }} your {{ $tenant->name }} password.
   Sign in with this temporary one. You'll be asked to choose your own right away.
 </p>
@@ -30,7 +30,7 @@
   </tr>
 </table>
 
-<p style="font-size:13px;color:#888;margin:0">
+<p class="email-dim" style="font-size:13px;color:#888;margin:0">
   If you didn't expect this, tell your manager. Once you've changed it, delete this email.
 </p>
 

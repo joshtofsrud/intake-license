@@ -26,6 +26,15 @@
     .email-body .email-pw{color:#f0f0f0!important;border-color:rgba(255,255,255,.2)!important}
     .email-body .email-dim{color:#8a8a85!important}
     .email-body a:not([style*="background"]){color:#BEF264}
+    /* MARKER-EMAIL-DARK-PANELS: the templates' inline colours were written for the light card, so in dark
+       mode light panels kept a light background under inherited light text, and #111 text sat on the dark body. */
+    .email-body .email-panel{background:#262626!important;background-image:none!important;border-color:rgba(255,255,255,.13)!important}
+    .email-body .email-panel.is-good{background:#1e2914!important;border-color:rgba(190,242,100,.3)!important}
+    .email-body .email-text{color:#f0f0f0!important}
+    .email-body .email-muted{color:#b4b4b0!important}
+    .email-body .email-ok{color:#9ad35a!important}
+    .email-body td,.email-body th{border-color:rgba(255,255,255,.12)!important}
+    .email-body .email-rule{border-color:rgba(255,255,255,.55)!important}
   }
   @media(max-width:620px){.email-wrapper{padding:0!important}.email-body{padding:24px!important}}
 </style>
