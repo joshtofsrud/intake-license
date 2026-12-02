@@ -4114,6 +4114,9 @@ function calcTax() {
     return cart.items.reduce((s, i) => s + (i.tax_cents || 0), 0);
   }
   if (!CFG.taxRate) return 0;
+  // MARKER-REG-COMMIT-TOTAL: a tax-exempt customer pays no tax, as the server
+  // already does; showing tax here made the totals disagree and blocked the sale.
+  if (cart.customer && cart.customer.tax_exempt) return 0;
   // the server spreads a whole-sale discount over
   // the lines before taxing them, so the client must do the same or the
   // displayed total won't match what gets charged.
@@ -5012,6 +5015,10 @@ async function openCardPaymentModal() {
   document.getElementById('cardPaymentChargeBtn').disabled = true;
   document.getElementById('cardPaymentSpinner').style.display = 'none';
 
+  // MARKER-REG-COMMIT-TOTAL: the server checks the charge against the saved
+  // sale, so save the latest cart first (a plan payment isn't this sale).
+  if (!LayawayCard.planId) { try { await flushDraftSave(true); } catch (e) {} }
+
   const totals = computeTotalsForCommit();
   // a pending split card leg charges the typed
   // amount; otherwise (single-tender card) the full total as always.
@@ -5051,6 +5058,9 @@ async function openCardPaymentModal() {
         customer_id: cart.customer ? cart.customer.id : null,
         has_service_line: cart.items.some(i => i.type === 'service'),
         has_membership_line: cart.items.some(i => i.type === 'class_pass' && i.pass && i.pass.kind === 'membership'), // MARKER-CLASSES-P2
+        // MARKER-REG-COMMIT-TOTAL: lets the server refuse a charge bigger than the sale
+        sale_id: LayawayCard.planId ? null : (cart.draft_id || null),
+        tip_cents: cart.tipCents || 0,
       }),
     });
     intent = await res.json();
@@ -5261,10 +5271,14 @@ document.getElementById('cardPaymentChargeBtn').addEventListener('click', confir
 
 // Helper used by openCardPaymentModal to compute the current charge total.
 // Mirrors the math in commitTransaction\'s totals without firing a save.
+// MARKER-REG-COMMIT-TOTAL: same math as the on-screen total. This used to tax
+// the whole subtotal at the raw rate (8.375 read as 8.375x, untaxed lines
+// included), so card charges, splits and payment links asked for ~10x the
+// sale once a tax rate was set.
 function computeTotalsForCommit() {
   const sub = calcSubtotal();
-  const tax = Math.round(sub * (CFG.taxRate || 0));
-  const total = sub + tax - (cart.discountCents || 0);
+  const tax = calcTax();
+  const total = sub - (cart.discountCents || 0) + tax;
   return { subtotal_cents: sub, tax_cents: tax, total_cents: Math.max(0, total) };
 }
 
@@ -5413,6 +5427,9 @@ async function openPaymentLinkModal() {
   document.getElementById('paymentLinkQR').innerHTML = '';
   document.getElementById('paymentLinkUrl').textContent = '';
   openModal('paymentLinkModal');
+
+  // MARKER-REG-COMMIT-TOTAL: save the latest cart so the server can check the amount
+  try { await flushDraftSave(true); } catch (e) {}
 
   const totals = computeTotalsForCommit();
   const amountCents = totals.total_cents + (cart.tipCents || 0);

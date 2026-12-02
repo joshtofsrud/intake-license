@@ -2889,6 +2889,25 @@ class RegisterController extends Controller
      * /register/drafts/{id}/commit) with payment_method=card AND the
      * stripe_payment_intent_id so the controller can verify + record.
      */
+    /**
+     * MARKER-REG-COMMIT-TOTAL: the charge amount comes from the browser, so
+     * never ask Stripe for more than the saved sale is worth (its total plus
+     * the tip and any card surcharge). Returns an error message, or null.
+     */
+    private function chargeOverSale($tenant, ?string $saleId, int $amountCents, int $tipCents): ?string
+    {
+        if (! $saleId) return null;
+        $draft = \App\Models\Tenant\TenantSale::where('tenant_id', $tenant->id)
+            ->where('id', $saleId)->whereIn('payment_status', ['draft', 'unpaid'])->first();
+        if (! $draft) return null;
+        $draft  = $this->sales->recalculate($draft->fresh('items'));
+        $before = (int) $draft->total_cents - (int) ($draft->tip_cents ?? 0) - (int) ($draft->surcharge_cents ?? 0);
+        $cap    = $before + max(0, $tipCents) + (int) ($draft->surcharge_cents ?? 0);
+        if ($amountCents <= $cap) return null;
+        return 'The amount (' . format_money($amountCents) . ') is more than this sale ('
+            . format_money($cap) . '). Nothing was charged. Reload the sale and try again.';
+    }
+
     public function createPaymentIntent(Request $request): JsonResponse
     {
         $tenant = tenant();
@@ -2905,7 +2924,12 @@ class RegisterController extends Controller
             'customer_id'       => 'nullable|uuid',
             'has_service_line'  => 'nullable|boolean',
             'has_membership_line' => 'nullable|boolean', // MARKER-CLASSES-P2
+            'tip_cents'         => 'nullable|integer|min:0',
         ]);
+
+        if ($over = $this->chargeOverSale($tenant, $validated['sale_id'] ?? null, (int) $validated['amount_cents'], (int) ($validated['tip_cents'] ?? 0))) {
+            return response()->json(['ok' => false, 'error' => $over], 422);
+        }
 
         $direct = new DirectPaymentsService($tenant);
         if (! $direct->isEnabled()) {
@@ -3064,6 +3088,10 @@ class RegisterController extends Controller
             $customerEmail = \App\Models\Tenant\TenantCustomer::where('tenant_id', $tenant->id)
                 ->where('id', $validated['customer_id'])
                 ->value('email');
+        }
+
+        if ($over = $this->chargeOverSale($tenant, $validated['sale_id'] ?? null, (int) $validated['amount_cents'], (int) ($validated['tip_cents'] ?? 0))) {
+            return response()->json(['ok' => false, 'error' => $over], 422);
         }
 
         // Create the Checkout Session first — if Stripe fails, no draft sale orphan.
