@@ -174,7 +174,7 @@ class CreateTenant extends CreateRecord
         Notification::make()
             ->success()
             ->title('Gift tenant created')
-            ->body("Owner sign-in:\n  Email: {$stash['email']}\n  Password: {$stash['password']}\n  URL: https://{$stash['subdomain']}.intake.works/login\n\nCopy this now — it will not be shown again. The owner has also been emailed.")
+            ->body("Owner sign-in:\n  Email: {$stash['email']}\n  Password: {$stash['password']}\n  URL: https://{$stash['subdomain']}.intake.works/admin/login\n\nCopy this now — it will not be shown again. The owner has also been emailed.")
             ->persistent()
             ->send();
     }

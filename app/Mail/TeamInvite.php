@@ -66,7 +66,7 @@ class TeamInvite extends Mailable
         if (isset($this->tenant)) {
             $vars['shop_name'] = (string) $this->tenant->name;
             if (! empty($this->tenant->subdomain)) {
-                $vars['login_url'] = 'https://' . $this->tenant->subdomain . '.intake.works/login';
+                $vars['login_url'] = $this->tenant->urlTo('admin/login');
             }
         }
 

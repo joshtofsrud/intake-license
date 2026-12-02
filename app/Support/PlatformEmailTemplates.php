@@ -150,7 +150,7 @@ class PlatformEmailTemplates
         return [
             'shop_name'  => 'Cascade Cyclery',
             'first_name' => 'Sam',
-            'login_url'  => 'https://cascade.intake.works/login',
+            'login_url'  => 'https://cascade.intake.works/admin/login',
             'reset_url'  => 'https://cascade.intake.works/password/reset/example',
             'invite_url' => 'https://cascade.intake.works/invite/example',
         ];

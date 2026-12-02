@@ -58,7 +58,7 @@ class WelcomeEmail extends Mailable
                 'tenant'       => $this->tenant,
                 'user'         => $this->user,
                 'tempPassword' => $this->tempPassword,
-                'loginUrl'     => 'https://' . $this->tenant->subdomain . '.intake.works/login',
+                'loginUrl'     => $this->tenant->urlTo('admin/login'),
                 'source'       => $this->source,
             ],
         );
@@ -79,7 +79,7 @@ class WelcomeEmail extends Mailable
         if (isset($this->tenant)) {
             $vars['shop_name'] = (string) $this->tenant->name;
             if (! empty($this->tenant->subdomain)) {
-                $vars['login_url'] = 'https://' . $this->tenant->subdomain . '.intake.works/login';
+                $vars['login_url'] = $this->tenant->urlTo('admin/login');
             }
         }
 
