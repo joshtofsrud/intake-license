@@ -31,6 +31,7 @@
     .email-body .email-panel{background:#262626!important;background-image:none!important;border-color:rgba(255,255,255,.13)!important}
     .email-body .email-panel.is-good{background:#1e2914!important;border-color:rgba(190,242,100,.3)!important}
     .email-body .email-text{color:#f0f0f0!important}
+    .email-body .email-panel.email-dim{color:#c8c8c4!important}
     .email-body .email-muted{color:#b4b4b0!important}
     .email-body .email-ok{color:#9ad35a!important}
     .email-body td,.email-body th{border-color:rgba(255,255,255,.12)!important}
