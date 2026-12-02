@@ -52,7 +52,12 @@ class ResourceController extends Controller
 
         $me = \Illuminate\Support\Facades\Auth::guard('tenant')->user();
 
+        // MARKER-RESOURCE-LINK: a member with no column whose name matches a
+        // "Not on team" column — offered as a Link, never joined automatically
+        $nameMatches = \App\Services\Tenant\TeamInviter::nameMatches($resources, $members, $linkedIds);
+
         return view('tenant.resources.index', [
+            'nameMatches'    => $nameMatches,
             'resources'      => $resources,
             'swatches'       => self::SWATCHES,
             'members'        => $members,
@@ -244,6 +249,38 @@ class ResourceController extends Controller
         return redirect()->route('tenant.resources.index')
             ->with('flash', "Invite sent to {$user->name}. Their column and appointments stay as they are.")
             ->with('invite_url', $url)->with('invite_name', $user->name)->with('invite_email', $user->email);
+    }
+
+    /**
+     * MARKER-RESOURCE-LINK: join a "Not on team" person column to a team
+     * member who has no column yet — the old invite flow created logins
+     * without touching the calendar, so the same person showed up twice.
+     * The column keeps its appointments and history.
+     */
+    public function link(Request $request, string $id)
+    {
+        $tenant = tenant();
+        $me = \Illuminate\Support\Facades\Auth::guard('tenant')->user();
+        if (! $me || ! $me->isManager()) {
+            return back()->with('error', 'Only a manager or owner can link team members.');
+        }
+        $data = $request->validate(['member_id' => ['required', 'uuid']]);
+        $resource = TenantResource::where('tenant_id', $tenant->id)->where('id', $id)
+            ->whereNull('staff_user_id')->bookable()->first();
+        if (! $resource) {
+            return back()->with('error', 'That column is already linked to someone.');
+        }
+        $member = \App\Models\Tenant\TenantUser::where('tenant_id', $tenant->id)->where('id', $data['member_id'])->first();
+        if (! $member) {
+            return back()->with('error', 'That team member was not found.');
+        }
+        if (TenantResource::where('tenant_id', $tenant->id)->where('staff_user_id', $member->id)->exists()) {
+            return back()->with('error', "{$member->name} already has a calendar column.");
+        }
+        \App\Services\Tenant\TeamInviter::linkResource($resource, $member);
+
+        $msg = "Linked — {$member->name}'s login and calendar column are one now.";
+        return back()->with('flash', $msg)->with('success', $msg);
     }
 
     /** Only one pool catches unassigned drop-offs at a time. */

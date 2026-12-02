@@ -962,6 +962,7 @@ Route::post('webhooks/twilio/inbound', [\App\Http\Controllers\Webhooks\TwilioInb
             Route::delete('/resources/{id}',    [TenantControllers\ResourceController::class, 'destroy'])->name('resources.destroy');
             Route::post('/resources/reorder',   [TenantControllers\ResourceController::class, 'reorder'])->name('resources.reorder');
             Route::post('/resources/{id}/invite', [TenantControllers\ResourceController::class, 'invite'])->name('resources.invite'); // MARKER-RESOURCE-TYPES
+            Route::post('/resources/{id}/link',   [TenantControllers\ResourceController::class, 'link'])->name('resources.link'); // MARKER-RESOURCE-LINK
 
             Route::get('/receiving-methods',          [TenantControllers\ReceivingMethodController::class, 'index'])->name('receiving-methods.index');
             Route::post('/receiving-methods',         [TenantControllers\ReceivingMethodController::class, 'store'])->name('receiving-methods.store');

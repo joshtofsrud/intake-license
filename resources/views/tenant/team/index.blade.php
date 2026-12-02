@@ -167,6 +167,7 @@
                       data-member="{{ $member->id }}" data-name="{{ $member->name }}"
                       data-upcoming="{{ $col ? (int) ($upcoming[$col->id] ?? 0) : 0 }}"
                       data-column="{{ $col?->id }}"
+                      data-match="{{ isset($memberMatch[$member->id]) ? $memberMatch[$member->id]->id : '' }}"
                       title="{{ $calOn ? 'On the calendar' : 'Off the calendar' }}"><span class="ia-toggle-sr">Calendar</span></button>
             @endif
             <span class="tm-cal-label">
@@ -216,7 +217,14 @@
         <td><span style="color:var(--ia-text-dim)">—</span></td>
         <td><div class="tm-cal"><span class="tm-cal-dot" style="background:{{ $o->color_hex }}"></span>{{ $o->subtitle ?: 'On calendar' }}</div></td>
         <td colspan="{{ $pinModeOn ? 3 : 2 }}" style="text-align:right">
-          @if($me->isManager() && tenant()->canAddSeat())
+          @if($me->isManager() && isset($orphanMatch[$o->id]))
+            {{-- MARKER-RESOURCE-LINK: same name as a team member with no column --}}
+            <form method="POST" action="{{ route('tenant.resources.link', $o->id) }}" style="display:inline">
+              @csrf
+              <input type="hidden" name="member_id" value="{{ $orphanMatch[$o->id]->id }}">
+              <button type="submit" class="ia-btn ia-btn--primary ia-btn--sm" title="Joins this column to their team login — appointments stay">Link to {{ \Illuminate\Support\Str::before($orphanMatch[$o->id]->name, ' ') ?: $orphanMatch[$o->id]->name }}'s login</button>
+            </form>
+          @elseif($me->isManager() && tenant()->canAddSeat())
             <button type="button" class="ia-btn ia-btn--primary ia-btn--sm tm-orphan-invite" data-name="{{ $o->name }}" data-resource="{{ $o->id }}">Invite</button>
           @elseif($me->isManager())
             <span style="font-size:12px;color:var(--ia-text-dim)">Plan full</span>
@@ -227,6 +235,23 @@
     </tbody>
   </table>
 </div>
+
+{{-- MARKER-RESOURCE-LINK: turning a member on when a column already has their name --}}
+@if($me->isManager())
+<div class="ia-confirm-backdrop" id="tm-link-dialog" style="display:none">
+  <form method="POST" action="" class="ia-confirm-card" id="tm-link-form" style="max-width:420px">
+    @csrf
+    <input type="hidden" name="member_id" id="tm-link-member">
+    <div class="ia-confirm-title" id="tm-link-title">Use the existing column?</div>
+    <div class="ia-confirm-message">It keeps its appointments and history.</div>
+    <div class="ia-confirm-actions">
+      <button type="button" class="ia-confirm-btn" id="tm-link-cancel">Cancel</button>
+      <button type="button" class="ia-confirm-btn" id="tm-link-new">Make a new column</button>
+      <button type="submit" class="ia-confirm-btn ia-confirm-btn--primary">Use existing</button>
+    </div>
+  </form>
+</div>
+@endif
 
 {{-- MARKER-RESOURCE-TYPES: taking someone off the calendar (in-app dialog) --}}
 @if($me->isManager())
@@ -298,10 +323,11 @@
     // Calendar switch per member
     var dlg = document.getElementById('tm-off-dialog'), pending = null;
     function closeDlg() { dlg.classList.remove('is-shown'); setTimeout(function () { dlg.style.display = 'none'; }, 150); pending = null; }
-    function send(btn, on, moveTo) {
+    function send(btn, on, moveTo, newColumn) {
       btn.classList.add('is-busy');
       var body = { on: on ? 1 : 0 };
       if (moveTo) body.move_to = moveTo;
+      if (newColumn) body.new_column = 1;
       return fetch("{{ url('admin/team') }}/" + btn.getAttribute('data-member') + '/calendar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' },
@@ -309,6 +335,7 @@
       }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
         .then(function (res) {
           btn.classList.remove('is-busy');
+          if (!res.ok && res.j && res.j.match) { openLink(btn, res.j.match); return false; }
           toast(res.ok, (res.j && res.j.message) || 'Could not update the calendar');
           if (res.ok) setTimeout(function () { window.location.reload(); }, 700);
           return res.ok;
@@ -318,7 +345,11 @@
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         if (btn.classList.contains('is-busy')) return;
-        if (!btn.classList.contains('on')) { send(btn, true); return; }
+        if (!btn.classList.contains('on')) {
+          if (btn.getAttribute('data-match')) { openLink(btn, btn.getAttribute('data-match')); return; }
+          send(btn, true);
+          return;
+        }
         pending = btn;
         var n = parseInt(btn.getAttribute('data-upcoming') || '0', 10);
         var first = btn.getAttribute('data-name').split(' ')[0];
@@ -338,6 +369,23 @@
         requestAnimationFrame(function () { dlg.classList.add('is-shown'); });
       });
     });
+    // MARKER-RESOURCE-LINK
+    var ldlg = document.getElementById('tm-link-dialog'), linkBtn = null;
+    function openLink(btn, columnId) {
+      linkBtn = btn;
+      document.getElementById('tm-link-form').action = "{{ url('admin/resources') }}/" + columnId + '/link';
+      document.getElementById('tm-link-member').value = btn.getAttribute('data-member');
+      document.getElementById('tm-link-title').textContent = 'Use the existing ' + btn.getAttribute('data-name') + ' column?';
+      ldlg.style.display = 'flex';
+      requestAnimationFrame(function () { ldlg.classList.add('is-shown'); });
+    }
+    function closeLink() { ldlg.classList.remove('is-shown'); setTimeout(function () { ldlg.style.display = 'none'; }, 150); }
+    if (ldlg) {
+      document.getElementById('tm-link-cancel').addEventListener('click', closeLink);
+      ldlg.addEventListener('click', function (e) { if (e.target === ldlg) closeLink(); });
+      document.getElementById('tm-link-new').addEventListener('click', function () { closeLink(); if (linkBtn) send(linkBtn, true, null, true); });
+    }
+
     if (dlg) {
       document.getElementById('tm-off-cancel').addEventListener('click', closeDlg);
       dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });

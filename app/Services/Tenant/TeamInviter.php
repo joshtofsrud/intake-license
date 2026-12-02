@@ -113,6 +113,23 @@ class TeamInviter
         ]);
     }
 
+    /**
+     * MARKER-RESOURCE-LINK: [column id => member] for unlinked person columns
+     * whose name matches (case-insensitively) a member who has no column.
+     */
+    public static function nameMatches($resources, $members, array $linkedIds): array
+    {
+        $free = collect($members)->reject(fn ($m) => in_array((string) $m->id, $linkedIds, true))
+            ->groupBy(fn ($m) => mb_strtolower(trim((string) $m->name)));
+        $out = [];
+        foreach ($resources as $r) {
+            if ($r->staff_user_id || ! $r->isPerson()) continue;
+            $hits = $free->get(mb_strtolower(trim((string) $r->name)));
+            if ($hits && $hits->count() === 1) $out[$r->id] = $hits->first();
+        }
+        return $out;
+    }
+
     /** First swatch no active column is using; falls back to the first swatch. */
     public static function freeColor(string $tenantId): string
     {

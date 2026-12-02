@@ -208,7 +208,14 @@
                 <span class="rs-chip team">Team · {{ $roleLabel($member->role) }}</span>
               @else
                 <span class="rs-chip warn" title="Bookable, but can't sign in or clock in">Not on team</span>
-                @if($canInvite && ! $seatsFull)
+                @if($canInvite && isset($nameMatches[$r->id]))
+                  {{-- MARKER-RESOURCE-LINK --}}
+                  <form method="POST" action="{{ route('tenant.resources.link', $r->id) }}" style="display:inline">
+                    @csrf
+                    <input type="hidden" name="member_id" value="{{ $nameMatches[$r->id]->id }}">
+                    <button type="submit" class="rs-mini" title="Join this column to {{ $nameMatches[$r->id]->name }}'s team login — appointments stay">Link</button>
+                  </form>
+                @elseif($canInvite && ! $seatsFull)
                   <button type="button" class="rs-mini" data-invite="{{ $r->id }}" data-name="{{ $r->name }}">Invite</button>
                 @endif
               @endif

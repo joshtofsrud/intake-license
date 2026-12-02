@@ -57,7 +57,13 @@ class TeamController extends Controller
             ->where('tenant_id', $tenant->id)->whereNull('accepted_at')->where('expires_at', '>', now())
             ->pluck('tenant_user_id')->map(fn ($x) => (string) $x)->all();
 
-        return view('tenant.team.index', compact('members', 'columnFor', 'orphans', 'upcoming', 'moveTargets', 'pendingInvites'));
+        // MARKER-RESOURCE-LINK: same person on both sides (old invites never
+        // touched the calendar) — offered as a Link, never joined automatically
+        $orphanMatch = \App\Services\Tenant\TeamInviter::nameMatches(
+            $orphans, $members, $columnFor->keys()->map(fn ($x) => (string) $x)->all());
+        $memberMatch = collect($orphanMatch)->mapWithKeys(fn ($m, $rid) => [$m->id => $orphans->firstWhere('id', $rid)])->all();
+
+        return view('tenant.team.index', compact('members', 'columnFor', 'orphans', 'upcoming', 'moveTargets', 'pendingInvites', 'orphanMatch', 'memberMatch'));
     }
 
     /**
@@ -80,6 +86,17 @@ class TeamController extends Controller
             ->where('staff_user_id', $member->id)->first();
 
         if ($request->boolean('on')) {
+            // MARKER-RESOURCE-LINK: never make a second column for someone who
+            // already has one under their name — ask first (the page offers Link)
+            if (! $column && ! $request->boolean('new_column')) {
+                $twin = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)->whereNull('staff_user_id')
+                    ->where('is_active', true)->bookable()->get()
+                    ->first(fn ($r) => $r->isPerson() && mb_strtolower(trim($r->name)) === mb_strtolower(trim($member->name)));
+                if ($twin) {
+                    return response()->json(['ok' => false, 'match' => $twin->id,
+                        'message' => "There's already a {$twin->name} column — link it or make a new one."], 409);
+                }
+            }
             if ($column) {
                 $column->update(['is_active' => true, 'name' => $member->name]);
             } else {
