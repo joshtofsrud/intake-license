@@ -25,9 +25,14 @@ class RentalAvailabilityTimelineController extends Controller
         $tz     = $tenant->timezone();
 
         $startParam = $request->query('start');
-        $winStartLocal = $startParam
-            ? Carbon::parse($startParam, $tz)->startOfDay()
-            : Carbon::now($tz)->startOfDay();
+        // a malformed ?start= falls back to today instead of a 500
+        try {
+            $winStartLocal = $startParam
+                ? Carbon::createFromFormat('Y-m-d', (string) $startParam, $tz)->startOfDay()
+                : Carbon::now($tz)->startOfDay();
+        } catch (\Throwable $e) {
+            $winStartLocal = Carbon::now($tz)->startOfDay();
+        }
         $winEndLocal = $winStartLocal->copy()->addDays(self::DAYS);
 
         $winStartUtc = $winStartLocal->copy()->utc();
@@ -47,7 +52,7 @@ class RentalAvailabilityTimelineController extends Controller
             ->where('status', '!=', 'retired')
             ->when($categoryId, fn ($q) => $q->where('category_id', $categoryId))
             ->with('category:id,name')
-            ->orderBy('name')
+            ->orderBy('name')->orderBy('identifier')->orderBy('size')
             ->limit(60)
             ->get();
 
@@ -175,7 +180,8 @@ class RentalAvailabilityTimelineController extends Controller
                 'url'  => route('tenant.rentals.fleet.units.show', $u->id),
                 'cat'  => $u->category?->name ?? '',
                 'name' => $u->name,
-                'sub'  => trim(($u->identifier ? $u->identifier . ' · ' : '') . ($u->category?->name ?? '')),
+                // size and tag tell units of the same model apart
+                'sub'  => implode(' · ', array_filter([$u->size, $u->identifier, $u->category?->name], fn ($v) => trim((string) $v) !== '')),
                 'bars' => $bars,
             ];
         });

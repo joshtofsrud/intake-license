@@ -84,6 +84,10 @@
             this.clearBtn  = root.querySelector('[data-dr-clear]');
             this.cancelBtn = root.querySelector('[data-dr-cancel]');
             this.applyBtn  = root.querySelector('[data-dr-apply]');
+            // single mode: one click picks a day and applies; span = days the pick covers
+            this.single    = root.hasAttribute('data-dr-single');
+            this.span      = Math.max(1, parseInt(root.getAttribute('data-dr-span') || '1', 10) || 1);
+            this.keepLabel = root.hasAttribute('data-dr-keep-label');
 
             // Working state — separate from committed input values
             this.from = fromIso(this.fromInput.value);
@@ -106,9 +110,19 @@
             this.trigger.addEventListener('click', () => this.toggle());
             this.prevBtn.addEventListener('click', () => this.shiftMonth(-1));
             this.nextBtn.addEventListener('click', () => this.shiftMonth(1));
-            this.clearBtn.addEventListener('click', () => this.clearAndApply());
-            this.cancelBtn.addEventListener('click', () => this.close(false));
-            this.applyBtn.addEventListener('click', () => this.apply());
+            // single mode has no Clear / Cancel / Apply buttons
+            if (this.clearBtn)  this.clearBtn.addEventListener('click', () => this.clearAndApply());
+            if (this.cancelBtn) this.cancelBtn.addEventListener('click', () => this.close(false));
+            if (this.applyBtn)  this.applyBtn.addEventListener('click', () => this.apply());
+
+            // single mode: leaving the grid drops the hover band, back to the current pick
+            if (this.single) {
+                this.grid.addEventListener('mouseleave', () => {
+                    if (!this.hoverDate) return;
+                    this.hoverDate = null;
+                    this.render();
+                });
+            }
 
             this.root.querySelectorAll('[data-dr-preset]').forEach(btn => {
                 btn.addEventListener('click', () => this.applyPreset(btn.dataset.drPreset));
@@ -146,7 +160,7 @@
             this.savedFrom = this.fromInput.value;
             this.savedTo   = this.toInput.value;
             this.from = fromIso(this.fromInput.value);
-            this.to   = fromIso(this.toInput.value);
+            this.to   = this.single ? this.spanEnd(this.from) : fromIso(this.toInput.value);
             this.hoverDate = null;
             const anchor = this.from || new Date();
             this.viewYear  = anchor.getFullYear();
@@ -199,7 +213,16 @@
             if (form) form.submit();
         }
 
+        /** Last day covered when a single pick spans several days. */
+        spanEnd(d) {
+            if (!d) return null;
+            const e = new Date(d); e.setDate(d.getDate() + this.span - 1);
+            return e;
+        }
+
         updateLabel() {
+            // the server renders a fixed label (e.g. the week shown) — keep it
+            if (this.keepLabel) return;
             if (this.fromInput.value && this.toInput.value) {
                 const f = fromIso(this.fromInput.value);
                 const t = fromIso(this.toInput.value);
@@ -235,6 +258,15 @@
                 this._hoverRaf = null;
             }
 
+            if (this.single) {
+                // one click is the whole pick
+                this.from = d;
+                this.to = this.spanEnd(d);
+                this.hoverDate = null;
+                this.apply();
+                return;
+            }
+
             if (!this.from || (this.from && this.to)) {
                 // First click, or starting fresh after a complete range
                 this.from = d;
@@ -256,6 +288,10 @@
         applyPreset(name) {
             const today = new Date();
             const t = dayOnly(today);
+            if (this.single) {
+                if (name === 'today') this.selectDate(t);
+                return;
+            }
             let from, to;
             switch (name) {
                 case 'today':
@@ -314,7 +350,10 @@
             // mid-selection (from set, no to, hovering elsewhere), preview
             // a virtual range using the hover.
             let lo = null, hi = null;
-            if (this.from && this.to) {
+            if (this.single && this.hoverDate) {
+                // preview the days the pick would cover
+                lo = this.hoverDate; hi = this.spanEnd(this.hoverDate);
+            } else if (this.from && this.to) {
                 lo = this.from < this.to ? this.from : this.to;
                 hi = this.from < this.to ? this.to : this.from;
             } else if (this.from && this.hoverDate) {
@@ -351,8 +390,8 @@
 
                 cell.addEventListener('click', () => this.selectDate(cellDate));
                 cell.addEventListener('mouseenter', () => {
-                    // Only show hover preview when mid-selection
-                    if (!this.from || this.to) return;
+                    // Only show hover preview when mid-selection (always, in single mode)
+                    if (!this.single && (!this.from || this.to)) return;
 
                     // Skip if hovering the same date as before — avoids
                     // a re-render storm that destroys the cell DOM mid-click
@@ -377,6 +416,7 @@
         }
 
         renderSummary() {
+            if (!this.summary) return;
             if (this.from && this.to) {
                 const lo = this.from < this.to ? this.from : this.to;
                 const hi = this.from < this.to ? this.to : this.from;

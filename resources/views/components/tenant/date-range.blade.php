@@ -4,6 +4,12 @@
     'fromValue' => '',
     'toValue'   => '',
     'placeholder' => 'Date range',
+    // single: one click picks a day and applies straight away (no Apply step).
+    // span: in single mode, how many days the pick covers (shown as a band).
+    // label: fixed trigger text from the server instead of the picked dates.
+    'single'    => false,
+    'span'      => 1,
+    'label'     => null,
 ])
 
 {{--
@@ -20,25 +26,28 @@
     - Presets jump to common windows
     - Apply submits the parent form. Clear empties both, then submits.
 --}}
-<div class="ia-dr" data-dr>
+<div class="ia-dr {{ $single ? 'is-single' : '' }}" data-dr @if($single) data-dr-single data-dr-span="{{ max(1, (int) $span) }}" @endif @if($label !== null) data-dr-keep-label @endif>
     <input type="hidden" name="{{ $fromName }}" value="{{ $fromValue }}" data-dr-from>
-    <input type="hidden" name="{{ $toName }}"   value="{{ $toValue }}"   data-dr-to>
+    {{-- single mode posts one date only, so the end input has no name --}}
+    <input type="hidden" @unless($single) name="{{ $toName }}" @endunless value="{{ $toValue }}" data-dr-to>
 
     <button type="button" class="ia-btn ia-btn--secondary ia-dr-trigger" data-dr-trigger>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <rect x="1.75" y="3" width="10.5" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
             <path d="M4.5 1.75v2.5M9.5 1.75v2.5M1.75 6h10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
         </svg>
-        <span data-dr-label>{{ $placeholder }}</span>
+        <span data-dr-label>{{ $label ?? $placeholder }}</span>
     </button>
 
     <div class="ia-dr-pop" data-dr-pop hidden>
         <div class="ia-dr-presets">
             <button type="button" class="ia-dr-preset" data-dr-preset="today">Today</button>
+            @unless($single)
             <button type="button" class="ia-dr-preset" data-dr-preset="last_7">Last 7 days</button>
             <button type="button" class="ia-dr-preset" data-dr-preset="this_month">This month</button>
             <button type="button" class="ia-dr-preset" data-dr-preset="last_30">Last 30 days</button>
             <button type="button" class="ia-dr-preset" data-dr-preset="this_year">This year</button>
+            @endunless
         </div>
 
         <div class="ia-dr-cal">
@@ -53,6 +62,7 @@
             <div class="ia-dr-grid" data-dr-grid></div>
         </div>
 
+        @unless($single)
         <div class="ia-dr-summary" data-dr-summary>
             <span data-dr-summary-text>Click a date to start</span>
         </div>
@@ -62,6 +72,7 @@
             <button type="button" class="ia-btn ia-btn--secondary ia-dr-cancel" data-dr-cancel>Cancel</button>
             <button type="button" class="ia-btn ia-btn--primary ia-dr-apply" data-dr-apply>Apply</button>
         </div>
+        @endunless
     </div>
 </div>
 

@@ -40,7 +40,11 @@
         <a href="{{ route('tenant.rentals.availability.timeline', $qs(['start' => $prevStart, 'category' => $categoryId])) }}" class="ia-btn ia-btn--sm" aria-label="Previous week">‹</a>
         <a href="{{ route('tenant.rentals.availability.timeline', $qs(['category' => $categoryId])) }}" class="ia-btn ia-btn--sm">Today</a>
         <a href="{{ route('tenant.rentals.availability.timeline', $qs(['start' => $nextStart, 'category' => $categoryId])) }}" class="ia-btn ia-btn--sm" aria-label="Next week">›</a>
-        <span class="av-range">{{ $rangeLabel }}</span>
+        {{-- the week shown doubles as the calendar: pick any day to jump there --}}
+        <form method="GET" action="{{ route('tenant.rentals.availability.timeline') }}" class="av-pick">
+          @if($categoryId)<input type="hidden" name="category" value="{{ $categoryId }}">@endif
+          <x-tenant.date-range from-name="start" :from-value="$winStart->toDateString()" :single="true" :span="count($days)" :label="$rangeLabel" />
+        </form>
       </div>
       <a href="{{ route('tenant.rentals.bookings.create') }}" class="ia-btn ia-btn--sm ia-btn--primary">New reservation</a>
     </div>
