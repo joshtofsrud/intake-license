@@ -230,11 +230,17 @@ class PlatformDashboard extends Page
     protected function buildRecentAlerts(): array
     {
         if (! Schema::hasTable('tenant_staff_alerts')) return [];
+        // tenant_staff_alerts holds one row per staff recipient, so a single
+        // booking at a 7-person shop is 7 rows. Collapse them back to one event,
+        // bucketed by minute since the per-recipient loop can cross a second.
         return DB::table('tenant_staff_alerts as a')
             ->leftJoin('tenants as t', 't.id', '=', 'a.tenant_id')
-            ->orderByDesc('a.created_at')
+            ->groupBy('a.tenant_id', 'a.event', 'a.title', 'a.body', 't.subdomain', 't.name')
+            ->groupByRaw("DATE_FORMAT(a.created_at, '%Y-%m-%d %H:%i')")
+            ->orderByDesc('created_at')
             ->limit(8)
-            ->get(['a.title', 'a.body', 'a.event', 'a.is_critical', 'a.created_at', 't.subdomain', 't.name as tenant_name'])
+            ->selectRaw('a.title, a.body, a.event, MAX(a.is_critical) as is_critical, MAX(a.created_at) as created_at, t.subdomain, t.name as tenant_name')
+            ->get()
             ->map(fn ($r) => [
                 'who'  => $r->subdomain ?: ($r->tenant_name ?: '—'),
                 'what' => trim($r->title . ($r->body ? ' · ' . \Illuminate\Support\Str::limit($r->body, 70) : '')),

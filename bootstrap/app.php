@@ -11,6 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    // every listener is registered by hand in AppServiceProvider. Laravel's
+    // automatic discovery of app/Listeners registered them a second time, so
+    // each login, mail send and queue job was logged twice and every
+    // MessageSending listener ran twice.
+    ->withEvents(discover: false)
     ->withMiddleware(function (Middleware $middleware) {
         // where an unauthenticated request goes. There
         // is no route named 'login' in this app, so without this every `auth`
