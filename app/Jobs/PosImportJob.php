@@ -42,6 +42,9 @@ class PosImportJob implements ShouldQueue
         } catch (Throwable $e) {
             if ($conn) {
                 $import->fail($conn, $e->getMessage());
+                if ($e instanceof \App\Services\Pos\PosAccessException) {
+                    app(\App\Services\Pos\PosConnectionService::class)->pause($conn, $e->getMessage()); // MARKER-POS-ACCESS-PAUSE: reported once, not every minute
+                }
                 JobFailureReporter::report(self::class, 'Connected POS import stopped', $e, ['adapter' => $conn->adapter_code], $conn->tenant_id);
             }
             return;

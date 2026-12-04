@@ -132,6 +132,12 @@ class PosConnectionService
         }
     }
 
+    /** MARKER-POS-ACCESS-PAUSE: the Connected POS refused Intake; stop reading and sending until Check connection or Reconnect succeeds. */
+    public function pause(TenantPosConnection $conn, string $message): void
+    {
+        $conn->fill(['status' => 'error', 'last_checked_at' => now(), 'last_error' => Str::limit($message, 500)])->save();
+    }
+
     /** Optional lists (a connection made before a permission existed may not be allowed to read them yet). */
     private function soft(callable $fn): array
     {

@@ -854,6 +854,9 @@ class LightspeedXClient implements PosAdapter
         $j = $res->json() ?: [];
         if (! $res->successful() || empty($j['access_token'])) {
             $why = $j['error_description'] ?? $j['error'] ?? $j['message'] ?? ('HTTP ' . $res->status());
+            if (in_array($res->status(), [400, 401, 402, 403], true)) {
+                throw new \App\Services\Pos\PosAccessException('Your Connected POS refused the sign-in: ' . $why . '. Reconnect to fix it.', $res->status());
+            }
             throw new RuntimeException('Your Connected POS refused the sign-in: ' . $why);
         }
 
@@ -879,11 +882,9 @@ class LightspeedXClient implements PosAdapter
 
     private function ok(Response $res): array
     {
-        if ($res->status() === 401) {
-            throw new RuntimeException('Your Connected POS no longer accepts Intake\'s access. Reconnect to fix it.');
-        }
-        if ($res->status() === 403) {
-            throw new RuntimeException('Your Connected POS refused this request — the connection is missing a permission. Check the scopes in master admin, then reconnect.');
+        if (\App\Services\Pos\PosAccessException::handles($res->status())) {
+            $j = $res->json() ?: [];
+            throw \App\Services\Pos\PosAccessException::fromStatus($res->status(), is_string($j['message'] ?? null) ? $j['message'] : '');
         }
         if (! $res->successful()) {
             $j = $res->json() ?: [];
