@@ -30,10 +30,9 @@ class SalesFunnelWidget extends BaseWidget
         // times the lowest configured paid plan price (cents -> dollars).
         $plans = \App\Support\PlanPricing::all();
         $floor = $plans ? min(array_filter($plans)) / 100 : 89;
+        // MARKER-FUNNEL-SUM: summed in SQL; loading every A/B row ran the page out of memory past 100k prospects
         $value = (int) round(
-            SalesProspect::whereIn('priority', ['A', 'B'])
-                ->get(['lead_score'])
-                ->sum(fn ($p) => ($p->lead_score / 110) * $floor)
+            ((float) SalesProspect::whereIn('priority', ['A', 'B'])->sum('lead_score') / 110) * $floor
         );
 
         return [
