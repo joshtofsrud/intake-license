@@ -39,7 +39,17 @@ class PlatformLetter
         'feat_annotated'   => 'Annotated screenshot',
         'feat_divider'     => 'Tear-off divider',
         'feat_button'      => 'Button',
+        // MARKER-VNW-CHANNEL: a logo or picture on a dark band, edge to edge
+        'feat_banner'      => 'Logo banner',
     ];
+
+    /** MARKER-VNW-CHANNEL: the themes a letter can send in. */
+    public const THEMES = ['light' => 'Light', 'dark' => 'Dark', 'velonw' => 'Velo Northwest'];
+
+    public static function theme(?string $t): string
+    {
+        return isset(self::THEMES[(string) $t]) ? (string) $t : 'light';
+    }
 
     public static function isLetter(?array $blocks): bool
     {
@@ -70,7 +80,8 @@ class PlatformLetter
             'feat_tray'        => ['url' => '', 'tab' => '', 'caption' => ''],
             'feat_annotated'   => ['url' => '', 'markers' => []],
             'feat_divider'     => [],
-            'feat_button'      => ['label' => '', 'url' => ''],
+            'feat_button'      => ['label' => '', 'url' => '', 'style' => 'solid'],
+            'feat_banner'      => ['url' => '', 'width' => 300, 'bg' => '#1a1a12', 'alt' => ''],
             default            => [],
         }];
     }
@@ -114,27 +125,56 @@ class PlatformLetter
 
     public static function render(array $blocks, array $vars, string $theme = 'light', string $footer = '', ?string $unsubscribeUrl = null, string $preheader = ''): string
     {
+        $theme = self::theme($theme);
         $dark = $theme === 'dark';
-        $c = $dark
+        $vnw  = $theme === 'velonw'; // MARKER-VNW-CHANNEL
+        $vs   = $vnw ? \App\Models\PlatformSettings::current() : null;
+        $hex  = fn ($v, $d) => preg_match('/^#[0-9a-fA-F]{6}$/', trim((string) $v)) ? trim((string) $v) : $d;
+        $c = $vnw
+            ? ['bg' => '#ffffff', 'card' => '#ffffff', 'text' => '#0c0d0e', 'mut' => '#6b7076', 'rule' => '#dcdfe2',
+               'acc' => $hex($vs->vnw_highlight ?? '', '#C48A12'), 'soft' => '#ffffff', 'outer' => '#e9eaeb', 'body' => '#3a3f43',
+               'btn' => $hex($vs->vnw_accent ?? '', '#0E8A8A'), 'btnText' => '#ffffff']
+            : ($dark
             ? ['bg' => '#0c0c0c', 'card' => '#0c0c0c', 'text' => '#f0f0f0', 'mut' => '#8a8a8a', 'rule' => '#262626', 'acc' => '#BEF264', 'soft' => '#161d0a', 'outer' => '#050505', 'body' => '#d2d2cf', 'btn' => '#BEF264', 'btnText' => '#0c0c0c']
-            : ['bg' => '#fbfbf9', 'card' => '#fbfbf9', 'text' => '#1b1b1b', 'mut' => '#6b6b66', 'rule' => '#e7e7e2', 'acc' => '#4d7c0f', 'soft' => '#f1f5e6', 'outer' => '#efefea', 'body' => '#3d3d3a', 'btn' => '#0c0c0c', 'btnText' => '#BEF264'];
+            : ['bg' => '#fbfbf9', 'card' => '#fbfbf9', 'text' => '#1b1b1b', 'mut' => '#6b6b66', 'rule' => '#e7e7e2', 'acc' => '#4d7c0f', 'soft' => '#f1f5e6', 'outer' => '#efefea', 'body' => '#3d3d3a', 'btn' => '#0c0c0c', 'btnText' => '#BEF264']);
         $mono = "ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace";
         $c['tray']  = $dark ? '#161616' : '#efeee8';
         $c['paper'] = $dark ? '#141414' : '#ffffff';
-        $c['ink']   = '#10140a';   // text on lime and on the tiles, both themes
+        $c['ink']   = '#10140a';   // text on the tiles, every theme
+        // the highlight colour (Intake's lime) and the text that sits on it
+        $c['hi']    = $vnw ? $c['btn'] : '#BEF264';
+        $c['onHi']  = $vnw ? '#ffffff' : '#10140a';
         $tiles = ['#F2CC57', '#F09CC4', '#BEF264', '#8FB0F5'];
-        $font = "Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+        $font = $vnw ? 'Arial,Helvetica,sans-serif' : "Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+        $caps = $vnw ? 'text-transform:uppercase;letter-spacing:0;' : '';
+        $eyebrow = 'font-family:' . $font . ';font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:' . $c['acc'] . ';';
         $e = fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
         $m = fn ($s) => $e(self::merge((string) $s, $vars));
 
         $html = '';
+        $segs = [];   // MARKER-VNW-CHANNEL: [padded?, html]; a banner runs edge to edge
+        $btns = [];   // buttons in a row share one line
+        $flushBtns = function () use (&$btns, &$html, $c, $font, $e, $m, $vnw) {
+            if (! $btns) { return; }
+            $html .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 28px"><tr>';
+            foreach ($btns as $k => [$label, $url, $style]) {
+                $outline = $style === 'outline';
+                $html .= ($k ? '<td style="width:8px"></td>' : '')
+                    . '<td style="background:' . ($outline ? $c['card'] : $c['btn']) . ';border-radius:' . ($vnw ? '0' : '8px') . ';' . ($outline ? 'border:2px solid ' . $c['text'] . ';' : '') . '">'
+                    . '<a href="' . $e($url) . '" style="display:inline-block;padding:' . ($outline ? '12px 20px' : '14px 22px') . ';font-family:' . $font . ';font-size:' . ($vnw ? '14px' : '15px') . ';font-weight:' . ($vnw ? '600' : '700') . ';'
+                    . ($vnw ? 'text-transform:uppercase;letter-spacing:1px;' : '') . 'color:' . ($outline ? $c['text'] : $c['btnText']) . ';text-decoration:none">' . $m($label) . '</a></td>';
+            }
+            $html .= '</tr></table>';
+            $btns = [];
+        };
         foreach ($blocks as $b) {
             $d = (array) ($b['data'] ?? []);
+            if (($b['type'] ?? '') !== 'feat_button') { $flushBtns(); }
             switch ($b['type'] ?? '') {
                 case 'letter_text':
                     foreach (preg_split("/\n\s*\n/", trim(str_replace("\r", '', (string) ($d['text'] ?? '')))) as $p) {
                         if (trim($p) === '') { continue; }
-                        $html .= '<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:' . $c['text'] . '">' . nl2br($m($p)) . '</p>';
+                        $html .= '<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:' . ($vnw ? $c['body'] : $c['text']) . '">' . nl2br($m($p)) . '</p>';
                     }
                     break;
 
@@ -164,6 +204,14 @@ class PlatformLetter
                 case 'letter_ask':
                     $items = array_values(array_filter(array_map('trim', explode("\n", (string) ($d['items'] ?? '')))));
                     if (! $items) { break; }
+                    if ($vnw) { // MARKER-VNW-CHANNEL: gold bar, label, lines
+                        $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr>'
+                            . '<td style="border-left:5px solid ' . $c['acc'] . ';padding:2px 0 2px 16px;font-family:' . $font . ';font-size:16px;line-height:1.65;color:' . $c['text'] . '">'
+                            . (trim((string) ($d['title'] ?? '')) !== '' ? '<div style="' . $eyebrow . 'margin-bottom:8px">' . $m($d['title']) . '</div>' : '');
+                        foreach ($items as $it) { $html .= '<div style="margin:0 0 6px">' . $m($it) . '</div>'; }
+                        $html .= '</td></tr></table>';
+                        break;
+                    }
                     $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 22px"><tr>'
                         . '<td style="border-left:3px solid ' . $c['acc'] . ';background:' . $c['soft'] . ';padding:14px 18px;border-radius:0 8px 8px 0;color:' . $c['text'] . ';font-size:15px;line-height:1.6">'
                         . '<div style="font-weight:650;margin-bottom:6px">' . $m($d['title'] ?? 'What would help') . '</div><ol style="margin:0;padding-left:20px">';
@@ -178,47 +226,56 @@ class PlatformLetter
                 // ---- feature blocks ----
                 case 'feat_hero':
                     if (trim((string) ($d['text'] ?? '')) === '') { break; }
-                    $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 26px"><tr><td class="pl-heropad" style="background:#BEF264;border-radius:14px;padding:30px 28px 28px;color:' . $c['ink'] . '">'
+                    if ($vnw) { // MARKER-VNW-CHANNEL: gold label over a capitals headline
+                        $html .= (trim((string) ($d['label'] ?? '')) !== '' ? '<div style="' . $eyebrow . 'margin:4px 0 8px">' . $m($d['label']) . '</div>' : '')
+                            . '<h1 class="pl-display" style="margin:0 0 16px;font-family:' . $font . ';font-size:30px;line-height:1.15;font-weight:700;' . $caps . 'color:' . $c['text'] . '">' . nl2br($m($d['text'])) . '</h1>';
+                        break;
+                    }
+                    $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 26px"><tr><td class="pl-heropad" style="background:' . $c['hi'] . ';border-radius:14px;padding:30px 28px 28px;color:' . $c['onHi'] . '">'
                         . (trim((string) ($d['label'] ?? '')) !== '' ? '<div style="font-size:13px;font-weight:600;opacity:.7;margin-bottom:12px">' . $m($d['label']) . '</div>' : '')
                         . '<div class="pl-hero" style="font-family:' . $font . ';font-size:44px;line-height:1.04;font-weight:900;letter-spacing:-1.5px">' . nl2br($m($d['text'])) . '</div></td></tr></table>';
                     break;
 
                 case 'feat_display':
                     if (trim((string) ($d['text'] ?? '')) === '') { break; }
-                    $html .= '<h1 class="pl-display" style="margin:4px 0 22px;font-family:' . $font . ';font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-1.4px;color:' . $c['text'] . '">' . nl2br($m($d['text'])) . '</h1>';
+                    $html .= '<h1 class="pl-display" style="margin:4px 0 22px;font-family:' . $font . ';font-size:' . ($vnw ? '30px' : '44px') . ';line-height:' . ($vnw ? '1.15' : '1.05') . ';font-weight:800;' . ($vnw ? $caps : 'letter-spacing:-1.4px;') . 'color:' . $c['text'] . '">' . nl2br($m($d['text'])) . '</h1>';
                     break;
 
                 case 'feat_lede':
                     foreach (preg_split("/\n\s*\n/", trim(str_replace("\r", '', (string) ($d['text'] ?? '')))) as $p) {
                         if (trim($p) === '') { continue; }
-                        $html .= '<p style="margin:0 0 18px;font-size:18px;line-height:1.6;color:' . $c['body'] . '">' . nl2br($m($p)) . '</p>';
+                        $html .= '<p style="margin:0 0 18px;font-size:' . ($vnw ? '16px' : '18px') . ';line-height:1.6;color:' . $c['body'] . '">' . nl2br($m($p)) . '</p>';
                     }
                     break;
 
                 case 'feat_section':
                     $num = trim((string) ($d['num'] ?? '')); $txt = trim((string) ($d['text'] ?? ''));
                     if ($num === '' && $txt === '') { break; }
+                    if ($vnw) { // MARKER-VNW-CHANNEL: a gold capitals label
+                        $html .= '<div style="' . $eyebrow . 'margin:34px 0 10px">' . ($num !== '' ? $m($num) . ' · ' : '') . $m($txt) . '</div>';
+                        break;
+                    }
                     $style = $d['style'] ?? 'square';
                     $lab = '<span style="font-family:' . $font . ';font-size:14px;font-weight:700;color:' . $c['text'] . '">';
                     if ($style === 'bars') {
                         $html .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:40px 0 14px"><tr>'
-                            . '<td style="width:10px;height:32px;background:#BEF264"></td><td style="width:4px"></td>'
-                            . '<td style="width:10px;height:32px;background:#BEF264;opacity:.55"></td><td style="width:4px"></td>'
-                            . '<td style="width:10px;height:32px;background:#BEF264;opacity:.25"></td>'
+                            . '<td style="width:10px;height:32px;background:' . $c['hi'] . '"></td><td style="width:4px"></td>'
+                            . '<td style="width:10px;height:32px;background:' . $c['hi'] . ';opacity:.55"></td><td style="width:4px"></td>'
+                            . '<td style="width:10px;height:32px;background:' . $c['hi'] . ';opacity:.25"></td>'
                             . '<td style="padding-left:14px">' . $lab . ($num !== '' ? $m($num) . '&nbsp;&nbsp;' : '') . $m($txt) . '</span></td></tr></table>';
                     } elseif ($style === 'rule') {
-                        $html .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:42px 0 12px"><tr><td style="width:46px;height:6px;background:' . $c['text'] . '"></td><td style="width:22px;height:6px;background:#BEF264"></td></tr></table>'
+                        $html .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:42px 0 12px"><tr><td style="width:46px;height:6px;background:' . $c['text'] . '"></td><td style="width:22px;height:6px;background:' . $c['hi'] . '"></td></tr></table>'
                             . '<div style="margin:0 0 12px">' . $lab . ($num !== '' ? $m($num) . ' / ' : '') . $m($txt) . '</span></div>';
                     } else {
                         $html .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:40px 0 14px"><tr>'
-                            . ($num !== '' ? '<td style="width:34px;height:34px;background:#BEF264;border-radius:7px;text-align:center;font-family:' . $font . ';font-size:15px;line-height:34px;font-weight:800;color:' . $c['ink'] . '">' . $m($num) . '</td>' : '')
+                            . ($num !== '' ? '<td style="width:34px;height:34px;background:' . $c['hi'] . ';border-radius:7px;text-align:center;font-family:' . $font . ';font-size:15px;line-height:34px;font-weight:800;color:' . $c['onHi'] . '">' . $m($num) . '</td>' : '')
                             . '<td style="padding-left:' . ($num !== '' ? '12' : '0') . 'px">' . $lab . $m($txt) . '</span></td></tr></table>';
                     }
                     break;
 
                 case 'feat_headline':
                     if (trim((string) ($d['text'] ?? '')) === '') { break; }
-                    $html .= '<h2 class="pl-h2" style="margin:0 0 14px;font-family:' . $font . ';font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:' . $c['text'] . '">' . nl2br($m($d['text'])) . '</h2>';
+                    $html .= '<h2 class="pl-h2" style="margin:0 0 14px;font-family:' . $font . ';font-size:' . ($vnw ? '22px' : '32px') . ';line-height:1.15;font-weight:800;' . ($vnw ? $caps : 'letter-spacing:-1px;') . 'color:' . $c['text'] . '">' . nl2br($m($d['text'])) . '</h2>';
                     break;
 
                 case 'feat_receipt':
@@ -239,7 +296,7 @@ class PlatformLetter
                     if (trim((string) ($d['total_value'] ?? '')) !== '') {
                         $html .= '<div style="border-top:1px dashed ' . $c['rule'] . ';margin:10px 0"></div>'
                             . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-family:' . $mono . ';font-weight:800;font-size:15px;text-transform:uppercase;color:' . $c['text'] . '">' . $m($d['total_label'] ?? 'Total') . '</td>'
-                            . '<td align="right"><span style="background:#BEF264;color:' . $c['ink'] . ';font-family:' . $mono . ';font-weight:800;font-size:15px;padding:2px 7px">' . $m($d['total_value']) . '</span></td></tr></table>';
+                            . '<td align="right"><span style="background:' . $c['hi'] . ';color:' . $c['onHi'] . ';font-family:' . $mono . ';font-weight:800;font-size:15px;padding:2px 7px">' . $m($d['total_value']) . '</span></td></tr></table>';
                     }
                     $html .= '</td></tr></table>';
                     break;
@@ -268,7 +325,7 @@ class PlatformLetter
                     $url = trim((string) ($d['url'] ?? ''));
                     if ($url === '') { break; }
                     $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 24px"><tr><td style="background:' . $c['tray'] . ';border-radius:12px;padding:12px 12px 12px">'
-                        . (trim((string) ($d['tab'] ?? '')) !== '' ? '<span style="display:inline-block;background:#BEF264;color:' . $c['ink'] . ';font-family:' . $font . ';font-size:11.5px;font-weight:700;letter-spacing:.5px;padding:4px 11px;border-radius:6px 6px 0 0">' . $m($d['tab']) . '</span>' : '')
+                        . (trim((string) ($d['tab'] ?? '')) !== '' ? '<span style="display:inline-block;background:' . $c['hi'] . ';color:' . $c['onHi'] . ';font-family:' . $font . ';font-size:11.5px;font-weight:700;letter-spacing:.5px;padding:4px 11px;border-radius:6px 6px 0 0">' . $m($d['tab']) . '</span>' : '')
                         . '<img src="' . $e($url) . '" alt="' . $m($d['tab'] ?? 'Screenshot') . '" width="516" style="display:block;width:100%;max-width:516px;height:auto;border:0;border-radius:' . (trim((string) ($d['tab'] ?? '')) !== '' ? '0 8px 8px 8px' : '8px') . '">'
                         . '</td></tr></table>'
                         . (trim((string) ($d['caption'] ?? '')) !== '' ? '<div style="font-size:13px;color:' . $c['mut'] . ';margin:-14px 0 24px">' . $m($d['caption']) . '</div>' : '');
@@ -285,7 +342,7 @@ class PlatformLetter
                         $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px">';
                         foreach ($marks as $k => $mk) {
                             $t = trim((string) ($mk['title'] ?? '')); $n = trim((string) ($mk['note'] ?? ''));
-                            $html .= '<tr><td valign="top" style="width:40px;padding:0 0 16px"><div style="width:26px;height:26px;border-radius:50%;background:#BEF264;color:' . $c['ink'] . ';font-family:' . $font . ';font-size:13px;line-height:26px;font-weight:800;text-align:center">' . ($k + 1) . '</div></td>'
+                            $html .= '<tr><td valign="top" style="width:40px;padding:0 0 16px"><div style="width:26px;height:26px;border-radius:50%;background:' . $c['hi'] . ';color:' . $c['onHi'] . ';font-family:' . $font . ';font-size:13px;line-height:26px;font-weight:800;text-align:center">' . ($k + 1) . '</div></td>'
                                 . '<td style="padding:0 0 16px;font-size:16px;line-height:1.6;color:' . $c['body'] . '">' . ($t !== '' ? '<b style="color:' . $c['text'] . '">' . $m($t) . '</b> ' : '') . $m($n);
                             // MARKER-MARKER-SHOTS: a marker can carry its own close-up
                             $shot = trim((string) ($mk['shot'] ?? ''));
@@ -299,6 +356,7 @@ class PlatformLetter
                     break;
 
                 case 'feat_divider':
+                    if ($vnw) { $html .= '<div style="margin:26px 0 18px;border-top:2px solid ' . $c['text'] . ';height:0;line-height:0;font-size:0">&nbsp;</div>'; break; }
                     $html .= '<div style="margin:34px 0 8px;border-top:2px dashed ' . ($dark ? '#2e2e2e' : '#d6d5ce') . ';height:0;line-height:0;font-size:0">&nbsp;</div>';
                     break;
 
@@ -306,32 +364,67 @@ class PlatformLetter
                     $label = trim((string) ($d['label'] ?? ''));
                     $url = trim(self::merge((string) ($d['url'] ?? ''), $vars));
                     if ($label === '' || $url === '') { break; }
-                    $html .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 28px"><tr><td style="background:' . $c['btn'] . ';border-radius:8px">'
-                        . '<a href="' . $e($url) . '" style="display:inline-block;padding:14px 24px;font-family:' . $font . ';font-size:15px;font-weight:700;color:' . $c['btnText'] . ';text-decoration:none">' . $m($label) . '</a></td></tr></table>';
+                    $btns[] = [$label, $url, ($d['style'] ?? 'solid') === 'outline' ? 'outline' : 'solid'];
+                    break;
+
+                case 'feat_banner':
+                    $url = trim((string) ($d['url'] ?? ''));
+                    if ($url === '') { break; }
+                    $w = max(60, min(560, (int) ($d['width'] ?? 300)));
+                    $segs[] = [true, $html];
+                    $html = '';
+                    $segs[] = [false, '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:' . $hex($d['bg'] ?? '', '#1a1a12') . ';padding:28px 20px">'
+                        . '<img src="' . $e($url) . '" alt="' . $m($d['alt'] ?? '') . '" width="' . $w . '" style="display:block;width:' . $w . 'px;max-width:100%;height:auto;border:0;outline:none"></td></tr></table>'];
                     break;
             }
         }
+        $flushBtns();
+        $segs[] = [true, $html];
 
-        $foot = $e($footer) . ($unsubscribeUrl ? ' <a href="' . $e($unsubscribeUrl) . '" style="color:' . $c['mut'] . '">Unsubscribe</a>' : '');
-        $postal = \App\Services\Platform\PlatformMailer::postalAddress();
+        $foot = $e($footer) . ($unsubscribeUrl ? ' <a href="' . $e($unsubscribeUrl) . '" style="color:' . ($vnw ? '#9aa0a6' : $c['mut']) . '">Unsubscribe</a>' : '');
+        $postal = $vnw ? trim((string) ($vs->vnw_postal_address ?? '')) : \App\Services\Platform\PlatformMailer::postalAddress();
+
+        // the letter body: padded runs, with banners edge to edge between them
+        $content = '';
+        foreach ($segs as [$padded, $chunk]) {
+            if ($chunk === '') { continue; }
+            $content .= $padded
+                ? '<tr><td class="pl-pad" style="padding:' . ($vnw ? '28px 32px 8px' : '26px 40px 12px') . ';font-family:' . $font . '">' . $chunk . '</td></tr>'
+                : '<tr><td style="padding:0">' . $chunk . '</td></tr>';
+        }
+
+        if ($vnw) {
+            // MARKER-VNW-CHANNEL: logo on black, a colour rule, the letter, a dark footer
+            $logo  = trim((string) ($vs->vnw_logo_url ?? ''));
+            $links = array_map(fn ($l) => '<a href="' . $e($l[1]) . '" style="color:#ffffff;text-decoration:none">' . $e($l[0]) . '</a>', \App\Models\PlatformSettings::vnwLinks());
+            $header = '<tr><td align="center" style="background:#0c0d0e;padding:26px 20px">'
+                . ($logo !== '' ? '<img src="' . $e($logo) . '" alt="' . $e(\App\Models\PlatformSettings::vnwFrom()[1]) . '" width="200" style="display:block;width:200px;max-width:100%;height:auto;border:0;outline:none">'
+                               : '<div style="font-family:' . $font . ';font-size:22px;font-weight:700;color:#ffffff">' . $e(\App\Models\PlatformSettings::vnwFrom()[1]) . '</div>')
+                . '</td></tr><tr><td style="background:' . $hex($vs->vnw_rule ?? '', '#2B82E8') . ';height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>';
+            $footerRow = '<tr><td align="center" class="pl-pad" style="background:#0c0d0e;padding:26px 32px;font-family:' . $font . ';font-size:12px;line-height:1.7;color:#9aa0a6">'
+                . ($links ? '<div style="font-size:13px;margin-bottom:12px">' . implode(' &nbsp;·&nbsp; ', $links) . '</div>' : '')
+                . ($postal !== '' ? '<div>' . $e($postal) . '</div>' : '')
+                . '<div style="margin-top:6px">' . $foot . '</div></td></tr>';
+        } else {
+            // the real logo from master admin › Brand: the email slot
+            // (dark wordmark) on light cards, the light wordmark on the dark theme.
+            $header = '<tr><td class="pl-pad" style="padding:34px 40px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+                . '<td style="padding-bottom:18px;border-bottom:1px solid ' . $c['rule'] . '"><img src="' . $e(\App\Support\Brand::url($dark ? 'logo' : 'email')) . '" alt="Intake" height="26" style="display:block;height:26px;width:auto;border:0;outline:none"></td>'
+                . '</tr></table></td></tr>';
+            $footerRow = '<tr><td class="pl-pad" style="padding:14px 40px 26px;border-top:1px solid ' . $c['rule'] . ';font-size:11.5px;line-height:1.6;color:' . $c['mut'] . '">'
+                . $foot . ($postal ? '<br>' . $e('Intake · ' . $postal) : '') . '</td></tr>';
+        }
 
         return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="' . ($dark ? 'dark' : 'light') . '">'
             // narrow screens: smaller display type, tighter gutters, tiles stacked
             . '<style>@media (max-width:520px){.pl-pad{padding-left:22px!important;padding-right:22px!important}'
-            . '.pl-display,.pl-hero{font-size:32px!important;letter-spacing:-1px!important}.pl-h2{font-size:25px!important}'
+            . '.pl-display,.pl-hero{font-size:' . ($vnw ? '26px' : '32px') . '!important;' . ($vnw ? '' : 'letter-spacing:-1px!important') . '}.pl-h2{font-size:' . ($vnw ? '20px' : '25px') . '!important}'
             . '.pl-heropad{padding:24px 20px 22px!important}.pl-tile{display:block!important;width:100%!important;box-sizing:border-box}}</style></head>'
             . '<body style="margin:0;padding:0;background:' . $c['outer'] . ';font-family:' . $font . '">'
             . ($preheader !== '' ? '<div style="display:none;max-height:0;overflow:hidden">' . $m($preheader) . '</div>' : '')
             . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . $c['outer'] . ';padding:28px 12px"><tr><td align="center">'
-            . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:' . $c['card'] . ';border-radius:10px">'
-            . '<tr><td class="pl-pad" style="padding:34px 40px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-            // the real logo from master admin › Brand: the email slot
-            // (dark wordmark) on light cards, the light wordmark on the dark theme.
-            . '<td style="padding-bottom:18px;border-bottom:1px solid ' . $c['rule'] . '"><img src="' . $e(\App\Support\Brand::url($dark ? 'logo' : 'email')) . '" alt="Intake" height="26" style="display:block;height:26px;width:auto;border:0;outline:none"></td>'
-            . '</tr></table></td></tr>'
-            . '<tr><td class="pl-pad" style="padding:26px 40px 12px;font-family:' . $font . '">' . $html . '</td></tr>'
-            . '<tr><td class="pl-pad" style="padding:14px 40px 26px;border-top:1px solid ' . $c['rule'] . ';font-size:11.5px;line-height:1.6;color:' . $c['mut'] . '">'
-            . $foot . ($postal ? '<br>' . $e('Intake · ' . $postal) : '') . '</td></tr>'
+            . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:' . $c['card'] . ';border-radius:' . ($vnw ? '0' : '10px') . ';overflow:hidden">'
+            . $header . $content . $footerRow
             . '</table></td></tr></table></body></html>';
     }
 
@@ -351,7 +444,8 @@ class PlatformLetter
             'feat_section'     => $one(trim(($d['num'] ?? '') . ' ' . ($d['text'] ?? ''))),
             'feat_receipt'     => $one(($d['title'] ?? '') ?: 'Receipt') . (($d['total_value'] ?? '') !== '' ? ' · ' . $d['total_label'] . ' ' . $d['total_value'] : ''),
             'feat_tiles'       => implode(' · ', array_filter(array_map(fn ($t) => $one($t['value'] ?? ''), (array) ($d['tiles'] ?? [])))),
-            'feat_button'      => $one($d['label'] ?? ''),
+            'feat_button'      => $one($d['label'] ?? '') . (($d['style'] ?? '') === 'outline' ? ' · outline' : ''),
+            'feat_banner'      => ($d['url'] ?? '') !== '' ? $one(($d['alt'] ?? '') ?: 'Image chosen') : 'No image yet',
             'feat_divider'     => 'Perforated line',
             default            => '',
         };
@@ -359,8 +453,13 @@ class PlatformLetter
     }
 
     /** Why this person is getting the email, by audience source. */
-    public static function footerFor(?string $source): string
+    public static function footerFor(?string $source, string $theme = ''): string
     {
+        // MARKER-VNW-CHANNEL: Velo Northwest mail says why in its own words, set on Platform email
+        if ($theme === 'velonw') {
+            $note = trim((string) (\App\Models\PlatformSettings::current()->vnw_footer_note ?? ''));
+            return $note !== '' ? $note : "You're receiving this from Velo Northwest.";
+        }
         return match ($source) {
             'investors'     => "You're receiving this because you're an investor in Intake Inc. Reply to reach Josh directly.",
             'inv_leads'     => "You're receiving this because you asked for updates about Intake.",

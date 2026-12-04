@@ -528,11 +528,12 @@
           @endphp
           {{-- MARKER-CAMPAIGN-SENDER --}}
           @php
-            $sKey  = in_array($cSender, ['platform', 'outreach'], true) ? $cSender
+            $sKey  = in_array($cSender, ['platform', 'outreach', 'velonw'], true) ? $cSender
                    : (optional($audiences->firstWhere('id', $cAudience))->source === 'prospects' ? 'outreach' : 'platform');
             $sPlat = [\App\Services\Platform\PlatformMailer::fromAddress(), \App\Services\Platform\PlatformMailer::fromName()];
             $sOut  = \App\Models\PlatformSettings::outreachFrom();
-            $sNow  = $sKey === 'outreach' ? $sOut : $sPlat;
+            $sVnw  = \App\Models\PlatformSettings::vnwFrom(); // MARKER-VNW-CHANNEL
+            $sNow  = match ($sKey) { 'outreach' => $sOut, 'velonw' => $sVnw, default => $sPlat };
           @endphp
           <div class="pc-f">
             <label>From</label>
@@ -544,6 +545,7 @@
             <div class="pl-seg">
               <button type="button" class="{{ $sKey === 'platform' ? 'on' : '' }}" wire:click="setSender('platform')">{{ $sPlat[1] }}</button>
               <button type="button" class="{{ $sKey === 'outreach' ? 'on' : '' }}" wire:click="setSender('outreach')">{{ $sOut[1] }} (outreach)</button>
+              <button type="button" class="{{ $sKey === 'velonw' ? 'on' : '' }}" wire:click="setSender('velonw')">{{ $sVnw[1] }}</button>
             </div>
             <div class="pc-note" style="margin-top:6px">
               {{ $sNow[1] }} &lt;{{ $sNow[0] }}&gt;{{ $cSender === '' ? ' · automatic: your outreach sender for prospects, Intake for everyone else' : '' }}.
@@ -580,8 +582,9 @@
             <div class="pc-f">
               <label>Sends in</label>
               <div class="pl-seg">
-                <button type="button" class="{{ $cSendTheme === 'light' ? 'on' : '' }}" wire:click="setSendTheme('light')">Light</button>
-                <button type="button" class="{{ $cSendTheme === 'dark' ? 'on' : '' }}" wire:click="setSendTheme('dark')">Dark</button>
+                @foreach(\App\Support\PlatformLetter::THEMES as $tk => $tl)
+                  <button type="button" class="{{ $cSendTheme === $tk ? 'on' : '' }}" wire:click="setSendTheme('{{ $tk }}')">{{ $tl }}</button>
+                @endforeach
               </div>
             </div>
             <div class="pc-note" style="margin:-4px 0 10px">
@@ -790,6 +793,24 @@
                       <div><label class="pl-l">Label</label><input type="text" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.label" placeholder="See it in the demo"></div>
                       <div><label class="pl-l">Link</label><input type="text" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.url" placeholder="https://… or {portal}"></div>
                     </div>
+                    {{-- MARKER-VNW-CHANNEL: buttons placed one after another share a line --}}
+                    <div class="pl-seg" style="margin-top:8px">
+                      <button type="button" class="{{ ($blk['data']['style'] ?? 'solid') !== 'outline' ? 'on' : '' }}" wire:click="$set('cBlocks.{{ $i }}.data.style', 'solid')">Solid</button>
+                      <button type="button" class="{{ ($blk['data']['style'] ?? '') === 'outline' ? 'on' : '' }}" wire:click="$set('cBlocks.{{ $i }}.data.style', 'outline')">Outline</button>
+                    </div>
+                    @break
+                  @case('feat_banner')
+                    <label class="pl-l">Image</label>
+                    <label class="pc-btn pl-file">{{ empty($blk['data']['url']) ? 'Choose image' : 'Replace image' }}<input type="file" accept="image/*" wire:model="shotUploads.{{ $i }}"></label>
+                    <span class="pc-note" wire:loading wire:target="shotUploads.{{ $i }}">Uploading…</span>
+                    <div class="pl-row">
+                      <div><label class="pl-l">Image link <span style="opacity:.7">(or paste one)</span></label><input type="text" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.url" placeholder="https://…png"></div>
+                      <div><label class="pl-l">Alt text</label><input type="text" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.alt" placeholder="Event logo"></div>
+                    </div>
+                    <div class="pl-row">
+                      <div><label class="pl-l">Width (px)</label><input type="number" min="60" max="560" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.width"></div>
+                      <div><label class="pl-l">Band color</label><input type="text" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.bg" placeholder="#1a1a12"></div>
+                    </div>
                     @break
                 @endswitch
                 </div>
@@ -873,15 +894,16 @@
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                 <div class="pc-grp" style="padding:0">Preview</div>
                 <div class="pl-seg">
-                  <button type="button" class="{{ $cTheme === 'light' ? 'on' : '' }}" wire:click="setLetterTheme('light')">Light</button>
-                  <button type="button" class="{{ $cTheme === 'dark' ? 'on' : '' }}" wire:click="setLetterTheme('dark')">Dark</button>
+                  @foreach(\App\Support\PlatformLetter::THEMES as $tk => $tl)
+                    <button type="button" class="{{ $cTheme === $tk ? 'on' : '' }}" wire:click="setLetterTheme('{{ $tk }}')">{{ $tl }}</button>
+                  @endforeach
                   <button type="button" class="{{ $cTheme === 'phone' ? 'on' : '' }}" wire:click="setLetterTheme('phone')">Phone</button>
                 </div>
               </div>
               <div class="pc-frame" style="{{ $cTheme === 'phone' ? 'max-width:380px;margin:0 auto' : '' }}">
                 <iframe srcdoc="{{ $letterPreview }}" title="Letter preview" style="height:640px"></iframe>
               </div>
-              <div class="pc-note">Sample values stand in for the tokens. This campaign sends in {{ $cSendTheme === 'dark' ? 'Dark' : 'Light' }} (set above); the other theme shows roughly how it looks the other way round. Phone shows the sending theme at phone width.</div>
+              <div class="pc-note">Sample values stand in for the tokens. Sends in {{ \App\Support\PlatformLetter::THEMES[$cSendTheme] ?? 'Light' }} (set above). Phone shows that at phone width.</div>
             </div>
           @endif
 

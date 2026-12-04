@@ -47,7 +47,7 @@ class PlatformCampaign extends Model
      */
     public function senderKey(): string
     {
-        if (in_array($this->sender, ['platform', 'outreach'], true)) {
+        if (in_array($this->sender, ['platform', 'outreach', 'velonw'], true)) { // MARKER-VNW-CHANNEL
             return $this->sender;
         }
         return $this->audience?->source === 'prospects' ? 'outreach' : 'platform';
@@ -56,7 +56,11 @@ class PlatformCampaign extends Model
     /** [address, name] for PlatformMailer::send, or null for the platform sender. */
     public function senderPair(): ?array
     {
-        return $this->senderKey() === 'outreach' ? PlatformSettings::outreachFrom() : null;
+        return match ($this->senderKey()) {
+            'outreach' => PlatformSettings::outreachFrom(),
+            'velonw'   => PlatformSettings::vnwFrom(), // MARKER-VNW-CHANNEL
+            default    => null,
+        };
     }
 
     /**
