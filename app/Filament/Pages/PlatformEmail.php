@@ -43,6 +43,16 @@ class PlatformEmail extends Page implements HasForms
             'mail_from_address' => $settings->mail_from_address,
             'outreach_from_address' => $settings->outreach_from_address, // MARKER-OUTREACH-SENDER
             'outreach_from_name'    => $settings->outreach_from_name,
+            // MARKER-VNW-CHANNEL
+            'vnw_from_name'      => $settings->vnw_from_name,
+            'vnw_from_address'   => $settings->vnw_from_address,
+            'vnw_logo_url'       => $settings->vnw_logo_url,
+            'vnw_postal_address' => $settings->vnw_postal_address,
+            'vnw_footer_links'   => $settings->vnw_footer_links,
+            'vnw_footer_note'    => $settings->vnw_footer_note,
+            'vnw_accent'         => $settings->vnw_accent,
+            'vnw_highlight'      => $settings->vnw_highlight,
+            'vnw_rule'           => $settings->vnw_rule,
             'support_email'      => $settings->support_email,
             'mail_from_name'    => $settings->mail_from_name,
             'email_broadcast_stream' => $settings->email_broadcast_stream,
@@ -110,6 +120,24 @@ class PlatformEmail extends Page implements HasForms
                             ->helperText('Any address on a domain verified in Postmark (intake.works is), or a verified sender signature.')
                             ->autocomplete('off'),
                     ]),
+
+                // MARKER-VNW-CHANNEL
+                Section::make('Velo Northwest channel')
+                    ->description('The Velo Northwest theme and sender for Communication › Campaigns. Pick "Velo Northwest" under Sends in. Intake mail is not affected.')
+                    ->collapsible()
+                    ->schema([
+                        TextInput::make('vnw_from_name')->label('From name')->maxLength(120)->placeholder('Velo Northwest')->autocomplete('off'),
+                        TextInput::make('vnw_from_address')->label('From address')->email()
+                            ->helperText('velonw.com must be a verified domain in Postmark, or Postmark refuses the send.')->autocomplete('off'),
+                        TextInput::make('vnw_logo_url')->label('Header logo URL')->url()->maxLength(500),
+                        TextInput::make('vnw_postal_address')->label('Postal address (footer)')->maxLength(300),
+                        \Filament\Forms\Components\Textarea::make('vnw_footer_links')->label('Footer links')->rows(4)
+                            ->helperText('One per line: Label | https://…'),
+                        TextInput::make('vnw_footer_note')->label('Why they get it (footer)')->maxLength(300),
+                        \Filament\Forms\Components\ColorPicker::make('vnw_accent')->label('Buttons'),
+                        \Filament\Forms\Components\ColorPicker::make('vnw_highlight')->label('Labels and callout bar'),
+                        \Filament\Forms\Components\ColorPicker::make('vnw_rule')->label('Header rule'),
+                    ])->columns(2),
 
                 // the campaign sending switch + rate.
                 Section::make('Marketing email')
@@ -211,6 +239,16 @@ class PlatformEmail extends Page implements HasForms
             'mail_from_name'    => trim((string) ($state['mail_from_name'] ?? '')) ?: null,
             'outreach_from_address' => trim((string) ($state['outreach_from_address'] ?? '')) ?: null, // MARKER-OUTREACH-SENDER
             'outreach_from_name'    => trim((string) ($state['outreach_from_name'] ?? '')) ?: null,
+            // MARKER-VNW-CHANNEL
+            'vnw_from_name'      => trim((string) ($state['vnw_from_name'] ?? '')) ?: null,
+            'vnw_from_address'   => trim((string) ($state['vnw_from_address'] ?? '')) ?: null,
+            'vnw_logo_url'       => trim((string) ($state['vnw_logo_url'] ?? '')) ?: null,
+            'vnw_postal_address' => trim((string) ($state['vnw_postal_address'] ?? '')) ?: null,
+            'vnw_footer_links'   => trim((string) ($state['vnw_footer_links'] ?? '')) ?: null,
+            'vnw_footer_note'    => trim((string) ($state['vnw_footer_note'] ?? '')) ?: null,
+            'vnw_accent'         => trim((string) ($state['vnw_accent'] ?? '')) ?: null,
+            'vnw_highlight'      => trim((string) ($state['vnw_highlight'] ?? '')) ?: null,
+            'vnw_rule'           => trim((string) ($state['vnw_rule'] ?? '')) ?: null,
             'email_broadcast_stream' => trim((string) ($state['email_broadcast_stream'] ?? '')) ?: null,
             // MARKER-PROSPECT-STREAM
             'platform_broadcast_stream' => trim((string) ($state['platform_broadcast_stream'] ?? '')) ?: null,

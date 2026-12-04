@@ -287,8 +287,8 @@ class PlatformCommunication extends Page
             // the preview uses sample values, in the chosen theme
             'letterPreview' => ($campaign && $this->cMode === 'letter')
                 ? \App\Support\PlatformLetter::render($this->cBlocks, \App\Support\PlatformLetter::sampleVars(),
-                    $this->cTheme === 'phone' ? $this->cSendTheme : ($this->cTheme === 'dark' ? 'dark' : 'light'),
-                    \App\Support\PlatformLetter::footerFor(optional($campaign->audience)->source), '#')
+                    $this->cTheme === 'phone' ? $this->cSendTheme : \App\Support\PlatformLetter::theme($this->cTheme),
+                    \App\Support\PlatformLetter::footerFor(optional($campaign->audience)->source, $this->cTheme === 'phone' ? $this->cSendTheme : $this->cTheme), '#')
                 : null,
             'letterTypes' => \App\Support\PlatformLetter::TYPES,
             'streamOk'   => (bool) PlatformMailer::stream(),
@@ -681,7 +681,7 @@ class PlatformCommunication extends Page
         $this->cSchedule  = $c->scheduled_at ? alocal($c->scheduled_at, 'Y-m-d\TH:i') : ''; // the box is in the admin zone
         $this->cBlocks    = \App\Support\PlatformLetter::isLetter($c->blocks ?? []) ? array_values($c->blocks) : [];
         $this->cMode      = $this->cBlocks ? 'letter' : 'body';
-        $this->cSendTheme = ($c->theme ?? 'light') === 'dark' ? 'dark' : 'light';
+        $this->cSendTheme = \App\Support\PlatformLetter::theme($c->theme); // MARKER-VNW-CHANNEL
         $this->cTheme     = $this->cSendTheme;
         $this->shotUploads = [];
         $this->markerUploads = [];
@@ -713,7 +713,7 @@ class PlatformCommunication extends Page
         // the block keeps an absolute URL, since a mail client has no site to be
         // relative to.
         foreach ($this->shotUploads as $i => $file) {
-            if ($file && isset($this->cBlocks[$i]) && in_array($this->cBlocks[$i]['type'] ?? '', ['letter_shot', 'feat_tray', 'feat_annotated'], true)) {
+            if ($file && isset($this->cBlocks[$i]) && in_array($this->cBlocks[$i]['type'] ?? '', ['letter_shot', 'feat_tray', 'feat_annotated', 'feat_banner'], true)) {
                 $path = $file->store('platform-letters', 'public');
                 $this->cBlocks[$i]['data']['url'] = url('/storage/' . $path);
             }
@@ -727,9 +727,9 @@ class PlatformCommunication extends Page
             'subject'     => trim($this->cSubject) ?: null,
             'body'        => $letter ? '' : $this->cBody,
             'blocks'      => $letter ? array_values($this->cBlocks) : null,
-            'theme'       => $this->cSendTheme === 'dark' ? 'dark' : 'light',
+            'theme'       => \App\Support\PlatformLetter::theme($this->cSendTheme),
             'audience_id' => $this->cAudience ?: null,
-            'sender'      => in_array($this->cSender, ['platform', 'outreach'], true) ? $this->cSender : null,
+            'sender'      => in_array($this->cSender, ['platform', 'outreach', 'velonw'], true) ? $this->cSender : null,
             'delivery'    => in_array($this->cDelivery, ['bulk', 'personal'], true) ? $this->cDelivery : null, // MARKER-PERSONAL-DELIVERY
         ]);
 
@@ -740,7 +740,7 @@ class PlatformCommunication extends Page
 
     public function setSender(string $key): void
     {
-        $this->cSender = in_array($key, ['platform', 'outreach'], true) ? $key : '';
+        $this->cSender = in_array($key, ['platform', 'outreach', 'velonw'], true) ? $key : '';
     }
 
     // ---- MARKER-PERSONAL-DELIVERY
@@ -986,7 +986,7 @@ class PlatformCommunication extends Page
 
     public function setLetterTheme(string $t): void
     {
-        $this->cTheme = in_array($t, ['light', 'dark', 'phone'], true) ? $t : 'light';
+        $this->cTheme = in_array($t, ['light', 'dark', 'velonw', 'phone'], true) ? $t : 'light';
     }
 
     /**
@@ -1071,8 +1071,12 @@ class PlatformCommunication extends Page
 
     public function setSendTheme(string $t): void
     {
-        $this->cSendTheme = $t === 'dark' ? 'dark' : 'light';
+        $this->cSendTheme = \App\Support\PlatformLetter::theme($t);
         $this->cTheme = $this->cSendTheme;   // preview follows what it sends in
+        // MARKER-VNW-CHANNEL: Velo Northwest mail comes from Velo Northwest unless you pick otherwise
+        if ($this->cSendTheme === 'velonw' && $this->cSender === '') {
+            $this->cSender = 'velonw';
+        }
     }
 
     /** An image picked for a tray or annotated block is stored straight away, so markers can go on it. */
@@ -1080,7 +1084,7 @@ class PlatformCommunication extends Page
     {
         $i = (int) $key;
         $file = $this->shotUploads[$i] ?? null;
-        if ($file && in_array($this->cBlocks[$i]['type'] ?? '', ['feat_tray', 'feat_annotated'], true)) {
+        if ($file && in_array($this->cBlocks[$i]['type'] ?? '', ['feat_tray', 'feat_annotated', 'feat_banner'], true)) {
             $this->validate(["shotUploads.$i" => 'image|max:8192']);
             $path = $file->store('platform-letters', 'public');
             $this->cBlocks[$i]['data']['url'] = url('/storage/' . $path);

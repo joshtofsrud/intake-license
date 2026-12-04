@@ -14,6 +14,9 @@ class PlatformSettings extends Model
     protected $table = 'platform_settings';
 
     protected $fillable = [
+        // MARKER-VNW-CHANNEL
+        'vnw_from_address', 'vnw_from_name', 'vnw_logo_url', 'vnw_postal_address',
+        'vnw_footer_links', 'vnw_footer_note', 'vnw_accent', 'vnw_highlight', 'vnw_rule',
         'mail_from_address',
         'support_email',
         'mail_from_name',
@@ -146,6 +149,33 @@ class PlatformSettings extends Model
             $addr !== '' ? $addr : (self::fromAddress() ?: (string) config('mail.from.address', 'hello@intake.works')),
             $name !== '' ? $name : (self::fromName() ?: 'Intake'),
         ];
+    }
+
+    /** MARKER-VNW-CHANNEL: [address, name] the Velo Northwest sender uses. */
+    public static function vnwFrom(): array
+    {
+        $s = self::current();
+        $addr = trim((string) ($s->vnw_from_address ?? ''));
+        $name = trim((string) ($s->vnw_from_name ?? ''));
+
+        return [
+            $addr !== '' ? $addr : (self::fromAddress() ?: (string) config('mail.from.address', 'hello@intake.works')),
+            $name !== '' ? $name : 'Velo Northwest',
+        ];
+    }
+
+    /** MARKER-VNW-CHANNEL: footer links as [[label, url], …] from "Label | URL" lines. */
+    public static function vnwLinks(): array
+    {
+        $out = [];
+        foreach (preg_split('/\r?\n/', (string) (self::current()->vnw_footer_links ?? '')) as $line) {
+            $parts = array_map('trim', explode('|', $line, 2));
+            if (count($parts) === 2 && $parts[0] !== '' && filter_var($parts[1], FILTER_VALIDATE_URL)) {
+                $out[] = $parts;
+            }
+        }
+
+        return $out;
     }
 
     /** True when mail would still go out as the framework placeholder. */

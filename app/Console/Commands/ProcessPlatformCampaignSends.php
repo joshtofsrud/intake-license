@@ -265,8 +265,8 @@ class ProcessPlatformCampaignSends extends Command
                 $vars += \App\Support\PlatformLetter::investorVars(\App\Models\Investor::find($row->source_id));
             }
             return \App\Support\PlatformLetter::render(
-                $campaign->blocks, $vars, ($campaign->theme ?? 'light') === 'dark' ? 'dark' : 'light',
-                \App\Support\PlatformLetter::footerFor($row->source_type),
+                $campaign->blocks, $vars, \App\Support\PlatformLetter::theme($campaign->theme),
+                \App\Support\PlatformLetter::footerFor($row->source_type, (string) $campaign->theme),
                 PlatformUnsubscribeController::url($row->email),
                 (string) $campaign->preheader
             );
