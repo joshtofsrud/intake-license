@@ -71,7 +71,7 @@
     document.getElementById('iamEmail').textContent = cur.email || '';
     var ch = cur.channel === 'email' && canEmail ? 'email' : (canSms ? 'sms' : 'email');
     (ch === 'sms' ? sms : em).checked = true;
-    body.value = ''; msg.textContent = ''; send.disabled = false;
+    body.value = cur.body || ''; msg.textContent = ''; send.disabled = false;
     form.querySelectorAll('.iam-seg, textarea, .iam > .iam-foot').forEach(function (el) { el.hidden = false; });
     done.hidden = true;
     if (!canSms && !canEmail) {

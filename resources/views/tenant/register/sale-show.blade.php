@@ -19,13 +19,15 @@
   .sl .sl-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
   .sl .sl-money div{padding:10px 12px;border-radius:var(--ia-r-md,10px);background:color-mix(in srgb,var(--ia-text) 4%,transparent)}
   .sl .sl-money small{display:block;font-size:11px;color:var(--ia-text-muted);margin-bottom:2px}
-  .sl .sl-money b{font:600 14px var(--ia-font-mono);font-variant-numeric:tabular-nums}
-  .sl .sl-money .owe b{color:#E0573E}
+  .sl .sl-money b{font:600 14px var(--ia-font);font-variant-numeric:tabular-nums}
+  .sl .sl-money .owe b{color:var(--ia-bad)}
   .sl .sl-money .clear b{color:var(--ia-success,#3BA776)}
   .sl .sl-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--ia-border)}
   .sl .sl-line b{display:block;font-size:13px;font-weight:600}
   .sl .sl-line small{font-size:11.5px;color:var(--ia-text-muted)}
-  .sl .sl-line .amt{font:500 12.5px var(--ia-font-mono);text-align:right}
+  .sl .sl-line .amt{font:500 13px var(--ia-font);font-variant-numeric:tabular-nums;text-align:right}
+  /* money reads in the app font; only sale numbers (links) stay mono */
+  .sl span.rf-mono{font-family:var(--ia-font);font-size:13px;font-variant-numeric:tabular-nums}
   .sl .sl-link{color:var(--ia-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--ia-accent);text-decoration-thickness:2px;text-underline-offset:3px}
   .sl .sl-link:hover{text-decoration-color:currentColor}
   .sl .sl-sib{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--ia-border);font-size:12.5px}
@@ -180,7 +182,7 @@
               <b>{{ ucfirst(str_replace('_', ' ', $p->kind ?? 'payment')) }}</b>
               <small>{{ tlocal_datetime($p->recorded_at ?? $p->created_at, 'M j, Y g:i A') }} · {{ $p->methodLabel() }}@if($loop->first && $sale->card_last4) · {{ $sale->card_brand ? ucfirst($sale->card_brand) . ' ' : '' }}····{{ $sale->card_last4 }}@endif</small>
             </div>
-            <span class="rf-mono" style="{{ ($p->amount_cents ?? 0) < 0 ? 'color:#E0573E' : '' }}">{{ ($p->amount_cents ?? 0) < 0 ? '−' : '' }}{{ format_money(abs($p->amount_cents ?? 0)) }}</span>
+            <span class="rf-mono" style="{{ ($p->amount_cents ?? 0) < 0 ? 'color:var(--ia-bad)' : '' }}">{{ ($p->amount_cents ?? 0) < 0 ? '−' : '' }}{{ format_money(abs($p->amount_cents ?? 0)) }}</span>
             <span></span>
           </div>
         @empty
@@ -194,7 +196,7 @@
           @foreach($refunds as $r)
             <div class="rf-pay">
               <div><b><a href="{{ route('tenant.register.sales.page', $r->id) }}" class="sl-link rf-mono">{{ $r->sale_number }}</a></b><small>{{ tlocal_date($r->created_at) }}</small></div>
-              <span class="rf-mono" style="color:#E0573E">{{ format_money($r->total_cents) }}</span>
+              <span class="rf-mono" style="color:var(--ia-bad)">{{ format_money($r->total_cents) }}</span>
               <span></span>
             </div>
           @endforeach

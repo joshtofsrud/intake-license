@@ -88,7 +88,7 @@
     color:var(--ia-text-muted);opacity:.5
   }
   .h-table thead th.sort-active .sort-arrow{
-    color:var(--ia-accent);opacity:1
+    color:var(--ia-link);opacity:1
   }
   .h-table tbody td{
     padding:12px 14px;font-size:13px;color:var(--ia-text);
@@ -105,16 +105,16 @@
     font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:600
   }
   .h-status.draft{background:rgba(255,255,255,.06);color:var(--ia-text-dim)}
-  .h-status.quote{background:rgba(190,242,100,.15);color:var(--ia-accent)}
-  .h-status.unpaid{background:rgba(255,180,80,.15);color:#FFB450}
-  .h-status.paid{background:rgba(120,200,120,.15);color:#78c878}
-  .h-status.partial{background:rgba(255,180,80,.15);color:#FFB450}
-  .h-status.refunded{background:rgba(240,149,149,.15);color:#F09595}
+  .h-status.quote{background:color-mix(in srgb, var(--ia-tint) 15%, transparent);color:var(--ia-link)}
+  .h-status.unpaid{background:color-mix(in srgb, var(--ia-warn) 15%, transparent);color:var(--ia-warn)}
+  .h-status.paid{background:color-mix(in srgb, var(--ia-good) 15%, transparent);color:var(--ia-good)}
+  .h-status.partial{background:color-mix(in srgb, var(--ia-warn) 15%, transparent);color:var(--ia-warn)}
+  .h-status.refunded{background:color-mix(in srgb, var(--ia-bad) 15%, transparent);color:var(--ia-bad)}
 
   .h-total{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-  .h-total.refund{color:#F09595}
+  .h-total.refund{color:var(--ia-bad)}
   .h-tx-group{font-family:'SF Mono',Menlo,monospace;font-size:11px;color:var(--ia-text-dim)}
-  .h-tx-group.linked{color:var(--ia-accent)}
+  .h-tx-group.linked{color:var(--ia-link)}
   .h-meta{color:var(--ia-text-dim);font-size:12px}
 
   .h-empty-search{
@@ -162,11 +162,11 @@
       border-left:3px solid rgba(255,255,255,.10)
     }
     /* status, as a stripe — same palette as the chips it replaces */
-    .h-table tbody tr[data-status="paid"]{border-left-color:#78c878}
+    .h-table tbody tr[data-status="paid"]{border-left-color:var(--ia-good)}
     .h-table tbody tr[data-status="partial"],
-    .h-table tbody tr[data-status="unpaid"]{border-left-color:#FFB450}
-    .h-table tbody tr[data-status="refunded"]{border-left-color:#F09595}
-    .h-table tbody tr[data-status="quote"]{border-left-color:var(--ia-accent)}
+    .h-table tbody tr[data-status="unpaid"]{border-left-color:var(--ia-warn)}
+    .h-table tbody tr[data-status="refunded"]{border-left-color:var(--ia-bad)}
+    .h-table tbody tr[data-status="quote"]{border-left-color:var(--ia-tint)}
 
     .h-table tbody td{display:block;padding:0;border:0;text-align:left;min-width:0}
     .h-table tbody td::before{content:none}          /* labels off */
@@ -210,7 +210,7 @@
 
 .ci-legend{margin-top:22px;font-size:12.5px;line-height:1.65;color:var(--ia-text-dim);max-width:900px;border-top:.5px solid var(--ia-border);padding-top:12px}
 .ci-legend b{color:var(--ia-text);font-weight:500}
-.ci-tabn{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:999px;background:rgba(224,168,78,.18);color:#E0A84E;font-size:11px;font-weight:600;line-height:18px;text-align:center}
+.ci-tabn{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:999px;background:color-mix(in srgb, var(--ia-warn) 18%, transparent);color:var(--ia-warn);font-size:11px;font-weight:600;line-height:18px;text-align:center}
 .ci-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 /* MARKER-CI-SEARCH */
 .ci-search{display:flex;align-items:center;gap:6px;flex:1 1 220px;max-width:340px}
@@ -228,7 +228,7 @@
 .ci-pager nav a,.ci-pager nav span{padding:4px 10px;border-radius:999px;border:.5px solid var(--ia-border);color:var(--ia-text);text-decoration:none}
 .ci-pager nav span{opacity:.4}
 .ci-times{display:inline-block;min-width:26px;padding:2px 8px;border-radius:999px;background:var(--ia-hover);font-weight:600;font-size:12px}
-.ci-times.hot{background:rgba(224,168,78,.16);color:#E0A84E}
+.ci-times.hot{background:color-mix(in srgb, var(--ia-warn) 16%, transparent);color:var(--ia-warn)}
 .ci-sales a{font-family:var(--ia-font-mono);font-size:11.5px;color:var(--ia-text-dim);margin-right:6px;text-decoration:none}
 .ci-sales a:hover{color:var(--ia-text)}
 .ci-acts{white-space:nowrap;text-align:right}
@@ -247,7 +247,7 @@
 .ci-seg button.on{background:var(--ia-accent-soft);color:var(--ia-text);font-weight:500}
 .ci-row{display:flex;gap:8px}
 .ci-sku{font-size:12px;margin-top:6px;min-height:16px}
-.ci-sku.ok{color:#7BC67E}.ci-sku.bad{color:#E24B4A}
+.ci-sku.ok{color:var(--ia-good)}.ci-sku.bad{color:var(--ia-bad)}
 .ci-note{font-size:12.5px;color:var(--ia-text-dim);line-height:1.55;background:var(--ia-hover);border-radius:var(--ia-r-md);padding:10px 12px}
 .ci-results label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid var(--ia-border);cursor:pointer;font-size:13.5px}
 .ci-results small{display:block;color:var(--ia-text-dim);font-size:12px;margin-top:2px}
@@ -255,7 +255,7 @@
 .ci-foot{position:sticky;bottom:0;margin-top:auto;padding:14px 0 18px;background:var(--ia-surface);display:flex;gap:8px;border-top:.5px solid var(--ia-border)}
 @media (max-width:760px){.ci-acts .ia-btn--ghost{display:none}.ci-table th:nth-child(5),.ci-table td:nth-child(5){display:none}}
 
-  .ci-err{color:#E24B4A;font-size:12.5px;margin-top:4px}
+  .ci-err{color:var(--ia-bad);font-size:12.5px;margin-top:4px}
 </style>
 @endpush
 
@@ -274,13 +274,7 @@
 
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
-  <a href="{{ route('tenant.register.index') }}" class="reg-tab-link">Transaction</a>
-  <a href="{{ route('tenant.register.history.index') }}" class="reg-tab-link">Transaction History</a>
-  <a href="{{ route('tenant.register.custom-items') }}" class="reg-tab-link active">Custom items @if($counts['open'] > 0)<span class="ci-tabn">{{ $counts['open'] }}</span>@endif</a>
-  <a href="{{ route('tenant.register.quotes.index') }}" class="reg-tab-link">Quotes</a>
-  <a href="{{ route('tenant.register.layaways.index') }}" class="reg-tab-link">Layaways</a>
-  <a href="{{ route('tenant.register.reconciliation') }}" class="reg-tab-link">Reconciliation</a>
-  <a href="{{ route('tenant.register.settings') }}" class="reg-tab-link">Settings</a>
+  @include('tenant.register._tabs', ['regTab' => 'custom-items', 'regCustomOpen' => $counts['open'] ?? 0])
   </div>
 </div>
 

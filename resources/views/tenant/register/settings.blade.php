@@ -49,7 +49,7 @@
   .gc-sm{width:110px}
   .gc-hint{font-size:11.5px;color:var(--ia-text-dim);margin-top:6px;line-height:1.5;max-width:460px}
   .gc-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ia-text-muted);min-width:0;margin-bottom:6px}
-  .gc-check input[type=checkbox]{width:15px;height:15px;accent-color:var(--ia-accent)}
+  .gc-check input[type=checkbox]{width:15px;height:15px;accent-color:var(--ia-switch-on)}
 </style>
 @endpush
 
@@ -57,14 +57,7 @@
 
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
-  <a href="{{ route('tenant.register.index') }}" class="reg-tab-link">Transaction</a>
-  <a href="{{ route('tenant.register.history.index') }}" class="reg-tab-link">Transaction History</a>
-  <a href="{{ route('tenant.register.custom-items') }}" class="reg-tab-link">Custom items</a>
-  <a href="{{ route('tenant.register.quotes.index') }}" class="reg-tab-link">Quotes</a>
-  <a href="{{ route('tenant.register.layaways.index') }}" class="reg-tab-link">Layaways</a>
-  <a href="{{ route('tenant.register.registers') }}" class="reg-tab-link">Registers</a>
-  <a href="{{ route('tenant.register.reconciliation') }}" class="reg-tab-link">Reconciliation</a>
-  <a href="{{ route('tenant.register.settings') }}" class="reg-tab-link active">Settings</a>
+  @include('tenant.register._tabs', ['regTab' => 'settings'])
   </div>
 </div>
 

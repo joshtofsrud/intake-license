@@ -95,21 +95,20 @@
   .reg-oversell-btn:hover { background: var(--ia-hover); }
   /* MARKER-SO-HANDOVER: a cart line that is a special order */
   .reg-soline { font-size: 11px; margin-top: 3px; color: var(--ia-text-dim); }
-  .reg-soline b { color: var(--ia-accent); font-weight: 600; }
-  body.ia-theme-b .reg-soline b { color: #3B6D11; }
+  .reg-soline b { color: var(--ia-link); font-weight: 600; }
   .reg-oversell-pill {
     display: inline-block;
     font-size: 11px; padding: 3px 10px;
-    background: rgba(99,153,34,0.12);
-    color: #639922;
-    border: 0.5px solid rgba(99,153,34,0.35);
+    background: color-mix(in srgb, var(--ia-tint) 12%, transparent);
+    color: var(--ia-link);
+    border: 0.5px solid color-mix(in srgb, var(--ia-tint) 35%, transparent);
     border-radius: var(--ia-r-xs);
     font-weight: 500;
   }
   /* held stock reads differently from missing stock. */
   .reg-stock-chip.is-held{
-    color:#f5c451;
-    border-color:rgba(245,196,81,.4);
+    color:var(--ia-warn);
+    border-color:color-mix(in srgb, var(--ia-warn) 40%, transparent);
   }
 
   /* ----------------------------------------------- */
@@ -148,16 +147,16 @@
   /* .reg-modal input[type=text] (padding:10px) outranked
      .tend-cash-input input, so the "$" sat on top of the typed amount. */
   .reg-modal .tend-cash-input input[type=text]{padding:13px 13px 13px 30px;font-size:18px}
-  .tend-quick button.on{border-color:var(--ia-accent);color:var(--ia-accent)}
+  .tend-quick button.on{border-color:var(--ia-accent);color:var(--ia-link)}
   .tend-change span{font-size:14px}
   .tend-change b{font-size:24px !important}
-  .tend-change.owed b{color:#f5b54a !important}
+  .tend-change.owed b{color:var(--ia-warn) !important}
   .tend-quick button{background:var(--ia-surface-2);border:0.5px solid var(--ia-border);
     color:var(--ia-text);border-radius:var(--ia-r);padding:9px 0;font:inherit;font-size:13px;cursor:pointer}
   .tend-quick button:hover{border-color:var(--ia-border-strong)}
   .tend-change{display:flex;align-items:center;justify-content:space-between;
     padding:10px 0 14px;font-size:13px;color:var(--ia-text-muted)}
-  .tend-change b{font-size:16px;font-variant-numeric:tabular-nums;color:#7ee081}
+  .tend-change b{font-size:16px;font-variant-numeric:tabular-nums;color:var(--ia-good)}
   .tend-foot{padding:14px 22px 18px;border-top:0.5px solid var(--ia-border)}
   .tend-go{width:100%;padding:14px;font-size:14.5px;font-weight:700}
   .tend-links{display:flex;gap:18px;justify-content:center;margin-top:12px}
@@ -176,9 +175,9 @@
   .reg-oversell-badge {
     display:inline-block; margin-left:8px;
     padding:2px 7px;
-    background:rgba(245,158,11,0.12);
-    color:#F59E0B;
-    border:0.5px solid rgba(245,158,11,0.35);
+    background:color-mix(in srgb, var(--ia-warn) 12%, transparent);
+    color:var(--ia-warn);
+    border:0.5px solid color-mix(in srgb, var(--ia-warn) 35%, transparent);
     border-radius:var(--ia-r-xs);
     font-size:10.5px; font-weight:600;
     letter-spacing:0.02em;
@@ -232,16 +231,16 @@
   .reg-row .meta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .reg-stock-chip{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
     font-size:11px;font-weight:600;border:0.5px solid transparent;white-space:nowrap}
-  .reg-stock-chip.is-in{color:#7ee081;border-color:rgba(126,224,129,.35)}
-  .reg-stock-chip.is-elsewhere{color:#6fb3f2;border-color:rgba(111,179,242,.35)}
-  .reg-stock-chip.is-order{color:#f5c451;border-color:rgba(245,196,81,.35)}
-  .reg-stock-chip.is-over{color:#f5c451;border-color:rgba(245,196,81,.35)}
-  .reg-stock-chip.is-out{color:#f2777a;border-color:rgba(242,119,122,.35)}
+  .reg-stock-chip.is-in{color:var(--ia-good);border-color:color-mix(in srgb, var(--ia-good) 35%, transparent)}
+  .reg-stock-chip.is-elsewhere{color:var(--ia-info);border-color:color-mix(in srgb, var(--ia-info) 35%, transparent)}
+  .reg-stock-chip.is-order{color:var(--ia-warn);border-color:color-mix(in srgb, var(--ia-warn) 35%, transparent)}
+  .reg-stock-chip.is-over{color:var(--ia-warn);border-color:color-mix(in srgb, var(--ia-warn) 35%, transparent)}
+  .reg-stock-chip.is-out{color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 35%, transparent)}
   .reg-row .price{font-size:14px;font-weight:600;color:var(--ia-text);white-space:nowrap}
   /* results that belong to older text, while the new search loads. */
   #resultsArea.is-stale{opacity:.55;transition:opacity .15s}
   .reg-missing{font-size:12px;color:var(--ia-text-dim);margin:0 0 8px}
-  .reg-missing-w{background:rgba(242,119,122,.12);border:0.5px solid rgba(242,119,122,.35);color:#f2777a;border-radius:6px;
+  .reg-missing-w{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-bad) 35%, transparent);color:var(--ia-bad);border-radius:6px;
     padding:0 6px;font:inherit;text-decoration:line-through;cursor:pointer}
   .reg-missing-w:hover{text-decoration:none}
   /* searching card over the results */
@@ -257,7 +256,7 @@
   .reg-veil-card svg{width:34px;height:34px;flex:none;transform:rotate(-90deg)}
   .reg-veil-card circle{fill:none;stroke-width:3}
   .reg-veil-card .trk{stroke:var(--ia-border-strong,var(--ia-border))}
-  .reg-veil-card .fil{stroke:var(--ia-accent);stroke-dasharray:87.96;stroke-dashoffset:87.96;transition:stroke-dashoffset .12s linear}
+  .reg-veil-card .fil{stroke:var(--ia-tint);stroke-dasharray:87.96;stroke-dashoffset:87.96;transition:stroke-dashoffset .12s linear}
   .reg-veil-card .t1{font-size:13px;font-weight:500;color:var(--ia-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .reg-veil-card .t2{font-size:11.5px;color:var(--ia-text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media (prefers-reduced-motion: reduce){ .reg-veil{backdrop-filter:none;-webkit-backdrop-filter:none} .reg-results-wrap.veiled #resultsArea{filter:none} }
@@ -272,7 +271,7 @@
   .reg-filter-sel{min-width:150px}
   .reg-filter-sel .ssel-btn{padding:5px 10px;font-size:12px}
   .reg-legend{font-size:11.5px;color:var(--ia-text-dim);margin:0 12px 6px}
-  .reg-legend .g{color:#7ee081}.reg-legend .b{color:#6fb3f2}.reg-legend .r{color:#f2777a}
+  .reg-legend .g{color:var(--ia-good)}.reg-legend .b{color:var(--ia-info)}.reg-legend .r{color:var(--ia-bad)}
   .reg-group{padding:10px 12px;border-radius:var(--ia-r-md)}
   .reg-group-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
   .reg-group-head .name{font-weight:500;font-size:14px}
@@ -309,10 +308,10 @@
   .reg-dd-opt{display:flex;width:100%;justify-content:space-between;gap:14px;padding:6px 9px;border:0;border-radius:6px;background:transparent;
     color:var(--ia-text);font-size:12.5px;font-family:inherit;cursor:pointer;text-align:left;white-space:nowrap}
   .reg-dd-opt:hover{background:var(--ia-hover)}
-  .reg-dd-opt.is-sel{color:var(--ia-accent);font-weight:600}
+  .reg-dd-opt.is-sel{color:var(--ia-link);font-weight:600}
   .reg-dd-opt.is-other .t{opacity:.55}
   .reg-dd-opt .s{font-size:11.5px;color:var(--ia-text-dim);white-space:nowrap}
-  .reg-dd-opt .s.in{color:#7ee081}.reg-dd-opt .s.rem{color:#6fb3f2}.reg-dd-opt .s.out{color:#f2777a}
+  .reg-dd-opt .s.in{color:var(--ia-good)}.reg-dd-opt .s.rem{color:var(--ia-info)}.reg-dd-opt .s.out{color:var(--ia-bad)}
   .reg-pick-line{display:flex;align-items:center;gap:10px;margin-top:10px}
   .reg-pick-line > div:first-child{flex:1}
   .reg-pick-line .t{font-size:13px;font-weight:500}
@@ -339,7 +338,7 @@
   .reg-supply-wh .q.zero{opacity:.6}
   .reg-supply-wh.is-none{font-size:11px;padding-left:0}
   .reg-supply-star{width:20px;flex:none;border:0;background:none;color:var(--ia-text-dim);cursor:pointer;font-size:13px;padding:0}
-  .reg-supply-star.on{color:#f5c451}
+  .reg-supply-star.on{color:var(--ia-warn)}
   .reg-supply-far{margin-top:8px;font-size:11px;color:var(--ia-text-dim)}
   .reg-group-head .reg-gright{display:flex;align-items:center;gap:10px}
   /* MARKER-CART-INFO */
@@ -351,10 +350,10 @@
   .reg-chip{border:0.5px solid var(--ia-border);background:var(--ia-input-bg);color:var(--ia-text);
     border-radius:var(--ia-r-md);padding:4px 9px;font-size:12.5px;font-family:inherit;cursor:pointer;
     display:inline-flex;gap:7px;align-items:baseline}
-  .reg-chip b{font-weight:600;font-variant-numeric:tabular-nums;color:#7ee081}
-  .reg-chip.rem b{color:#6fb3f2}
+  .reg-chip b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ia-good)}
+  .reg-chip.rem b{color:var(--ia-info)}
   .reg-chip.out{opacity:.55}
-  .reg-chip.out b{color:#f2777a}
+  .reg-chip.out b{color:var(--ia-bad)}
   /* none on your shelves, but the supplier has it */
   .reg-chip.sup{opacity:1}
   .reg-chip.sup b{color:var(--ia-text-dim);font-weight:500}
@@ -403,7 +402,7 @@
   .reg-cust .meta a{color:var(--ia-text-dim);text-decoration:none}
   .reg-cust .meta a:hover{color:var(--ia-text);text-decoration:underline}
   .reg-cust .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;padding-top:8px;border-top:0.5px solid var(--ia-border)}
-  .reg-cust .profile-link{font-size:12px;color:var(--ia-accent);text-decoration:none}
+  .reg-cust .profile-link{font-size:12px;color:var(--ia-link);text-decoration:none}
   .reg-cust .profile-link:hover{text-decoration:underline}
   .reg-cust .clear{color:var(--ia-text-dim);cursor:pointer;font-size:11px}
   .reg-cust .clear:hover{color:var(--reg-danger)}
@@ -485,8 +484,8 @@
     gap:10px;
     padding:8px 12px;
     margin-top:8px;
-    background:rgba(190,242,100,.06);
-    border:0.5px solid rgba(190,242,100,.2);
+    background:color-mix(in srgb, var(--ia-tint) 6%, transparent);
+    border:0.5px solid color-mix(in srgb, var(--ia-tint) 20%, transparent);
     border-radius:var(--ia-r-sm);
     font-size:12px;
     flex-wrap:wrap;
@@ -499,20 +498,20 @@
   .reg-cust-receipt-status{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
   .reg-cust-receipt-dot{
     width:8px;height:8px;border-radius:50%;background:var(--ia-accent);
-    box-shadow:0 0 0 3px rgba(190,242,100,.15);flex-shrink:0;
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--ia-tint) 15%, transparent);flex-shrink:0;
   }
   .reg-cust-receipt-skip{
     display:flex;align-items:center;gap:6px;cursor:pointer;
     font-size:11.5px;color:var(--ia-text-dim);user-select:none;flex-shrink:0;
   }
-  .reg-cust-receipt-skip input{width:14px;height:14px;accent-color:var(--ia-accent)}
+  .reg-cust-receipt-skip input{width:14px;height:14px;accent-color:var(--ia-switch-on)}
 
   .reg-attach.warning{
     border:0.5px dashed var(--reg-danger);
     color:var(--reg-danger)
   }
 
-  .reg-err{background:var(--reg-danger-bg);color:var(--reg-danger);border-radius:var(--ia-r-sm);padding:10px 12px;font-size:13px;margin-bottom:12px;border:0.5px solid rgba(248,113,113,.30)}
+  .reg-err{background:var(--reg-danger-bg);color:var(--reg-danger);border-radius:var(--ia-r-sm);padding:10px 12px;font-size:13px;margin-bottom:12px;border:0.5px solid color-mix(in srgb, var(--ia-bad) 30%, transparent)}
   /* shake animation for errors. Triggered by toggling .reg-err--shake. */
   @keyframes reg-shake {
     0%,100% { transform: translateX(0); }
@@ -529,11 +528,11 @@
      but with a danger-tinged accent on the title. */
   .reg-preflight-icon {
     width: 44px; height: 44px;
-    background: rgba(248,113,113,.10);
-    border: 0.5px solid rgba(248,113,113,.25);
+    background: color-mix(in srgb, var(--ia-bad) 10%, transparent);
+    border: 0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    color: #f87171;
+    color: var(--ia-bad);
     margin: 0 auto 14px;
   }
   .reg-preflight h2 { text-align: center; }
@@ -556,13 +555,13 @@
   }
   .reg-tender-btn:hover{border-color:var(--ia-accent)}
   .reg-split-remaining{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 2px;border-bottom:1px solid var(--ia-border);margin-bottom:10px}
-  .reg-split-remaining b{font-variant-numeric:tabular-nums;color:#F5C56B}
-  .reg-split-remaining.zero b{color:var(--ia-accent)}
+  .reg-split-remaining b{font-variant-numeric:tabular-nums;color:var(--ia-warn)}
+  .reg-split-remaining.zero b{color:var(--ia-link)}
   .reg-split-row{display:flex;align-items:center;gap:10px;border:1px solid var(--ia-border);border-radius:10px;padding:9px 12px;margin-bottom:7px;font-size:13px;flex-wrap:wrap}
   .reg-split-row .amt{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
   .reg-split-row .x{color:var(--ia-text-dim);cursor:pointer;padding:2px 6px;border-radius:6px}
-  .reg-split-row .x:hover{color:#F09595}
-  .reg-split-row .chg{flex-basis:100%;font-size:11px;color:var(--ia-accent)}
+  .reg-split-row .x:hover{color:var(--ia-bad)}
+  .reg-split-row .chg{flex-basis:100%;font-size:11px;color:var(--ia-link)}
   /* no pointer-events:none: it kills the title tooltip and
      swallows the tap, leaving a touchscreen user no way to learn why. */
   .reg-tender-btn.split-disabled{opacity:.35;cursor:not-allowed}
@@ -603,12 +602,12 @@
   .reg-cust-results{position:absolute;top:100%;left:0;right:0;background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-sm);margin-top:4px;max-height:240px;overflow-y:auto;z-index:10}
 
   .reg-refund-result{
-    padding:12px;background:rgba(190,242,100,.04);
+    padding:12px;background:color-mix(in srgb, var(--ia-tint) 4%, transparent);
     border:0.5px solid var(--ia-accent);border-radius:var(--ia-r-md);
     margin-bottom:10px;cursor:pointer;transition:filter var(--ia-t)
   }
   .reg-refund-result:hover{filter:brightness(1.1)}
-  .reg-refund-result .label{font-size:11px;color:var(--ia-accent);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:4px}
+  .reg-refund-result .label{font-size:11px;color:var(--ia-link);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:4px}
   .reg-refund-result .name{font-size:14px;font-weight:500}
   .reg-refund-result .meta{font-size:12px;color:var(--ia-text-dim);margin-top:2px}
 
@@ -619,7 +618,7 @@
     margin-bottom:6px
   }
   .reg-refund-row.disabled{opacity:.4}
-  .reg-refund-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--ia-accent)}
+  .reg-refund-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--ia-switch-on)}
   .reg-refund-row .name{font-size:13px;font-weight:500}
   .reg-refund-row .meta{font-size:11px;color:var(--ia-text-dim);margin-top:2px}
   .reg-refund-row .qty-input{
@@ -637,11 +636,11 @@
     margin-top:8px
   }
   .reg-cart-section-label:first-child{border-top:none;margin-top:0}
-  .reg-cart-section-label.refund{color:#F09595}
+  .reg-cart-section-label.refund{color:var(--ia-bad)}
 
-  .reg-line.refund-line{background:rgba(226,75,74,.04)}
-  .reg-line.refund-line .total{color:#F09595}
-  .reg-line.refund-line .meta{color:#F09595;opacity:.7}
+  .reg-line.refund-line{background:color-mix(in srgb, var(--ia-bad) 4%, transparent)}
+  .reg-line.refund-line .total{color:var(--ia-bad)}
+  .reg-line.refund-line .meta{color:var(--ia-bad);opacity:.7}
   .reg-cust-results .row{padding:10px 12px;cursor:pointer;border-bottom:0.5px solid var(--ia-border)}
   .reg-cust-results .row:hover{background:var(--ia-hover)}
   .reg-cust-results .row:last-child{border-bottom:none}
@@ -651,7 +650,7 @@
     padding:11px 14px 11px 13px;
     background:var(--ia-accent-soft);
     border:0.5px solid var(--ia-border);
-    border-left:3px solid var(--ia-accent);
+    border-left:3px solid var(--ia-tint);
     border-radius:var(--ia-r-md);margin-bottom:14px;font-size:13px;cursor:pointer;
     transition:filter var(--ia-t)
   }
@@ -692,14 +691,7 @@
 
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
-  <a href="{{ route('tenant.register.index') }}" class="reg-tab-link active">Transaction</a>
-  <a href="{{ route('tenant.register.history.index') }}" class="reg-tab-link">Transaction History</a>
-  <a href="{{ route('tenant.register.custom-items') }}" class="reg-tab-link">Custom items</a>
-  <a href="{{ route('tenant.register.quotes.index') }}" class="reg-tab-link">Quotes</a>
-  <a href="{{ route('tenant.register.layaways.index') }}" class="reg-tab-link">Layaways</a>
-  <a href="{{ route('tenant.register.registers') }}" class="reg-tab-link">Registers</a>
-  <a href="{{ route('tenant.register.reconciliation') }}" class="reg-tab-link">Reconciliation</a>
-  <a href="{{ route('tenant.register.settings') }}" class="reg-tab-link">Settings</a>
+  @include('tenant.register._tabs', ['regTab' => 'transaction'])
   </div>{{-- /reg-tabs-scroll the picker sits OUTSIDE the
         scroller so it can take its own row on a phone. --}}
   {{-- register picker (only when registers exist) --}}
@@ -733,7 +725,7 @@
   {{-- Appointment-sourced sales waiting for payment. Auto-created when staff
        marked an appointment Completed. We surface them prominently so staff
        can't miss a parked sale. --}}
-  <div id="appointment-tray-banner" style="background:rgba(21,112,205,.07);border:0.5px solid rgba(21,112,205,.30);border-radius:var(--ia-r-md);padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px">
+  <div id="appointment-tray-banner" style="background:color-mix(in srgb, var(--ia-info) 7%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-info) 30%, transparent);border-radius:var(--ia-r-md);padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px">
     <div style="display:flex;align-items:center;gap:12px;flex:1">
       <span style="font-size:20px">💳</span>
       <div>
@@ -847,7 +839,7 @@
         {{-- shown only when the sale has money on it, so
              an ordinary cart looks exactly as it did. --}}
         <div class="reg-totals-row" id="cartPaidRow" style="display:none">
-          <span>Paid</span><span id="cartPaidAmt" style="color:#7ee081">$0.00</span>
+          <span>Paid</span><span id="cartPaidAmt" style="color:var(--ia-good)">$0.00</span>
         </div>
         <div class="reg-totals-row grand" id="cartRemainRow" style="display:none">
           <span>Still owed</span><span id="cartRemainAmt">$0.00</span>
@@ -889,7 +881,7 @@
       <div style="font-size:11.5px;color:var(--ia-text-dim);margin-top:6px">Leave blank to issue a new card for the refund amount — the code appears on the receipt screen.</div>
     </div>
     {{-- MARKER-REFUND-EMAIL --}}
-    <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:14px;cursor:pointer"><input type="checkbox" id="refundEmailTick" checked style="width:16px;height:16px;accent-color:var(--ia-accent)"> Email the customer about the refund</label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:14px;cursor:pointer"><input type="checkbox" id="refundEmailTick" checked style="width:16px;height:16px;accent-color:var(--ia-switch-on)"> Email the customer about the refund</label>
     <div class="reg-modal-actions">
       <button type="button" class="reg-btn-secondary" data-close-modal="refundTenderModal">Cancel</button>
       <button type="button" class="reg-btn-primary" id="refundTenderConfirmBtn" disabled>Continue</button>
@@ -980,9 +972,9 @@
       </div>
       <div id="gcTenderBalance" style="display:none;justify-content:space-between;align-items:center;border:1px solid var(--ia-border);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px">
         <span>Balance on this card</span>
-        <b id="gcTenderBalanceAmt" style="font-variant-numeric:tabular-nums;color:var(--ia-accent);font-size:15px"></b>
+        <b id="gcTenderBalanceAmt" style="font-variant-numeric:tabular-nums;color:var(--ia-link);font-size:15px"></b>
       </div>
-      <div id="gcTenderErr" style="display:none;font-size:12.5px;color:#f87171;margin-top:8px"></div>
+      <div id="gcTenderErr" style="display:none;font-size:12.5px;color:var(--ia-bad);margin-top:8px"></div>
     </div>
       <div id="tenderRefRow" style="display:none;margin-bottom:14px">
       <label style="display:block;font-size:12px;color:var(--ia-text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Reference (optional)</label>
@@ -991,7 +983,7 @@
       <div id="tenderManualRow" style="display:none;margin-bottom:14px">
       <div id="tenderManualInstr" style="font-size:12px;color:var(--ia-text-muted);margin-bottom:8px"></div>
       <div id="tenderManualLinkWrap" style="display:none">
-        <div id="tenderManualLink" style="font-size:12px;background:var(--ia-surface-2,#1a1a1a);border:1px solid var(--ia-border);border-radius:8px;padding:9px 11px;color:var(--ia-accent);word-break:break-all;margin-bottom:8px"></div>
+        <div id="tenderManualLink" style="font-size:12px;background:var(--ia-surface-2,#1a1a1a);border:1px solid var(--ia-border);border-radius:8px;padding:9px 11px;color:var(--ia-link);word-break:break-all;margin-bottom:8px"></div>
         <div style="display:flex;gap:8px">
           <button type="button" class="reg-btn-secondary" id="tenderManualCopy" style="font-size:12px;padding:7px 13px">Copy link</button>
           <a class="reg-btn-secondary" id="tenderManualSms" style="font-size:12px;padding:7px 13px;text-decoration:none" href="#">Text to customer</a>
@@ -1025,7 +1017,7 @@
     </div>
 
       <div id="layawayResult" style="display:none"></div>
-      <div id="tenderModalErr" style="display:none;font-size:12.5px;color:#f87171;margin-bottom:10px"></div>
+      <div id="tenderModalErr" style="display:none;font-size:12.5px;color:var(--ia-bad);margin-bottom:10px"></div>
     </div>
 
     {{-- The action says what it will do. The two secondary routes are links,
@@ -1079,7 +1071,7 @@
 
     <div id="card-payment-element" style="background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:16px;margin-bottom:14px;min-height:60px"></div>
 
-    <div id="cardPaymentError" style="display:none;padding:12px 14px;background:rgba(248,113,113,.10);border:0.5px solid rgba(248,113,113,.25);border-radius:var(--ia-r-md);font-size:12.5px;color:#f87171;margin-bottom:14px"></div>
+    <div id="cardPaymentError" style="display:none;padding:12px 14px;background:color-mix(in srgb, var(--ia-bad) 10%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent);border-radius:var(--ia-r-md);font-size:12.5px;color:var(--ia-bad);margin-bottom:14px"></div>
 
     <div class="reg-modal-actions">
       <button type="button" class="reg-btn-secondary" id="cardPaymentCancelBtn">Cancel</button>
@@ -1110,8 +1102,8 @@
       <button type="button" class="reg-btn-secondary" id="paymentLinkCopyBtn" style="padding:6px 10px;font-size:11.5px">Copy</button>
     </div>
 
-    <div id="paymentLinkStatus" style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--ia-accent-soft);border:0.5px solid rgba(190,242,100,.25);border-radius:var(--ia-r-md);font-size:12.5px;color:var(--ia-text);margin-bottom:14px">
-      <span class="stripe-spinner" style="width:14px;height:14px;border:2px solid rgba(190,242,100,.2);border-top-color:var(--ia-accent);border-radius:50%;animation:spin 0.8s linear infinite"></span>
+    <div id="paymentLinkStatus" style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--ia-accent-soft);border:0.5px solid color-mix(in srgb, var(--ia-tint) 25%, transparent);border-radius:var(--ia-r-md);font-size:12.5px;color:var(--ia-text);margin-bottom:14px">
+      <span class="stripe-spinner" style="width:14px;height:14px;border:2px solid color-mix(in srgb, var(--ia-tint) 20%, transparent);border-top-color:var(--ia-accent);border-radius:50%;animation:spin 0.8s linear infinite"></span>
       <span id="paymentLinkStatusText">Waiting for customer to pay…</span>
     </div>
 
@@ -1152,15 +1144,15 @@
 
 <style>
   .ls-pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:100px}
-  .ls-pill.pending{background:rgba(96,165,250,.12);color:#60A5FA}
-  .ls-pill.paid{background:rgba(132,204,22,.12);color:#84CC16}
-  .ls-pill.expired{background:rgba(251,191,36,.12);color:#FBBF24}
+  .ls-pill.pending{background:color-mix(in srgb, var(--ia-info) 12%, transparent);color:var(--ia-info)}
+  .ls-pill.paid{background:color-mix(in srgb, var(--ia-tint) 12%, transparent);color:var(--ia-link)}
+  .ls-pill.expired{background:color-mix(in srgb, var(--ia-warn) 12%, transparent);color:var(--ia-warn)}
   .ls-timeline{position:relative;padding-left:22px}
   .ls-timeline:before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1.5px;background:var(--ia-border)}
   .ls-te{position:relative;padding:7px 0}
   .ls-te:before{content:'';position:absolute;left:-21px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--ia-surface);border:2px solid var(--ia-text-dim)}
-  .ls-te.done:before{background:#84CC16;border-color:#84CC16}
-  .ls-te.now:before{background:#60A5FA;border-color:#60A5FA}
+  .ls-te.done:before{background:var(--ia-accent);border-color:var(--ia-tint)}
+  .ls-te.now:before{background:var(--ia-info);border-color:var(--ia-info)}
   .ls-te .tt{font-size:13px;font-weight:500}
   .ls-te .td{font-size:11.5px;color:var(--ia-text-dim);font-family:var(--ia-font-mono);margin-top:1px}
 </style>
@@ -1239,14 +1231,14 @@
           <option value="store_credit">Store credit</option>
           <option value="mark_paid">Already handled (record only)</option>
         </select>
-        <div id="nsrCardHint" style="display:none;font-size:11.5px;color:#FBBF24;margin-top:6px">With no sale there's no card charge to reverse, so this only records it. Return the money on your card terminal.</div>
+        <div id="nsrCardHint" style="display:none;font-size:11.5px;color:var(--ia-warn);margin-top:6px">With no sale there's no card charge to reverse, so this only records it. Return the money on your card terminal.</div>
       </div>
       <div style="margin-bottom:6px">
         <label style="display:block;font-size:12px;color:var(--ia-text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Reason</label>
         <input type="text" id="nsrReason" maxlength="500" placeholder="e.g. goodwill, price match">
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer"><input type="checkbox" id="nsrEmail" checked style="width:16px;height:16px;accent-color:var(--ia-accent)"> <span id="nsrEmailLabel">Email the customer</span></label>
-      <div id="nsrMsg" style="font-size:12.5px;color:#F09595;min-height:16px;margin-top:8px"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer"><input type="checkbox" id="nsrEmail" checked style="width:16px;height:16px;accent-color:var(--ia-switch-on)"> <span id="nsrEmailLabel">Email the customer</span></label>
+      <div id="nsrMsg" style="font-size:12.5px;color:var(--ia-bad);min-height:16px;margin-top:8px"></div>
     </div>
     <div class="reg-modal-actions">
       <button type="button" class="reg-btn-secondary" data-close-modal="noSaleRefundModal">Cancel</button>
@@ -1313,7 +1305,7 @@
       <div style="font-size:11.5px;color:var(--ia-text-dim);margin-top:6px">Code is generated automatically and emailed when the sale completes.</div>
     </div>
 
-    <div id="gcSellErr" style="display:none;font-size:12.5px;color:#f87171;margin-top:10px"></div>
+    <div id="gcSellErr" style="display:none;font-size:12.5px;color:var(--ia-bad);margin-top:10px"></div>
 
     <div class="reg-modal-actions">
       <button type="button" class="reg-btn-secondary" data-close-modal="gcSellModal">Cancel</button>
@@ -1351,7 +1343,7 @@
         <input type="text" id="custNewPost"  placeholder="ZIP" autocomplete="off" inputmode="numeric">
       </div>
       <div style="font-size:11px;color:var(--ia-text-dim);margin-top:6px">No match — a new customer will be created. Address is optional.</div>
-      <div id="custNewErr" style="display:none;font-size:12.5px;color:#f87171;margin-top:8px"></div>
+      <div id="custNewErr" style="display:none;font-size:12.5px;color:var(--ia-bad);margin-top:8px"></div>
     </div>
     <div class="reg-modal-actions">
       <button type="button" class="reg-btn-secondary" data-close-modal="customerModal">Cancel</button>
@@ -1416,7 +1408,7 @@
     <div class="total" id="receiptTotal"></div>
     {{-- the change stays on screen after the tender closes. --}}
     <div id="receiptChange" style="display:none;text-align:center;margin:2px 0 8px;font-size:15px">
-      Change due <b id="receiptChangeAmt" style="color:#7ee081;font-variant-numeric:tabular-nums"></b>
+      Change due <b id="receiptChangeAmt" style="color:var(--ia-good);font-variant-numeric:tabular-nums"></b>
     </div>
     {{-- print + email the receipt for this sale --}}
     <div class="reg-receipt-actions" style="display:flex;gap:8px;justify-content:center;margin:6px 0 2px">
@@ -1533,11 +1525,11 @@ function openItemInfo( id ) {
 </div>
 
 <style>
-  .reg-line-edit{background:none;border:0;color:var(--ia-accent);font-size:11px;
+  .reg-line-edit{background:none;border:0;color:var(--ia-link);font-size:11px;
     cursor:pointer;padding:0 2px;font-family:inherit;opacity:.8}
   .reg-line-edit:hover{opacity:1;text-decoration:underline}
-  .reg-line-disc{color:#7ee081}
-  .reg-line-up{color:#f5c451}
+  .reg-line-disc{color:var(--ia-good)}
+  .reg-line-up{color:var(--ia-warn)}
 </style>
 @endif
 
@@ -2520,7 +2512,7 @@ async function runSearch() {
     if (snap && (snap.products.length || snap.services.length)) {
       renderResults(snap, null);
       resultsArea.insertAdjacentHTML('afterbegin',
-        '<div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#F5C56B;margin-bottom:8px">Offline — cached catalog snapshot</div>');
+        '<div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ia-warn);margin-bottom:8px">Offline — cached catalog snapshot</div>');
     } else {
       resultsArea.innerHTML = '<div class="reg-empty">' + (!navigator.onLine ? 'Offline — no cached matches.' : 'Search failed.') + '</div>';
     }
@@ -2811,7 +2803,8 @@ searchInput.addEventListener('keydown', (e) => {
 function escapeHtml(s) {
   const div = document.createElement('div');
   div.textContent = s || '';
-  return div.innerHTML;
+  // quotes too: this is used inside attributes (href, data-*), where an unescaped " breaks out
+  return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function addToCart(item) {
@@ -3153,8 +3146,8 @@ function renderCart() {
                 <option value="customer_keeps"${r.disposition==='customer_keeps'?' selected':''}>Customer keeps item</option>
               </select>
               ${['restock','open_box'].includes(r.disposition||'restock')
-                ? '<span style="color:var(--ia-accent)">back to stock</span>'
-                : (r.disposition === 'customer_keeps' ? '<span style="opacity:.6">no stock change</span>' : '<span style="color:#F5C56B">off the shelf</span>')}
+                ? '<span style="color:var(--ia-link)">back to stock</span>'
+                : (r.disposition === 'customer_keeps' ? '<span style="opacity:.6">no stock change</span>' : '<span style="color:var(--ia-warn)">off the shelf</span>')}
             </div>` : ''}
           </div>
           <div></div>
@@ -3334,11 +3327,18 @@ function renderCart() {
       }
     })();
     const profileUrl = ROUTES.customerBase + '/' + encodeURIComponent(c.id);
+    // MARKER-MESSAGE-COMPOSER: with the inbox on, email and phone open Intake's composer
+    // (the message lands in the inbox); otherwise the device's own apps, as before.
+    const msgAttr = (channel) => window.iaMessageOn
+      ? ` data-ia-message="${escapeHtml(JSON.stringify({ customerId: c.id,
+            name: c.name || [c.first_name, c.last_name].filter(Boolean).join(' ') || 'customer',
+            phone: c.phone || null, email: c.email || null, sms: !c.sms_opt_out_at, channel }))}"`
+      : '';
     const emailRow = c.email
-      ? `<a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>`
+      ? `<a href="mailto:${escapeHtml(c.email)}"${msgAttr('email')}>${escapeHtml(c.email)}</a>`
       : '';
     const phoneRow = c.phone
-      ? `<a href="tel:${escapeHtml(c.phone)}">${escapeHtml(c.phone)}</a>`
+      ? `<a href="tel:${escapeHtml(c.phone)}"${msgAttr('sms')}>${escapeHtml(c.phone)}</a>`
       : '';
     const metaInner = (emailRow || phoneRow)
       ? `<div class="meta">${emailRow}${phoneRow}</div>`
@@ -3472,7 +3472,7 @@ async function loadCustomerOpen(customerId) {
           const meta = o.kind === 'layaway'
             ? (o.status === 'ready' ? (o.awaiting ? 'Paid · waiting on a special order' : 'Paid · ready to hand over')
                : fmt(o.balance_cents) + ' balance' + (o.scheduled_cents ? ' · ' + fmt(o.scheduled_cents) + ' due ' + (o.next_due_on || '') : '')
-                 + (o.overdue ? ' · <span style="color:#f2777a">overdue</span>' : ''))
+                 + (o.overdue ? ' · <span style="color:var(--ia-bad)">overdue</span>' : ''))
             : fmt(o.balance_cents) + ' balance';
           const btn = o.kind === 'layaway'
             ? (o.status === 'ready' && !o.awaiting
@@ -3579,7 +3579,7 @@ function openTenderForPlan() {
   const lr = document.getElementById('layawayResult');
   if (lr) {
     lr.style.display = '';
-    lr.innerHTML = `<div style="padding:9px 12px;border:0.5px solid rgba(190,242,100,.35);border-radius:8px;margin-bottom:10px;font-size:12.5px">
+    lr.innerHTML = `<div style="padding:9px 12px;border:0.5px solid color-mix(in srgb, var(--ia-tint) 35%, transparent);border-radius:8px;margin-bottom:10px;font-size:12.5px">
       Paying on <strong>${escapeHtml(t.label)}</strong> · ${fmt(t.balance_cents)} balance.
       <span style="color:var(--ia-text-dim)">Enter any amount up to the balance, then pick how they are paying.</span></div>`;
   }
@@ -3614,7 +3614,7 @@ async function payOnLayaway() {
     const d = await r.json();
     if (!d.ok) { tenderModalError(d.error || 'Payment failed.'); btn.disabled = false; return; }
     const lr = document.getElementById('layawayResult');
-    lr.innerHTML = `<div style="padding:12px;border:0.5px solid rgba(126,224,129,.4);border-radius:8px;font-size:13px">
+    lr.innerHTML = `<div style="padding:12px;border:0.5px solid color-mix(in srgb, var(--ia-good) 40%, transparent);border-radius:8px;font-size:13px">
       <div style="font-weight:650">${fmt(typed)} recorded on ${escapeHtml(t.label)}</div>
       <div style="color:var(--ia-text-dim);margin-top:3px">${d.balance_cents > 0
         ? fmt(d.balance_cents) + ' still owed' + (d.scheduled_cents ? ' · next ' + fmt(d.scheduled_cents) + ' due ' + (d.next_due_on || '') : '')
@@ -3756,7 +3756,7 @@ async function layOpenRequest(money, changeCents) {
     cart.layawayOpening = null; cart.layawayTotal = null;
     const lr = document.getElementById('layawayResult');
     lr.style.display = '';
-    lr.innerHTML = '<div style="padding:12px;border:0.5px solid rgba(126,224,129,.4);border-radius:8px;font-size:13px">'
+    lr.innerHTML = '<div style="padding:12px;border:0.5px solid color-mix(in srgb, var(--ia-good) 40%, transparent);border-radius:8px;font-size:13px">'
       + '<div style="font-weight:650">' + escapeHtml(d.label) + ' opened</div>'
       + '<div style="color:var(--ia-text-dim);margin-top:4px;line-height:1.6">'
       + d.held + ' unit' + (d.held === 1 ? '' : 's') + ' held on the shelf · ' + d.ordered + ' on special order<br>'
@@ -4529,7 +4529,7 @@ async function searchCustomers() {
     });
     box.style.display = '';
   } catch (e) {
-    box.innerHTML = '<div class="row" style="color:#F09595">Search failed.</div>';
+    box.innerHTML = '<div class="row" style="color:var(--ia-bad)">Search failed.</div>';
     box.style.display = '';
   }
 }
@@ -4934,7 +4934,20 @@ document.querySelectorAll('#tenderModal .reg-tender-btn').forEach(btn => {
       if (btn.dataset.linktpl && total > 0) {
         const link = btn.dataset.linktpl.replace('{amount}', total.toFixed(2));
         document.getElementById('tenderManualLink').textContent = link;
-        document.getElementById('tenderManualSms').href = 'sms:?&body=' + encodeURIComponent('Pay ' + btn.dataset.name + ': ' + link);
+        // MARKER-MESSAGE-COMPOSER: with a customer on the sale and the inbox on, the link goes
+        // out through Intake (and lands in the inbox); otherwise the device's text app, as before.
+        const smsBtn = document.getElementById('tenderManualSms');
+        const payText = 'Pay ' + btn.dataset.name + ': ' + link;
+        const cc = cart.customer;
+        if (window.iaMessageOn && cc && cc.id && (cc.phone || cc.email)) {
+          smsBtn.href = '#';
+          smsBtn.setAttribute('data-ia-message', JSON.stringify({
+            customerId: cc.id, name: cc.name || [cc.first_name, cc.last_name].filter(Boolean).join(' ') || 'customer',
+            phone: cc.phone || null, email: cc.email || null, sms: !cc.sms_opt_out_at, body: payText }));
+        } else {
+          smsBtn.removeAttribute('data-ia-message');
+          smsBtn.href = 'sms:?&body=' + encodeURIComponent(payText);
+        }
         wrap.style.display = '';
       } else {
         wrap.style.display = 'none';

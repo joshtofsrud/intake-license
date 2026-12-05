@@ -39,7 +39,7 @@
   .rec-cand{font-size:12px;color:var(--ia-text-muted)}
   .rec-cand b{color:var(--ia-text);font-weight:500}
   .rec-none{font-size:12px;color:var(--ia-text-dim);font-style:italic}
-  .rec-err{background:rgba(248,113,113,.08);border:0.5px solid rgba(248,113,113,.3);border-radius:var(--ia-r-md);padding:12px 16px;color:var(--ia-text);font-size:13px;margin-bottom:16px}
+  .rec-err{background:color-mix(in srgb, var(--ia-bad) 8%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-bad) 30%, transparent);border-radius:var(--ia-r-md);padding:12px 16px;color:var(--ia-text);font-size:13px;margin-bottom:16px}
   .rec-btn{border:none;border-radius:var(--ia-r-md);padding:6px 12px;font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;background:var(--ia-accent);color:var(--ia-accent-text)}
   .rec-btn:disabled{opacity:.5;cursor:default}
 </style>
@@ -48,14 +48,7 @@
 @section('content')
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
-  <a href="{{ route('tenant.register.index') }}" class="reg-tab-link">Transaction</a>
-  <a href="{{ route('tenant.register.history.index') }}" class="reg-tab-link">Transaction History</a>
-  <a href="{{ route('tenant.register.custom-items') }}" class="reg-tab-link">Custom items</a>
-  <a href="{{ route('tenant.register.quotes.index') }}" class="reg-tab-link">Quotes</a>
-  <a href="{{ route('tenant.register.layaways.index') }}" class="reg-tab-link">Layaways</a>
-  <a href="{{ route('tenant.register.registers') }}" class="reg-tab-link">Registers</a>
-  <a href="{{ route('tenant.register.reconciliation') }}" class="reg-tab-link active">Reconciliation</a>
-  <a href="{{ route('tenant.register.settings') }}" class="reg-tab-link">Settings</a>
+  @include('tenant.register._tabs', ['regTab' => 'reconciliation'])
   </div>
 </div>
 <div class="rec-wrap">
@@ -144,11 +137,11 @@
           if (row) { row.style.opacity = '0.45'; }
           btn.textContent = 'Recorded ✓';
         } else {
-          alert(d.error || 'Could not reconcile.');
+          iaSay(d.error || 'Could not reconcile.');
           btn.disabled = false; btn.textContent = 'Record to sale';
         }
       } catch (e) {
-        alert('Network error.');
+        iaSay('Couldn\'t reach Intake. Check your connection and try again.');
         btn.disabled = false; btn.textContent = 'Record to sale';
       }
     });

@@ -6,7 +6,19 @@
 
 @push('styles')
 <style>
-  {{-- stage 3b — mobile-friendly registers page --}}
+  .reg-tabs-bar{display:flex;gap:4px;margin:0 0 18px;border-bottom:0.5px solid var(--ia-border);flex-wrap:wrap}
+  .reg-tabs-scroll{display:contents}
+  @media (max-width: 760px){
+    .ia-page-subtitle{display:none}
+    .reg-tabs-bar{display:block;flex-wrap:nowrap}
+    .reg-tabs-scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .reg-tabs-scroll::-webkit-scrollbar{display:none}
+    .reg-tab-link{white-space:nowrap;flex:0 0 auto;padding:10px 14px}
+  }
+  .reg-tab-link{padding:10px 18px;font-size:13px;font-weight:500;color:var(--ia-text-dim);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-0.5px;transition:color var(--ia-t),border-color var(--ia-t)}
+  .reg-tab-link:hover{color:var(--ia-text)}
+  .reg-tab-link.active{color:var(--ia-text);border-bottom-color:var(--ia-accent)}
+  /* stage 3b — mobile-friendly registers page */
   @media (max-width: 760px) {
     .rr-card{flex-direction:column}
     .rr-card > div[id^="qr-"]{align-self:center;width:200px !important;height:200px !important}
@@ -18,18 +30,22 @@
 @endpush
 
 @section('content')
-<div style="max-width:860px">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <h1 style="font-size:22px;font-weight:800;letter-spacing:-.02em">Registers &amp; pay displays</h1>
-    <a href="{{ route('tenant.register.index') }}" class="ia-btn ia-btn-ghost">← Back to register</a>
+{{-- the same header and tabs as every Register page (this one had neither) --}}
+<div class="ia-page-head">
+  <div class="ia-page-head-left">
+    <h1 class="ia-page-title">Registers &amp; pay displays</h1>
+    <p class="ia-page-subtitle">Each register is a pay station. Pair a tablet or phone once by scanning its QR code; it then mirrors that register's cart for every sale.</p>
   </div>
-  <p style="color:var(--ia-muted);font-size:13.5px;margin-bottom:20px">
-    Each register is a physical pay station. Pair an iPad or phone once by scanning its QR code —
-    the screen then mirrors that register's cart automatically for every sale.
-  </p>
+</div>
+<div class="reg-tabs-bar">
+  <div class="reg-tabs-scroll">
+  @include('tenant.register._tabs', ['regTab' => 'registers'])
+  </div>
+</div>
+<div style="max-width:860px">
 
   @if (session('status'))
-    <div class="ia-alert ia-alert-success" style="margin-bottom:16px">{{ session('status') }}</div>
+    <div class="ia-flash ia-flash--success" style="margin-bottom:16px">{{ session('status') }}</div>
   @endif
 
   @foreach ($registers as $r)
@@ -38,7 +54,7 @@
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
           <span style="font-weight:800;font-size:16px">#{{ $r->number }} — {{ $r->name }}</span>
           @if ($currentRegisterId === $r->id)
-            <span style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ia-accent);color:#0B0B0B;border-radius:100px;padding:3px 9px">This device</span>
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ia-accent);color:var(--ia-accent-text);border-radius:100px;padding:3px 9px">This device</span>
           @endif
         </div>
         <div style="font-size:12.5px;color:var(--ia-muted);margin-bottom:12px;word-break:break-all">
@@ -59,11 +75,10 @@
           </div>
         </form>
         <div style="display:flex;gap:8px">
-          <button class="ia-btn ia-btn-ghost" onclick="toggleQr({{ $r->id }})">Show pairing QR</button>
-          <form method="POST" action="{{ route('tenant.register.registers.regenerate', ['id' => $r->id]) }}"
-                onsubmit="return confirm('Regenerate the pairing link? All screens paired to this register will disconnect.');">
+          <button class="ia-btn ia-btn--secondary ia-btn--sm" onclick="toggleQr({{ $r->id }})">Show pairing QR</button>
+          <form method="POST" action="{{ route('tenant.register.registers.regenerate', ['id' => $r->id]) }}">
             @csrf
-            <button class="ia-btn ia-btn-ghost" type="submit">Regenerate link</button>
+            <button class="ia-btn ia-btn--secondary ia-btn--sm" type="submit" data-confirm="Regenerate the pairing link? All screens paired to this register will disconnect.">Regenerate link</button>
           </form>
         </div>
       </div>
@@ -77,7 +92,7 @@
     @csrf
     <input name="name" required maxlength="80" placeholder="Register name — e.g. Front Counter"
            class="ia-input" style="flex:1">
-    <button class="ia-btn ia-btn-primary" type="submit">Add register</button>
+    <button class="ia-btn ia-btn--primary" type="submit">Add register</button>
   </form>
 </div>
 

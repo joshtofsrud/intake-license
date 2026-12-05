@@ -74,7 +74,7 @@
     border-radius:var(--ia-r-sm);color:var(--ia-text-dim);font-size:12px;
     font-family:inherit;cursor:pointer
   }
-  .q-btn-discard:hover{color:#F09595;border-color:#F09595}
+  .q-btn-discard:hover{color:var(--ia-bad);border-color:var(--ia-bad)}
 
   .quotes-count{font-size:13px;color:var(--ia-text-dim)}
 
@@ -89,7 +89,7 @@
     position:relative
   }
   .q-card:hover{border-color:var(--ia-border-strong);background:var(--ia-hover)}
-  .q-card.active{border-color:var(--ia-accent);background:rgba(190,242,100,.04)}
+  .q-card.active{border-color:var(--ia-accent);background:color-mix(in srgb, var(--ia-tint) 4%, transparent)}
   .q-card .q-card-label{
     font-size:11px;text-transform:uppercase;letter-spacing:.06em;
     color:var(--ia-text-dim);font-weight:600;margin-bottom:8px
@@ -101,9 +101,9 @@
   .q-card .q-card-meta{
     font-size:12px;color:var(--ia-text-dim);margin-top:6px
   }
-  .q-card.urgent .q-card-primary{color:#FFB450}
-  .q-card.critical .q-card-primary{color:#F09595}
-  .q-card.healthy .q-card-primary{color:var(--ia-accent)}
+  .q-card.urgent .q-card-primary{color:var(--ia-warn)}
+  .q-card.critical .q-card-primary{color:var(--ia-bad)}
+  .q-card.healthy .q-card-primary{color:var(--ia-link)}
 
   .q-clear-filter{
     margin-left:8px;padding:4px 10px;background:transparent;
@@ -133,7 +133,7 @@
     color:var(--ia-text-muted);opacity:.5
   }
   .quotes-table thead th.sort-active .sort-arrow{
-    color:var(--ia-accent);opacity:1
+    color:var(--ia-link);opacity:1
   }
 
   .quotes-empty-search{
@@ -181,13 +181,7 @@
 
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
-  <a href="{{ route('tenant.register.index') }}" class="reg-tab-link">Transaction</a>
-  <a href="{{ route('tenant.register.history.index') }}" class="reg-tab-link">Transaction History</a>
-  <a href="{{ route('tenant.register.custom-items') }}" class="reg-tab-link">Custom items</a>
-  <a href="{{ route('tenant.register.quotes.index') }}" class="reg-tab-link active">Quotes</a>
-  <a href="{{ route('tenant.register.layaways.index') }}" class="reg-tab-link">Layaways</a>
-  <a href="{{ route('tenant.register.reconciliation') }}" class="reg-tab-link">Reconciliation</a>
-  <a href="{{ route('tenant.register.settings') }}" class="reg-tab-link">Settings</a>
+  @include('tenant.register._tabs', ['regTab' => 'quotes'])
   </div>
 </div>
 
@@ -383,7 +377,7 @@ document.querySelectorAll('[data-discard]').forEach(btn => {
       });
       const data = await res.json();
       if (!data.ok) {
-        alert(data.error || 'Could not discard quote.');
+        iaSay(data.error || 'Could not discard quote.');
         return;
       }
       const row = document.querySelector('[data-quote-id="' + id + '"]');
@@ -395,7 +389,7 @@ document.querySelectorAll('[data-discard]').forEach(btn => {
         if (countEl) countEl.textContent = remaining + (remaining === 1 ? ' quote' : ' quotes');
       }
     } catch (e) {
-      alert('Network error discarding quote.');
+      iaSay('Couldn\'t reach Intake, so the quote wasn\'t discarded. Try again.');
     }
   });
 });

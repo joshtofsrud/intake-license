@@ -79,7 +79,7 @@
     border-radius:var(--ia-r-sm);color:var(--ia-text-dim);font-size:12px;
     font-family:inherit;cursor:pointer
   }
-  .q-btn-discard:hover{color:#F09595;border-color:#F09595}
+  .q-btn-discard:hover{color:var(--ia-bad);border-color:var(--ia-bad)}
 
   .quotes-count{font-size:13px;color:var(--ia-text-dim)}
 
@@ -94,7 +94,7 @@
     position:relative
   }
   .q-card:hover{border-color:var(--ia-border-strong);background:var(--ia-hover)}
-  .q-card.active{border-color:var(--ia-accent);background:rgba(190,242,100,.04)}
+  .q-card.active{border-color:var(--ia-accent);background:color-mix(in srgb, var(--ia-tint) 4%, transparent)}
   .q-card .q-card-label{
     font-size:11px;text-transform:uppercase;letter-spacing:.06em;
     color:var(--ia-text-dim);font-weight:600;margin-bottom:8px
@@ -106,9 +106,9 @@
   .q-card .q-card-meta{
     font-size:12px;color:var(--ia-text-dim);margin-top:6px
   }
-  .q-card.urgent .q-card-primary{color:#FFB450}
-  .q-card.critical .q-card-primary{color:#F09595}
-  .q-card.healthy .q-card-primary{color:var(--ia-accent)}
+  .q-card.urgent .q-card-primary{color:var(--ia-warn)}
+  .q-card.critical .q-card-primary{color:var(--ia-bad)}
+  .q-card.healthy .q-card-primary{color:var(--ia-link)}
 
   .q-clear-filter{
     margin-left:8px;padding:4px 10px;background:transparent;
@@ -138,7 +138,7 @@
     color:var(--ia-text-muted);opacity:.5
   }
   .quotes-table thead th.sort-active .sort-arrow{
-    color:var(--ia-accent);opacity:1
+    color:var(--ia-link);opacity:1
   }
 
   .quotes-empty-search{
@@ -219,12 +219,12 @@
             <span style="flex:1">
               {{ $line->name_snapshot }}
               <div style="font-size:11.5px;color:var(--ia-text-dim);margin-top:2px">
-                @if($heldQty > 0)<span style="color:#f5c451">{{ $heldQty }} held on your shelf</span>@endif
+                @if($heldQty > 0)<span style="color:var(--ia-warn)">{{ $heldQty }} held on your shelf</span>@endif
                 @if($heldQty > 0 && $onOrder > 0) · @endif
                 @if($onOrder > 0)
-                  <span style="color:#6fb3f2">{{ $onOrder }} on special order</span>
+                  <span style="color:var(--ia-info)">{{ $onOrder }} on special order</span>
                   @foreach($orders->whereNotIn('status', ['pulled', 'cancelled']) as $so)
-                    · <a href="{{ route('tenant.special-orders.show', $so->id) }}" style="color:var(--ia-accent)">{{ $so->status }}</a>
+                    · <a href="{{ route('tenant.special-orders.show', $so->id) }}" style="color:var(--ia-link)">{{ $so->status }}</a>
                   @endforeach
                 @endif
                 @if($heldQty === 0 && $onOrder === 0)
@@ -273,7 +273,7 @@
         <div style="display:grid;grid-template-columns:auto 1fr;gap:7px 14px">
           <span style="color:var(--ia-text-dim)">Status</span>
           <span>
-            @if($plan->isOverdue())<span style="color:#f2777a">Overdue</span>
+            @if($plan->isOverdue())<span style="color:var(--ia-bad)">Overdue</span>
             @elseif($plan->status === 'ready' && $plan->awaitingArrival())Paid · waiting on a special order
             @elseif($plan->status === 'ready')Paid · ready to hand over
             @else{{ ucfirst($plan->status) }}@endif
@@ -312,19 +312,19 @@
             <span style="color:var(--ia-text-dim)">Restocking fee</span>
             <span>−{{ $money($preview['fee_cents']) }}@if($preview['held_value'] === 0)<span style="color:var(--ia-text-dim)"> · nothing was held</span>@endif</span>
             <span style="color:var(--ia-text-dim)">Refund</span>
-            <span style="color:#7ee081;font-weight:600">{{ $money($preview['refund_cents']) }}</span>
+            <span style="color:var(--ia-good);font-weight:600">{{ $money($preview['refund_cents']) }}</span>
           </div>
 
           @if($preview['open_special_orders'] > 0)
-            <div style="margin-top:10px;padding:9px 11px;border-radius:6px;background:rgba(245,196,81,.07);
-                        border:0.5px solid rgba(245,196,81,.3);line-height:1.5">
+            <div style="margin-top:10px;padding:9px 11px;border-radius:6px;background:color-mix(in srgb, var(--ia-warn) 7%, transparent);
+                        border:0.5px solid color-mix(in srgb, var(--ia-warn) 30%, transparent);line-height:1.5">
               {{ $preview['open_special_orders'] }} special order(s) stay open. Cancelling the layaway does not
               cancel them with the vendor — decide that separately.
             </div>
           @endif
 
           <form method="POST" action="{{ route('tenant.register.layaways.cancel', $plan->id) }}" style="margin-top:12px"
-                onsubmit="return confirm('Cancel this layaway? Held stock is released and {{ $money($preview['refund_cents']) }} is refunded. This cannot be undone.')">
+>
             @csrf
             <label class="ia-label">Reason</label>
             <select name="reason" class="ia-input" style="margin-bottom:8px">
@@ -340,7 +340,7 @@
               <option value="store_credit">Store credit</option>
               <option value="mark_paid">Record only — refunded elsewhere</option>
             </select>
-            <button type="submit" class="ia-btn" style="color:#f2777a;width:100%">Cancel this layaway</button>
+            <button type="submit" class="ia-btn" style="color:var(--ia-bad);width:100%" data-confirm="Cancel this layaway? Held stock is released and {{ $money($preview['refund_cents']) }} is refunded. This cannot be undone.">Cancel this layaway</button>
           </form>
         </div>
       </div>

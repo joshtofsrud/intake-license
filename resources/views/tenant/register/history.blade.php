@@ -88,7 +88,7 @@
     color:var(--ia-text-muted);opacity:.5
   }
   .h-table thead th.sort-active .sort-arrow{
-    color:var(--ia-accent);opacity:1
+    color:var(--ia-link);opacity:1
   }
   .h-table tbody td{
     padding:12px 14px;font-size:13px;color:var(--ia-text);
@@ -105,16 +105,16 @@
     font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:600
   }
   .h-status.draft{background:rgba(255,255,255,.06);color:var(--ia-text-dim)}
-  .h-status.quote{background:rgba(190,242,100,.15);color:var(--ia-accent)}
-  .h-status.unpaid{background:rgba(255,180,80,.15);color:#FFB450}
-  .h-status.paid{background:rgba(120,200,120,.15);color:#78c878}
-  .h-status.partial{background:rgba(255,180,80,.15);color:#FFB450}
-  .h-status.refunded{background:rgba(240,149,149,.15);color:#F09595}
+  .h-status.quote{background:color-mix(in srgb, var(--ia-tint) 15%, transparent);color:var(--ia-link)}
+  .h-status.unpaid{background:color-mix(in srgb, var(--ia-warn) 15%, transparent);color:var(--ia-warn)}
+  .h-status.paid{background:color-mix(in srgb, var(--ia-good) 15%, transparent);color:var(--ia-good)}
+  .h-status.partial{background:color-mix(in srgb, var(--ia-warn) 15%, transparent);color:var(--ia-warn)}
+  .h-status.refunded{background:color-mix(in srgb, var(--ia-bad) 15%, transparent);color:var(--ia-bad)}
 
   .h-total{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-  .h-total.refund{color:#F09595}
+  .h-total.refund{color:var(--ia-bad)}
   .h-tx-group{font-family:'SF Mono',Menlo,monospace;font-size:11px;color:var(--ia-text-dim)}
-  .h-tx-group.linked{color:var(--ia-accent)}
+  .h-tx-group.linked{color:var(--ia-link)}
   .h-meta{color:var(--ia-text-dim);font-size:12px}
 
   .h-empty-search{
@@ -162,11 +162,11 @@
       border-left:3px solid rgba(255,255,255,.10)
     }
     /* status, as a stripe — same palette as the chips it replaces */
-    .h-table tbody tr[data-status="paid"]{border-left-color:#78c878}
+    .h-table tbody tr[data-status="paid"]{border-left-color:var(--ia-good)}
     .h-table tbody tr[data-status="partial"],
-    .h-table tbody tr[data-status="unpaid"]{border-left-color:#FFB450}
-    .h-table tbody tr[data-status="refunded"]{border-left-color:#F09595}
-    .h-table tbody tr[data-status="quote"]{border-left-color:var(--ia-accent)}
+    .h-table tbody tr[data-status="unpaid"]{border-left-color:var(--ia-warn)}
+    .h-table tbody tr[data-status="refunded"]{border-left-color:var(--ia-bad)}
+    .h-table tbody tr[data-status="quote"]{border-left-color:var(--ia-tint)}
 
     .h-table tbody td{display:block;padding:0;border:0;text-align:left;min-width:0}
     .h-table tbody td::before{content:none}          /* labels off */
@@ -223,13 +223,7 @@
 
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
-  <a href="{{ route('tenant.register.index') }}" class="reg-tab-link">Transaction</a>
-  <a href="{{ route('tenant.register.history.index') }}" class="reg-tab-link active">Transaction History</a>
-  <a href="{{ route('tenant.register.custom-items') }}" class="reg-tab-link">Custom items</a>
-  <a href="{{ route('tenant.register.quotes.index') }}" class="reg-tab-link">Quotes</a>
-  <a href="{{ route('tenant.register.layaways.index') }}" class="reg-tab-link">Layaways</a>
-  <a href="{{ route('tenant.register.reconciliation') }}" class="reg-tab-link">Reconciliation</a>
-  <a href="{{ route('tenant.register.settings') }}" class="reg-tab-link">Settings</a>
+  @include('tenant.register._tabs', ['regTab' => 'history'])
   </div>
 </div>
 
