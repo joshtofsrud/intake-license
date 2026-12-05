@@ -385,7 +385,10 @@ html.ia-sb-collapsed .ia-sidebar { padding-top: 10px; }
 .ia-btn--primary {
   background: var(--ia-accent);
   color: var(--ia-accent-text);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 8px 26px -10px rgba(255,255,255,.4);
+  /* the light edge sits on the border, inside the button; drawn as an outer
+     ring it made primary buttons 2px taller than the ones beside them */
+  border-color: rgba(255,255,255,.3);
+  box-shadow: 0 8px 26px -10px rgba(255,255,255,.4);
 }
 .ia-btn--primary:hover { filter: none; background: #fff; }
 .ia-btn--secondary {
@@ -579,7 +582,8 @@ body.ia-theme-c select[size="1"]:not([multiple]) {
 .ia-viewpick { position: relative; flex: none; }
 .ia-viewpick > summary {
   list-style: none; cursor: pointer; display: grid; place-content: center;
-  width: 36px; height: 36px; border-radius: var(--ia-r-md);
+  /* the same height as a standard button beside it (13px text at 1.6, 8px padding, 1px border) */
+  width: calc(13px * 1.6 + 18px); height: calc(13px * 1.6 + 18px); border-radius: var(--ia-r-md);
   border: 1px solid var(--ia-border); background: transparent; color: var(--ia-text-muted);
   transition: color var(--ia-t), border-color var(--ia-t), background var(--ia-t);
 }
