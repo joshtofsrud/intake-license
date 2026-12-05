@@ -180,11 +180,9 @@ class DashboardStudioData
             }
             $tile['chart'] = ['type' => 'bars', 'bars' => $bars, 'axis' => [$this->hourLabel($open), $this->hourLabel((int) floor(($open + $close) / 2)), $this->hourLabel($close)]];
         } else {
-            $load = $this->dayLoad($this->now->toDateString(), 1)[0] ?? null;
-            $used = (int) ($load['used'] ?? 0);
-            $max  = $load['max'] ?? null;
+            ['used' => $used, 'max' => $max, 'closed' => $closed] = $this->todayLoad($appts);
             $tile['chart'] = ['type' => 'meter', 'used' => $used, 'max' => $max,
-                'label' => ($max ? $used . ' of ' . $max . ' spots taken' : $used . ' booked · no daily limit set')
+                'label' => ($closed ? 'Closed today in your hours' : ($max ? $used . ' of ' . $max . ' spots taken' : $used . ' booked · no daily limit set'))
                     // MARKER-CAPACITY-SPOTS: say why the spots and the bookings differ
                     . ($max && $used !== $appts->count() ? ' · ' . $appts->count() . ' ' . Str::plural('booking', $appts->count()) : '')];
         }
@@ -315,8 +313,7 @@ class DashboardStudioData
         if ($this->mode === 'slots') {
             $rail['timeline'] = $this->timeline($appts);
         } else {
-            $load = $this->dayLoad($this->now->toDateString(), 1)[0] ?? null;
-            $rail['capacity'] = ['used' => (int) ($load['used'] ?? 0), 'max' => $load['max'] ?? null];
+            $rail['capacity'] = $this->todayLoad($appts);
             $rail['dropoffs'] = $this->dropoffs($appts);
         }
 
@@ -387,6 +384,15 @@ class DashboardStudioData
                 'state' => $done ? 'done' : ($active ? 'active' : 'todo'), 'status' => AppointmentStatus::label($a->status),
                 'assets' => $this->assets($a), 'url' => route('tenant.appointments.show', $a->id)];
         }
+        // drop-offs have no time to sort by, so they were in booking order, with finished jobs
+        // mixed in among the ones still to come: work being done first, then what's next and
+        // still to come, then what's finished (booking order within each)
+        $rank = ['active' => 0, 'todo' => 2, 'done' => 3];
+        foreach ($rows as $i => &$r) { $r['_o'] = (($r['id'] === $next) ? 1 : $rank[$r['state']]) * 10000 + $i; }
+        unset($r);
+        usort($rows, fn ($x, $y) => $x['_o'] <=> $y['_o']);
+        foreach ($rows as &$r) { unset($r['_o']); }
+        unset($r);
         // route pickups and drop-offs follow the shop's own jobs, in time order
         $stops = $this->routeStops();
         usort($stops, fn ($x, $y) => $x['t'] <=> $y['t']);
@@ -620,6 +626,25 @@ class DashboardStudioData
         }
 
         return $out;
+    }
+
+    /**
+     * Today's spots for the bookings tile and the rail. The day-load only counts
+     * spots against a daily limit on an open day, so on a closed day, or with no
+     * limit set, it said "0 booked" beside a tile showing 8 bookings. Without a
+     * limit the bookings are the count; a closed day says it's closed.
+     */
+    private function todayLoad(Collection $appts): array
+    {
+        $load   = $this->dayLoad($this->now->toDateString(), 1)[0] ?? null;
+        $max    = $load['max'] ?? null;
+        $closed = ($load['state'] ?? 'closed') === 'closed';
+
+        return [
+            'used'   => $max ? (int) ($load['used'] ?? 0) : $appts->count(),
+            'max'    => $closed ? null : $max,
+            'closed' => $closed,
+        ];
     }
 
     private function dayLoad(string $start, int $days): array

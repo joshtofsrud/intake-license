@@ -102,6 +102,13 @@
   border-radius: 4px;
 }
 .wof-menu:hover { background: var(--ia-hover); }
+/* the row's ⋯ menu: Edit / Delete, in the app's own popover (was a typed prompt) */
+.wof-pop { position: fixed; z-index: 60; min-width: 140px; padding: 4px; background: var(--ia-surface-2, var(--ia-surface));
+  border: 0.5px solid var(--ia-border-strong); border-radius: var(--ia-r-md); box-shadow: 0 12px 28px rgba(0,0,0,.4); }
+.wof-pop button { display: block; width: 100%; text-align: left; padding: 7px 10px; border: 0; border-radius: 4px;
+  background: none; color: var(--ia-text); font: inherit; font-size: 13px; cursor: pointer; }
+.wof-pop button:hover, .wof-pop button:focus-visible { background: var(--ia-hover); outline: none; }
+.wof-pop button.is-bad { color: var(--ia-bad); }
 
 .wof-add-card {
   border: 0.5px dashed var(--ia-border-strong);
@@ -424,7 +431,7 @@
         '<div class="wof-required">' +
           (f.is_required ? '<span class="wof-required-yes">Yes</span>' : '<span class="wof-required-no">—</span>') +
         '</div>' +
-        '<div class="wof-menu" data-action="menu">⋯</div>';
+        '<button type="button" class="wof-menu" data-action="menu" aria-label="Field actions" style="background:none;border:0;font:inherit">⋯</button>';
 
       rowsEl.appendChild(row);
     });
@@ -535,6 +542,44 @@
       });
   }
 
+  function closeRowMenu() {
+    var old = document.querySelector('.wof-pop');
+    if (old) old.remove();
+    document.removeEventListener('click', closeRowMenu);
+    document.removeEventListener('keydown', rowMenuKey);
+  }
+  function rowMenuKey(e) { if (e.key === 'Escape') closeRowMenu(); }
+  function openRowMenu(btn, id) {
+    var wasOpen = document.querySelector('.wof-pop[data-for="' + id + '"]');
+    closeRowMenu();
+    if (wasOpen) return;
+    var pop = document.createElement('div');
+    pop.className = 'wof-pop'; pop.setAttribute('role', 'menu'); pop.dataset.for = id;
+    pop.innerHTML = '<button type="button" role="menuitem" data-m="edit">Edit</button>'
+      + '<button type="button" role="menuitem" class="is-bad" data-m="delete">Delete</button>';
+    document.body.appendChild(pop);
+    var r = btn.getBoundingClientRect();
+    pop.style.top = (r.bottom + 4) + 'px';
+    pop.style.left = Math.max(8, r.right - pop.offsetWidth) + 'px';
+    pop.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var m = e.target.closest('[data-m]');
+      if (!m) return;
+      closeRowMenu();
+      if (m.dataset.m === 'edit') {
+        var f = fields.find(function(x){ return x.id === id; });
+        if (f) openModal(f);
+      } else {
+        deleteField(id);
+      }
+    });
+    pop.querySelector('button').focus();
+    setTimeout(function () {
+      document.addEventListener('click', closeRowMenu);
+      document.addEventListener('keydown', rowMenuKey);
+    }, 0);
+  }
+
   function bindRowHandlers() {
     rowsEl.querySelectorAll('.wof-row').forEach(function(row) {
       var id = row.getAttribute('data-field-id');
@@ -542,13 +587,7 @@
       if (menuBtn) {
         menuBtn.addEventListener('click', function(e) {
           e.stopPropagation();
-          var choice = prompt('Type "edit" to edit, or "delete" to remove this field:', 'edit');
-          if (choice === 'edit') {
-            var f = fields.find(function(x){ return x.id === id; });
-            if (f) openModal(f);
-          } else if (choice === 'delete') {
-            deleteField(id);
-          }
+          openRowMenu(menuBtn, id);
         });
       }
 

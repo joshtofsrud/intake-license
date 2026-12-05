@@ -580,6 +580,7 @@
   .reg-tip-custom input:focus{outline:none;border-color:var(--ia-accent)}
 
   .reg-modal-actions{display:flex;gap:8px;margin-top:18px}
+  .reg-modal-actions [hidden]{display:none}
   .reg-btn-secondary{flex:1;padding:11px;background:var(--ia-surface-2);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-sm);color:var(--ia-text);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;transition:all var(--ia-t)}
   .reg-btn-secondary:hover{border-color:var(--ia-border-strong)}
   .reg-btn-primary{flex:1;padding:11px;background:var(--ia-accent);color:var(--ia-accent-text);border:none;border-radius:var(--ia-r-sm);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:filter var(--ia-t)}
@@ -600,6 +601,9 @@
   .reg-receipt-auto span{font-variant-numeric:tabular-nums;color:var(--ia-text)}
 
   .reg-cust-results{position:absolute;top:100%;left:0;right:0;background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-sm);margin-top:4px;max-height:240px;overflow-y:auto;z-index:10}
+  /* inside the Attach customer dialog the list grows the dialog instead of
+     hanging out past its bottom edge */
+  #customerModal .reg-cust-results{position:static}
 
   .reg-refund-result{
     padding:12px;background:color-mix(in srgb, var(--ia-tint) 4%, transparent);
@@ -1203,6 +1207,7 @@
     </div>
 
     <div class="reg-modal-actions">
+      <button type="button" class="reg-btn-secondary" data-close-modal="discountModal">Cancel</button>
       <button type="button" class="reg-btn-secondary" id="discClearBtn">Remove discount</button>
       <button type="button" class="reg-btn-primary" id="discApplyBtn">Apply discount</button>
     </div>
@@ -5634,6 +5639,8 @@ document.getElementById('discountBtn').addEventListener('click', () => {
   document.getElementById('discAmtInput').value = cart.discountCents && !cart.discountCode
     ? (cart.discountCents / 100).toFixed(2) : '';
   document.getElementById('discPctInput').value = '';
+  // Remove discount only when there is one to remove
+  document.getElementById('discClearBtn').hidden = !(cart.discountCents > 0 || cart.discountCode);
   openModal('discountModal');
 });
 
@@ -6121,6 +6128,15 @@ function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 document.querySelectorAll('[data-close-modal]').forEach(btn => {
   btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+});
+// Esc closes the open dialog when it has a Cancel / close button (the ones
+// that can be walked away from). Dialogs without one, like a card payment in
+// progress, stay put.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  const open = [...document.querySelectorAll('.reg-modal-bg.open')].pop();
+  const btn = open && open.querySelector('[data-close-modal]');
+  if (btn) { e.preventDefault(); btn.click(); }
 });
 
 // --- Drafts banner / resume / discard ---

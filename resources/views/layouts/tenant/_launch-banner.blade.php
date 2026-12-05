@@ -25,7 +25,7 @@
       </div>
     </div>
   @elseif($lbDash && $a['nudge'] && $a['public'] === 'preview' && $a['checked'] && $a['req_open'])
-    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:12px 0;border-bottom:.5px solid var(--ia-border)">
+    <div data-launch-banner style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:12px 0;border-bottom:.5px solid var(--ia-border)">
       <div style="flex:1;min-width:220px">
         <div style="font-size:13.5px;font-weight:500">Finish setting up {{ strtolower($a['label']) }}</div>
         <div style="font-size:12px;color:var(--ia-text-muted);line-height:1.55">

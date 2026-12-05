@@ -88,7 +88,8 @@ class CalendarController extends Controller
                 'id', 'ra_number', 'resource_id', 'status',
                 'customer_first_name', 'customer_last_name',
                 'receiving_method_snapshot', 'slot_weight',
-                'appointment_date',
+                // the "2 items" popover reads the time to list each item's times
+                'appointment_date', 'appointment_time',
             ])
             ->groupBy('resource_id');
 
@@ -145,7 +146,8 @@ class CalendarController extends Controller
                 'id', 'ra_number', 'resource_id', 'status',
                 'customer_first_name', 'customer_last_name',
                 'receiving_method_snapshot', 'slot_weight',
-                'appointment_date',
+                // the "2 items" popover reads the time to list each item's times
+                'appointment_date', 'appointment_time',
             ]);
 
         // Group by (date, resource) tuple key so the Blade can render cell-by-cell.

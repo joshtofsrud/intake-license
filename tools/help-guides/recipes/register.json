@@ -1,0 +1,340 @@
+{
+  "article_id": "a2c05b4e-53a7-4949-9bb0-850a2f87eaa6",
+  "help_key": "register",
+  "title": "Ring up a sale",
+  "category": "Ring a sale",
+  "intro": "Find what they're buying, check the sale, take payment.",
+  "screens": [
+    {
+      "label": "The Register",
+      "path": "/admin/register",
+      "before": [
+        {
+          "waitFor": ".rqc"
+        },
+        {
+          "hover": ".rqc"
+        }
+      ]
+    },
+    {
+      "label": "Search",
+      "before": [
+        {
+          "press": "Escape"
+        },
+        {
+          "type": [
+            "#searchInput",
+            "tune"
+          ]
+        },
+        {
+          "waitFor": ".reg-row"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "label": "All items",
+      "before": [
+        {
+          "fill": [
+            "#searchInput",
+            ""
+          ]
+        },
+        {
+          "type": [
+            "#searchInput",
+            "presta"
+          ]
+        },
+        {
+          "waitFor": ".reg-row"
+        },
+        {
+          "click": ".reg-scope button:has-text('All items')"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "label": "The sale",
+      "before": [
+        {
+          "goto": "/admin/register"
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "type": [
+            "#searchInput",
+            "schrader"
+          ]
+        },
+        {
+          "waitFor": ".reg-row"
+        },
+        {
+          "click": ".reg-row:has-text('Schrader')"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": ".reg-quick-btn"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#searchInput",
+            ""
+          ]
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "label": "Discount",
+      "before": [
+        {
+          "click": ".reg-totals ~ .reg-btn-secondary"
+        },
+        {
+          "waitFor": "#discountModal .reg-modal"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "label": "Customer needed",
+      "before": [
+        {
+          "press": "Escape"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": ".reg-pay"
+        },
+        {
+          "waitFor": "#preflightModal .reg-modal"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "label": "Attach customer",
+      "before": [
+        {
+          "click": "#preflightActionBtn"
+        },
+        {
+          "waitFor": "#customerSearchInput"
+        },
+        {
+          "type": [
+            "#customerSearchInput",
+            "chen"
+          ]
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "label": "Customer attached",
+      "before": [
+        {
+          "click": "#customerResults > *"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "label": "Payment",
+      "before": [
+        {
+          "click": ".reg-pay"
+        },
+        {
+          "waitFor": "#tenderModal .reg-modal"
+        },
+        {
+          "click": "#tenderMoreBtn"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Register tabs",
+      "d": "Transaction is where you ring up. The other tabs hold past sales, custom items, quotes, layaways, registers, reconciliation and settings.",
+      "el": ".reg-tabs-bar"
+    },
+    {
+      "s": 0,
+      "t": "Appointments to pay",
+      "d": "Finished appointments waiting to be paid show here. Press View list to check one out.",
+      "el": "#appointment-tray-banner"
+    },
+    {
+      "s": 0,
+      "t": "Who's this sale for?",
+      "d": "Find or add a customer, or pick Walk-in. It closes on its own if you just scan an item.",
+      "el": ".rqc"
+    },
+    {
+      "s": 0,
+      "t": "Quick add",
+      "d": "Your most-used services, one tap each. Pick them in Services with Show on register.",
+      "el": "#quickAddWrap"
+    },
+    {
+      "s": 0,
+      "t": "Extras",
+      "d": "Add a custom item, sell a gift card, or give a refund without a sale.",
+      "el": ".reg-open-item",
+      "all": true
+    },
+    {
+      "s": 1,
+      "t": "Search or scan",
+      "d": "Type or scan into the search. Use ↑ ↓ and Enter to add without the mouse.",
+      "el": ".reg-search-wrap"
+    },
+    {
+      "s": 1,
+      "t": "Narrow it down",
+      "d": "All, Products or Services. In store is what's on the shelf here; All items includes what's out of stock. Filter by brand or supplier and change the sort.",
+      "el": [
+        ".reg-tabs",
+        "#regFilters"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Click to add",
+      "d": "Services show their time and price. Click one to add it to the sale.",
+      "el": ".reg-results-section"
+    },
+    {
+      "s": 2,
+      "t": "Out of stock too",
+      "d": "All items shows products you carry but don't have on the shelf. You can still sell them; the tag tells you none are in stock.",
+      "el": ".reg-results-wrap"
+    },
+    {
+      "s": 3,
+      "t": "Not saved yet",
+      "d": "The sale lives only on this screen until you take payment or hold it.",
+      "el": "#saveStatus"
+    },
+    {
+      "s": 3,
+      "t": "Check each line",
+      "d": "Change the quantity, use edit price for a one-off price, or × to remove it. Short stock is flagged, and Add to order puts it on your next order.",
+      "el": ".reg-lines"
+    },
+    {
+      "s": 3,
+      "t": "Hold or quote",
+      "d": "Hold sale parks the cart so you can serve someone else. Save quote turns it into a quote.",
+      "el": [
+        "#holdSaleBtn",
+        "#holdSaleBtn ~ .reg-quote-btn"
+      ]
+    },
+    {
+      "s": 3,
+      "t": "Held sales",
+      "d": "Held sales show here. Press View to pick one back up.",
+      "el": ".reg-drafts-banner"
+    },
+    {
+      "s": 4,
+      "t": "Take money off",
+      "d": "Discount or code takes a discount code, or an amount or percent off the whole sale.",
+      "el": "#discountModal .reg-modal"
+    },
+    {
+      "s": 5,
+      "t": "Services need a customer",
+      "d": "If the sale has a service, you'll be asked to attach a customer before you take payment.",
+      "el": "#preflightModal .reg-modal"
+    },
+    {
+      "s": 6,
+      "t": "Find the customer",
+      "d": "Search by name, email or phone, then click them.",
+      "el": "#customerModal .reg-modal"
+    },
+    {
+      "s": 7,
+      "t": "Receipt by email",
+      "d": "The receipt emails to the customer unless you tick Skip receipt. Remove takes them off the sale.",
+      "el": ".reg-cust"
+    },
+    {
+      "s": 8,
+      "t": "Amount due",
+      "d": "Collect payment shows what's owed and who for.",
+      "el": [
+        "#tenderAmountDue",
+        "#tenderAmountSub"
+      ]
+    },
+    {
+      "s": 8,
+      "t": "Card or cash",
+      "d": "Pick how they're paying.",
+      "el": ".tend-primary"
+    },
+    {
+      "s": 8,
+      "t": "Other ways to pay",
+      "d": "Other payment methods opens check, store credit, gift card and Already paid.",
+      "el": [
+        "#tenderMoreBtn",
+        "#tenderOtherGrid"
+      ]
+    },
+    {
+      "s": 8,
+      "t": "Finish the sale",
+      "d": "Press Continue to complete it.",
+      "el": "#tenderConfirmBtn"
+    },
+    {
+      "s": 8,
+      "t": "Split or layaway",
+      "d": "Split payment takes more than one method. Move to layaway lets them pay over time.",
+      "el": [
+        "#tenderSplitLink",
+        "#layawayBtn"
+      ]
+    }
+  ]
+}

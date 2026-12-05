@@ -1,0 +1,167 @@
+{
+ "article_id": "a35a5b23-1caf-4e3d-926b-d1b96361b8a6",
+ "help_key": "calendar",
+ "title": "The calendar",
+ "category": "Schedule",
+ "intro": "Every booking for the week, who it's with and how full each day is.",
+ "screens": [
+  {
+   "u": "/help-guides/calendar/1.webp?v=30364c97",
+   "w": 2880,
+   "h": 1800,
+   "l": "Week"
+  },
+  {
+   "u": "/help-guides/calendar/2.webp?v=d67be391",
+   "w": 2880,
+   "h": 1800,
+   "l": "Legend"
+  },
+  {
+   "u": "/help-guides/calendar/3.webp?v=29fc15f6",
+   "w": 2880,
+   "h": 1800,
+   "l": "A job"
+  },
+  {
+   "u": "/help-guides/calendar/4.webp?v=8b8e18af",
+   "w": 2880,
+   "h": 1800,
+   "l": "Day"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Schedule tabs",
+   "d": "Calendar and Appointments sit side by side. Shops with classes get a Classes tab too.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.1851,
+    0.2427,
+    0.0578
+   ]
+  },
+  {
+   "t": "Book a job",
+   "d": "+ New appointment opens the booking form. See \"Book an appointment\" for the steps.",
+   "s": 0,
+   "r": [
+    0.6588,
+    0.1,
+    0.1174,
+    0.0511
+   ]
+  },
+  {
+   "t": "Move around",
+   "d": "Day and Week switch the view. The arrows step back and forward, and This week jumps back to now.",
+   "s": 0,
+   "r": [
+    0.7789,
+    0.1,
+    0.203,
+    0.0547
+   ]
+  },
+  {
+   "t": "One row per resource",
+   "d": "Each row is a person, bench or station. Under the name is how many jobs it takes a day.",
+   "s": 0,
+   "r": [
+    0.1715,
+    0.6084,
+    0.1056,
+    0.1584
+   ]
+  },
+  {
+   "t": "How full each day is",
+   "d": "The number in each day, like 2/6, is jobs booked against that limit. A plain number means no limit is set.",
+   "s": 0,
+   "r": [
+    0.4536,
+    0.6128,
+    0.0198,
+    0.0311
+   ]
+  },
+  {
+   "t": "Drag to reschedule",
+   "d": "Drag a card to another day or resource to move it. The day counts update as you go.",
+   "s": 0,
+   "r": [
+    0.3735,
+    0.6306,
+    0.0999,
+    0.0609
+   ]
+  },
+  {
+   "t": "What the colors mean",
+   "d": "Press Legend. Each card's left edge is its status color. Cancelled jobs are hidden here; find them in Appointments.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.2584,
+    0.8111,
+    0.128
+   ]
+  },
+  {
+   "t": "Open a job",
+   "d": "Click any card to see it without leaving the calendar. Status and payment are at the top.",
+   "s": 2,
+   "r": [
+    0.6354,
+    0.0,
+    0.3646,
+    0.15
+   ]
+  },
+  {
+   "t": "Everything at a glance",
+   "d": "When, customer, items, services and payment, all in one panel. Scroll for intake details.",
+   "s": 2,
+   "r": [
+    0.6354,
+    0.0882,
+    0.3646,
+    0.8431
+   ]
+  },
+  {
+   "t": "Go further",
+   "d": "Open full view for the whole job, or Print tag for a tag to attach to the item.",
+   "s": 2,
+   "r": [
+    0.6354,
+    0.918,
+    0.3646,
+    0.082
+   ]
+  },
+  {
+   "t": "One day at a time",
+   "d": "Day view shows each resource with that day's jobs and their status.",
+   "s": 3,
+   "r": [
+    0.1708,
+    0.2495,
+    0.1833,
+    0.4964
+   ]
+  },
+  {
+   "t": "Back to today",
+   "d": "Use the arrows to move day by day, and Today to jump back.",
+   "s": 3,
+   "r": [
+    0.8885,
+    0.1024,
+    0.0934,
+    0.0498
+   ]
+  }
+ ]
+}

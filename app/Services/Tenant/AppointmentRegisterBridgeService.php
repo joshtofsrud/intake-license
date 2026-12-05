@@ -123,7 +123,6 @@ class AppointmentRegisterBridgeService
                 ->value('id');
 
             $sale = TenantSale::create([
-                'id'                  => (string) Str::uuid(),
                 'tenant_id'           => $appointment->tenant_id,
                 'sale_number'         => $saleNumber,
                 'sale_date'           => now()->toDateString(),

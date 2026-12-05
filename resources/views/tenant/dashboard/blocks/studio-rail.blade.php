@@ -71,7 +71,7 @@
     @endif
   @else
     @php $cap = $rail['capacity']; $dp = $rail['dropoffs']; @endphp
-    <div class="sd-tl-h"><b>Today</b><span>{{ $cap['max'] ? $cap['used'] . ' of ' . $cap['max'] . ' spots taken' : $cap['used'] . ' booked' }}</span></div>
+    <div class="sd-tl-h"><b>Today</b><span>{{ ! empty($cap['closed']) ? 'closed in your hours · ' . $cap['used'] . ' booked' : ($cap['max'] ? $cap['used'] . ' of ' . $cap['max'] . ' spots taken' : $cap['used'] . ' booked') }}</span></div>
     @if ($cap['max'])
       <div class="sd-capbar" aria-hidden="true"><span style="--w:{{ min(100, round($cap['used'] / max(1, $cap['max']) * 100)) }}%"></span></div>
     @endif

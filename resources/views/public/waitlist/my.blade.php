@@ -37,7 +37,9 @@
             @csrf
             <input type="hidden" name="entry_id" value="{{ $entry->id }}">
             <input type="hidden" name="token" value="{{ $token }}">
-            <button type="submit" class="w-btn w-btn--sm w-btn--danger" onclick="return confirm('Remove this entry?')">Remove</button>
+            {{-- tap twice: the first tap asks, the second removes (no browser dialog) --}}
+            <button type="submit" class="w-btn w-btn--sm w-btn--danger"
+              onclick="if(this.dataset.armed){return true}this.dataset.armed='1';var b=this;b.textContent='Tap again to remove';setTimeout(function(){delete b.dataset.armed;b.textContent='Remove'},4000);return false">Remove</button>
           </form>
         @endif
       </div>

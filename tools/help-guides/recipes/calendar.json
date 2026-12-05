@@ -1,0 +1,135 @@
+{
+  "article_id": "a35a5b23-1caf-4e3d-926b-d1b96361b8a6",
+  "help_key": "calendar",
+  "title": "The calendar",
+  "category": "Schedule",
+  "intro": "Every booking for the week, who it's with and how full each day is.",
+  "screens": [
+    {
+      "label": "Week",
+      "path": "/admin/calendar?view=week"
+    },
+    {
+      "label": "Legend",
+      "before": [
+        {
+          "click": ".ia-cal-legend-trigger"
+        },
+        {
+          "waitFor": ".ia-cal-legend"
+        }
+      ]
+    },
+    {
+      "label": "A job",
+      "before": [
+        {
+          "goto": "/admin/calendar?view=week"
+        },
+        {
+          "js": "(()=>{const l=document.querySelector('.ia-cal-legend'); if(l && l.offsetParent) document.querySelector('.ia-cal-legend-trigger').click();})()"
+        },
+        {
+          "click": ".cal-week-card"
+        },
+        {
+          "waitFor": ".appt-drawer-foot .ia-btn--primary"
+        },
+        {
+          "wait": 700
+        }
+      ]
+    },
+    {
+      "label": "Day",
+      "path": "/admin/calendar?view=day",
+      "before": [
+        {
+          "js": "(()=>{const l=document.querySelector('.ia-cal-legend'); if(l && l.offsetParent) document.querySelector('.ia-cal-legend-trigger').click();})()"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Schedule tabs",
+      "d": "Calendar and Appointments sit side by side. Shops with classes get a Classes tab too.",
+      "el": ".ia-schedule-toggle"
+    },
+    {
+      "s": 0,
+      "t": "Book a job",
+      "d": "+ New appointment opens the booking form. See \"Book an appointment\" for the steps.",
+      "el": ".ia-page-actions .ia-btn--primary"
+    },
+    {
+      "s": 0,
+      "t": "Move around",
+      "d": "Day and Week switch the view. The arrows step back and forward, and This week jumps back to now.",
+      "el": ".ia-page-head-right"
+    },
+    {
+      "s": 0,
+      "t": "One row per resource",
+      "d": "Each row is a person, bench or station. Under the name is how many jobs it takes a day.",
+      "el": ".cal-week-resource-cell",
+      "nth": 1
+    },
+    {
+      "s": 0,
+      "t": "How full each day is",
+      "d": "The number in each day, like 2/6, is jobs booked against that limit. A plain number means no limit is set.",
+      "el": ".cal-week-cell-count:has-text('/')"
+    },
+    {
+      "s": 0,
+      "t": "Drag to reschedule",
+      "d": "Drag a card to another day or resource to move it. The day counts update as you go.",
+      "el": ".cal-week-card",
+      "nth": 9
+    },
+    {
+      "s": 1,
+      "t": "What the colors mean",
+      "d": "Press Legend. Each card's left edge is its status color. Cancelled jobs are hidden here; find them in Appointments.",
+      "el": ".ia-cal-legend"
+    },
+    {
+      "s": 2,
+      "t": "Open a job",
+      "d": "Click any card to see it without leaving the calendar. Status and payment are at the top.",
+      "el": [
+        ".appt-drawer-head",
+        ".appt-drawer-badges"
+      ]
+    },
+    {
+      "s": 2,
+      "t": "Everything at a glance",
+      "d": "When, customer, items, services and payment, all in one panel. Scroll for intake details.",
+      "el": ".appt-drawer-body"
+    },
+    {
+      "s": 2,
+      "t": "Go further",
+      "d": "Open full view for the whole job, or Print tag for a tag to attach to the item.",
+      "el": ".appt-drawer-foot"
+    },
+    {
+      "s": 3,
+      "t": "One day at a time",
+      "d": "Day view shows each resource with that day's jobs and their status.",
+      "el": ".cal-dropoff-col"
+    },
+    {
+      "s": 3,
+      "t": "Back to today",
+      "d": "Use the arrows to move day by day, and Today to jump back.",
+      "el": ".cal-date-nav"
+    }
+  ]
+}

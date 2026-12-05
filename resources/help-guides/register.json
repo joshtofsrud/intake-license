@@ -1,0 +1,307 @@
+{
+ "article_id": "a2c05b4e-53a7-4949-9bb0-850a2f87eaa6",
+ "help_key": "register",
+ "title": "Ring up a sale",
+ "category": "Ring a sale",
+ "intro": "Find what they're buying, check the sale, take payment.",
+ "screens": [
+  {
+   "u": "/help-guides/register/1.webp?v=c0a3cb81",
+   "w": 2880,
+   "h": 1800,
+   "l": "The Register"
+  },
+  {
+   "u": "/help-guides/register/2.webp?v=195d9646",
+   "w": 2880,
+   "h": 1800,
+   "l": "Search"
+  },
+  {
+   "u": "/help-guides/register/3.webp?v=b9dfae29",
+   "w": 2880,
+   "h": 1800,
+   "l": "All items"
+  },
+  {
+   "u": "/help-guides/register/4.webp?v=bd1ce7b3",
+   "w": 2880,
+   "h": 1800,
+   "l": "The sale"
+  },
+  {
+   "u": "/help-guides/register/5.webp?v=e267c32d",
+   "w": 2880,
+   "h": 1800,
+   "l": "Discount"
+  },
+  {
+   "u": "/help-guides/register/6.webp?v=ea71fb37",
+   "w": 2880,
+   "h": 1800,
+   "l": "Customer needed"
+  },
+  {
+   "u": "/help-guides/register/7.webp?v=15ceb8e4",
+   "w": 2880,
+   "h": 1800,
+   "l": "Attach customer"
+  },
+  {
+   "u": "/help-guides/register/8.webp?v=4d57d4e2",
+   "w": 2880,
+   "h": 1800,
+   "l": "Customer attached"
+  },
+  {
+   "u": "/help-guides/register/9.webp?v=77567b5c",
+   "w": 2880,
+   "h": 1800,
+   "l": "Payment"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Register tabs",
+   "d": "Transaction is where you ring up. The other tabs hold past sales, custom items, quotes, layaways, registers, reconciliation and settings.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.1851,
+    0.8111,
+    0.0614
+   ]
+  },
+  {
+   "t": "Appointments to pay",
+   "d": "Finished appointments waiting to be paid show here. Press View list to check one out.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2532,
+    0.8111,
+    0.0951
+   ]
+  },
+  {
+   "t": "Who's this sale for?",
+   "d": "Find or add a customer, or pick Walk-in. It closes on its own if you just scan an item.",
+   "s": 0,
+   "r": [
+    0.5917,
+    0.5325,
+    0.3771,
+    0.1515
+   ]
+  },
+  {
+   "t": "Quick add",
+   "d": "Your most-used services, one tap each. Pick them in Services with Show on register.",
+   "s": 0,
+   "r": [
+    0.184,
+    0.5903,
+    0.3771,
+    0.1431
+   ]
+  },
+  {
+   "t": "Extras",
+   "d": "Add a custom item, sell a gift card, or give a refund without a sale.",
+   "s": 0,
+   "r": [
+    0.184,
+    0.7423,
+    0.3771,
+    0.1622
+   ]
+  },
+  {
+   "t": "Search or scan",
+   "d": "Type or scan into the search. Use ↑ ↓ and Enter to add without the mouse.",
+   "s": 1,
+   "r": [
+    0.184,
+    0.3761,
+    0.3771,
+    0.0611
+   ]
+  },
+  {
+   "t": "Narrow it down",
+   "d": "All, Products or Services. In store is what's on the shelf here; All items includes what's out of stock. Filter by brand or supplier and change the sort.",
+   "s": 1,
+   "r": [
+    0.184,
+    0.4372,
+    0.3771,
+    0.1256
+   ]
+  },
+  {
+   "t": "Click to add",
+   "d": "Services show their time and price. Click one to add it to the sale.",
+   "s": 1,
+   "r": [
+    0.184,
+    0.6027,
+    0.3771,
+    0.247
+   ]
+  },
+  {
+   "t": "Out of stock too",
+   "d": "All items shows products you carry but don't have on the shelf. You can still sell them; the tag tells you none are in stock.",
+   "s": 2,
+   "r": [
+    0.184,
+    0.5872,
+    0.3771,
+    0.1995
+   ]
+  },
+  {
+   "t": "Not saved yet",
+   "d": "The sale lives only on this screen until you take payment or hold it.",
+   "s": 3,
+   "r": [
+    0.5917,
+    0.3761,
+    0.3771,
+    0.0289
+   ]
+  },
+  {
+   "t": "Check each line",
+   "d": "Change the quantity, use edit price for a one-off price, or × to remove it. Short stock is flagged, and Add to order puts it on your next order.",
+   "s": 3,
+   "r": [
+    0.5889,
+    0.5236,
+    0.3826,
+    0.159
+   ]
+  },
+  {
+   "t": "Hold or quote",
+   "d": "Hold sale parks the cart so you can serve someone else. Save quote turns it into a quote.",
+   "s": 3,
+   "r": [
+    0.5917,
+    0.8786,
+    0.3771,
+    0.0656
+   ]
+  },
+  {
+   "t": "Held sales",
+   "d": "Held sales show here. Press View to pick one back up.",
+   "s": 3,
+   "r": [
+    0.5917,
+    0.4005,
+    0.3771,
+    0.0631
+   ]
+  },
+  {
+   "t": "Take money off",
+   "d": "Discount or code takes a discount code, or an amount or percent off the whole sale.",
+   "s": 4,
+   "r": [
+    0.35,
+    0.2705,
+    0.3,
+    0.4591
+   ]
+  },
+  {
+   "t": "Services need a customer",
+   "d": "If the sale has a service, you'll be asked to attach a customer before you take payment.",
+   "s": 5,
+   "r": [
+    0.35,
+    0.3576,
+    0.3,
+    0.2849
+   ]
+  },
+  {
+   "t": "Find the customer",
+   "d": "Search by name, email or phone, then click them.",
+   "s": 6,
+   "r": [
+    0.35,
+    0.3207,
+    0.3,
+    0.3586
+   ]
+  },
+  {
+   "t": "Receipt by email",
+   "d": "The receipt emails to the customer unless you tick Skip receipt. Remove takes them off the sale.",
+   "s": 7,
+   "r": [
+    0.5917,
+    0.4659,
+    0.3771,
+    0.2224
+   ]
+  },
+  {
+   "t": "Amount due",
+   "d": "Collect payment shows what's owed and who for.",
+   "s": 8,
+   "r": [
+    0.3826,
+    0.2531,
+    0.2347,
+    0.0982
+   ]
+  },
+  {
+   "t": "Card or cash",
+   "d": "Pick how they're paying.",
+   "s": 8,
+   "r": [
+    0.3826,
+    0.404,
+    0.2347,
+    0.0644
+   ]
+  },
+  {
+   "t": "Other ways to pay",
+   "d": "Other payment methods opens check, store credit, gift card and Already paid.",
+   "s": 8,
+   "r": [
+    0.3826,
+    0.4662,
+    0.2347,
+    0.1907
+   ]
+  },
+  {
+   "t": "Finish the sale",
+   "d": "Press Continue to complete it.",
+   "s": 8,
+   "r": [
+    0.3826,
+    0.6802,
+    0.2347,
+    0.0556
+   ]
+  },
+  {
+   "t": "Split or layaway",
+   "d": "Split payment takes more than one method. Move to layaway lets them pay over time.",
+   "s": 8,
+   "r": [
+    0.4244,
+    0.7358,
+    0.1512,
+    0.04
+   ]
+  }
+ ]
+}

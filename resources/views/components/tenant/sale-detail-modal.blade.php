@@ -529,15 +529,18 @@
       });
     });
 
-    // per-payment delete (data correction). Double-confirmed:
-    // a window.confirm, then a typed "DELETE" prompt, before the row is removed.
+    // per-payment delete (data correction). One in-app dialog that says what
+    // goes and asks for DELETE typed, never the browser's own dialogs.
     bodyEl.querySelectorAll('[data-del-payment]').forEach(function(btn){
       btn.addEventListener('click', function(){
         var pid = btn.getAttribute('data-del-payment');
         var amount = btn.getAttribute('data-amount');
         var meta = btn.getAttribute('data-meta');
-        if (!confirm('Delete this payment?\n\n' + meta + ' · ' + amount + '\n\nThis permanently removes it from the ledger and recomputes the sale total. This cannot be undone.')) return;
-        var typed = prompt('This deletes a real payment record. Type DELETE to confirm.');
+        IntakeConfirm.prompt({
+          title: 'Delete this payment?',
+          message: meta + ' · ' + amount + '. This removes it from the ledger and recomputes the sale total. It cannot be undone. Type DELETE to confirm.',
+          placeholder: 'DELETE', confirmText: 'Delete payment'
+        }).then(function(typed){
         if (!typed || typed.trim().toUpperCase() !== 'DELETE') return;
         btn.disabled = true; btn.textContent = '…';
         var headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
@@ -553,11 +556,12 @@
             // Re-render the modal to reflect the new ledger + totals.
             window.openSaleModal(sale.id);
           } else {
-            alert((d && d.error) || 'Could not delete the payment.');
+            iaSay((d && d.error) || 'Could not delete the payment.');
             btn.disabled = false; btn.innerHTML = '&times;';
           }
         })
-        .catch(function(){ alert('Network error.'); btn.disabled = false; btn.innerHTML = '&times;'; });
+        .catch(function(){ iaSay('Network error. The payment was not deleted.'); btn.disabled = false; btn.innerHTML = '&times;'; });
+        });
       });
     });
 
@@ -742,13 +746,16 @@
     window.location.href = REGISTER_URL + sep + 'refund=' + encodeURIComponent(num);
   });
 
-  // delete an empty sale. Double-confirmed (confirm + typed
-  // DELETE). Server refuses if the sale still has payments.
+  // delete an empty sale: one in-app dialog asking for DELETE typed.
+  // Server refuses if the sale still has payments.
   deleteSaleBtn.addEventListener('click', function(){
     var sid = deleteSaleBtn.dataset.saleId;
     if (!sid) return;
-    if (!confirm('Delete this sale?\n\nThis permanently removes the sale and its line items. It has no payments on it. This cannot be undone.')) return;
-    var typed = prompt('Type DELETE to confirm removing this sale.');
+    IntakeConfirm.prompt({
+      title: 'Delete this sale?',
+      message: 'This removes the sale and its line items. It has no payments on it. It cannot be undone. Type DELETE to confirm.',
+      placeholder: 'DELETE', confirmText: 'Delete sale'
+    }).then(function(typed){
     if (!typed || typed.trim().toUpperCase() !== 'DELETE') return;
     deleteSaleBtn.disabled = true; deleteSaleBtn.textContent = 'Deleting…';
     var headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
@@ -764,11 +771,12 @@
         close();
         window.location.reload();
       } else {
-        alert((d && d.error) || 'Could not delete the sale.');
+        iaSay((d && d.error) || 'Could not delete the sale.');
         deleteSaleBtn.disabled = false; deleteSaleBtn.textContent = 'Delete sale';
       }
     })
-    .catch(function(){ alert('Network error.'); deleteSaleBtn.disabled = false; deleteSaleBtn.textContent = 'Delete sale'; });
+    .catch(function(){ iaSay('Network error. The sale was not deleted.'); deleteSaleBtn.disabled = false; deleteSaleBtn.textContent = 'Delete sale'; });
+    });
   });
 })();
 </script>

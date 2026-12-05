@@ -1,0 +1,183 @@
+{
+ "article_id": "a35a589b-c82d-4810-9901-cb4ef564b761",
+ "help_key": "dashboard",
+ "title": "Your dashboard (Studio)",
+ "category": "Getting around",
+ "intro": "Your shop at a glance. Every part is a shortcut to the page behind it.",
+ "screens": [
+  {
+   "u": "/help-guides/dashboard/1.webp?v=1717a095",
+   "w": 2880,
+   "h": 1800,
+   "l": "Today"
+  },
+  {
+   "u": "/help-guides/dashboard/2.webp?v=aca843c4",
+   "w": 2880,
+   "h": 1800,
+   "l": "The queue"
+  },
+  {
+   "u": "/help-guides/dashboard/3.webp?v=382a9d8b",
+   "w": 2880,
+   "h": 1800,
+   "l": "More"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Search everything",
+   "d": "⌘K (Ctrl K on Windows) finds customers, jobs, sales and items from any page.",
+   "s": 0,
+   "r": [
+    0.3463,
+    0.0178,
+    0.3139,
+    0.0533
+   ]
+  },
+  {
+   "t": "Pick your layout",
+   "d": "The icon switches between Overview, Tiles, Brief and Studio. Same shop, different layout; your pick is yours alone.",
+   "s": 0,
+   "r": [
+    0.7914,
+    0.1454,
+    0.0353,
+    0.0564
+   ]
+  },
+  {
+   "t": "Sell or book",
+   "d": "New sale opens the Register. New booking starts an appointment.",
+   "s": 0,
+   "r": [
+    0.8239,
+    0.1454,
+    0.1581,
+    0.0564
+   ]
+  },
+  {
+   "t": "Bookings today",
+   "d": "How many are booked, and the bar fills as today's spots are taken. Click for the calendar.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2297,
+    0.209,
+    0.1995
+   ]
+  },
+  {
+   "t": "Sales today",
+   "d": "Payments taken today, less refunds, against the same time last week. Click for Reports › Money.",
+   "s": 0,
+   "r": [
+    0.3715,
+    0.2297,
+    0.209,
+    0.1995
+   ]
+  },
+  {
+   "t": "Open now",
+   "d": "Jobs in the shop: waiting, in progress and ready. Click for Appointments.",
+   "s": 0,
+   "r": [
+    0.5722,
+    0.2297,
+    0.209,
+    0.1995
+   ]
+  },
+  {
+   "t": "Online today",
+   "d": "Visitors to your site, how many booked, and online orders. The ring is visit to booking.",
+   "s": 0,
+   "r": [
+    0.7729,
+    0.2297,
+    0.209,
+    0.1995
+   ]
+  },
+  {
+   "t": "Needs you",
+   "d": "Waiting work, most urgent first. Click a row to open that list, already filtered. +N more shows the rest.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.4881,
+    0.8111,
+    0.4397
+   ]
+  },
+  {
+   "t": "The queue",
+   "d": "Open jobs, oldest first. Click a row to see its details and act on it.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.1524,
+    0.537,
+    0.6283
+   ]
+  },
+  {
+   "t": "Filter the queue",
+   "d": "Show every open job, or only waiting, in progress or ready.",
+   "s": 1,
+   "r": [
+    0.4849,
+    0.1089,
+    0.2229,
+    0.0458
+   ]
+  },
+  {
+   "t": "This month",
+   "d": "Shading shows how busy each day is. Click a day to open the calendar on it.",
+   "s": 1,
+   "r": [
+    0.719,
+    0.1089,
+    0.263,
+    0.4023
+   ]
+  },
+  {
+   "t": "Today, in order",
+   "d": "Today's drop-offs in order, with how many spots are taken. Click one to open it.",
+   "s": 1,
+   "r": [
+    0.719,
+    0.5289,
+    0.263,
+    0.4711
+   ]
+  },
+  {
+   "t": "Special orders",
+   "d": "Parts on order for customers and where each one is. All opens the full list.",
+   "s": 2,
+   "r": [
+    0.719,
+    0.6151,
+    0.263,
+    0.1231
+   ]
+  },
+  {
+   "t": "Pinned reports",
+   "d": "Reports you pin show here, for you only. Pin one from any report.",
+   "s": 2,
+   "r": [
+    0.719,
+    0.756,
+    0.263,
+    0.1031
+   ]
+  }
+ ]
+}

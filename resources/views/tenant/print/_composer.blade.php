@@ -257,8 +257,8 @@
       var emailBase = S.source === 'order' ? window.location.origin + '/admin/print/sale/' + S.saleId : base();
       fetch(emailBase + '/email', { method:'POST', headers:{ 'X-CSRF-TOKEN':tok, 'Content-Type':'application/x-www-form-urlencoded', 'X-Requested-With':'XMLHttpRequest', 'Accept':'application/json' }, body: bd.toString() })
         .then(function(r){ return r.json().catch(function(){ return { ok:false, message:'Could not send.' }; }); })
-        .then(function(d){ go.disabled = false; go.textContent = 'Send email'; alert(d.message || (d.ok ? 'Sent.' : 'Could not send.')); })
-        .catch(function(){ go.disabled = false; go.textContent = 'Send email'; alert('Could not send.'); });
+        .then(function(d){ go.disabled = false; go.textContent = 'Send email'; iaSay(d.message || (d.ok ? 'Sent.' : 'Could not send.'), { type: d.ok ? 'success' : 'error' }); })
+        .catch(function(){ go.disabled = false; go.textContent = 'Send email'; iaSay('Could not send.'); });
       return;
     }
     // thermal/full: print via hidden iframe; invoice PDF: open in new tab

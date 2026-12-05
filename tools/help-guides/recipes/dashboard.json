@@ -1,0 +1,121 @@
+{
+ "article_id": "a35a589b-c82d-4810-9901-cb4ef564b761",
+ "help_key": "dashboard",
+ "title": "Your dashboard (Studio)",
+ "category": "Getting around",
+ "intro": "Your shop at a glance. Every part is a shortcut to the page behind it.",
+ "screens": [
+  {
+   "label": "Today",
+   "path": "/admin"
+  },
+  {
+   "label": "The queue",
+   "before": [
+    {
+     "scroll": ".sd-queue",
+     "offset": 104
+    }
+   ]
+  },
+  {
+   "label": "More",
+   "before": [
+    {
+     "scroll": ".sd-so",
+     "offset": 300
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "s": 0,
+   "t": "Search everything",
+   "d": "⌘K (Ctrl K on Windows) finds customers, jobs, sales and items from any page.",
+   "el": ".ia-tb-search"
+  },
+  {
+   "s": 0,
+   "t": "Pick your layout",
+   "d": "The icon switches between Overview, Tiles, Brief and Studio. Same shop, different layout; your pick is yours alone.",
+   "el": ".sd-sw-top .ia-viewpick > summary"
+  },
+  {
+   "s": 0,
+   "t": "Sell or book",
+   "d": "New sale opens the Register. New booking starts an appointment.",
+   "el": ".sd-head-r > a",
+   "all": true
+  },
+  {
+   "s": 0,
+   "t": "Bookings today",
+   "d": "How many are booked, and the bar fills as today's spots are taken. Click for the calendar.",
+   "el": ".sd-t1"
+  },
+  {
+   "s": 0,
+   "t": "Sales today",
+   "d": "Payments taken today, less refunds, against the same time last week. Click for Reports › Money.",
+   "el": ".sd-t2"
+  },
+  {
+   "s": 0,
+   "t": "Open now",
+   "d": "Jobs in the shop: waiting, in progress and ready. Click for Appointments.",
+   "el": ".sd-t3"
+  },
+  {
+   "s": 0,
+   "t": "Online today",
+   "d": "Visitors to your site, how many booked, and online orders. The ring is visit to booking.",
+   "el": ".sd-t4"
+  },
+  {
+   "s": 0,
+   "t": "Needs you",
+   "d": "Waiting work, most urgent first. Click a row to open that list, already filtered. +N more shows the rest.",
+   "el": ".sd-ny-rail"
+  },
+  {
+   "s": 1,
+   "t": "The queue",
+   "d": "Open jobs, oldest first. Click a row to see its details and act on it.",
+   "el": ".sd-queue .sd-list"
+  },
+  {
+   "s": 1,
+   "t": "Filter the queue",
+   "d": "Show every open job, or only waiting, in progress or ready.",
+   "el": ".sd-queue .sd-seg"
+  },
+  {
+   "s": 1,
+   "t": "This month",
+   "d": "Shading shows how busy each day is. Click a day to open the calendar on it.",
+   "el": ".sd-cal"
+  },
+  {
+   "s": 1,
+   "t": "Today, in order",
+   "d": "Today's drop-offs in order, with how many spots are taken. Click one to open it.",
+   "el": [
+    ".sd-tl-h",
+    ".sd-rail .sd-tl, .sd-rail .sd-empty"
+   ]
+  },
+  {
+   "s": 2,
+   "t": "Special orders",
+   "d": "Parts on order for customers and where each one is. All opens the full list.",
+   "el": ".sd-so"
+  },
+  {
+   "s": 2,
+   "t": "Pinned reports",
+   "d": "Reports you pin show here, for you only. Pin one from any report.",
+   "el": ".rbp-wrap"
+  }
+ ]
+}

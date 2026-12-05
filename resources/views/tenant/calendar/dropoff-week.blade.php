@@ -70,7 +70,7 @@
   </div>
 @else
   <div class="cal-week-wrap">
-    <div class="cal-week-grid" style="grid-template-columns: 140px repeat(7, minmax(150px, 1fr));">
+    <div class="cal-week-grid" style="grid-template-columns: 140px repeat(7, minmax(128px, 1fr));">
       <div class="cal-week-corner"></div>
       @foreach($days as $day)
         <div class="cal-week-day-head">
