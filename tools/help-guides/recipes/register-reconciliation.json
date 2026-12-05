@@ -1,0 +1,39 @@
+{
+  "article_id": "a35ac7d1-be8a-4274-8dfe-6f4a9a688b5e",
+  "help_key": "register-reconciliation",
+  "title": "Payment reconciliation",
+  "category": "Ring a sale",
+  "intro": "Catch card payments that were taken but never tied to a sale.",
+  "screens": [
+    {
+      "label": "Reconciliation",
+      "path": "/admin/register/reconciliation"
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "What this checks",
+      "d": "Card payments that went through but were never recorded against a sale. It should normally be empty.",
+      "el": ".ia-page-subtitle"
+    },
+    {
+      "s": 0,
+      "t": "How far back",
+      "d": "Look at the last 7, 30 or 90 days.",
+      "el": ".rec-range"
+    },
+    {
+      "s": 0,
+      "t": "Card payments needed",
+      "d": "This page only has something to check once card payments are switched on for your shop.",
+      "el": ".rec-err"
+    },
+    {
+      "s": 0,
+      "t": "The result",
+      "d": "A green tick means every card payment matches a sale. If one is listed here, pick the sale it belongs to and record it.",
+      "el": ".rec-card"
+    }
+  ]
+}

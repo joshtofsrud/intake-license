@@ -205,6 +205,7 @@ var DM = {
         'font-weight:500',
         'padding:6px 12px',
         'margin-right:8px',
+        'margin-left:auto',
         'border-radius:var(--ia-r-md, 6px)',
         'border:.5px solid var(--ia-border, rgba(255,255,255,.12))',
         'background:rgba(255,255,255,.04)',
@@ -340,7 +341,13 @@ var DM = {
     h += '<div class="dm-stat-row"><span class="dm-stat-label">Subtotal</span><span class="dm-stat-value">' + a.subtotal_display + '</span></div>';
     if (a.charges.length > 0) {
       var chargeTotal = a.charges.reduce(function(sum, c) { return sum + (parseInt(c.amount.replace(/[^0-9]/g,'')) || 0); }, 0);
-      h += '<div class="dm-stat-row"><span class="dm-stat-label">Charges</span><span class="dm-stat-value">+' + a.charges.length + ' items</span></div>';
+      h += '<div class="dm-stat-row"><span class="dm-stat-label">Charges (' + a.charges.length + ')</span><span class="dm-stat-value">+$' + (chargeTotal / 100).toFixed(2) + '</span></div>';
+    }
+    if (a.discount_cents > 0) {
+      h += '<div class="dm-stat-row"><span class="dm-stat-label">Discount</span><span class="dm-stat-value">\u2212' + a.discount_display + '</span></div>';
+    }
+    if (a.tax_cents > 0) {
+      h += '<div class="dm-stat-row"><span class="dm-stat-label">Tax</span><span class="dm-stat-value">' + a.tax_display + '</span></div>';
     }
     h += '<div class="dm-revenue-total"><span>Total</span><span>' + a.total_display + '</span></div>';
     if (a.paid_cents > 0) {

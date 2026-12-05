@@ -1175,6 +1175,10 @@ class AppointmentController extends Controller
                 'total_display' => format_money($appointment->total_cents),
                 'paid_display' => format_money($appointment->paid_cents),
                 'subtotal_display' => format_money($appointment->subtotal_cents),
+                // the panel showed Subtotal then Total with nothing between
+                'discount_cents' => (int) $appointment->discount_cents,
+                'discount_display' => format_money((int) $appointment->discount_cents),
+                'tax_display' => format_money((int) $appointment->tax_cents),
                 'created_at' => tlocal($appointment->created_at, 'M j, Y g:i a'),
                 'slot_weight' => $appointment->slot_weight ?? 1,
                 'resource' => $appointment->resource ? [
@@ -1978,7 +1982,7 @@ class AppointmentController extends Controller
         // -------------------------------------------------------------------
         if (in_array($op, ['attach_existing_asset', 'attach_new_asset', 'detach_asset', 'add_service_to_asset', 'rename_appointment_asset', 'assign_loose_to_asset', 'assign_loose_to_target', 'add_service_to_target'], true)) {
             if (!$tenant->multi_asset_enabled) {
-                return response()->json(['ok' => false, 'message' => 'Multi-asset is not enabled for this tenant.'], 403);
+                return response()->json(['ok' => false, 'message' => 'More than one item per booking isn\'t turned on for this shop.'], 403);
             }
         }
 
@@ -3274,7 +3278,7 @@ class AppointmentController extends Controller
         $days  = max(1, min(14, (int) $request->query('days', 7)));
 
         $load = app(\App\Services\BookingService::class)
-            ->dayLoad($tenant, $start, $days, $request->query('service_id') ?: null);
+            ->dayLoad($tenant, $start, $days, $request->query('service_id') ?: null, $request->query('resource_id') ?: null);
 
         return response()->json([
             'days'  => $load,

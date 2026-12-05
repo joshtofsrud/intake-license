@@ -1136,7 +1136,7 @@ class RentalBookingController extends Controller
 
         $direct = new \App\Services\Tenant\DirectPaymentsService($tenant);
         if (!$direct->isEnabled()) {
-            return response()->json(['ok' => false, 'error' => 'Card payments are not enabled for this tenant.'], 422);
+            return response()->json(['ok' => false, 'error' => 'Card payments aren\'t turned on. Connect Stripe in Settings › Payments.'], 422);
         }
 
         try {

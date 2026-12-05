@@ -1,0 +1,117 @@
+{
+ "article_id": "a35aae3f-563a-4892-b33c-db1c90b9755a",
+ "help_key": "register-history",
+ "title": "Transaction history",
+ "category": "Ring a sale",
+ "intro": "Look up any past sale, re-send a receipt, or start a refund.",
+ "screens": [
+  {
+   "u": "/help-guides/register-history/1.webp?v=e044738d",
+   "w": 2880,
+   "h": 1800,
+   "l": "History"
+  },
+  {
+   "u": "/help-guides/register-history/2.webp?v=5408f9c4",
+   "w": 2880,
+   "h": 1800,
+   "l": "A sale"
+  },
+  {
+   "u": "/help-guides/register-history/3.webp?v=79fde285",
+   "w": 2880,
+   "h": 1800,
+   "l": "Refund"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Every sale in one place",
+   "d": "Register › Transaction History lists every cart, sale, refund, draft and quote. Use the chips to show just drafts, quotes, unpaid, paid, partial or refunded.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2532,
+    0.8111,
+    0.0502
+   ]
+  },
+  {
+   "t": "Find a sale",
+   "d": "Search by sale number, customer name or email. It searches every sale, however old.",
+   "s": 0,
+   "r": [
+    0.7097,
+    0.3056,
+    0.2722,
+    0.0533
+   ]
+  },
+  {
+   "t": "Read the list",
+   "d": "Each row shows the status, customer, items, total and date. Click a column heading to sort, or click a row to open the sale.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.3612,
+    0.8111,
+    0.6388
+   ]
+  },
+  {
+   "t": "The sale at a glance",
+   "d": "Sale number, status, when it happened and who it was for.",
+   "s": 1,
+   "r": [
+    0.2743,
+    0.0633,
+    0.4514,
+    0.1086
+   ]
+  },
+  {
+   "t": "What was sold and paid",
+   "d": "Line items, totals and every payment taken against the sale.",
+   "s": 1,
+   "r": [
+    0.2882,
+    0.1764,
+    0.4236,
+    0.6726
+   ]
+  },
+  {
+   "t": "Receipts",
+   "d": "Every receipt sent and where it went. Re-send it, or send it to another email.",
+   "s": 1,
+   "r": [
+    0.2882,
+    0.1764,
+    0.4236,
+    0.6726
+   ]
+  },
+  {
+   "t": "Print or refund",
+   "d": "Print receipt for a paper copy. Refund this sale takes you to the Register to give money back.",
+   "s": 1,
+   "r": [
+    0.2743,
+    0.8534,
+    0.4514,
+    0.0833
+   ]
+  },
+  {
+   "t": "Pick what to refund",
+   "d": "Tick the items coming back and set how many, then press Add to transaction. Finish the refund from the cart like any sale.",
+   "s": 2,
+   "r": [
+    0.2875,
+    0.3131,
+    0.425,
+    0.3738
+   ]
+  }
+ ]
+}

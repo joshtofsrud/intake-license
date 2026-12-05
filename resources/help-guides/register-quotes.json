@@ -1,0 +1,111 @@
+{
+ "article_id": "a35aaf6b-4d84-4a2a-a1df-19eee4776d84",
+ "help_key": "register-quotes",
+ "title": "Quotes",
+ "category": "Ring a sale",
+ "intro": "Save a cart for later, then turn it into a sale when the customer is ready.",
+ "screens": [
+  {
+   "u": "/help-guides/register-quotes/1.webp?v=b1f848d9",
+   "w": 2880,
+   "h": 1800,
+   "l": "Quotes"
+  },
+  {
+   "u": "/help-guides/register-quotes/2.webp?v=4bd0c6fd",
+   "w": 2880,
+   "h": 1800,
+   "l": "Back in the cart"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Make a quote",
+   "d": "On the Register, fill the cart and press Save quote. It lands here so the customer can come back to it.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.1851,
+    0.0842,
+    0.0609
+   ]
+  },
+  {
+   "t": "How quotes are doing",
+   "d": "Open quotes and their value, any going stale after 14 days, new this week, and how many turned into sales.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2532,
+    0.8111,
+    0.1035
+   ]
+  },
+  {
+   "t": "Find one",
+   "d": "Search by customer name or email.",
+   "s": 0,
+   "r": [
+    0.7236,
+    0.3701,
+    0.2583,
+    0.0533
+   ]
+  },
+  {
+   "t": "Each quote",
+   "d": "Who it's for, what's in it, the total and when it was saved. Click a heading to sort.",
+   "s": 0,
+   "r": [
+    0.1715,
+    0.4735,
+    0.8097,
+    0.0904
+   ]
+  },
+  {
+   "t": "Turn it into a sale",
+   "d": "Convert to sale puts it back in the Register cart. Discard throws it away.",
+   "s": 0,
+   "r": [
+    0.7535,
+    0.4959,
+    0.2166,
+    0.0456
+   ]
+  },
+  {
+   "t": "Ready to ring up",
+   "d": "The customer and items are back on the Register.",
+   "s": 1,
+   "r": [
+    0.5917,
+    0.2292,
+    0.3771,
+    0.2224
+   ]
+  },
+  {
+   "t": "Change anything",
+   "d": "Adjust quantities or prices before you take payment.",
+   "s": 1,
+   "r": [
+    0.5889,
+    0.4538,
+    0.3826,
+    0.1555
+   ]
+  },
+  {
+   "t": "Take payment",
+   "d": "Press Collect payment and finish it like any sale.",
+   "s": 1,
+   "r": [
+    0.5917,
+    0.8664,
+    0.3771,
+    0.0656
+   ]
+  }
+ ]
+}

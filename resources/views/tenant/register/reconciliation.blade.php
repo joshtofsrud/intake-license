@@ -19,7 +19,7 @@
     border-bottom:2px solid transparent;margin-bottom:-0.5px;transition:color var(--ia-t),border-color var(--ia-t)}
   .reg-tab-link:hover{color:var(--ia-text)}
   .reg-tab-link.active{color:var(--ia-text);border-bottom-color:var(--ia-accent)}
-  .rec-wrap{max-width:980px;margin:0 auto;padding:8px 0 60px}
+  .rec-wrap{padding:8px 0 60px}
   .rec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap;gap:12px}
   .rec-head h1{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0}
   .rec-sub{color:var(--ia-text-muted);font-size:13px;margin-top:4px;max-width:620px}
@@ -46,6 +46,13 @@
 @endpush
 
 @section('content')
+{{-- the same header as every Register page --}}
+<div class="ia-page-head">
+  <div class="ia-page-head-left">
+    <h1 class="ia-page-title">Payment reconciliation</h1>
+    <p class="ia-page-subtitle">Card payments that went through but were never recorded against a sale. This should normally be empty.</p>
+  </div>
+</div>
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
   @include('tenant.register._tabs', ['regTab' => 'reconciliation'])
@@ -54,8 +61,7 @@
 <div class="rec-wrap">
   <div class="rec-head">
     <div>
-      <h1>Payment reconciliation</h1>
-      <div class="rec-sub">Succeeded Stripe payments with no matching record in your ledger — money taken that hasn't been recorded against a sale. This should normally be empty.</div>
+
     </div>
     <div class="rec-range">
       @foreach([7,30,90] as $d)

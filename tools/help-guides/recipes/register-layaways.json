@@ -1,0 +1,251 @@
+{
+  "article_id": "a35ac737-ae98-4a62-bf6b-79465da9ca1d",
+  "help_key": "register-layaways",
+  "title": "Layaways",
+  "category": "Ring a sale",
+  "intro": "Hold goods for a customer while they pay over time.",
+  "screens": [
+    {
+      "label": "Open a layaway",
+      "before": [
+        {
+          "goto": "/admin/register"
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "type": [
+            "#searchInput",
+            "sidetrack"
+          ]
+        },
+        {
+          "waitFor": ".reg-row:has-text('Sidetrack')"
+        },
+        {
+          "click": ".reg-row:has-text('Sidetrack')"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "fill": [
+            "#searchInput",
+            ""
+          ]
+        },
+        {
+          "type": [
+            "#searchInput",
+            "cinch"
+          ]
+        },
+        {
+          "waitFor": ".reg-row:has-text('Cinch')"
+        },
+        {
+          "click": ".reg-row:has-text('Cinch')"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#searchInput",
+            ""
+          ]
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "click": ".reg-attach"
+        },
+        {
+          "waitFor": "#customerSearchInput"
+        },
+        {
+          "type": [
+            "#customerSearchInput",
+            "justin jenkins"
+          ]
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "#customerResults > *"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": ".reg-pay"
+        },
+        {
+          "waitFor": "#tenderModal .reg-modal"
+        },
+        {
+          "click": "#layawayBtn"
+        },
+        {
+          "waitFor": "#layOpenInput"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "label": "Cash and change",
+      "before": [
+        {
+          "click": ".tend-primary .reg-tender-btn:has-text('Cash')"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "fill": [
+            "#tenderCashInput",
+            "40"
+          ]
+        },
+        {
+          "wait": 300
+        },
+        {
+          "js": "(()=>{const b=document.querySelector('#tenderModal .tend-body');b.scrollTop=b.scrollHeight})()"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "label": "Opened",
+      "before": [
+        {
+          "click": "#tenderConfirmBtn"
+        },
+        {
+          "waitFor": "#layawayResult"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "label": "Layaways",
+      "path": "/admin/register/layaways"
+    },
+    {
+      "label": "A plan",
+      "before": [
+        {
+          "click": "table.ia-table tbody tr:has-text('Justin')"
+        },
+        {
+          "waitFor": "text=If cancelled now"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Start at the Register",
+      "d": "Ring up the items, attach the customer and press Collect payment. Then press Move to layaway.",
+      "el": ".tend-head"
+    },
+    {
+      "s": 0,
+      "t": "Opening payment",
+      "d": "Your minimum is filled in. Type another amount, or tap Half or All. The line underneath shows what is left and how long they have.",
+      "el": "#layawayOpenPanel"
+    },
+    {
+      "s": 0,
+      "t": "How they are paying",
+      "d": "Card, cash, or open Other payment methods for check, store credit or already paid.",
+      "el": [
+        ".tend-primary",
+        "#tenderMoreBtn"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Cash and change",
+      "d": "For cash, enter what they handed over and the change is worked out on the opening payment.",
+      "el": "#tenderCashRow"
+    },
+    {
+      "s": 1,
+      "t": "Open it",
+      "d": "The button says exactly what it will take. Back to the sale returns to a normal payment.",
+      "el": [
+        "#tenderConfirmBtn",
+        "#layawayBtn"
+      ]
+    },
+    {
+      "s": 2,
+      "t": "What just happened",
+      "d": "The plan number, what is held on the shelf or ordered in, what was taken, what is left and when the next payment is due. Press Done.",
+      "el": [
+        "#layawayResult",
+        "#layawayBtn"
+      ]
+    },
+    {
+      "s": 3,
+      "t": "Held, not sold",
+      "d": "Held stock stays on your shelf but cannot be sold to anyone else. Money taken is not revenue until the goods are handed over.",
+      "el": "main div:has(> strong:has-text('Held stock'))"
+    },
+    {
+      "s": 3,
+      "t": "Where things stand",
+      "d": "Open plans, money you are holding, what is still owed and any plans that are overdue.",
+      "el": [
+        "main .ia-card >> nth=0",
+        "main .ia-card >> nth=3"
+      ]
+    },
+    {
+      "s": 3,
+      "t": "Each plan",
+      "d": "Customer, items, paid against the total, the next payment and its status. Click a plan to open it.",
+      "el": "table.ia-table"
+    },
+    {
+      "s": 4,
+      "t": "Balance",
+      "d": "The items, what has been paid and what is left.",
+      "el": "main .ia-card:has-text('Items')"
+    },
+    {
+      "s": 4,
+      "t": "Payments so far",
+      "d": "Every payment taken on the plan, with its date and method.",
+      "el": "main .ia-card:has-text('Payments')"
+    },
+    {
+      "s": 4,
+      "t": "Take a payment",
+      "d": "Payments are taken at the Register. Attach the customer there and their open plans appear with a Pay on this button.",
+      "el": "main a:has-text('Take a payment at the register')"
+    },
+    {
+      "s": 4,
+      "t": "Cancelling",
+      "d": "See what the customer gets back before you cancel, after any restocking fee. Pick a reason and how you are refunding, then press Cancel this layaway.",
+      "el": "main .ia-card:has-text('If cancelled now')"
+    }
+  ]
+}

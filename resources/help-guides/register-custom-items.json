@@ -1,0 +1,189 @@
+{
+ "article_id": "a35aaeed-9d8b-4fa8-b7cc-e7b466e2e7f5",
+ "help_key": "register-custom-items",
+ "title": "Custom items",
+ "category": "Ring a sale",
+ "intro": "Turn things you rang up by hand into real items, so they scan next time.",
+ "screens": [
+  {
+   "u": "/help-guides/register-custom-items/1.webp?v=af9a413f",
+   "w": 2880,
+   "h": 1800,
+   "l": "To sort"
+  },
+  {
+   "u": "/help-guides/register-custom-items/2.webp?v=e64f7695",
+   "w": 2880,
+   "h": 1800,
+   "l": "New item"
+  },
+  {
+   "u": "/help-guides/register-custom-items/3.webp?v=05091ceb",
+   "w": 2880,
+   "h": 1800,
+   "l": "Match"
+  },
+  {
+   "u": "/help-guides/register-custom-items/4.webp?v=6f6b514e",
+   "w": 2880,
+   "h": 1800,
+   "l": "Not inventory"
+  }
+ ],
+ "steps": [
+  {
+   "t": "What's waiting",
+   "d": "Things rung up by hand land in To sort. Added, Matched and Not inventory show what you've already dealt with.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2532,
+    0.248,
+    0.0502
+   ]
+  },
+  {
+   "t": "Find one",
+   "d": "Search by name or sale number, and show today, this week or everything.",
+   "s": 0,
+   "r": [
+    0.5057,
+    0.2532,
+    0.4763,
+    0.0502
+   ]
+  },
+  {
+   "t": "Start with the busiest",
+   "d": "Same name and price are grouped. Rung up counts how often it happens, a good hint at what to add first.",
+   "s": 0,
+   "r": [
+    0.1715,
+    0.3824,
+    0.2476,
+    0.0869
+   ]
+  },
+  {
+   "t": "Three ways to sort it",
+   "d": "Add it to inventory, match it to an item you already stock, or mark it as not inventory.",
+   "s": 0,
+   "r": [
+    0.6928,
+    0.3824,
+    0.2884,
+    0.0869
+   ]
+  },
+  {
+   "t": "Add it as a new item",
+   "d": "New item is picked. You can switch to Match existing or Not inventory here too.",
+   "s": 1,
+   "r": [
+    0.7201,
+    0.0869,
+    0.2687,
+    0.0564
+   ]
+  },
+  {
+   "t": "Name, SKU and barcode",
+   "d": "The name comes from what was typed. Type a SKU or press Generate, and scan the barcode so it scans at the register next time.",
+   "s": 1,
+   "r": [
+    0.7201,
+    0.178,
+    0.2687,
+    0.2182
+   ]
+  },
+  {
+   "t": "Price, cost, category, stock",
+   "d": "Check the price, add the cost, pick a category and count what's on the shelf now.",
+   "s": 1,
+   "r": [
+    0.7201,
+    0.4006,
+    0.2687,
+    0.1804
+   ]
+  },
+  {
+   "t": "Past sales stay put",
+   "d": "What was already sold stays on its receipts. The stock count starts from what you enter.",
+   "s": 1,
+   "r": [
+    0.7201,
+    0.5677,
+    0.2687,
+    0.1001
+   ]
+  },
+  {
+   "t": "Save it",
+   "d": "Press Add to inventory.",
+   "s": 1,
+   "r": [
+    0.8847,
+    0.9356,
+    0.1042,
+    0.0511
+   ]
+  },
+  {
+   "t": "Match it to an item",
+   "d": "Search for the item you already stock. Matching only tidies this list; stock and past sales don't change.",
+   "s": 2,
+   "r": [
+    0.7201,
+    0.15,
+    0.2687,
+    0.5874
+   ]
+  },
+  {
+   "t": "Link it",
+   "d": "Press Link to this item.",
+   "s": 2,
+   "r": [
+    0.8884,
+    0.9356,
+    0.1005,
+    0.0511
+   ]
+  },
+  {
+   "t": "Not something you stock",
+   "d": "Say what it is, like labor or a service.",
+   "s": 3,
+   "r": [
+    0.7201,
+    0.15,
+    0.2687,
+    0.0791
+   ]
+  },
+  {
+   "t": "Stop seeing it",
+   "d": "Tick this so the same name never shows up here again, at any price.",
+   "s": 3,
+   "r": [
+    0.7201,
+    0.2335,
+    0.2687,
+    0.0364
+   ]
+  },
+  {
+   "t": "Take it off the list",
+   "d": "Press Remove from list.",
+   "s": 3,
+   "r": [
+    0.884,
+    0.9356,
+    0.1049,
+    0.0511
+   ]
+  }
+ ]
+}

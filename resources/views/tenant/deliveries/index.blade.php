@@ -692,6 +692,9 @@
   </div>
 </div>
 
+{{-- Schedule tabs right under the header, as on Calendar and Appointments --}}
+<x-tenant.schedule-tabs active="deliveries" />
+
 <div class="del-toolbar">
   {{-- toggle + date nav grouped (matches calendar); actions full-width on phones --}}
   <div class="del-toolbar-nav">
@@ -724,8 +727,6 @@
   </div>
 </div>
 
-{{-- section tabs sit below the toolbar, right above the list --}}
-<x-tenant.schedule-tabs active="deliveries" />
 
 {{-- ===========================================================
      VIEW: DAY · capacity mode (single column)

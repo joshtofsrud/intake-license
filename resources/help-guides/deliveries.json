@@ -1,0 +1,233 @@
+{
+ "article_id": "a35a5d25-9165-4f17-a3ea-dbf743e2970f",
+ "help_key": "deliveries",
+ "title": "Pickups and dropoffs",
+ "category": "Schedule",
+ "intro": "Your pickups and dropoffs for the week, and the windows you run them in.",
+ "screens": [
+  {
+   "u": "/help-guides/deliveries/1.webp?v=5e8c9332",
+   "w": 2880,
+   "h": 1800,
+   "l": "The week"
+  },
+  {
+   "u": "/help-guides/deliveries/2.webp?v=95bffcd9",
+   "w": 2880,
+   "h": 1800,
+   "l": "New stop"
+  },
+  {
+   "u": "/help-guides/deliveries/3.webp?v=63deb5b7",
+   "w": 2880,
+   "h": 1800,
+   "l": "A stop"
+  },
+  {
+   "u": "/help-guides/deliveries/4.webp?v=1cd0411a",
+   "w": 2880,
+   "h": 1800,
+   "l": "Add a window"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Move around",
+   "d": "Day and Week switch the view. The arrows step through weeks, and This week jumps back.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2495,
+    0.216,
+    0.0556
+   ]
+  },
+  {
+   "t": "How busy each day is",
+   "d": "Under each day is how many stops are booked against the room in that day's windows.",
+   "s": 0,
+   "r": [
+    0.1715,
+    0.3129,
+    0.1221,
+    0.1127
+   ]
+  },
+  {
+   "t": "Route windows",
+   "d": "A window is a stretch of time you run the route, like 5–6:30 pm. Each one shows how many of its stops are booked.",
+   "s": 0,
+   "r": [
+    0.1771,
+    0.4211,
+    0.111,
+    0.2391
+   ]
+  },
+  {
+   "t": "Outside windows",
+   "d": "Stops booked at other times sit here. Done stops are crossed off with a check. Click any stop to open it.",
+   "s": 0,
+   "r": [
+    0.2916,
+    0.5668,
+    0.111,
+    0.0909
+   ]
+  },
+  {
+   "t": "Add a window",
+   "d": "+ Window adds a route window to that day.",
+   "s": 0,
+   "r": [
+    0.5205,
+    0.4824,
+    0.111,
+    0.0515
+   ]
+  },
+  {
+   "t": "Add a stop",
+   "d": "+ Pickup brings an item to the shop. + Dropoff takes it back to the customer.",
+   "s": 0,
+   "r": [
+    0.8491,
+    0.2529,
+    0.1329,
+    0.0489
+   ]
+  },
+  {
+   "t": "Pickup or dropoff",
+   "d": "Pick which way the item is going. You can switch it here.",
+   "s": 1,
+   "r": [
+    0.6521,
+    0.11,
+    0.3354,
+    0.1515
+   ]
+  },
+  {
+   "t": "Who it's for",
+   "d": "Search for the customer by name, email or phone.",
+   "s": 1,
+   "r": [
+    0.6521,
+    0.266,
+    0.3354,
+    0.0795
+   ]
+  },
+  {
+   "t": "When",
+   "d": "Set the date, the start time and how long the window is.",
+   "s": 1,
+   "r": [
+    0.6521,
+    0.3499,
+    0.3354,
+    0.1676
+   ]
+  },
+  {
+   "t": "Where",
+   "d": "Add the address and any notes for the driver, like a gate code or where to leave the item.",
+   "s": 1,
+   "r": [
+    0.6521,
+    0.522,
+    0.3354,
+    0.1973
+   ]
+  },
+  {
+   "t": "Save it",
+   "d": "Save adds the stop. Save & notify also tells the customer, when notifications are switched on.",
+   "s": 1,
+   "r": [
+    0.6354,
+    0.8388,
+    0.3646,
+    0.0856
+   ]
+  },
+  {
+   "t": "Reach the customer",
+   "d": "Call, text or email the customer straight from the stop. Texts and emails go through your inbox.",
+   "s": 2,
+   "r": [
+    0.6521,
+    0.11,
+    0.3354,
+    0.0862
+   ]
+  },
+  {
+   "t": "What's on this run",
+   "d": "Tick the items traveling on this stop.",
+   "s": 2,
+   "r": [
+    0.6521,
+    0.4428,
+    0.3354,
+    0.1369
+   ]
+  },
+  {
+   "t": "Update or print",
+   "d": "Update saves your changes. Update & notify tells the customer too. Print gives you a sheet for the run, and Complete marks it done.",
+   "s": 2,
+   "r": [
+    0.6354,
+    0.8744,
+    0.3646,
+    0.1256
+   ]
+  },
+  {
+   "t": "The time",
+   "d": "Set when the window starts and ends.",
+   "s": 3,
+   "r": [
+    0.7076,
+    0.11,
+    0.2799,
+    0.0862
+   ]
+  },
+  {
+   "t": "How many stops",
+   "d": "Set how many stops fit in it. Leave the name blank and it's built from the times.",
+   "s": 3,
+   "r": [
+    0.7076,
+    0.2006,
+    0.2799,
+    0.084
+   ]
+  },
+  {
+   "t": "Once or every week",
+   "d": "Add it just for this day, or repeat it every week.",
+   "s": 3,
+   "r": [
+    0.7076,
+    0.3144,
+    0.2799,
+    0.0556
+   ]
+  },
+  {
+   "t": "Open to customers",
+   "d": "Switch this on to let customers book the window themselves.",
+   "s": 3,
+   "r": [
+    0.7076,
+    0.3744,
+    0.2799,
+    0.0378
+   ]
+  }
+ ]
+}

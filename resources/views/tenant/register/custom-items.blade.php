@@ -231,6 +231,8 @@
 .ci-times.hot{background:color-mix(in srgb, var(--ia-warn) 16%, transparent);color:var(--ia-warn)}
 .ci-sales a{font-family:var(--ia-font-mono);font-size:11.5px;color:var(--ia-text-dim);margin-right:6px;text-decoration:none}
 .ci-sales a:hover{color:var(--ia-text)}
+.ci-sales{white-space:nowrap}
+.ci-more{font-size:11.5px;color:var(--ia-text-muted)}
 .ci-acts{white-space:nowrap;text-align:right}
 .ci-acts .ia-btn{margin-left:6px}
 .ci-done{color:var(--ia-text-dim);font-size:12.5px}
@@ -252,7 +254,7 @@
 .ci-results label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid var(--ia-border);cursor:pointer;font-size:13.5px}
 .ci-results small{display:block;color:var(--ia-text-dim);font-size:12px;margin-top:2px}
 .ci-chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:14px;color:var(--ia-text)}
-.ci-foot{position:sticky;bottom:0;margin-top:auto;padding:14px 0 18px;background:var(--ia-surface);display:flex;gap:8px;border-top:.5px solid var(--ia-border)}
+.ci-foot{position:sticky;bottom:0;margin-top:auto;padding:14px 0 18px;background:var(--ia-surface);display:flex;justify-content:flex-end;gap:8px;border-top:.5px solid var(--ia-border)}
 @media (max-width:760px){.ci-acts .ia-btn--ghost{display:none}.ci-table th:nth-child(5),.ci-table td:nth-child(5){display:none}}
 
   .ci-err{color:var(--ia-bad);font-size:12.5px;margin-top:4px}
@@ -345,7 +347,7 @@
             <td data-label="Price" style="text-align:right">{{ $money($g['price_cents']) }}</td>
             <td data-label="Rung up" style="text-align:center"><span class="ci-times {{ $g['times'] > 2 ? 'hot' : '' }}">{{ $filter === 'open' ? $g['open'] : $g['times'] }}</span></td>
             <td data-label="Last" style="color:var(--ia-text-dim);font-size:12.5px">{{ $when }}@if($g['last_staff']) · {{ $g['last_staff'] }}@endif</td>
-            <td data-label="Sales" class="ci-sales">@foreach($g['sales'] as $s)<a href="{{ route('tenant.register.sales.receipt', $s['id']) }}" target="_blank" title="{{ $s['number'] }}{{ !empty($s['at']) ? ' · ' . \Illuminate\Support\Carbon::parse($s['at'])->timezone($currentTenant->timezone())->format('M j') : '' }}">{{ $s['number'] ? '#' . \Illuminate\Support\Str::afterLast($s['number'], '-') : 'sale' }}</a>@endforeach</td>
+            <td data-label="Sales" class="ci-sales">@foreach(collect($g['sales'])->take(3) as $s)<a href="{{ route('tenant.register.sales.receipt', $s['id']) }}" target="_blank" title="{{ $s['number'] }}{{ !empty($s['at']) ? ' · ' . \Illuminate\Support\Carbon::parse($s['at'])->timezone($currentTenant->timezone())->format('M j') : '' }}">{{-- dated numbers (S-20261202-002) keep their day, or every day's #002 looks the same --}}{{ ! $s['number'] ? 'sale' : (preg_match('/-(\d{4})(\d{2})(\d{2})-(\d+)$/', $s['number'], $sn) ? \Illuminate\Support\Carbon::create((int) $sn[1], (int) $sn[2], (int) $sn[3])->format('M j') . ' #' . $sn[4] : '#' . \Illuminate\Support\Str::afterLast($s['number'], '-')) }}</a>@endforeach@if($g['times'] > 3)<span class="ci-more">+{{ $g['times'] - 3 }}</span>@endif</td>
             <td class="ci-acts">
               @if($filter === 'open')
                 <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" data-ci-open="add" data-key="{{ $g['key'] }}" data-name="{{ $g['name'] }}" data-price="{{ number_format($g['price_cents'] / 100, 2, '.', '') }}" data-times="{{ $g['open'] }}">Add to inventory</button>
@@ -431,7 +433,7 @@
     <label class="ci-chk"><input type="checkbox" name="ignore_always" value="1"> Don't list "<span id="skName"></span>" here again, at any price</label>
   </form>
 
-  <div class="ci-foot"><button class="ia-btn ia-btn--primary" type="button" id="ciSave">Add to inventory</button><button class="ia-btn ia-btn--ghost" type="button" id="ciCancel">Cancel</button></div>
+  <div class="ci-foot"><button class="ia-btn ia-btn--secondary" type="button" id="ciCancel">Cancel</button><button class="ia-btn ia-btn--primary" type="button" id="ciSave">Add to inventory</button></div>
 </aside>
 @endsection
 

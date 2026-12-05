@@ -581,6 +581,7 @@
 
   .reg-modal-actions{display:flex;gap:8px;margin-top:18px}
   .reg-modal-actions [hidden]{display:none}
+  #tenderModal.lay-done .tend-body > :not(#layawayResult):not(#tenderModalErr){display:none !important}
   .reg-btn-secondary{flex:1;padding:11px;background:var(--ia-surface-2);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-sm);color:var(--ia-text);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;transition:all var(--ia-t)}
   .reg-btn-secondary:hover{border-color:var(--ia-border-strong)}
   .reg-btn-primary{flex:1;padding:11px;background:var(--ia-accent);color:var(--ia-accent-text);border:none;border-radius:var(--ia-r-sm);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:filter var(--ia-t)}
@@ -3660,6 +3661,10 @@ function layCents(v) { const n = Math.round(parseFloat(String(v == null ? '' : v
 
 function layExit() {
   cart.layawayOpening = null; cart.layawayTotal = null; cart.layawayDone = false;
+  document.getElementById('tenderModal')?.classList.remove('lay-done');
+  const eb = document.querySelector('#tenderModal .tend-eyebrow span');
+  if (eb && eb.dataset.was) { eb.textContent = eb.dataset.was; delete eb.dataset.was; }
+  const lr = document.getElementById('layawayResult'); if (lr) { lr.style.display = 'none'; lr.innerHTML = ''; }
   const p = document.getElementById('layawayOpenPanel'); if (p) { p.style.display = 'none'; p.innerHTML = ''; }
   const lb = document.getElementById('layawayBtn'); if (lb) { lb.textContent = 'Move to layaway'; lb.disabled = false; }
   const sl = document.getElementById('tenderSplitLink'); if (sl) { sl.style.display = ''; }
@@ -3770,6 +3775,10 @@ async function layOpenRequest(money, changeCents) {
       + (changeCents > 0 ? '<br><strong style="color:var(--ia-text)">Change due ' + fmt(changeCents) + '</strong>' : '')
       + '</div></div>';
     go.style.display = 'none';
+    // the summary replaces the payment controls instead of sitting under them
+    document.getElementById('tenderModal').classList.add('lay-done');
+    const eb = document.querySelector('#tenderModal .tend-eyebrow span');
+    if (eb) { eb.dataset.was = eb.textContent; eb.textContent = 'Layaway opened · taken'; }
     cart.layawayDone = true;
     btn.textContent = 'Done'; btn.disabled = false;
   } catch (e) {
@@ -3777,6 +3786,14 @@ async function layOpenRequest(money, changeCents) {
     btn.disabled = false; go.disabled = false;
   }
 }
+
+// once a plan is open, × and Esc finish like Done (the full reset), so the
+// next sale cannot start inside the layaway's own sale
+document.querySelector('#tenderModal .tend-x')?.addEventListener('click', e => {
+  if (!cart.layawayDone) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  document.getElementById('layawayBtn')?.click();
+}, true);
 
 document.getElementById('layawayBtn')?.addEventListener('click', () => {
   // after a plan opens this button is "Done": a full reset, so the next sale

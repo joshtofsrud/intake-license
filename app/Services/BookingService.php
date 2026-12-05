@@ -1846,8 +1846,18 @@ class BookingService
      *
      * state: open | full | closed | too_soon
      */
-    public function dayLoad(Tenant $tenant, string $startDate, int $days = 7, ?string $serviceId = null): array
+    public function dayLoad(Tenant $tenant, string $startDate, int $days = 7, ?string $serviceId = null, ?string $resourceId = null): array
     {
+        // the resource picked on the form. Its own daily limit caps the day
+        // too: the picker used to count only the whole shop, so a 6-a-day
+        // person showed "10 of 10 left" and could be booked past their limit.
+        $resCap = null;
+        if ($resourceId) {
+            $resCap = \App\Models\Tenant\TenantResource::where('tenant_id', $tenant->id)
+                ->where('id', $resourceId)->value('max_appointments_per_day');
+            $resCap = $resCap === null ? null : (int) $resCap;
+        }
+
         $bkTz = $tenant->timezone();
         $mode = $tenant->booking_mode ?? 'drop_off';
         $minNoticeHours = (int) ($tenant->min_notice_hours ?? 0);
@@ -1923,6 +1933,21 @@ class BookingService
             $row['used'] = $used;
             $row['max']  = $cap;
             $row['left'] = $cap === null ? null : max(0, $cap - $used);
+
+            if ($resCap !== null) {
+                $resUsed = (int) \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
+                    ->whereNotIn('status', ['cancelled', 'refunded'])
+                    ->where('appointment_date', $dateStr)
+                    ->where('resource_id', $resourceId)
+                    ->sum('slot_weight');
+                $resLeft = max(0, $resCap - $resUsed);
+                // show the resource's count; the shop's room still applies
+                $row['used'] = $resUsed;
+                $row['max']  = $resCap;
+                $row['left'] = $row['left'] === null ? $resLeft : min($resLeft, $row['left']);
+                $cap  = $row['used'] + $row['left'];
+                $used = $row['used'];
+            }
 
             // A day can be both too soon and full. Too soon is reported first
             // because it is the rule the reader meets first; the counts are on

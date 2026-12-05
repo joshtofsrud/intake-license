@@ -776,7 +776,7 @@ class RegisterController extends Controller
             $out[] = [
                 'kind'          => 'appointment',
                 'id'            => $appt->id,
-                'label'         => 'Work order ' . ($appt->appointment_number ?: substr($appt->id, 0, 8)),
+                'label'         => 'Work order ' . ($appt->ra_number ?: substr($appt->id, 0, 8)),
                 'status'        => $appt->status,
                 'balance_cents' => max(0, (int) $appt->total_cents - (int) $appt->paid_cents),
                 'url'           => route('tenant.appointments.show', $appt->id),
@@ -1578,7 +1578,7 @@ class RegisterController extends Controller
         $draft = TenantSale::where('id', $id)
             ->where('tenant_id', $tenant->id)
             ->whereIn('payment_status', ['draft', 'quote'])
-            ->with(['customer', 'items'])
+            ->with(['customer', 'items.service', 'items.inventoryItem'])
             ->first();
 
         if (!$draft) {
@@ -2108,48 +2108,84 @@ class RegisterController extends Controller
     }
 
     /**
-     * Transaction History — list view of every tenant_sales row,
-     * including drafts/quotes/paid/partial/refunded.
-     * Filtered and sorted client-side by the page JS.
+     * Transaction History: every tenant_sales row, filtered, searched, sorted
+     * and paged in the query. It used to load the 200 most recently touched
+     * sales and filter those in the browser, so anything older could not be
+     * found and the chips counted only that slice.
      */
     public function historyIndex(Request $request)
     {
         $tenant = tenant();
 
-        $rows = TenantSale::where('tenant_id', $tenant->id)
-            ->with(['customer', 'rangUpBy', 'items', 'location'])
-            ->orderByDesc('updated_at')
-            ->limit(200)
-            ->get()
-            ->map(function ($r) {
-                return [
-                    'id'             => $r->id,
-                    'sale_number'    => $r->sale_number,
-                    'payment_status' => $r->payment_status,
-                    'item_count'     => $r->items->count(),
-                    'total_cents'    => $r->total_cents,
-                    'transaction_id' => $r->transaction_id,
-                    'customer'       => $r->customer
-                        ? trim(($r->customer->first_name ?? '') . ' ' . ($r->customer->last_name ?? ''))
-                        : null,
-                    'customer_email' => $r->customer->email ?? null,
-                    'started_by'     => $r->rangUpBy
-                        ? trim(($r->rangUpBy->first_name ?? '') . ' ' . ($r->rangUpBy->last_name ?? ''))
-                        : null,
-                    'location_name'  => $r->location->name ?? null,
-                    'is_refund'      => $r->refund_of_sale_id !== null,
-                    'refund_of_sale_number' => $r->refund_of_sale_id
-                        ? \App\Models\Tenant\TenantSale::where('id', $r->refund_of_sale_id)->value('sale_number')
-                        : null,
-                    'updated_at'     => $r->updated_at?->toIso8601String(),
-                    'paid_at'        => $r->paid_at?->toIso8601String(),
-                    'sale_date'      => $r->sale_date?->toDateString(),
-                ];
+        $statuses = array_values(array_intersect(
+            array_filter(explode(',', (string) $request->query('status', ''))),
+            ['draft', 'quote', 'unpaid', 'paid', 'partial', 'refunded']
+        ));
+        $q    = trim((string) $request->query('q', ''));
+        $sort = in_array($request->query('sort'), ['date', 'total', 'sale_number', 'customer', 'status'], true) ? $request->query('sort') : 'date';
+        $dir  = $request->query('dir') === 'asc' ? 'asc' : 'desc';
+
+        $query = TenantSale::where('tenant_id', $tenant->id)
+            ->with(['customer', 'rangUpBy', 'location', 'refundOf:id,sale_number'])
+            ->withCount('items');
+        if ($statuses) {
+            $query->whereIn('payment_status', $statuses);
+        }
+        if ($q !== '') {
+            $like = '%' . str_replace(['%', '_'], ['\\%', '\\_'], $q) . '%';
+            $query->where(function ($w) use ($like) {
+                $w->where('sale_number', 'like', $like)
+                  ->orWhereHas('customer', function ($c) use ($like) {
+                      $c->where('email', 'like', $like)
+                        ->orWhereRaw("CONCAT(COALESCE(first_name,''), ' ', COALESCE(last_name,'')) LIKE ?", [$like]);
+                  });
             });
+        }
+        switch ($sort) {
+            case 'total':       $query->orderBy('total_cents', $dir); break;
+            case 'sale_number': $query->orderBy('sale_number', $dir); break;
+            case 'status':      $query->orderBy('payment_status', $dir); break;
+            case 'customer':
+                $query->orderBy(\App\Models\Tenant\TenantCustomer::selectRaw("CONCAT(COALESCE(first_name,''), ' ', COALESCE(last_name,''))")
+                    ->whereColumn('tenant_customers.id', 'tenant_sales.customer_id')->limit(1), $dir);
+                break;
+            default:
+                $query->orderByRaw('COALESCE(paid_at, updated_at) ' . $dir);
+        }
+        $query->orderBy('id', $dir);
+
+        $rows = $query->paginate(25)->withQueryString()->through(function ($r) {
+            return [
+                'id'             => $r->id,
+                'sale_number'    => $r->sale_number,
+                'payment_status' => $r->payment_status,
+                'item_count'     => (int) $r->items_count,
+                'total_cents'    => $r->total_cents,
+                'transaction_id' => $r->transaction_id,
+                'customer'       => $r->customer
+                    ? trim(($r->customer->first_name ?? '') . ' ' . ($r->customer->last_name ?? ''))
+                    : null,
+                'customer_email' => $r->customer->email ?? null,
+                'started_by'     => $r->rangUpBy
+                    ? trim(($r->rangUpBy->first_name ?? '') . ' ' . ($r->rangUpBy->last_name ?? ''))
+                    : null,
+                'location_name'  => $r->location->name ?? null,
+                'is_refund'      => $r->refund_of_sale_id !== null,
+                'refund_of_sale_number' => $r->refundOf->sale_number ?? null,
+                'updated_at'     => $r->updated_at?->toIso8601String(),
+                'paid_at'        => $r->paid_at?->toIso8601String(),
+                'sale_date'      => $r->sale_date?->toDateString(),
+            ];
+        });
 
         return view('tenant.register.history', [
-            'tenant' => $tenant,
-            'rows'   => $rows,
+            'tenant'   => $tenant,
+            'rows'     => $rows,
+            'anySales' => $rows->total() > 0 || TenantSale::where('tenant_id', $tenant->id)->exists(),
+            'hStatus'  => $statuses,
+            'hQ'       => $q,
+            'hSort'    => $sort,
+            'hDir'     => $dir,
         ]);
     }
 
@@ -2935,7 +2971,7 @@ class RegisterController extends Controller
         if (! $direct->isEnabled()) {
             return response()->json([
                 'ok' => false,
-                'error' => 'Card payments are not enabled for this tenant.',
+                'error' => 'Card payments aren\'t turned on. Connect Stripe in Settings › Payments.',
             ], 422);
         }
 

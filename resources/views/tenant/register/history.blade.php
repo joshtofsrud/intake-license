@@ -82,6 +82,11 @@
     user-select:none;white-space:nowrap
   }
   .h-table thead th.sortable{cursor:pointer}
+  .h-table thead th.sortable a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}
+  a.h-chip{text-decoration:none;display:inline-flex;align-items:center}
+  #hTableWrap.is-loading{opacity:.55;transition:opacity .15s}
+  #hPager{margin-top:14px}
+  .h-empty-search a{color:var(--ia-link)}
   .h-table thead th.sortable:hover{color:var(--ia-text)}
   .h-table thead th .sort-arrow{
     display:inline-block;margin-left:4px;font-size:10px;
@@ -227,57 +232,67 @@
   </div>
 </div>
 
-@if($rows->isEmpty())
+@if(! $anySales)
   <div class="h-empty">
     <h3>No transactions yet</h3>
   </div>
 @else
+  @php
+    // links keep the other filters and go back to page 1
+    $hUrl = fn (array $over) => route('tenant.register.history.index', array_filter(array_merge(
+        ['status' => implode(',', $hStatus), 'q' => $hQ, 'sort' => $hSort, 'dir' => $hDir], $over
+    ), fn ($v) => $v !== null && $v !== ''));
+    $hChip = function (string $f) use ($hStatus, $hUrl) {
+        $next = in_array($f, $hStatus, true) ? array_diff($hStatus, [$f]) : array_merge($hStatus, [$f]);
+        return $hUrl(['status' => implode(',', $next)]);
+    };
+    $hSortUrl = fn (string $key) => $hUrl(['sort' => $key, 'dir' => $hSort === $key ? ($hDir === 'asc' ? 'desc' : 'asc') : ($key === 'date' || $key === 'total' ? 'desc' : 'asc')]);
+    $hArrow = fn (string $key) => $hSort === $key ? ($hDir === 'asc' ? '↑' : '↓') : '↕';
+  @endphp
   <div class="h-filters" id="hFilters">
-    <button type="button" class="h-chip active" data-filter="all">All</button>
-    <button type="button" class="h-chip" data-filter="draft">Drafts</button>
-    <button type="button" class="h-chip" data-filter="quote">Quotes</button>
-    <button type="button" class="h-chip" data-filter="unpaid">Unpaid</button>
-    <button type="button" class="h-chip" data-filter="paid">Paid</button>
-    <button type="button" class="h-chip" data-filter="partial">Partial</button>
-    <button type="button" class="h-chip" data-filter="refunded">Refunded</button>
+    <a href="{{ $hUrl(['status' => null]) }}" class="h-chip {{ $hStatus ? '' : 'active' }}" data-h-nav>All</a>
+    @foreach(['draft' => 'Drafts', 'quote' => 'Quotes', 'unpaid' => 'Unpaid', 'paid' => 'Paid', 'partial' => 'Partial', 'refunded' => 'Refunded'] as $f => $label)
+      <a href="{{ $hChip($f) }}" class="h-chip {{ in_array($f, $hStatus, true) ? 'active' : '' }}" data-filter="{{ $f }}" data-h-nav>{{ $label }}</a>
+    @endforeach
   </div>
 
   {{-- the cards have no column headers to click --}}
-  <div class="h-sortbar">
+  <div class="h-sortbar" id="hSortbar">
     <select id="hSortSelect" aria-label="Sort transactions">
-      <option value="date:desc">Newest first</option>
-      <option value="date:asc">Oldest first</option>
-      <option value="total:desc">Largest total</option>
-      <option value="total:asc">Smallest total</option>
-      <option value="sale_number:asc">Sale #</option>
-      <option value="customer:asc">Customer</option>
-      <option value="status:asc">Status</option>
+      @foreach(['date:desc' => 'Newest first', 'date:asc' => 'Oldest first', 'total:desc' => 'Largest total', 'total:asc' => 'Smallest total', 'sale_number:asc' => 'Sale #', 'customer:asc' => 'Customer', 'status:asc' => 'Status'] as $v => $label)
+        <option value="{{ $v }}" data-url="{{ $hUrl(['sort' => explode(':', $v)[0], 'dir' => explode(':', $v)[1]]) }}" @selected($v === $hSort . ':' . $hDir)>{{ $label }}</option>
+      @endforeach
     </select>
   </div>
 
   <div class="h-toolbar">
-    <div class="h-count">
-      <span id="hShownCount">{{ $rows->count() }}</span> of {{ $rows->count() }}
+    <div class="h-count" id="hCount">
+      @if($rows->total())
+        {{ number_format($rows->firstItem()) }}–{{ number_format($rows->lastItem()) }} of {{ number_format($rows->total()) }}
+      @else
+        0 of 0
+      @endif
     </div>
-    <input type="text" class="h-search" id="hSearch" placeholder="Search sale #, customer name, or email…" autocomplete="off">
+    <input type="text" class="h-search" id="hSearch" value="{{ $hQ }}" placeholder="Search sale #, customer name, or email…" autocomplete="off"
+           data-url="{{ route('tenant.register.history.index') }}">
   </div>
 
-  <div class="h-table-wrap">
+  <div class="h-table-wrap" id="hTableWrap">
     <table class="h-table">
       <thead>
         <tr>
-          <th class="sortable" data-sort="sale_number">Sale #<span class="sort-arrow">↕</span></th>
-          <th class="sortable" data-sort="status">Status<span class="sort-arrow">↕</span></th>
-          <th class="sortable" data-sort="customer">Customer<span class="sort-arrow">↕</span></th>
+          <th class="sortable {{ $hSort === 'sale_number' ? 'sort-active' : '' }}"><a href="{{ $hSortUrl('sale_number') }}" data-h-nav>Sale #<span class="sort-arrow">{{ $hArrow('sale_number') }}</span></a></th>
+          <th class="sortable {{ $hSort === 'status' ? 'sort-active' : '' }}"><a href="{{ $hSortUrl('status') }}" data-h-nav>Status<span class="sort-arrow">{{ $hArrow('status') }}</span></a></th>
+          <th class="sortable {{ $hSort === 'customer' ? 'sort-active' : '' }}"><a href="{{ $hSortUrl('customer') }}" data-h-nav>Customer<span class="sort-arrow">{{ $hArrow('customer') }}</span></a></th>
           <th>Items</th>
-          <th class="sortable" data-sort="total" style="text-align:right">Total<span class="sort-arrow">↕</span></th>
+          <th class="sortable {{ $hSort === 'total' ? 'sort-active' : '' }}" style="text-align:right"><a href="{{ $hSortUrl('total') }}" data-h-nav>Total<span class="sort-arrow">{{ $hArrow('total') }}</span></a></th>
           <th>Tx group</th>
-          <th class="sortable sort-active" data-sort="date">Date<span class="sort-arrow">↓</span></th>
+          <th class="sortable {{ $hSort === 'date' ? 'sort-active' : '' }}"><a href="{{ $hSortUrl('date') }}" data-h-nav>Date<span class="sort-arrow">{{ $hArrow('date') }}</span></a></th>
           <th>Staff</th>
         </tr>
       </thead>
       <tbody id="hTbody">
-        @foreach($rows as $r)
+        @forelse($rows as $r)
           <tr data-id="{{ $r['id'] }}"
               data-status="{{ $r['payment_status'] }}"
               data-sale-number="{{ $r['sale_number'] ?? '' }}"
@@ -332,197 +347,70 @@
             </td>
             <td data-label="Staff" class="h-meta">{{ $r['started_by'] ?? '—' }}</td>
           </tr>
-        @endforeach
+        @empty
+          <tr class="empty-search-row"><td colspan="8" class="h-empty-search">No transactions match{{ $hQ !== '' ? ' "' . $hQ . '"' : '' }}{{ $hStatus ? ' with those filters' : '' }}. <a href="{{ route('tenant.register.history.index') }}" data-h-nav>Show everything</a></td></tr>
+        @endforelse
       </tbody>
     </table>
   </div>
 
-  <button type="button" class="h-more" id="hShowMore"></button>
+  <div id="hPager">{{ $rows->links() }}</div>
 @endif
 
 @endsection
 
 @push('scripts')
 <script>
-const tbody = document.getElementById('hTbody');
-const allRows = tbody ? Array.from(tbody.querySelectorAll('tr[data-id]')) : [];
-const totalCount = allRows.length;
-const shownCount = document.getElementById('hShownCount');
-
-// render in chunks. Filtering, search and sorting all
-// run client-side over the rows already in the DOM, so this caps what is
-// PAINTED, never what is searched: every behavior stays exact.
-const HIST_CHUNK = 25;
-let shownLimit = HIST_CHUNK;
-
-let currentSort = { key: 'date', dir: 'desc' };
-let currentSearch = '';
-let activeFilters = new Set(['all']);
-
-function applyFilters() {
-  if (!tbody) return;
-  const q = currentSearch.toLowerCase().trim();
-
-  let filtered = allRows.filter(row => {
-    if (q) {
-      const saleNum = (row.dataset.saleNumber || '').toLowerCase();
-      const name = row.dataset.customer || '';
-      const email = row.dataset.email || '';
-      if (!saleNum.includes(q) && !name.includes(q) && !email.includes(q)) return false;
-    }
-    if (!activeFilters.has('all')) {
-      if (!activeFilters.has(row.dataset.status)) return false;
-    }
-    return true;
-  });
-
-  filtered.sort((a, b) => {
-    let av, bv;
-    switch (currentSort.key) {
-      case 'sale_number':
-        av = a.dataset.saleNumber || '';
-        bv = b.dataset.saleNumber || '';
-        break;
-      case 'status':
-        av = a.dataset.status || '';
-        bv = b.dataset.status || '';
-        break;
-      case 'customer':
-        av = a.dataset.customer || '';
-        bv = b.dataset.customer || '';
-        break;
-      case 'total':
-        av = parseInt(a.dataset.total, 10) || 0;
-        bv = parseInt(b.dataset.total, 10) || 0;
-        break;
-      case 'date':
-      default:
-        av = a.dataset.date || '';
-        bv = b.dataset.date || '';
-        break;
-    }
-    if (av < bv) return currentSort.dir === 'asc' ? -1 : 1;
-    if (av > bv) return currentSort.dir === 'asc' ? 1 : -1;
-    return 0;
-  });
-
-  // Re-render — only the current chunk lands in the DOM.
-  allRows.forEach(r => r.remove());
-  const visible = filtered.slice(0, shownLimit);
-  visible.forEach(r => tbody.appendChild(r));
-
-  const moreBtn = document.getElementById('hShowMore');
-  if (moreBtn) {
-    const remaining = filtered.length - visible.length;
-    moreBtn.classList.toggle('on', remaining > 0);
-    if (remaining > 0) {
-      moreBtn.textContent = 'Show ' + Math.min(HIST_CHUNK, remaining) + ' more · ' + remaining + ' not shown';
-    }
+// MARKER-HISTORY-SERVER: chips, sort, search and pages ask the server and
+// swap the list in place (the URL follows, so Back and reload keep the view).
+(function () {
+  const PARTS = ['hFilters', 'hSortbar', 'hCount', 'hTableWrap', 'hPager'];
+  let seq = 0;
+  function go(url, push) {
+    const mine = ++seq;
+    document.getElementById('hTableWrap')?.classList.add('is-loading');
+    fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+      .then(r => r.text())
+      .then(html => {
+        if (mine !== seq) return;
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        PARTS.forEach(id => {
+          const now = document.getElementById(id), next = doc.getElementById(id);
+          if (now && next) now.replaceWith(next);
+        });
+        history[push ? 'pushState' : 'replaceState'](null, '', url);
+      })
+      .catch(() => { window.iaSay && iaSay('Could not load transactions. Try again.'); })
+      .finally(() => { document.getElementById('hTableWrap')?.classList.remove('is-loading'); });
   }
-
-  let emptyMsg = tbody.querySelector('.empty-search-row');
-  if (filtered.length === 0) {
-    if (!emptyMsg) {
-      emptyMsg = document.createElement('tr');
-      emptyMsg.className = 'empty-search-row';
-      const cell = document.createElement('td');
-      cell.setAttribute('colspan', '8');
-      cell.className = 'h-empty-search';
-      emptyMsg.appendChild(cell);
-      tbody.appendChild(emptyMsg);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#hFilters a, #hTableWrap a[data-h-nav], #hPager a');
+    if (a && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault(); go(a.href, true);
+      if (a.closest('#hPager')) document.getElementById('hFilters')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
     }
-    emptyMsg.querySelector('.h-empty-search').textContent = 'No transactions match the current filters.';
-  } else if (emptyMsg) {
-    emptyMsg.remove();
-  }
-
-  // the count reflects what is on screen, so it never
-  // claims to be showing rows the chunk is holding back.
-  if (shownCount) shownCount.textContent = Math.min(filtered.length, shownLimit);
-}
-
-// any change to what matches starts the chunk over.
-function resetChunk() { shownLimit = HIST_CHUNK; }
-
-document.getElementById('hShowMore')?.addEventListener('click', () => {
-  shownLimit += HIST_CHUNK;
-  applyFilters();
-});
-
-document.getElementById('hSortSelect')?.addEventListener('change', (e) => {
-  const [key, dir] = e.target.value.split(':');
-  currentSort = { key, dir };
-  resetChunk();
-  applyFilters();
-});
-
-// Search input
-const searchInput = document.getElementById('hSearch');
-if (searchInput) {
-  searchInput.addEventListener('input', (e) => {
-    currentSearch = e.target.value;
-    resetChunk();
-    applyFilters();
+    const row = e.target.closest('#hTbody tr[data-id]');
+    if (row && typeof window.openSaleModal === 'function') window.openSaleModal(row.dataset.id);
   });
-}
-
-// Status filter chips (multi-select)
-document.querySelectorAll('.h-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    const filter = chip.dataset.filter;
-    if (filter === 'all') {
-      // 'All' resets — clear others, set only 'all'
-      activeFilters.clear();
-      activeFilters.add('all');
-    } else {
-      // Toggle this filter; remove 'all' if it was active
-      activeFilters.delete('all');
-      if (activeFilters.has(filter)) {
-        activeFilters.delete(filter);
-      } else {
-        activeFilters.add(filter);
-      }
-      // If nothing's active, default back to 'all'
-      if (activeFilters.size === 0) activeFilters.add('all');
-    }
-    document.querySelectorAll('.h-chip').forEach(c => {
-      c.classList.toggle('active', activeFilters.has(c.dataset.filter));
-    });
-    resetChunk(); // (chips)
-    applyFilters();
+  document.addEventListener('change', e => {
+    if (e.target.id !== 'hSortSelect') return;
+    const opt = e.target.selectedOptions[0];
+    if (opt && opt.dataset.url) go(opt.dataset.url, true);
   });
-});
-
-// Row click → open sale detail modal
-allRows.forEach(row => {
-  row.addEventListener('click', () => {
-    const id = row.dataset.id;
-    if (id && typeof window.openSaleModal === 'function') {
-      window.openSaleModal(id);
-    }
+  const search = document.getElementById('hSearch');
+  let t;
+  search?.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const u = new URL(location.href);
+      const v = search.value.trim();
+      if (v) u.searchParams.set('q', v); else u.searchParams.delete('q');
+      u.searchParams.delete('page');
+      go(u.toString(), false);
+    }, 300);
   });
-});
-
-// Sortable headers
-document.querySelectorAll('.h-table thead th.sortable').forEach(th => {
-  th.addEventListener('click', () => {
-    const key = th.dataset.sort;
-    if (currentSort.key === key) {
-      currentSort.dir = currentSort.dir === 'asc' ? 'desc' : 'asc';
-    } else {
-      currentSort.key = key;
-      currentSort.dir = key === 'date' ? 'desc' : 'asc';
-    }
-    document.querySelectorAll('.h-table thead th.sortable').forEach(h => {
-      h.classList.remove('sort-active');
-      const arrow = h.querySelector('.sort-arrow');
-      if (arrow) arrow.textContent = '↕';
-    });
-    th.classList.add('sort-active');
-    const arrow = th.querySelector('.sort-arrow');
-    if (arrow) arrow.textContent = currentSort.dir === 'asc' ? '↑' : '↓';
-    applyFilters();
-  });
-});
+  window.addEventListener('popstate', () => go(location.href, false));
+})();
 </script>
 @endpush

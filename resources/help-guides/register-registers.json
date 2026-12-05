@@ -1,0 +1,72 @@
+{
+ "article_id": "a35ac7a7-c996-40e2-9b0d-579847b0085b",
+ "help_key": "register-registers",
+ "title": "Registers and pay displays",
+ "category": "Ring a sale",
+ "intro": "Set up each pay station and the screen your customer sees.",
+ "screens": [
+  {
+   "u": "/help-guides/register-registers/1.webp?v=db6dbd6d",
+   "w": 2880,
+   "h": 1800,
+   "l": "Registers"
+  }
+ ],
+ "steps": [
+  {
+   "t": "One per pay station",
+   "d": "Each register is a counter where you take payment. With offline sync, the sidebar also shows whether this device is online.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2532,
+    0.6056,
+    0.2095
+   ]
+  },
+  {
+   "t": "Pair a customer screen",
+   "d": "Press Show pairing QR and scan it with an iPad or phone. That screen then mirrors this register's cart on every sale.",
+   "s": 0,
+   "r": [
+    0.184,
+    0.3983,
+    0.093,
+    0.0433
+   ]
+  },
+  {
+   "t": "Welcome-screen logo",
+   "d": "Choose which of your logos the customer screen shows between sales.",
+   "s": 0,
+   "r": [
+    0.2799,
+    0.345,
+    0.1345,
+    0.0533
+   ]
+  },
+  {
+   "t": "Regenerate link",
+   "d": "Makes a new link and QR. Screens already paired stop working until you pair them again.",
+   "s": 0,
+   "r": [
+    0.2743,
+    0.3983,
+    0.0889,
+    0.0433
+   ]
+  },
+  {
+   "t": "Add a register",
+   "d": "Name it after where it sits, like Front Counter, and press Add register.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.4694,
+    0.6056,
+    0.0511
+   ]
+  }
+ ]
+}

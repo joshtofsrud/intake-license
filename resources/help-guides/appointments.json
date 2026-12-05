@@ -1,0 +1,145 @@
+{
+ "article_id": "a35a5bc3-0eb3-47ee-a188-a017c4d99961",
+ "help_key": "appointments",
+ "title": "Appointments list",
+ "category": "Schedule",
+ "intro": "Every booking in every status, with quick changes right in the list.",
+ "screens": [
+  {
+   "u": "/help-guides/appointments/1.webp?v=f70a4758",
+   "w": 2880,
+   "h": 1800,
+   "l": "The list"
+  },
+  {
+   "u": "/help-guides/appointments/2.webp?v=8439bb6a",
+   "w": 2880,
+   "h": 1800,
+   "l": "Rows"
+  },
+  {
+   "u": "/help-guides/appointments/3.webp?v=0edd3e73",
+   "w": 2880,
+   "h": 1800,
+   "l": "A job"
+  },
+  {
+   "u": "/help-guides/appointments/4.webp?v=f836563b",
+   "w": 2880,
+   "h": 1800,
+   "l": "Payment"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Quick filters",
+   "d": "The chips count unconfirmed jobs, today's and what's coming up. Click one to see just those.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2673,
+    0.8111,
+    0.0511
+   ]
+  },
+  {
+   "t": "Search and filter",
+   "d": "Search by ticket number, name or email. Narrow by status, payment and date range, pick the sort order, then press Filter.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.3251,
+    0.8111,
+    0.0556
+   ]
+  },
+  {
+   "t": "Book a new job",
+   "d": "+ New appointment opens the booking form.",
+   "s": 0,
+   "r": [
+    0.8645,
+    0.1,
+    0.1174,
+    0.0511
+   ]
+  },
+  {
+   "t": "Change it from the row",
+   "d": "Pick a new resource, status or payment right in the list. It saves as soon as you choose.",
+   "s": 1,
+   "r": [
+    0.544,
+    0.5544,
+    0.3472,
+    0.0855
+   ]
+  },
+  {
+   "t": "More than one item",
+   "d": "A badge shows when a job has several items on it. Hover it to see each one.",
+   "s": 1,
+   "r": [
+    0.3549,
+    0.5711,
+    0.0454,
+    0.0331
+   ]
+  },
+  {
+   "t": "Open a job",
+   "d": "Click the ticket number or customer to open the job without leaving the list.",
+   "s": 1,
+   "r": [
+    0.1715,
+    0.5544,
+    0.1296,
+    0.0855
+   ]
+  },
+  {
+   "t": "Move it along",
+   "d": "Status and payment sit at the top. Use the buttons to start work, mark it completed or cancel it.",
+   "s": 2,
+   "r": [
+    0.2521,
+    0.1727,
+    0.4958,
+    0.1342
+   ]
+  },
+  {
+   "t": "Details, charges, timeline",
+   "d": "Switch tabs to see the job details, the charges added to it and everything that has happened so far.",
+   "s": 2,
+   "r": [
+    0.2521,
+    0.3113,
+    0.4958,
+    0.0614
+   ]
+  },
+  {
+   "t": "The whole job",
+   "d": "View full page opens the job on its own page.",
+   "s": 2,
+   "r": [
+    0.6271,
+    0.0895,
+    0.0931,
+    0.0502
+   ]
+  },
+  {
+   "t": "Record a payment",
+   "d": "Choose the payment status and press Update Payment.",
+   "s": 3,
+   "r": [
+    0.2521,
+    0.4747,
+    0.2193,
+    0.0511
+   ]
+  }
+ ]
+}

@@ -88,10 +88,11 @@
     <div class="rw-refuse" id="rwRefuse" hidden></div>
   </div>
   <div class="rw-foot">
-    <button type="button" class="ia-btn ia-btn--primary" id="rwOk">Save</button>
-    <button type="button" class="ia-btn" data-rw-x>Cancel</button>
-    <span style="flex:1"></span>
+    {{-- same order as the other drawers: remove on the left, Cancel then Save on the right --}}
     <button type="button" class="rw-link danger" id="rwRemove">Remove window</button>
+    <span style="flex:1"></span>
+    <button type="button" class="ia-btn ia-btn--secondary" data-rw-x>Cancel</button>
+    <button type="button" class="ia-btn ia-btn--primary" id="rwOk">Save</button>
   </div>
 </aside>
 

@@ -1234,7 +1234,8 @@ window.ApptModal = (function () {
     var url = routes.dayLoad
       + '?start=' + encodeURIComponent(state.weekStartDate)
       + '&days=7'
-      + '&service_id=' + encodeURIComponent(state.selectedServiceId || '');
+      + '&service_id=' + encodeURIComponent(state.selectedServiceId || '')
+      + '&resource_id=' + encodeURIComponent(state.selectedResourceId || '');
 
     fetch(url, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
       .then(function (r) {

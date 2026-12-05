@@ -1,0 +1,51 @@
+{
+  "article_id": "a35ac7a7-c996-40e2-9b0d-579847b0085b",
+  "help_key": "register-registers",
+  "title": "Registers and pay displays",
+  "category": "Ring a sale",
+  "intro": "Set up each pay station and the screen your customer sees.",
+  "screens": [
+    {
+      "label": "Registers",
+      "path": "/admin/register/registers",
+      "before": [
+        {
+          "js": "document.querySelectorAll('.rr-card *').forEach(e=>{if(e.children.length===0&&/intake\\.test/.test(e.textContent))e.textContent=e.textContent.replace(/https?:\\/\\/[^/]+/,'https://yourshop.intake.works')})"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "One per pay station",
+      "d": "Each register is a counter where you take payment. With offline sync, the sidebar also shows whether this device is online.",
+      "el": ".rr-card",
+      "nth": 0
+    },
+    {
+      "s": 0,
+      "t": "Pair a customer screen",
+      "d": "Press Show pairing QR and scan it with an iPad or phone. That screen then mirrors this register's cart on every sale.",
+      "el": ".rr-card button:has-text('Show pairing QR')"
+    },
+    {
+      "s": 0,
+      "t": "Welcome-screen logo",
+      "d": "Choose which of your logos the customer screen shows between sales.",
+      "el": ".rr-card .ssel"
+    },
+    {
+      "s": 0,
+      "t": "Regenerate link",
+      "d": "Makes a new link and QR. Screens already paired stop working until you pair them again.",
+      "el": ".rr-card button:has-text('Regenerate link')"
+    },
+    {
+      "s": 0,
+      "t": "Add a register",
+      "d": "Name it after where it sits, like Front Counter, and press Add register.",
+      "el": "form.rr-add"
+    }
+  ]
+}

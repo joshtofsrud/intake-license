@@ -54,7 +54,13 @@
 @endpush
 
 @section('content')
-
+{{-- the same header as every Register page --}}
+<div class="ia-page-head">
+  <div class="ia-page-head-left">
+    <h1 class="ia-page-title">Register settings</h1>
+    <p class="ia-page-subtitle">How long drafts and quotes are kept, and how gift cards are sold.</p>
+  </div>
+</div>
 <div class="reg-tabs-bar">
   <div class="reg-tabs-scroll">
   @include('tenant.register._tabs', ['regTab' => 'settings'])

@@ -37,7 +37,7 @@ class PaymentReconciliationService
     {
         $direct = new DirectPaymentsService($this->tenant);
         if (! $direct->isEnabled()) {
-            return ['scanned' => 0, 'unmatched' => [], 'error' => 'Card payments are not enabled for this tenant.'];
+            return ['scanned' => 0, 'unmatched' => [], 'error' => 'Card payments aren\'t turned on. Connect Stripe in Settings › Payments.'];
         }
 
         $sinceTs = now()->subDays($days)->timestamp;

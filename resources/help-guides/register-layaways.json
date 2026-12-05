@@ -1,0 +1,184 @@
+{
+ "article_id": "a35ac737-ae98-4a62-bf6b-79465da9ca1d",
+ "help_key": "register-layaways",
+ "title": "Layaways",
+ "category": "Ring a sale",
+ "intro": "Hold goods for a customer while they pay over time.",
+ "screens": [
+  {
+   "u": "/help-guides/register-layaways/1.webp?v=f664236d",
+   "w": 2880,
+   "h": 1800,
+   "l": "Open a layaway"
+  },
+  {
+   "u": "/help-guides/register-layaways/2.webp?v=39865a14",
+   "w": 2880,
+   "h": 1800,
+   "l": "Cash and change"
+  },
+  {
+   "u": "/help-guides/register-layaways/3.webp?v=0fb2d22b",
+   "w": 2880,
+   "h": 1800,
+   "l": "Opened"
+  },
+  {
+   "u": "/help-guides/register-layaways/4.webp?v=1b625d0f",
+   "w": 2880,
+   "h": 1800,
+   "l": "Layaways"
+  },
+  {
+   "u": "/help-guides/register-layaways/5.webp?v=dedafb0a",
+   "w": 2880,
+   "h": 1800,
+   "l": "A plan"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Start at the Register",
+   "d": "Ring up the items, attach the customer and press Collect payment. Then press Move to layaway.",
+   "s": 0,
+   "r": [
+    0.3674,
+    0.1746,
+    0.2653,
+    0.166
+   ]
+  },
+  {
+   "t": "Opening payment",
+   "d": "Your minimum is filled in. Type another amount, or tap Half or All. The line underneath shows what is left and how long they have.",
+   "s": 0,
+   "r": [
+    0.3826,
+    0.345,
+    0.2347,
+    0.1837
+   ]
+  },
+  {
+   "t": "How they are paying",
+   "d": "Card, cash, or open Other payment methods for check, store credit or already paid.",
+   "s": 0,
+   "r": [
+    0.3826,
+    0.5603,
+    0.2347,
+    0.1284
+   ]
+  },
+  {
+   "t": "Cash and change",
+   "d": "For cash, enter what they handed over and the change is worked out on the opening payment.",
+   "s": 1,
+   "r": [
+    0.3826,
+    0.5473,
+    0.2347,
+    0.2318
+   ]
+  },
+  {
+   "t": "Open it",
+   "d": "The button says exactly what it will take. Back to the sale returns to a normal payment.",
+   "s": 1,
+   "r": [
+    0.3826,
+    0.7869,
+    0.2347,
+    0.0956
+   ]
+  },
+  {
+   "t": "What just happened",
+   "d": "The plan number, what is held on the shelf or ordered in, what was taken, what is left and when the next payment is due. Press Done.",
+   "s": 2,
+   "r": [
+    0.3826,
+    0.4636,
+    0.2347,
+    0.2233
+   ]
+  },
+  {
+   "t": "Held, not sold",
+   "d": "Held stock stays on your shelf but cannot be sold to anyone else. Money taken is not revenue until the goods are handed over.",
+   "s": 3,
+   "r": [
+    0.1708,
+    0.2532,
+    0.8111,
+    0.0831
+   ]
+  },
+  {
+   "t": "Where things stand",
+   "d": "Open plans, money you are holding, what is still owed and any plans that are overdue.",
+   "s": 3,
+   "r": [
+    0.1708,
+    0.3407,
+    0.8111,
+    0.1271
+   ]
+  },
+  {
+   "t": "Each plan",
+   "d": "Customer, items, paid against the total, the next payment and its status. Click a plan to open it.",
+   "s": 3,
+   "r": [
+    0.1708,
+    0.4978,
+    0.8111,
+    0.1969
+   ]
+  },
+  {
+   "t": "Balance",
+   "d": "The items, what has been paid and what is left.",
+   "s": 4,
+   "r": [
+    0.1708,
+    0.1851,
+    0.4701,
+    0.3077
+   ]
+  },
+  {
+   "t": "Payments so far",
+   "d": "Every payment taken on the plan, with its date and method.",
+   "s": 4,
+   "r": [
+    0.1708,
+    0.4973,
+    0.4701,
+    0.1133
+   ]
+  },
+  {
+   "t": "Take a payment",
+   "d": "Payments are taken at the Register. Attach the customer there and their open plans appear with a Pay on this button.",
+   "s": 4,
+   "r": [
+    0.6437,
+    0.3664,
+    0.3382,
+    0.0564
+   ]
+  },
+  {
+   "t": "Cancelling",
+   "d": "See what the customer gets back before you cancel, after any restocking fee. Pick a reason and how you are refunding, then press Cancel this layaway.",
+   "s": 4,
+   "r": [
+    0.6437,
+    0.486,
+    0.3382,
+    0.3722
+   ]
+  }
+ ]
+}

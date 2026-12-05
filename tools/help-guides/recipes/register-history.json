@@ -1,0 +1,95 @@
+{
+  "article_id": "a35aae3f-563a-4892-b33c-db1c90b9755a",
+  "help_key": "register-history",
+  "title": "Transaction history",
+  "category": "Ring a sale",
+  "intro": "Look up any past sale, re-send a receipt, or start a refund.",
+  "screens": [
+    {
+      "label": "History",
+      "path": "/admin/register/history"
+    },
+    {
+      "label": "A sale",
+      "path": "/admin/register/history?q=S-20261205-002",
+      "before": [
+        {
+          "click": "#hTbody tr[data-id]"
+        },
+        {
+          "waitFor": "#sdRefundBtn"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "label": "Refund",
+      "before": [
+        {
+          "click": "#sdRefundBtn"
+        },
+        {
+          "waitFor": "#refundList .reg-refund-row"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Every sale in one place",
+      "d": "Register › Transaction History lists every cart, sale, refund, draft and quote. Use the chips to show just drafts, quotes, unpaid, paid, partial or refunded.",
+      "el": "#hFilters"
+    },
+    {
+      "s": 0,
+      "t": "Find a sale",
+      "d": "Search by sale number, customer name or email. It searches every sale, however old.",
+      "el": "#hSearch"
+    },
+    {
+      "s": 0,
+      "t": "Read the list",
+      "d": "Each row shows the status, customer, items, total and date. Click a column heading to sort, or click a row to open the sale.",
+      "el": "#hTableWrap"
+    },
+    {
+      "s": 1,
+      "t": "The sale at a glance",
+      "d": "Sale number, status, when it happened and who it was for.",
+      "el": ".sd-head"
+    },
+    {
+      "s": 1,
+      "t": "What was sold and paid",
+      "d": "Line items, totals and every payment taken against the sale.",
+      "el": [
+        "#sdBody .sd-section:first-child",
+        "#sdBody .sd-section:has-text('Payments')"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Receipts",
+      "d": "Every receipt sent and where it went. Re-send it, or send it to another email.",
+      "el": "#sdBody .sd-section:has-text('Email receipts')"
+    },
+    {
+      "s": 1,
+      "t": "Print or refund",
+      "d": "Print receipt for a paper copy. Refund this sale takes you to the Register to give money back.",
+      "el": "#sdActions"
+    },
+    {
+      "s": 2,
+      "t": "Pick what to refund",
+      "d": "Tick the items coming back and set how many, then press Add to transaction. Finish the refund from the cart like any sale.",
+      "el": "#refundModal .reg-modal"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "article_id": "a35ac7f6-f684-49dd-9ec3-91c46feca261",
+ "help_key": "register-settings",
+ "title": "Register settings",
+ "category": "Ring a sale",
+ "intro": "How long drafts and quotes are kept, and how gift cards are sold.",
+ "screens": [
+  {
+   "u": "/help-guides/register-settings/1.webp?v=e99bc220",
+   "w": 2880,
+   "h": 1800,
+   "l": "Drafts, quotes, gift cards"
+  },
+  {
+   "u": "/help-guides/register-settings/2.webp?v=e8dcdc3e",
+   "w": 2880,
+   "h": 1800,
+   "l": "More and save"
+  }
+ ],
+ "steps": [
+  {
+   "t": "How long drafts last",
+   "d": "Unfinished carts with no payments are cleared after this long. Drafts parked on an appointment are never touched.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2532,
+    0.5083,
+    0.1936
+   ]
+  },
+  {
+   "t": "How long quotes last",
+   "d": "Quotes older than this are cleared. Choose Forever if you follow up on old quotes.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.4512,
+    0.5083,
+    0.1712
+   ]
+  },
+  {
+   "t": "Gift card amounts",
+   "d": "The preset buttons people see when buying a card, plus the smallest and largest amount allowed. Leave a box empty to show fewer buttons.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.7381,
+    0.5083,
+    0.1494
+   ]
+  },
+  {
+   "t": "Selling gift cards online",
+   "d": "Offer e-gift cards, physical cards for pickup, both or neither.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.8897,
+    0.5083,
+    0.1103
+   ]
+  },
+  {
+   "t": "Refunds to a gift card",
+   "d": "Tick this to add Gift card as a way to refund.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.3623,
+    0.5083,
+    0.0814
+   ]
+  },
+  {
+   "t": "Unfinished online purchases",
+   "d": "How long to keep a gift card purchase that never finished paying.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.446,
+    0.5083,
+    0.0983
+   ]
+  },
+  {
+   "t": "Message and terms",
+   "d": "A default gift message, and the terms line shown where cards are sold. Check your local rules before promising an expiry.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.5466,
+    0.5083,
+    0.1494
+   ]
+  },
+  {
+   "t": "Save",
+   "d": "Nothing changes until you press Save settings.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.7071,
+    0.0907,
+    0.0511
+   ]
+  },
+  {
+   "t": "More settings",
+   "d": "Payment methods, card payments and receipts are set in the main settings area.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.7716,
+    0.5083,
+    0.1639
+   ]
+  }
+ ]
+}

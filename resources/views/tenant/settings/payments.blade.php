@@ -156,7 +156,7 @@
       <form method="POST" action="{{ route('tenant.settings.payments.disconnect') }}" style="display:inline" onsubmit="return confirm('This will undo your in-progress Stripe setup. You can reconnect anytime.');">
         @csrf
         <input type="hidden" name="confirm" value="yes">
-        <button type="submit" class="ia-btn" style="color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 30%, transparent)">Disconnect</button>
+        <button type="submit" class="ia-btn ia-btn--danger">Disconnect</button>
       </form>
     </div>
   </div>
@@ -256,7 +256,7 @@
       <form method="POST" action="{{ route('tenant.settings.payments.disconnect') }}" style="display:inline" onsubmit="return confirm('Disconnect Stripe?\nCard payments will stop immediately in your register. Cash, check, and store credit will keep working.\nYou can reconnect to the same Stripe account anytime.');">
         @csrf
         <input type="hidden" name="confirm" value="yes">
-        <button type="submit" class="ia-btn" style="color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 30%, transparent)">Disconnect</button>
+        <button type="submit" class="ia-btn ia-btn--danger">Disconnect</button>
       </form>
     </div>
   </div>

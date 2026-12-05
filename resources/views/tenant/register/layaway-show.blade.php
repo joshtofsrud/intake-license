@@ -288,7 +288,7 @@
 
         @if($plan->isOpen())
           <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
-            <a href="{{ route('tenant.register.index') }}" class="ia-btn ia-btn--primary" style="text-align:center;text-decoration:none">
+            <a href="{{ route('tenant.register.index') }}" class="ia-btn ia-btn--primary" style="justify-content:center;text-decoration:none">
               Take a payment at the register
             </a>
             <div style="font-size:11.5px;color:var(--ia-text-dim)">
@@ -340,7 +340,7 @@
               <option value="store_credit">Store credit</option>
               <option value="mark_paid">Record only — refunded elsewhere</option>
             </select>
-            <button type="submit" class="ia-btn" style="color:var(--ia-bad);width:100%" data-confirm="Cancel this layaway? Held stock is released and {{ $money($preview['refund_cents']) }} is refunded. This cannot be undone.">Cancel this layaway</button>
+            <button type="submit" class="ia-btn ia-btn--danger" style="width:100%;justify-content:center" data-confirm="Cancel this layaway? Held stock is released and {{ $money($preview['refund_cents']) }} is refunded. This cannot be undone.">Cancel this layaway</button>
           </form>
         </div>
       </div>

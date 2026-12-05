@@ -1,0 +1,116 @@
+{
+  "article_id": "a35a5bc3-0eb3-47ee-a188-a017c4d99961",
+  "help_key": "appointments",
+  "title": "Appointments list",
+  "category": "Schedule",
+  "intro": "Every booking in every status, with quick changes right in the list.",
+  "screens": [
+    {
+      "label": "The list",
+      "path": "/admin/appointments"
+    },
+    {
+      "label": "Rows",
+      "before": [
+        {
+          "scroll": "#ia-appts-table .ia-asset-count",
+          "offset": 520
+        }
+      ]
+    },
+    {
+      "label": "A job",
+      "before": [
+        {
+          "click": "#ia-appts-table tr:has(.ia-asset-count) td:first-child"
+        },
+        {
+          "waitFor": "#dm-body .dm-actions"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "label": "Payment",
+      "before": [
+        {
+          "js": "document.getElementById('dm-payment-select').scrollIntoView({block:'center'})"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Quick filters",
+      "d": "The chips count unconfirmed jobs, today's and what's coming up. Click one to see just those.",
+      "el": ".appt-mchips"
+    },
+    {
+      "s": 0,
+      "t": "Search and filter",
+      "d": "Search by ticket number, name or email. Narrow by status, payment and date range, pick the sort order, then press Filter.",
+      "el": "#appt-desktop-form"
+    },
+    {
+      "s": 0,
+      "t": "Book a new job",
+      "d": "+ New appointment opens the booking form.",
+      "el": ".ia-page-actions .ia-btn--primary"
+    },
+    {
+      "s": 1,
+      "t": "Change it from the row",
+      "d": "Pick a new resource, status or payment right in the list. It saves as soon as you choose.",
+      "el": "#ia-appts-table tr:has(.ia-asset-count) td.ia-inline-cell",
+      "all": true
+    },
+    {
+      "s": 1,
+      "t": "More than one item",
+      "d": "A badge shows when a job has several items on it. Hover it to see each one.",
+      "el": "#ia-appts-table .ia-asset-count"
+    },
+    {
+      "s": 1,
+      "t": "Open a job",
+      "d": "Click the ticket number or customer to open the job without leaving the list.",
+      "el": "#ia-appts-table tr:has(.ia-asset-count) td:first-child"
+    },
+    {
+      "s": 2,
+      "t": "Move it along",
+      "d": "Status and payment sit at the top. Use the buttons to start work, mark it completed or cancel it.",
+      "el": [
+        ".dm-status-bar",
+        ".dm-actions"
+      ]
+    },
+    {
+      "s": 2,
+      "t": "Details, charges, timeline",
+      "d": "Switch tabs to see the job details, the charges added to it and everything that has happened so far.",
+      "el": ".dm-tabs"
+    },
+    {
+      "s": 2,
+      "t": "The whole job",
+      "d": "View full page opens the job on its own page.",
+      "el": "#dm-full-page-link"
+    },
+    {
+      "s": 3,
+      "t": "Record a payment",
+      "d": "Choose the payment status and press Update Payment.",
+      "el": [
+        "#dm-payment-select",
+        "#dm-payment-select + .dm-btn"
+      ]
+    }
+  ]
+}

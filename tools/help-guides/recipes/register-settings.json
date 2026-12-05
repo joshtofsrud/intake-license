@@ -1,0 +1,86 @@
+{
+  "article_id": "a35ac7f6-f684-49dd-9ec3-91c46feca261",
+  "help_key": "register-settings",
+  "title": "Register settings",
+  "category": "Ring a sale",
+  "intro": "How long drafts and quotes are kept, and how gift cards are sold.",
+  "screens": [
+    {
+      "label": "Drafts, quotes, gift cards",
+      "path": "/admin/register/settings"
+    },
+    {
+      "label": "More and save",
+      "before": [
+        {
+          "scroll": 700
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "How long drafts last",
+      "d": "Unfinished carts with no payments are cleared after this long. Drafts parked on an appointment are never touched.",
+      "el": ".rs-card",
+      "nth": 0
+    },
+    {
+      "s": 0,
+      "t": "How long quotes last",
+      "d": "Quotes older than this are cleared. Choose Forever if you follow up on old quotes.",
+      "el": ".rs-card",
+      "nth": 1
+    },
+    {
+      "s": 0,
+      "t": "Gift card amounts",
+      "d": "The preset buttons people see when buying a card, plus the smallest and largest amount allowed. Leave a box empty to show fewer buttons.",
+      "el": [
+        ".rs-row:has-text('Preset amounts')",
+        ".rs-row:has-text('Amount limits')"
+      ]
+    },
+    {
+      "s": 0,
+      "t": "Selling gift cards online",
+      "d": "Offer e-gift cards, physical cards for pickup, both or neither.",
+      "el": ".rs-row:has-text('Sell online')"
+    },
+    {
+      "s": 1,
+      "t": "Refunds to a gift card",
+      "d": "Tick this to add Gift card as a way to refund.",
+      "el": ".rs-row:has-text('Refunds')"
+    },
+    {
+      "s": 1,
+      "t": "Unfinished online purchases",
+      "d": "How long to keep a gift card purchase that never finished paying.",
+      "el": ".rs-row:has-text('Abandoned online')"
+    },
+    {
+      "s": 1,
+      "t": "Message and terms",
+      "d": "A default gift message, and the terms line shown where cards are sold. Check your local rules before promising an expiry.",
+      "el": [
+        ".rs-row:has-text('Default message')",
+        ".rs-row:has-text('Terms line')"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Save",
+      "d": "Nothing changes until you press Save settings.",
+      "el": "main button.ia-btn--primary:has-text('Save')"
+    },
+    {
+      "s": 1,
+      "t": "More settings",
+      "d": "Payment methods, card payments and receipts are set in the main settings area.",
+      "el": ".rs-card",
+      "nth": 3
+    }
+  ]
+}

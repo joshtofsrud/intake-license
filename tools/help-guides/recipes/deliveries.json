@@ -1,0 +1,202 @@
+{
+  "article_id": "a35a5d25-9165-4f17-a3ea-dbf743e2970f",
+  "help_key": "deliveries",
+  "title": "Pickups and dropoffs",
+  "category": "Schedule",
+  "intro": "Your pickups and dropoffs for the week, and the windows you run them in.",
+  "screens": [
+    {
+      "label": "The week",
+      "path": "/admin/deliveries?view=week&date=2026-12-08"
+    },
+    {
+      "label": "New stop",
+      "before": [
+        {
+          "click": ".del-toolbar-right .del-btn--ghost:has-text('Pickup')"
+        },
+        {
+          "waitFor": "#del-form"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "label": "A stop",
+      "before": [
+        {
+          "goto": "/admin/deliveries?view=week&date=2026-12-08"
+        },
+        {
+          "click": ".pd-win span.name:has-text('Ryan Smith')"
+        },
+        {
+          "waitFor": "#del-contact-tiles"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "label": "Add a window",
+      "before": [
+        {
+          "goto": "/admin/deliveries?view=week&date=2026-12-08"
+        },
+        {
+          "click": ".del-week-col:nth-child(4) .pd-add"
+        },
+        {
+          "waitFor": "#rwOk"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#rwS",
+            "17:00"
+          ]
+        },
+        {
+          "fill": [
+            "#rwE",
+            "18:30"
+          ]
+        },
+        {
+          "click": "#rwName"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Move around",
+      "d": "Day and Week switch the view. The arrows step through weeks, and This week jumps back.",
+      "el": ".del-toolbar-nav"
+    },
+    {
+      "s": 0,
+      "t": "How busy each day is",
+      "d": "Under each day is how many stops are booked against the room in that day's windows.",
+      "el": ".del-week-head",
+      "nth": 0
+    },
+    {
+      "s": 0,
+      "t": "Route windows",
+      "d": "A window is a stretch of time you run the route, like 5–6:30 pm. Each one shows how many of its stops are booked.",
+      "el": ".pd-win",
+      "nth": 0
+    },
+    {
+      "s": 0,
+      "t": "Outside windows",
+      "d": "Stops booked at other times sit here. Done stops are crossed off with a check. Click any stop to open it.",
+      "el": [
+        ".pd-other",
+        ".del-week-col:has(.pd-other) span.name:has-text('Grace Ward')"
+      ]
+    },
+    {
+      "s": 0,
+      "t": "Add a window",
+      "d": "+ Window adds a route window to that day.",
+      "el": ".del-week-col:nth-child(4) .pd-add"
+    },
+    {
+      "s": 0,
+      "t": "Add a stop",
+      "d": "+ Pickup brings an item to the shop. + Dropoff takes it back to the customer.",
+      "el": ".del-toolbar-right"
+    },
+    {
+      "s": 1,
+      "t": "Pickup or dropoff",
+      "d": "Pick which way the item is going. You can switch it here.",
+      "el": "#del-form .del-row:has-text('Type')"
+    },
+    {
+      "s": 1,
+      "t": "Who it's for",
+      "d": "Search for the customer by name, email or phone.",
+      "el": "#del-form .del-row:has(.ia-cs)"
+    },
+    {
+      "s": 1,
+      "t": "When",
+      "d": "Set the date, the start time and how long the window is.",
+      "el": [
+        "#del-form .del-row.split",
+        "#del-form .del-row:has-text('min window')"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Where",
+      "d": "Add the address and any notes for the driver, like a gate code or where to leave the item.",
+      "el": [
+        "#del-form .del-row:has-text('Address')",
+        "#del-form .del-row:has-text('Notes')"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Save it",
+      "d": "Save adds the stop. Save & notify also tells the customer, when notifications are switched on.",
+      "el": ".del-drawer-foot"
+    },
+    {
+      "s": 2,
+      "t": "Reach the customer",
+      "d": "Call, text or email the customer straight from the stop. Texts and emails go through your inbox.",
+      "el": "#del-contact-tiles"
+    },
+    {
+      "s": 2,
+      "t": "What's on this run",
+      "d": "Tick the items traveling on this stop.",
+      "el": "#del-assets-row"
+    },
+    {
+      "s": 2,
+      "t": "Update or print",
+      "d": "Update saves your changes. Update & notify tells the customer too. Print gives you a sheet for the run, and Complete marks it done.",
+      "el": ".del-drawer-foot"
+    },
+    {
+      "s": 3,
+      "t": "The time",
+      "d": "Set when the window starts and ends.",
+      "el": ".rw-split",
+      "nth": 0
+    },
+    {
+      "s": 3,
+      "t": "How many stops",
+      "d": "Set how many stops fit in it. Leave the name blank and it's built from the times.",
+      "el": ".rw-split",
+      "nth": 1
+    },
+    {
+      "s": 3,
+      "t": "Once or every week",
+      "d": "Add it just for this day, or repeat it every week.",
+      "el": "#rwScope"
+    },
+    {
+      "s": 3,
+      "t": "Open to customers",
+      "d": "Switch this on to let customers book the window themselves.",
+      "el": ".rw-inline"
+    }
+  ]
+}

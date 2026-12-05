@@ -1,0 +1,152 @@
+{
+  "article_id": "a35a5cc2-1879-4667-a1b4-591f4a750736",
+  "help_key": "new-appointment",
+  "title": "Book an appointment",
+  "category": "Schedule",
+  "intro": "Book a job for a customer from the appointments list in about a minute.",
+  "screens": [
+    {
+      "label": "Appointments",
+      "path": "/admin/appointments"
+    },
+    {
+      "label": "New appointment",
+      "before": [
+        {
+          "click": ".ia-page-actions .ia-btn--primary"
+        },
+        {
+          "type": [
+            "#appt-cust-search",
+            "ryan sm"
+          ]
+        },
+        {
+          "click": ".appt-cust-row"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "js": "(()=>{const s=document.querySelector('#appt-items select');s.selectedIndex=1;s.dispatchEvent(new Event('change',{bubbles:true}))})()"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "label": "Pick a service",
+      "before": [
+        {
+          "click": ".wi-ta-in"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "label": "Pick a day",
+      "before": [
+        {
+          "click": ".wi-cat-list > *"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": ".appt-tile:has-text('Dev Chen')"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "label": "Finish up",
+      "before": [
+        {
+          "click": ".appt-day:has-text('Wed 9')"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "js": "(()=>{const b=document.getElementById('new-appt-backdrop');b.scrollTop=b.scrollHeight;const c=document.querySelector('#new-appt-card .appt-body');c.scrollTop=c.scrollHeight})()"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Start a new appointment",
+      "d": "Go to Schedule › Appointments and press + New appointment. The form opens on top of the list.",
+      "el": ".ia-page-actions .ia-btn--primary"
+    },
+    {
+      "s": 1,
+      "t": "Find the customer",
+      "d": "Type a name, email or phone number and pick them from the list. Their saved items load into the form.",
+      "el": "#appt-cust-attached"
+    },
+    {
+      "s": 1,
+      "t": "Choose the item",
+      "d": "Pick one of the customer's saved items, or choose + New item and add a make, model and optional serial.",
+      "el": "#appt-items select"
+    },
+    {
+      "s": 1,
+      "t": "More than one item?",
+      "d": "Press + Add item to put several items on the same appointment.",
+      "el": "#appt-items-add"
+    },
+    {
+      "s": 2,
+      "t": "Pick a service",
+      "d": "Click the service box. Filter by category or type to search, then click a service. Use + service to add more to the same item.",
+      "el": ".wi-ta-res"
+    },
+    {
+      "s": 3,
+      "t": "Check the total",
+      "d": "The line under the items keeps a running count of services, time and price.",
+      "el": "#appt-items-sum"
+    },
+    {
+      "s": 3,
+      "t": "Who does the work",
+      "d": "Pick the resource, the person or bench doing the job.",
+      "el": "#appt-sp-resource-tiles"
+    },
+    {
+      "s": 3,
+      "t": "Pick the day",
+      "d": "Each day shows how many spots that resource has left. Closed days are grayed out. Use Next week to look further ahead.",
+      "el": "#appt-sp-times-list"
+    },
+    {
+      "s": 3,
+      "t": "Booking at short notice",
+      "d": "Days sooner than you normally take bookings say Too soon. If your settings let staff book them, you add a reason for the calendar.",
+      "el": ".appt-day:has-text('Too soon')"
+    },
+    {
+      "s": 4,
+      "t": "Leave a note for staff",
+      "d": "Staff notes are internal. The customer never sees them. Shops that run pickups also get a pickup window and need-by date.",
+      "el": "#appt-notes"
+    },
+    {
+      "s": 4,
+      "t": "Save it",
+      "d": "Press Save appointment. It appears on the calendar and in the appointments list. Cancel closes the form without saving.",
+      "el": ".appt-foot"
+    }
+  ]
+}

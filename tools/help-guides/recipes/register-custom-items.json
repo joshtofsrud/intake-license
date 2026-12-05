@@ -1,0 +1,158 @@
+{
+  "article_id": "a35aaeed-9d8b-4fa8-b7cc-e7b466e2e7f5",
+  "help_key": "register-custom-items",
+  "title": "Custom items",
+  "category": "Ring a sale",
+  "intro": "Turn things you rang up by hand into real items, so they scan next time.",
+  "screens": [
+    {
+      "label": "To sort",
+      "path": "/admin/register/custom-items"
+    },
+    {
+      "label": "New item",
+      "before": [
+        {
+          "click": "table.ci-table tbody tr:first-child [data-ci-open=add]"
+        },
+        {
+          "waitFor": "#ciAddForm"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "label": "Match",
+      "before": [
+        {
+          "click": "#ciSeg button:has-text('Match')"
+        },
+        {
+          "waitFor": "#mQ"
+        },
+        {
+          "fill": [
+            "#mQ",
+            "tube"
+          ]
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "label": "Not inventory",
+      "before": [
+        {
+          "click": "#ciSeg button:has-text('Not inventory')"
+        },
+        {
+          "waitFor": "#ciSkipForm select"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "What's waiting",
+      "d": "Things rung up by hand land in To sort. Added, Matched and Not inventory show what you've already dealt with.",
+      "el": ".ci-bar .h-filters",
+      "nth": 0
+    },
+    {
+      "s": 0,
+      "t": "Find one",
+      "d": "Search by name or sale number, and show today, this week or everything.",
+      "el": [
+        ".ci-search",
+        ".ci-bar .h-filters:last-child"
+      ]
+    },
+    {
+      "s": 0,
+      "t": "Start with the busiest",
+      "d": "Same name and price are grouped. Rung up counts how often it happens, a good hint at what to add first.",
+      "el": [
+        "table.ci-table tbody tr:first-child td.ci-name",
+        "table.ci-table tbody tr:first-child td:nth-child(3)"
+      ]
+    },
+    {
+      "s": 0,
+      "t": "Three ways to sort it",
+      "d": "Add it to inventory, match it to an item you already stock, or mark it as not inventory.",
+      "el": "table.ci-table tbody tr:first-child td.ci-acts"
+    },
+    {
+      "s": 1,
+      "t": "Add it as a new item",
+      "d": "New item is picked. You can switch to Match existing or Not inventory here too.",
+      "el": "#ciSeg"
+    },
+    {
+      "s": 1,
+      "t": "Name, SKU and barcode",
+      "d": "The name comes from what was typed. Type a SKU or press Generate, and scan the barcode so it scans at the register next time.",
+      "el": [
+        "#fName",
+        "#ciAddForm .ia-scan-field"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Price, cost, category, stock",
+      "d": "Check the price, add the cost, pick a category and count what's on the shelf now.",
+      "el": "#ciAddForm .ia-input-grid-2",
+      "all": true
+    },
+    {
+      "s": 1,
+      "t": "Past sales stay put",
+      "d": "What was already sold stays on its receipts. The stock count starts from what you enter.",
+      "el": "#fNote"
+    },
+    {
+      "s": 1,
+      "t": "Save it",
+      "d": "Press Add to inventory.",
+      "el": "#ciSave"
+    },
+    {
+      "s": 2,
+      "t": "Match it to an item",
+      "d": "Search for the item you already stock. Matching only tidies this list; stock and past sales don't change.",
+      "el": "#ciMatchForm"
+    },
+    {
+      "s": 2,
+      "t": "Link it",
+      "d": "Press Link to this item.",
+      "el": "#ciSave"
+    },
+    {
+      "s": 3,
+      "t": "Not something you stock",
+      "d": "Say what it is, like labor or a service.",
+      "el": "#ciSkipForm .ia-form-group"
+    },
+    {
+      "s": 3,
+      "t": "Stop seeing it",
+      "d": "Tick this so the same name never shows up here again, at any price.",
+      "el": "#ciSkipForm .ci-chk"
+    },
+    {
+      "s": 3,
+      "t": "Take it off the list",
+      "d": "Press Remove from list.",
+      "el": "#ciSave"
+    }
+  ]
+}

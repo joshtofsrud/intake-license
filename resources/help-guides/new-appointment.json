@@ -1,0 +1,162 @@
+{
+ "article_id": "a35a5cc2-1879-4667-a1b4-591f4a750736",
+ "help_key": "new-appointment",
+ "title": "Book an appointment",
+ "category": "Schedule",
+ "intro": "Book a job for a customer from the appointments list in about a minute.",
+ "screens": [
+  {
+   "u": "/help-guides/new-appointment/1.webp?v=f70a4758",
+   "w": 2880,
+   "h": 1800,
+   "l": "Appointments"
+  },
+  {
+   "u": "/help-guides/new-appointment/2.webp?v=bbd74282",
+   "w": 2880,
+   "h": 1800,
+   "l": "New appointment"
+  },
+  {
+   "u": "/help-guides/new-appointment/3.webp?v=73635104",
+   "w": 2880,
+   "h": 1800,
+   "l": "Pick a service"
+  },
+  {
+   "u": "/help-guides/new-appointment/4.webp?v=5126eea6",
+   "w": 2880,
+   "h": 1800,
+   "l": "Pick a day"
+  },
+  {
+   "u": "/help-guides/new-appointment/5.webp?v=16a7841f",
+   "w": 2880,
+   "h": 1800,
+   "l": "Finish up"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Start a new appointment",
+   "d": "Go to Schedule › Appointments and press + New appointment. The form opens on top of the list.",
+   "s": 0,
+   "r": [
+    0.8645,
+    0.1,
+    0.1174,
+    0.0511
+   ]
+  },
+  {
+   "t": "Find the customer",
+   "d": "Type a name, email or phone number and pick them from the list. Their saved items load into the form.",
+   "s": 1,
+   "r": [
+    0.3132,
+    0.1495,
+    0.3736,
+    0.0782
+   ]
+  },
+  {
+   "t": "Choose the item",
+   "d": "Pick one of the customer's saved items, or choose + New item and add a make, model and optional serial.",
+   "s": 1,
+   "r": [
+    0.3417,
+    0.3049,
+    0.141,
+    0.0544
+   ]
+  },
+  {
+   "t": "More than one item?",
+   "d": "Press + Add item to put several items on the same appointment.",
+   "s": 1,
+   "r": [
+    0.3132,
+    0.3964,
+    0.3736,
+    0.0609
+   ]
+  },
+  {
+   "t": "Pick a service",
+   "d": "Click the service box. Filter by category or type to search, then click a service. Use + service to add more to the same item.",
+   "s": 2,
+   "r": [
+    0.3625,
+    0.3504,
+    0.2722,
+    0.3973
+   ]
+  },
+  {
+   "t": "Check the total",
+   "d": "The line under the items keeps a running count of services, time and price.",
+   "s": 3,
+   "r": [
+    0.3132,
+    0.4551,
+    0.3736,
+    0.0356
+   ]
+  },
+  {
+   "t": "Who does the work",
+   "d": "Pick the resource, the person or bench doing the job.",
+   "s": 3,
+   "r": [
+    0.3132,
+    0.5324,
+    0.3736,
+    0.0733
+   ]
+  },
+  {
+   "t": "Pick the day",
+   "d": "Each day shows how many spots that resource has left. Closed days are grayed out. Use Next week to look further ahead.",
+   "s": 3,
+   "r": [
+    0.3132,
+    0.6546,
+    0.3736,
+    0.1871
+   ]
+  },
+  {
+   "t": "Booking at short notice",
+   "d": "Days sooner than you normally take bookings say Too soon. If your settings let staff book them, you add a reason for the calendar.",
+   "s": 3,
+   "r": [
+    0.4986,
+    0.6546,
+    0.0955,
+    0.0958
+   ]
+  },
+  {
+   "t": "Leave a note for staff",
+   "d": "Staff notes are internal. The customer never sees them. Shops that run pickups also get a pickup window and need-by date.",
+   "s": 4,
+   "r": [
+    0.3132,
+    0.745,
+    0.3736,
+    0.08
+   ]
+  },
+  {
+   "t": "Save it",
+   "d": "Press Save appointment. It appears on the calendar and in the appointments list. Cancel closes the form without saving.",
+   "s": 4,
+   "r": [
+    0.2951,
+    0.8632,
+    0.4097,
+    0.0978
+   ]
+  }
+ ]
+}
