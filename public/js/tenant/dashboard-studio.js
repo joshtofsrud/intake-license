@@ -16,7 +16,8 @@
   if (!root) return;
   // The dashboard draws whole, at once: nothing waits for a scroll to appear. The
   // rental desk (same file) keeps its reveal, unless the device asks for less motion.
-  var reduce = root.classList.contains('sd-dash') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var lessMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var reduce = lessMotion || root.classList.contains('sd-dash'); // no reveal-on-scroll; the dashboard's numbers still count up
   if (!reduce) document.documentElement.classList.add('sd-motion');
 
   function $(s, el) { return (el || document).querySelector(s); }
@@ -56,7 +57,7 @@
   function count(tile) {
     $$('[data-count]', tile).forEach(function (el) {
       if (el._counted) return; el._counted = 1;
-      var to = +el.dataset.count || 0, pre = el.dataset.pre || '', dec = +el.dataset.dec || 0, t0 = null, dur = reduce ? 0 : 900;
+      var to = +el.dataset.count || 0, pre = el.dataset.pre || '', dec = +el.dataset.dec || 0, t0 = null, dur = lessMotion ? 0 : 900;
       function step(ts) {
         if (!t0) t0 = ts;
         var p = dur ? Math.min(1, (ts - t0) / dur) : 1;
