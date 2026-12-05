@@ -57,7 +57,7 @@
               <option value="">Pick an item first</option>
             </select>
             <div class="ia-form-help" id="so-vendor-help">Only vendors that carry the item are listed. With a PO # and expected date it starts as "ordered"; otherwise "needed".</div>
-            <a id="so-vendor-add-link" class="ia-form-help" style="display:none;color:var(--ia-accent)" href="#">Add a vendor to this item</a>
+            <a id="so-vendor-add-link" class="ia-form-help" style="display:none;color:var(--ia-link)" href="#">Add a vendor to this item</a>
           </div>
           <div class="ia-form-group">
             <label class="ia-form-label">Our PO #</label>
@@ -696,6 +696,6 @@
   font-size: 18px; line-height: 1;
   align-self: center;
 }
-.so-alloc-remove:hover { color: #F87171; }
+.so-alloc-remove:hover { color: var(--ia-bad); }
 </style>
 @endpush

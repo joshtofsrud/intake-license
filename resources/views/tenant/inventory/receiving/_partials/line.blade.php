@@ -2,16 +2,16 @@
   $isUnexpected = str_starts_with($line->status, 'unexpected_');
 @endphp
 <tr data-line-id="{{ $line->id }}" data-status="{{ $line->status }}"
-    @if($isUnexpected) style="background:rgba(244,180,0,.06)" @endif>
+    @if($isUnexpected) style="background:color-mix(in srgb, var(--ia-warn) 6%, transparent)" @endif>
   <td>
     <div style="font-weight:500">{{ $line->name }}</div>
     @if($line->item?->category?->name)
       <div style="font-size:11px;color:var(--ia-text-muted);margin-top:1px">{{ $line->item->category->name }}</div>
     @elseif($isUnexpected)
-      <div style="font-size:11px;color:#f4b400;margin-top:1px">Unexpected · not on PO</div>
+      <div style="font-size:11px;color:var(--ia-warn);margin-top:1px">Unexpected · not on PO</div>
     @endif
   </td>
-  <td><code style="font-size:11.5px;color:var(--ia-accent)">{{ $line->sku }}</code></td>
+  <td><code style="font-size:11.5px;color:var(--ia-link)">{{ $line->sku }}</code></td>
   <td style="text-align:right;font-variant-numeric:tabular-nums">
     @if($isUnexpected)
       <span style="color:var(--ia-text-muted)">—</span>

@@ -16,7 +16,7 @@
 <style>
   @page { @if($roll) size: {{ $w }}in {{ $h }}in; margin: 0; @else size: letter; margin: 0; @endif }
   html, body { margin: 0; }
-  body { font-family: Inter, Helvetica, Arial, sans-serif; color: #000; }
+  body { font-family: Inter, Helvetica, Arial, sans-serif; color: var(--ia-accent-text); }
   .lab { box-sizing: border-box; width: {{ $w }}in; height: {{ $h }}in; background: #fff; padding: .07in .1in .05in;
     display: flex; flex-direction: column; overflow: hidden; }
   .shop { font-size: 6pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1px; }
@@ -29,9 +29,9 @@
   .hr { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: {{ $small ? '6pt' : '7pt' }}; text-align: center; letter-spacing: .06em; line-height: 1.1; margin-top: 1px; }
   .sheet { box-sizing: border-box; width: 8.5in; height: 11in; background: #fff; padding: .5in .1875in; display: grid;
     grid-template-columns: repeat(3, 2.625in); grid-auto-rows: 1in; column-gap: .125in; align-content: start; }
-  .empty { font: 13px Inter, sans-serif; color: #555; padding: 40px; text-align: center; }
+  .empty { font: 13px Inter, sans-serif; color: var(--ia-text-dim); padding: 40px; text-align: center; }
   @media screen {
-    body { background: #d9d9d6; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    body { background: var(--ia-border-strong); padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .roll { display: flex; flex-direction: column; gap: .08in; zoom: 1.35; }
     .roll .lab { border-radius: .06in; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
     .sheets { display: flex; flex-direction: column; gap: 18px; zoom: .62; }
@@ -75,7 +75,7 @@
     @if(! $roll)</div>@endif
   @endforeach
   </div>
-  @if($capped)<div class="note" style="font:12px Inter,sans-serif;color:#555">Stopped at 2,000 labels — print the rest in another batch.</div>@endif
+  @if($capped)<div class="note" style="font:12px Inter,sans-serif;color:var(--ia-text-dim)">Stopped at 2,000 labels — print the rest in another batch.</div>@endif
 @endif
 </body>
 </html>

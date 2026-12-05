@@ -9,7 +9,7 @@
     <p class="ia-page-subtitle">
       {{ $summary['open'] }} open {{ \Illuminate\Support\Str::plural('PO', $summary['open']) }}
       @if($canCost) · {{ $money($summary['value']) }} on order @endif
-      @if($summary['overdue']) · <span style="color:#F87171">{{ $summary['overdue'] }} overdue</span>@endif
+      @if($summary['overdue']) · <span style="color:var(--ia-bad)">{{ $summary['overdue'] }} overdue</span>@endif
     </p>
   </div>
   <div class="ia-page-actions">
@@ -108,20 +108,20 @@
   .po-click:hover td{background:rgba(255,255,255,.02)}
   .po-num{font-weight:700;color:var(--ia-text);text-decoration:none}
   .po-empty{text-align:center;color:var(--ia-text-muted);padding:28px!important}
-  .po-empty a{color:var(--ia-accent)}
+  .po-empty a{color:var(--ia-link)}
   .so-tabs{display:flex;gap:4px;border-bottom:1px solid var(--ia-border);margin-bottom:14px;overflow-x:auto}
   .so-tab{padding:10px 14px;font-size:13px;font-weight:500;color:var(--ia-text-muted);border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
   .so-tab.active{color:var(--ia-text);border-bottom-color:var(--ia-accent)}
   .so-tab-count{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--ia-surface);color:var(--ia-text-muted)}
-  .so-tab.active .so-tab-count{background:var(--ia-accent);color:#000}
+  .so-tab.active .so-tab-count{background:var(--ia-accent);color:var(--ia-accent-text)}
   .so-status{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:1px 4px 1px 0}
   .so-status--draft{background:rgba(200,200,200,.08);color:var(--ia-text-muted)}
-  .so-status--ordered{background:rgba(96,165,250,.10);color:#60A5FA}
-  .so-status--arrived{background:rgba(190,242,100,.10);color:var(--ia-accent)}
+  .so-status--ordered{background:color-mix(in srgb, var(--ia-info) 10%, transparent);color:var(--ia-info)}
+  .so-status--arrived{background:color-mix(in srgb, var(--ia-tint) 10%, transparent);color:var(--ia-link)}
   .so-status--pulled{background:rgba(200,200,200,.06);color:var(--ia-text-muted)}
-  .so-status--cancelled{background:rgba(248,113,113,.10);color:#F87171}
-  .so-status--overdue{background:rgba(248,113,113,.15);color:#F87171}
-  .po-changed{background:rgba(245,196,81,.12);color:#c9972a}
+  .so-status--cancelled{background:color-mix(in srgb, var(--ia-bad) 10%, transparent);color:var(--ia-bad)}
+  .so-status--overdue{background:color-mix(in srgb, var(--ia-bad) 15%, transparent);color:var(--ia-bad)}
+  .po-changed{background:color-mix(in srgb, var(--ia-warn) 12%, transparent);color:var(--ia-warn)}
 </style>
 
 <script>

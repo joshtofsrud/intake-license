@@ -5,11 +5,11 @@
 <style>
 .bc-h{font-size:15px;font-weight:600;margin:0 0 4px}
 .bc-sub{font-size:12.5px;color:var(--ia-text-dim);margin-bottom:14px;line-height:1.5}
-.bc-legend{padding:11px 15px;border-radius:var(--ia-r-md);font-size:12.5px;line-height:1.55;margin-bottom:18px;border:1px solid rgba(190,242,100,.2);background:var(--ia-accent-soft);color:var(--ia-text-muted)}
+.bc-legend{padding:11px 15px;border-radius:var(--ia-r-md);font-size:12.5px;line-height:1.55;margin-bottom:18px;border:1px solid color-mix(in srgb, var(--ia-tint) 20%, transparent);background:var(--ia-accent-soft);color:var(--ia-text-muted)}
 .bc-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .bc-input{background:var(--ia-input-bg);border:1px solid var(--ia-border);border-radius:var(--ia-r-md);padding:7px 11px;color:var(--ia-text);font-size:13px;min-width:200px}
 .bc-input:focus{outline:none;border-color:var(--ia-accent)}
-.bc-link{background:none;border:none;color:var(--ia-accent);font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
+.bc-link{background:none;border:none;color:var(--ia-link);font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
 .bc-list{border-top:.5px solid var(--ia-border);max-height:460px;overflow:auto}
 .bc-row{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:.5px solid var(--ia-border);font-size:13px}
 .bc-row label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}

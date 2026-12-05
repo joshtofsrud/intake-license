@@ -25,9 +25,9 @@
 .im-stat .v{font-size:24px;font-weight:700;font-family:var(--ia-mono)}
 .im-stat .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);font-weight:600;margin-top:3px}
 .im-banner{padding:11px 15px;border-radius:var(--ia-r-md);font-size:13px;margin-bottom:16px;border:1px solid}
-.im-ok{background:rgba(99,153,34,.15);border-color:rgba(99,153,34,.4);color:#cfe6ab}
-.im-err{background:rgba(226,75,74,.12);border-color:rgba(226,75,74,.4);color:#f0a3a3}
-.im-info{background:var(--ia-accent-soft);border-color:rgba(190,242,100,.2);color:var(--ia-text-muted)}
+.im-ok{background:color-mix(in srgb, var(--ia-tint) 15%, transparent);border-color:color-mix(in srgb, var(--ia-tint) 40%, transparent);color:var(--ia-link)}
+.im-err{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);border-color:color-mix(in srgb, var(--ia-bad) 40%, transparent);color:var(--ia-bad)}
+.im-info{background:var(--ia-accent-soft);border-color:color-mix(in srgb, var(--ia-tint) 20%, transparent);color:var(--ia-text-muted)}
 .im-stat .s{font-size:11.5px;color:var(--ia-text-dim);margin-top:6px;line-height:1.45}
 /* the preview's row-by-row list */
 .ip-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 10px}
@@ -40,9 +40,9 @@
 .ip-tbl .m{font-size:11.5px;color:var(--ia-text-dim);margin-top:3px;font-family:var(--ia-mono)}
 .ip-tbl .r{text-align:right;white-space:nowrap}
 .ip-out{font-size:12.5px;line-height:1.45}
-.ip-out a{color:var(--ia-accent)}
+.ip-out a{color:var(--ia-link)}
 .ip-tag{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:99px;margin-left:6px;background:var(--ia-surface-2);color:var(--ia-text-dim)}
-.ip-tag.part{background:rgba(251,191,36,.14);color:#fbbf24}
+.ip-tag.part{background:color-mix(in srgb, var(--ia-warn) 14%, transparent);color:var(--ia-warn)}
 .ip-pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:12.5px;color:var(--ia-text-dim)}
 .ip-empty{padding:22px 10px;color:var(--ia-text-dim);font-size:13px}
 </style>
@@ -91,7 +91,7 @@
     <h2 class="im-h">Import items</h2>
     <p class="im-sub">Pick a brand and/or category, preview what comes in, then import. Items land catalog-only (no stock) — your normal product search finds them after. <b>{{ number_format($catalogTotal) }}</b> {{ $distLabel($importCode) }} items in the shared catalog.
       An item another distributor already supplies is added as a second source rather than duplicated.
-      Brands you have switched off are not listed here — <a href="{{ route('tenant.distributors.brands') }}" style="color:var(--ia-accent)">manage brands</a>. Switching a brand off never removes items you already carry.</p>
+      Brands you have switched off are not listed here — <a href="{{ route('tenant.distributors.brands') }}" style="color:var(--ia-link)">manage brands</a>. Switching a brand off never removes items you already carry.</p>
 
     <form method="POST" action="{{ route('tenant.distributors.import.run') }}">
             <input type="hidden" name="code" value="{{ $importCode }}">
@@ -134,7 +134,7 @@
 
       <div class="im-stats">
         <div class="im-stat">
-          <div class="v" style="color:var(--ia-accent)">{{ number_format($isSample ? $candTotal : $result['created']) }}</div>
+          <div class="v" style="color:var(--ia-link)">{{ number_format($isSample ? $candTotal : $result['created']) }}</div>
           <div class="k">{{ $mode==='commit' ? 'Created' : 'New items' }}</div>
         </div>
         <div class="im-stat"><div class="v">{{ number_format($result['merged']) }}</div><div class="k">{{ $mode==='commit' ? 'Source added' : 'Adds ' . $distLabel($importCode) . ' to items you carry' }}</div>
@@ -286,7 +286,7 @@
     fetch(oneUrl, { method: 'POST', body: f, headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d.ok) { b.disabled = false; b.textContent = 'Try again'; row.querySelector('[data-ip-out]').insertAdjacentHTML('beforeend', '<div style="color:#f0a3a3;margin-top:4px">' + esc(d.error || 'Not added.') + '</div>'); return; }
+        if (!d.ok) { b.disabled = false; b.textContent = 'Try again'; row.querySelector('[data-ip-out]').insertAdjacentHTML('beforeend', '<div style="color:var(--ia-bad);margin-top:4px">' + esc(d.error || 'Not added.') + '</div>'); return; }
         row.querySelector('[data-ip-out]').innerHTML = (d.did === 'created' ? 'Added to your inventory' : 'Source added to your item')
           + (d.url ? ' · <a href="' + d.url + '">Open</a>' : '');
         row.querySelector('[data-ip-btn]').innerHTML = d.url ? '<a class="im-btn" href="' + d.url + '">Open</a>' : '';

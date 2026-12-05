@@ -5,9 +5,8 @@
   .so-flat{background:transparent;border:0;box-shadow:none}
   .so-flat .ia-table{border-top:1px solid var(--ia-border)}
   .so-hold{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
-  .so-hold.on{background:rgba(190,242,100,.10);color:var(--ia-accent)}
-  body.ia-theme-b .so-hold.on{background:rgba(59,109,17,.10);color:#3B6D11}
-  .so-hold.off{background:rgba(245,196,81,.12);color:#c9972a}
+  .so-hold.on{background:color-mix(in srgb, var(--ia-tint) 10%, transparent);color:var(--ia-link)}
+  .so-hold.off{background:color-mix(in srgb, var(--ia-warn) 12%, transparent);color:var(--ia-warn)}
   .so-hold.na{background:var(--ia-surface);color:var(--ia-text-muted)}
   .so-sub{display:block;font-size:11.5px;color:var(--ia-text-muted);font-weight:400}
   .so-acts{display:flex;gap:6px;justify-content:flex-end;align-items:center;white-space:nowrap}

@@ -10,11 +10,11 @@
 
 <style>
   .sog-box{border:0.5px solid var(--ia-border);border-radius:var(--ia-r-lg);background:var(--ia-surface);margin-bottom:14px;overflow:hidden}
-  .sog-box.needs{border-color:rgba(240,149,149,.35)}
+  .sog-box.needs{border-color:color-mix(in srgb, var(--ia-bad) 35%, transparent)}
 
   .sog-head{background:rgba(0,0,0,.22);border-bottom:0.5px solid var(--ia-border);padding:12px 15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .sog-name{font-weight:800;font-size:13.5px}
-  .sog-name .warn{color:#F09595}
+  .sog-name .warn{color:var(--ia-bad)}
   .sog-count{font-size:11.5px;color:var(--ia-text-muted)}
   .sog-act{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .sog-tot{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -23,10 +23,10 @@
   .sog-freight{display:flex;align-items:center;gap:9px;padding:8px 15px;background:rgba(0,0,0,.12);border-bottom:0.5px solid rgba(255,255,255,.05);font-size:11px}
   .sog-bar{flex:1;min-width:80px;height:4px;border-radius:100px;background:rgba(255,255,255,.09);overflow:hidden}
   .sog-bar span{display:block;height:100%;background:var(--ia-accent)}
-  .sog-bar.met span{background:#7FD98F}
+  .sog-bar.met span{background:var(--ia-good)}
   .sog-fnote{color:var(--ia-text-muted)}
-  .sog-fnote b{color:var(--ia-accent)}
-  .sog-fnote.met b{color:#7FD98F}
+  .sog-fnote b{color:var(--ia-link)}
+  .sog-fnote.met b{color:var(--ia-good)}
 
   {{-- only the needs-a-vendor list scrolls; vendor boxes size to content --}}
   .sog-body.scrolls{max-height:52vh;overflow-y:auto}
@@ -36,22 +36,22 @@
   .sog-row{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:0.5px solid rgba(255,255,255,.05);flex-wrap:wrap}
   .sog-row:last-child{border-bottom:none}
   .sog-row:hover{background:rgba(255,255,255,.02)}
-  .sog-cb{width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(255,255,255,.25);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#0B0B0B;font-weight:900;cursor:pointer}
+  .sog-cb{width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(255,255,255,.25);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--ia-accent-text);font-weight:900;cursor:pointer}
   .sog-cb.on{background:var(--ia-accent);border-color:var(--ia-accent)}
   .sog-cb.on:after{content:"\2713"}
   .sog-ident{flex:1;min-width:200px}
   .sog-nm{font-weight:600;font-size:13.5px;line-height:1.35}
   a.sog-open{color:var(--ia-text);text-decoration:none;display:inline-block}
-  a.sog-open:hover{color:var(--ia-accent);text-decoration:underline}
+  a.sog-open:hover{color:var(--ia-link);text-decoration:underline}
   .sog-row .sog-openall{margin-left:auto;flex:none;font-size:11.5px;color:var(--ia-text-muted);text-decoration:none;padding:6px 8px;border-radius:7px}
-  .sog-row .sog-openall:hover{color:var(--ia-accent)}
+  .sog-row .sog-openall:hover{color:var(--ia-link)}
   .sog-mt{font-size:11.5px;color:var(--ia-text-muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .sog-pick{display:flex;align-items:center;gap:7px;flex:none}
   .sog-sel{background:rgba(0,0,0,.25);border:0.5px solid var(--ia-border);border-radius:8px;color:var(--ia-text);font-family:inherit;font-size:12px;padding:7px 9px;min-width:210px}
   .sog-sel:focus{outline:none;border-color:var(--ia-accent)}
   .sog-assign{font-family:inherit;font-size:11.5px;font-weight:700;border-radius:8px;padding:7px 12px;cursor:pointer;border:0.5px solid var(--ia-border);background:transparent;color:var(--ia-text-muted);white-space:nowrap}
-  .sog-assign:hover{border-color:var(--ia-accent);color:var(--ia-accent)}
-  .sog-noopt{font-size:11.5px;color:#F09595;flex:none;max-width:260px;text-align:right}
+  .sog-assign:hover{border-color:var(--ia-accent);color:var(--ia-link)}
+  .sog-noopt{font-size:11.5px;color:var(--ia-bad);flex:none;max-width:260px;text-align:right}
 
   .sog-foot{display:flex;align-items:center;gap:10px;padding:4px 3px 0;font-size:11.5px;color:var(--ia-text-muted);flex-wrap:wrap}
   .sog-empty{padding:34px;text-align:center;color:var(--ia-text-muted);font-size:13px}
@@ -88,9 +88,9 @@
 @endphp
 
 @if($sogOrphans->count())
-  <div class="sog-box" style="border-color:rgba(240,149,149,.3);margin-bottom:14px">
+  <div class="sog-box" style="border-color:color-mix(in srgb, var(--ia-bad) 30%, transparent);margin-bottom:14px">
     <div class="sog-head" style="flex-wrap:wrap;gap:8px">
-      <span class="sog-name" style="color:#F09595">No longer needed</span>
+      <span class="sog-name" style="color:var(--ia-bad)">No longer needed</span>
       <span class="sog-count">
         {{ $sogOrphans->count() }} {{ \Illuminate\Support\Str::plural('item', $sogOrphans->count()) }} —
         the sale or work order behind {{ $sogOrphans->count() === 1 ? 'it is' : 'them are' }} gone
@@ -116,7 +116,7 @@
           @foreach($sogOrphans as $so)<input type="hidden" name="ids[]" value="{{ $so->id }}">@endforeach
           <button type="submit" class="ia-btn ia-btn--sm"
                   data-confirm="Cancel {{ $sogOrphans->count() }} special order(s) whose sale or work order has gone? They are cancelled, not deleted — the history stays."
-                  style="color:#F09595;padding:4px 10px">Clear all now</button>
+                  style="color:var(--ia-bad);padding:4px 10px">Clear all now</button>
         </form>
       </div>
     </div>
@@ -227,10 +227,10 @@
   <span>
     {{ $total }} open · ${{ number_format($sogAllTotal / 100, 2) }} across
     {{ count($sogVendorsUsed) }} {{ \Illuminate\Support\Str::plural('vendor', count($sogVendorsUsed)) }}
-    @if($sogNoVendor) · <span style="color:#F09595">{{ $sogNoVendor }} still need a vendor</span> @endif
+    @if($sogNoVendor) · <span style="color:var(--ia-bad)">{{ $sogNoVendor }} still need a vendor</span> @endif
   </span>
   @if($total > $scrollCap)
-    <span style="color:#F5C56B">showing the first {{ $scrollCap }}</span>
+    <span style="color:var(--ia-warn)">showing the first {{ $scrollCap }}</span>
   @endif
   <span style="margin-left:auto">
     @if($vcheckedAt) live cost/stock checked {{ $vcheckedAt->diffForHumans() }} @else costs from your catalog; live stock not checked yet @endif

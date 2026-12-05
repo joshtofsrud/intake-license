@@ -15,8 +15,8 @@
 @push('styles')
 <style>
 /* "Best on desktop" mobile notice (patch #38). Hidden on >640px. */
-.recv-mobile-notice{display:none;background:rgba(250,180,106,.08);border:0.5px solid rgba(250,180,106,.25);border-radius:var(--ia-r-lg);padding:14px 16px;margin-bottom:16px}
-.recv-mobile-notice-title{font-size:13px;font-weight:600;color:#FAB46A;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.recv-mobile-notice{display:none;background:color-mix(in srgb, var(--ia-warn) 8%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-warn) 25%, transparent);border-radius:var(--ia-r-lg);padding:14px 16px;margin-bottom:16px}
+.recv-mobile-notice-title{font-size:13px;font-weight:600;color:var(--ia-warn);margin-bottom:4px;display:flex;align-items:center;gap:6px}
 .recv-mobile-notice-body{font-size:12px;color:var(--ia-text-muted);line-height:1.5}
 @media(max-width:640px){
   .recv-mobile-notice{display:block}
@@ -87,7 +87,7 @@
           @if($shipment->vendor_invoice_date)<span style="color:var(--ia-text-muted)"> · {{ $shipment->vendor_invoice_date->format('M j, Y') }}</span>@endif
           @if($shipment->invoice_total_cents !== null)<span style="color:var(--ia-text-muted)"> · ${{ number_format($shipment->invoice_total_cents / 100, 2) }}</span>@endif
           @if($shipment->invoice_mismatch_cents)
-            <div style="color:#c9972a;font-size:12px">Doesn't match: off by ${{ number_format(abs($shipment->invoice_mismatch_cents) / 100, 2) }} ({{ $shipment->invoice_mismatch_cents > 0 ? 'invoice higher' : 'invoice lower' }})</div>
+            <div style="color:var(--ia-warn);font-size:12px">Doesn't match: off by ${{ number_format(abs($shipment->invoice_mismatch_cents) / 100, 2) }} ({{ $shipment->invoice_mismatch_cents > 0 ? 'invoice higher' : 'invoice lower' }})</div>
           @endif
         </div>
       </div>
@@ -97,7 +97,7 @@
           <div style="font-size:11px;color:var(--ia-text-muted);text-transform:uppercase;letter-spacing:.05em">Purchase orders</div>
           <div style="margin-top:2px">
             @foreach($shipPos as $sp)
-              <a href="{{ route('tenant.purchase-orders.show', ['id' => $sp->id]) }}" style="color:var(--ia-accent)">{{ $sp->po_number }}</a> <span style="color:var(--ia-text-muted)">· {{ strtolower($sp->statusLabel()) }}</span>@if(! $loop->last)<br>@endif
+              <a href="{{ route('tenant.purchase-orders.show', ['id' => $sp->id]) }}" style="color:var(--ia-link)">{{ $sp->po_number }}</a> <span style="color:var(--ia-text-muted)">· {{ strtolower($sp->statusLabel()) }}</span>@if(! $loop->last)<br>@endif
             @endforeach
           </div>
         </div>
@@ -130,15 +130,15 @@
   </div>
   <div style="padding:12px 14px;border-right:1px solid var(--ia-border)">
     <div style="font-size:11px;color:var(--ia-text-muted);letter-spacing:.05em;text-transform:uppercase">Received</div>
-    <div style="font-size:22px;font-weight:600;color:var(--ia-accent);margin-top:2px">{{ $shipment->received_count }}</div>
+    <div style="font-size:22px;font-weight:600;color:var(--ia-link);margin-top:2px">{{ $shipment->received_count }}</div>
   </div>
   <div style="padding:12px 14px;border-right:1px solid var(--ia-border)">
     <div style="font-size:11px;color:var(--ia-text-muted);letter-spacing:.05em;text-transform:uppercase">Backorder</div>
-    <div style="font-size:22px;font-weight:600;color:#f4b400;margin-top:2px">{{ $shipment->backorder_count }}</div>
+    <div style="font-size:22px;font-weight:600;color:var(--ia-warn);margin-top:2px">{{ $shipment->backorder_count }}</div>
   </div>
   <div style="padding:12px 14px">
     <div style="font-size:11px;color:var(--ia-text-muted);letter-spacing:.05em;text-transform:uppercase">Unexpected</div>
-    <div style="font-size:22px;font-weight:600;color:#f4b400;margin-top:2px">{{ $shipment->unexpected_count }}</div>
+    <div style="font-size:22px;font-weight:600;color:var(--ia-warn);margin-top:2px">{{ $shipment->unexpected_count }}</div>
   </div>
 </div>
 
@@ -158,18 +158,18 @@
     <tbody>
       @foreach($shipment->items as $line)
         @php $isUnx = str_starts_with($line->status, 'unexpected_'); @endphp
-        <tr @if($isUnx) style="background:rgba(244,180,0,.06)" @endif>
+        <tr @if($isUnx) style="background:color-mix(in srgb, var(--ia-warn) 6%, transparent)" @endif>
           <td>
             <div style="font-weight:500">{{ $line->name }}</div>
             @if($line->item?->category?->name)
               <div style="font-size:11px;color:var(--ia-text-muted);margin-top:1px">{{ $line->item->category->name }}</div>
             @endif
           </td>
-          <td><code style="font-size:11.5px;color:var(--ia-accent)">{{ $line->sku }}</code></td>
+          <td><code style="font-size:11.5px;color:var(--ia-link)">{{ $line->sku }}</code></td>
           <td style="text-align:right;font-variant-numeric:tabular-nums">{{ $isUnx ? '—' : $line->expected_quantity }}</td>
           <td style="text-align:right;font-variant-numeric:tabular-nums">{{ $line->received_quantity }}</td>
           <td>{{ $statusLabels[$line->status] ?? $line->status }}
-            @if($line->rejected_quantity)<div style="font-size:11.5px;color:#F87171">{{ $line->rejected_quantity }} not accepted · {{ strtolower((string) $line->rejected_reason) }}</div>@endif
+            @if($line->rejected_quantity)<div style="font-size:11.5px;color:var(--ia-bad)">{{ $line->rejected_quantity }} not accepted · {{ strtolower((string) $line->rejected_reason) }}</div>@endif
             @if($line->freight_cents)<div style="font-size:11.5px;color:var(--ia-text-muted)">+ ${{ number_format($line->freight_cents / 100, 2) }} freight</div>@endif
           </td>
           <td style="text-align:right;font-variant-numeric:tabular-nums">
@@ -187,7 +187,7 @@
 <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--ia-border);font-size:12.5px;color:var(--ia-text-muted)">
   Started by {{ $shipment->createdBy?->name ?? 'Unknown' }} on {{ tlocal($shipment->created_at, 'M j, Y g:i A') }}.
   @if($shipment->isCommitted())
-    Movements written under reference <code style="font-size:11.5px;color:var(--ia-accent)">receive_shipment / {{ $shipment->id }}</code>.
+    Movements written under reference <code style="font-size:11.5px;color:var(--ia-link)">receive_shipment / {{ $shipment->id }}</code>.
   @endif
 </div>
 

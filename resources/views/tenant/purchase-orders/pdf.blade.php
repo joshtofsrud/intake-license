@@ -27,16 +27,16 @@
   table { width:100%; border-collapse:collapse; }
   .shop { font-size:17px; font-weight:600; }
   .title { font-size:19px; letter-spacing:.02em; }
-  .l { font-size:9px; text-transform:uppercase; letter-spacing:.08em; color:#777; margin-bottom:2px; }
+  .l { font-size:9px; text-transform:uppercase; letter-spacing:.08em; color:var(--ia-text-dim); margin-bottom:2px; }
   .r { text-align:right; }
   .head td { vertical-align:top; padding-bottom:14px; border-bottom:1px solid #ddd; }
   .three td { vertical-align:top; padding:16px 12px 18px 0; width:33%; }
-  .lines th { font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:#777; text-align:left; border-bottom:1px solid #ccc; padding:6px 4px; }
+  .lines th { font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:var(--ia-text-dim); text-align:left; border-bottom:1px solid #ccc; padding:6px 4px; }
   .lines td { padding:7px 4px; border-bottom:1px solid #eee; }
   .lines th.r, .lines td.r { text-align:right; }
-  .rev { background:#fff6db; border:1px solid #f0d58a; padding:8px 10px; margin-bottom:14px; }
+  .rev { background:var(--ia-warn); border:1px solid var(--ia-warn); padding:8px 10px; margin-bottom:14px; }
   .notes { margin-top:20px; }
-  .foot { margin-top:26px; font-size:9.5px; color:#999; }
+  .foot { margin-top:26px; font-size:9.5px; color:var(--ia-text-muted); }
 </style>
 </head>
 <body>

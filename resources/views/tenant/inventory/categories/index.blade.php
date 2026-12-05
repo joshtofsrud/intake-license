@@ -115,7 +115,7 @@
                 </div>
               </form>
             </td>
-            <td>@if($node['count'] > 0)<a href="{{ route('tenant.inventory.index', ['category' => $node['id']]) }}" style="color:var(--ia-accent);text-decoration:none;font-weight:600" title="View these items">{{ $node['count'] }}</a>@else<span style="color:var(--ia-text-muted)">0</span>@endif</td>
+            <td>@if($node['count'] > 0)<a href="{{ route('tenant.inventory.index', ['category' => $node['id']]) }}" style="color:var(--ia-link);text-decoration:none;font-weight:600" title="View these items">{{ $node['count'] }}</a>@else<span style="color:var(--ia-text-muted)">0</span>@endif</td>
             {{-- on, inherited, or off --}}
             @php
               $serOwn = (bool) ($serById[$node['id']]->track_serials ?? false);
@@ -237,7 +237,7 @@
 
 <style>
   .ser-legend { font-size: 12.5px; color: var(--ia-text-muted); line-height: 1.6; background: var(--ia-accent-soft, rgba(233,162,59,.08));
-    border: 1px solid rgba(233,162,59,.25); border-radius: var(--ia-r-md, 8px); padding: 10px 14px; margin: 0 0 12px; }
+    border: 1px solid color-mix(in srgb, var(--ia-warn) 25%, transparent); border-radius: var(--ia-r-md, 8px); padding: 10px 14px; margin: 0 0 12px; }
   .ser-legend b { color: var(--ia-text); }
   .ser-from { font-size: 12px; color: var(--ia-text-muted); }
   .ser-tog { width: 38px; height: 21px; border-radius: 99px; border: .5px solid var(--ia-border-2, rgba(255,255,255,.22));

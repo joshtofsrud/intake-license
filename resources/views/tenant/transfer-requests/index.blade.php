@@ -138,10 +138,10 @@
   font-size: 10.5px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.05em;
 }
-.tr-status--pending    { background: rgba(239,159,39,0.12);  color: #EF9F27; }
-.tr-status--in_transit { background: rgba(96,165,250,0.12);  color: #60A5FA; }
-.tr-status--fulfilled  { background: rgba(99,153,34,0.12);   color: #639922; }
-.tr-status--cancelled  { background: rgba(113,113,122,0.12); color: #71717a; text-decoration: line-through; }
+.tr-status--pending    { background: color-mix(in srgb, var(--ia-warn) 12%, transparent);  color: var(--ia-warn); }
+.tr-status--in_transit { background: color-mix(in srgb, var(--ia-info) 12%, transparent);  color: var(--ia-info); }
+.tr-status--fulfilled  { background: color-mix(in srgb, var(--ia-tint) 12%, transparent);   color: var(--ia-link); }
+.tr-status--cancelled  { background: rgba(113,113,122,0.12); color: var(--ia-text-dim); text-decoration: line-through; }
 </style>
 @endpush
 

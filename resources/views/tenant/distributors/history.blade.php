@@ -91,9 +91,9 @@
   .ch-meta{font-size:12.5px;color:var(--ia-text-dim);margin-top:4px}
   .ch-kept{color:var(--ia-warn,#F0C46A)}
   .ch-pill{font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px}
-  .ch-done{background:rgba(143,217,143,.14);color:#8FD98F}
+  .ch-done{background:color-mix(in srgb, var(--ia-good) 14%, transparent);color:var(--ia-good)}
   .ch-undone{background:rgba(255,255,255,.07);color:var(--ia-text-dim)}
-  .ch-part{background:rgba(240,196,106,.14);color:#F0C46A}
+  .ch-part{background:color-mix(in srgb, var(--ia-warn) 14%, transparent);color:var(--ia-warn)}
   .ch-acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;align-items:center}
   .ch-empty{border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:18px;
     font-size:13px;color:var(--ia-text-dim);line-height:1.6}

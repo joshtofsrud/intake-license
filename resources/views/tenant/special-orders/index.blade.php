@@ -13,7 +13,7 @@
     <p class="ia-page-subtitle">
       {{ $counts['open'] }} open
       @if($counts['arrived_bench'] > 0) · {{ $counts['arrived_bench'] }} on bench @endif
-      @if($counts['overdue'] > 0) · <span style="color:#F87171">{{ $counts['overdue'] }} overdue</span> @endif
+      @if($counts['overdue'] > 0) · <span style="color:var(--ia-bad)">{{ $counts['overdue'] }} overdue</span> @endif
     </p>
   </div>
   <div class="ia-page-actions">
@@ -80,14 +80,14 @@
 
 <style>
   .so-origin{font-size:10.5px;font-weight:700;border-radius:100px;padding:3px 9px;white-space:nowrap;border:0.5px solid var(--ia-border);color:var(--ia-text-muted)}
-  .so-origin--live{border-color:rgba(143,184,240,.35);color:#8FB8F0;background:rgba(143,184,240,.08)}
-  .so-origin--orphan{border-color:rgba(240,149,149,.35);color:#F09595;background:rgba(240,149,149,.08)}
-  .so-origin--unknown{border-color:rgba(232,163,61,.35);color:#E8A33D;background:rgba(232,163,61,.08)}
-  .so-origin--confirmed{border-color:rgba(127,217,143,.35);color:#7FD98F;background:rgba(127,217,143,.08)}
+  .so-origin--live{border-color:color-mix(in srgb, var(--ia-info) 35%, transparent);color:var(--ia-info);background:color-mix(in srgb, var(--ia-info) 8%, transparent)}
+  .so-origin--orphan{border-color:color-mix(in srgb, var(--ia-bad) 35%, transparent);color:var(--ia-bad);background:color-mix(in srgb, var(--ia-bad) 8%, transparent)}
+  .so-origin--unknown{border-color:color-mix(in srgb, var(--ia-warn) 35%, transparent);color:var(--ia-warn);background:color-mix(in srgb, var(--ia-warn) 8%, transparent)}
+  .so-origin--confirmed{border-color:color-mix(in srgb, var(--ia-good) 35%, transparent);color:var(--ia-good);background:color-mix(in srgb, var(--ia-good) 8%, transparent)}
   .so-origin-acts{display:flex;gap:5px;margin-top:6px}
   .so-oa{font-family:inherit;font-size:10.5px;font-weight:700;border-radius:7px;padding:4px 8px;cursor:pointer;border:0.5px solid var(--ia-border);background:transparent;color:var(--ia-text)}
   .so-oa:hover{border-color:var(--ia-accent)}
-  .so-oa.danger{color:#F09595;border-color:rgba(240,149,149,.35)}
+  .so-oa.danger{color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 35%, transparent)}
   .so-oa[disabled]{opacity:.5;cursor:default}
 </style>
 
@@ -315,7 +315,7 @@
 }
 .so-tab.active .so-tab-count {
   background: var(--ia-accent);
-  color: #000;
+  color: var(--ia-accent-text);
 }
 
 /* Status pills */
@@ -328,12 +328,12 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.so-status--needed   { background: rgba(167,139,250,0.10); color: #A78BFA; }
-.so-status--ordered  { background: rgba(96,165,250,0.10);  color: #60A5FA; }
-.so-status--arrived  { background: rgba(190,242,100,0.10); color: var(--ia-accent); }
+.so-status--needed   { background: color-mix(in srgb, var(--ia-violet) 10%, transparent); color: var(--ia-violet); }
+.so-status--ordered  { background: color-mix(in srgb, var(--ia-info) 10%, transparent);  color: var(--ia-info); }
+.so-status--arrived  { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
 .so-status--pulled   { background: rgba(200,200,200,0.06); color: var(--ia-text-muted); }
-.so-status--cancelled{ background: rgba(248,113,113,0.10); color: #F87171; text-decoration: line-through; }
-.so-status--overdue  { background: rgba(248,113,113,0.15); color: #F87171; }
+.so-status--cancelled{ background: color-mix(in srgb, var(--ia-bad) 10%, transparent); color: var(--ia-bad); text-decoration: line-through; }
+.so-status--overdue  { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
 .so-legend { font-size: 12.5px; color: var(--ia-text-muted); line-height: 1.55; border-left: 2px solid var(--ia-border-strong, var(--ia-border)); padding: 2px 0 2px 12px; margin: 0 0 18px; max-width: 880px; }
 .so-legend b { color: var(--ia-text); font-weight: 600; }
 
@@ -364,7 +364,7 @@
   width: 56px; height: 56px;
   border-radius: 50%;
   background: var(--ia-accent);
-  color: #000;
+  color: var(--ia-accent-text);
   font-size: 28px; font-weight: 400;
   border: none;
   box-shadow: 0 4px 16px rgba(0,0,0,0.3);

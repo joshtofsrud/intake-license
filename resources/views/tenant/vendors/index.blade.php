@@ -314,7 +314,7 @@
   .vendor-card-so {
     font-size: 11.5px; font-weight: 600;
     color: var(--ia-text);
-    background: rgba(190,242,100,0.10);
+    background: color-mix(in srgb, var(--ia-tint) 10%, transparent);
     padding: 2px 8px; border-radius: 99px;
   }
   .vendor-card-contact { font-size: 12.5px; color: var(--ia-text-muted); margin-bottom: 4px; }
@@ -351,7 +351,7 @@
   font-family: inherit;
 }
 .vendor-sheet-option.active {
-  background: var(--ia-accent); color: #000; border-color: var(--ia-accent);
+  background: var(--ia-accent); color: var(--ia-accent-text); border-color: var(--ia-accent);
 }
 .vendor-sheet-secondary {
   width: 100%; padding: 12px; background: transparent;

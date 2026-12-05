@@ -178,7 +178,7 @@
                     @php $eta = $so->expected_arrival_date; @endphp
                     @php $isOverdue = $so->status === 'ordered' && $eta->isPast(); @endphp
                     @if($isOverdue)
-                      <span style="color:#F87171;font-weight:600">{{ $eta->format('M j') }} — overdue</span>
+                      <span style="color:var(--ia-bad);font-weight:600">{{ $eta->format('M j') }} — overdue</span>
                     @else
                       {{ $eta->format('M j') }}
                     @endif
@@ -235,7 +235,7 @@
     <div class="ia-card" style="margin-top:18px">
       <div class="ia-card-head">
         <span class="ia-card-title">Purchase orders</span>
-        <a href="{{ route('tenant.purchase-orders.index', ['vendor' => $vendor->id, 'tab' => 'open']) }}" style="font-size:12px;color:var(--ia-accent)">All →</a>
+        <a href="{{ route('tenant.purchase-orders.index', ['vendor' => $vendor->id, 'tab' => 'open']) }}" style="font-size:12px;color:var(--ia-link)">All →</a>
       </div>
       @if($recentPos->isEmpty())
         <div class="ia-card-body"><p class="ia-text-muted" style="font-size:13px;margin:0">No purchase orders placed with {{ $vendor->name }} yet.</p></div>
@@ -295,7 +295,7 @@
     </div>
 
     {{-- Delete card — last, separate, with confirmation --}}
-    <div class="ia-card" style="margin-top:18px;border-color:rgba(248,113,113,0.18)">
+    <div class="ia-card" style="margin-top:18px;border-color:color-mix(in srgb, var(--ia-bad) 18%, transparent)">
       <div class="ia-card-head">
         <span class="ia-card-title">Danger zone</span>
       </div>
@@ -381,19 +381,19 @@
   font-size: 10.5px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.05em;
 }
-.so-status--needed   { background: rgba(167,139,250,0.10); color: #A78BFA; }
-.so-status--ordered  { background: rgba(96,165,250,0.10);  color: #60A5FA; }
-.so-status--arrived  { background: rgba(190,242,100,0.10); color: var(--ia-accent); }
+.so-status--needed   { background: color-mix(in srgb, var(--ia-violet) 10%, transparent); color: var(--ia-violet); }
+.so-status--ordered  { background: color-mix(in srgb, var(--ia-info) 10%, transparent);  color: var(--ia-info); }
+.so-status--arrived  { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
 .so-status--pulled   { background: rgba(200,200,200,0.06); color: var(--ia-text-muted); }
-.so-status--cancelled{ background: rgba(248,113,113,0.10); color: #F87171; text-decoration: line-through; }
+.so-status--cancelled{ background: color-mix(in srgb, var(--ia-bad) 10%, transparent); color: var(--ia-bad); text-decoration: line-through; }
 
 /* Small variant of the destructive button */
 .ia-btn--danger {
-  background: rgba(248,113,113,0.06);
-  color: #F87171;
-  border: 0.5px solid rgba(248,113,113,0.3);
+  background: color-mix(in srgb, var(--ia-bad) 6%, transparent);
+  color: var(--ia-bad);
+  border: 0.5px solid color-mix(in srgb, var(--ia-bad) 30%, transparent);
 }
-.ia-btn--danger:hover { background: rgba(248,113,113,0.12); }
+.ia-btn--danger:hover { background: color-mix(in srgb, var(--ia-bad) 12%, transparent); }
 
 .ia-table--inset {
   border: none;

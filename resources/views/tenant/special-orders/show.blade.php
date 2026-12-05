@@ -449,10 +449,10 @@
             <div class="ia-form-help" style="margin:0">
               @if($so->inventory_item_id)
                 No vendor carries this item yet.
-                <a href="{{ route('tenant.inventory.edit', ['id' => $so->inventory_item_id]) }}#item-sources" style="color:var(--ia-accent)">Add a vendor to the item</a>, then add it to a PO.
+                <a href="{{ route('tenant.inventory.edit', ['id' => $so->inventory_item_id]) }}#item-sources" style="color:var(--ia-link)">Add a vendor to the item</a>, then add it to a PO.
               @else
                 You have no active vendors yet.
-                <a href="{{ route('tenant.vendors.index') }}" style="color:var(--ia-accent)">Add a vendor</a>, then add it to a PO.
+                <a href="{{ route('tenant.vendors.index') }}" style="color:var(--ia-link)">Add a vendor</a>, then add it to a PO.
               @endif
             </div>
           @else
@@ -615,11 +615,11 @@ document.getElementById('so-cancel-form')?.addEventListener('submit', function (
 .so-state-step.done { color: var(--ia-text); }
 .so-state-step.current {
   background: var(--ia-accent);
-  color: #000;
+  color: var(--ia-accent-text);
 }
 .so-state-step.cancelled.current {
-  background: rgba(248,113,113,0.2);
-  color: #F87171;
+  background: color-mix(in srgb, var(--ia-bad) 20%, transparent);
+  color: var(--ia-bad);
 }
 
 .so-show-grid {
@@ -637,9 +637,8 @@ document.getElementById('so-cancel-form')?.addEventListener('submit', function (
 }
 .so-legend { font-size: 12.5px; color: var(--ia-text-muted); line-height: 1.55; border-left: 2px solid var(--ia-border-strong, var(--ia-border)); padding: 2px 0 2px 12px; }
 .so-hold { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; border-radius:99px; padding:2px 9px; white-space:nowrap; }
-.so-hold.on { background: rgba(190,242,100,.10); color: var(--ia-accent); }
-body.ia-theme-b .so-hold.on { background: rgba(59,109,17,.10); color: #3B6D11; }
-.so-hold.off { background: rgba(245,196,81,.12); color: #c9972a; }
+.so-hold.on { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
+.so-hold.off { background: color-mix(in srgb, var(--ia-warn) 12%, transparent); color: var(--ia-warn); }
 .so-bench-btns { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
 .so-detail-label {
   font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
@@ -664,12 +663,12 @@ body.ia-theme-b .so-hold.on { background: rgba(59,109,17,.10); color: #3B6D11; }
   font-size: 10.5px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.05em;
 }
-.so-status--needed   { background: rgba(167,139,250,0.10); color: #A78BFA; }
-.so-status--ordered  { background: rgba(96,165,250,0.10);  color: #60A5FA; }
-.so-status--arrived  { background: rgba(190,242,100,0.10); color: var(--ia-accent); }
+.so-status--needed   { background: color-mix(in srgb, var(--ia-violet) 10%, transparent); color: var(--ia-violet); }
+.so-status--ordered  { background: color-mix(in srgb, var(--ia-info) 10%, transparent);  color: var(--ia-info); }
+.so-status--arrived  { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
 .so-status--pulled   { background: rgba(200,200,200,0.06); color: var(--ia-text-muted); }
-.so-status--cancelled{ background: rgba(248,113,113,0.10); color: #F87171; text-decoration: line-through; }
-.so-status--overdue  { background: rgba(248,113,113,0.15); color: #F87171; }
+.so-status--cancelled{ background: color-mix(in srgb, var(--ia-bad) 10%, transparent); color: var(--ia-bad); text-decoration: line-through; }
+.so-status--overdue  { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
 
 .ia-table--inset { border: none; border-top: 0.5px solid var(--ia-border); border-radius: 0; }
 

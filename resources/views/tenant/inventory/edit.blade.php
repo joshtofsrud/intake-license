@@ -138,7 +138,7 @@
     </div>
   @endif
 
-  <div class="ia-card" style="margin-bottom:20px;border-left:4px solid var(--ia-accent)">
+  <div class="ia-card" style="margin-bottom:20px;border-left:4px solid var(--ia-tint)">
     <div class="ia-card-head">
       <span class="ia-card-title">Your settings</span>
       <span style="font-size:12px;color:var(--ia-text-muted);margin-left:8px">never overwritten by distributor sync</span>
@@ -294,9 +294,9 @@
           {{ (int) $pl->price_cents ? 'Price set.' : 'Price not set yet.' }}
           {{ $pl->image_sent_at ? 'Photo sent.' : '' }}
         </div>
-        @if($ps && $ps->status === 'failed')<div style="color:#A32D2D">Last send: {{ \Illuminate\Support\Str::limit($ps->last_error, 180) }}</div>@endif
+        @if($ps && $ps->status === 'failed')<div style="color:var(--ia-bad)">Last send: {{ \Illuminate\Support\Str::limit($ps->last_error, 180) }}</div>@endif
       @elseif($ps && $ps->status === 'failed')
-        <div style="color:#A32D2D">Not sent: {{ \Illuminate\Support\Str::limit($ps->last_error, 180) }}</div>
+        <div style="color:var(--ia-bad)">Not sent: {{ \Illuminate\Support\Str::limit($ps->last_error, 180) }}</div>
       @elseif(! ($posState['two_way'] ?? true))
         <div style="color:var(--ia-text-muted)">Not in your Connected POS. It is Reading Only, so nothing is sent to it.</div>
       @else

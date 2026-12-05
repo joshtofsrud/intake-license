@@ -202,7 +202,7 @@
   /* MARKER-INV-REPORT-LEVELS / MARKER-INV-REPORT-SORT */
   .ivr-sort a{color:inherit;text-decoration:none;white-space:nowrap}
   .ivr-sort .ar{opacity:.35;margin-left:4px;font-size:10px}
-  .ivr-sort.on .ar{opacity:1;color:var(--ia-accent)}
+  .ivr-sort.on .ar{opacity:1;color:var(--ia-link)}
   .ivr-par{cursor:pointer !important}.ivr-par td:first-child{font-weight:500}
   .ivr-tw{display:inline-block;width:16px;color:var(--ia-text-muted)}
   .ivr-kid td:first-child{padding-left:38px;color:var(--ia-text-muted)}

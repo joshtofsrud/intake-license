@@ -14,12 +14,12 @@
   .dp-card{background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:16px 18px;margin-bottom:16px}
   .dp-row{display:grid;grid-template-columns:minmax(0,1.2fr) 16px minmax(0,1fr) 120px;gap:10px;align-items:center;padding:9px 0;border-top:0.5px solid var(--ia-border);font-size:13px}
   .dp-dim{color:var(--ia-text-dim)}
-  .dp-pill{font-size:11px;padding:2px 9px;border-radius:99px;border:0.5px solid var(--ia-accent);color:var(--ia-accent);white-space:nowrap}
+  .dp-pill{font-size:11px;padding:2px 9px;border-radius:99px;border:0.5px solid var(--ia-accent);color:var(--ia-link);white-space:nowrap}
   .dp-copies{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}
   .dp-copy{background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-sm);padding:9px 11px;font-size:12.5px;line-height:1.5}
   .dp-opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
   .dp-opt{display:flex;align-items:center;gap:7px;font-size:13px;padding:7px 11px;border:0.5px solid var(--ia-border);border-radius:var(--ia-r-sm);cursor:pointer}
-  .dp-opt:has(input:checked){border-color:var(--ia-accent);color:var(--ia-accent)}
+  .dp-opt:has(input:checked){border-color:var(--ia-accent);color:var(--ia-link)}
   @media(max-width:720px){.dp-row{grid-template-columns:1fr}.dp-row .dp-arrow{display:none}}
 </style>
 
@@ -114,7 +114,7 @@
             <div class="dp-dim" style="font-size:12.5px;margin-top:5px">{{ $reasonText[$r][1] ?? '' }}</div>
           @endforeach
           @if($g->status === 'failed' && $g->error)
-            <div style="font-size:12.5px;margin-top:5px;color:#f87171">{{ $g->error }}</div>
+            <div style="font-size:12.5px;margin-top:5px;color:var(--ia-bad)">{{ $g->error }}</div>
           @endif
 
           <div class="dp-copies">

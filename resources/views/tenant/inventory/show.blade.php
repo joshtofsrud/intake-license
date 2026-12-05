@@ -226,7 +226,7 @@
 @endif
 
 {{-- Adjust stock form (hidden until button clicked) --}}
-<div id="adjust-stock-card" class="ia-card" style="display:{{ $errors->has('reason_code') || $errors->has('reason_text') || $errors->has('new_count') ? 'block' : 'none' }};margin-bottom:20px;border-left:4px solid var(--ia-accent)">
+<div id="adjust-stock-card" class="ia-card" style="display:{{ $errors->has('reason_code') || $errors->has('reason_text') || $errors->has('new_count') ? 'block' : 'none' }};margin-bottom:20px;border-left:4px solid var(--ia-tint)">
   <div class="ia-card-head">
     <span class="ia-card-title">Adjust stock</span>
     <button type="button" class="ia-card-action" onclick="iaHideAdjust()">Cancel</button>
@@ -599,7 +599,7 @@
       .pd-chip{display:inline-flex;flex-direction:column;gap:1px;padding:6px 11px;border-radius:8px;border:.5px solid var(--ia-border-strong);font-size:13px;font-weight:600;color:var(--ia-text);text-decoration:none;min-width:64px}
       .pd-chip b{font-size:11px;font-weight:500;color:var(--ia-text-muted)}
       .pd-chip.on{border-color:var(--ia-accent);box-shadow:inset 0 0 0 1px var(--ia-accent)}
-      .pd-chip.out b{color:#e0a458}
+      .pd-chip.out b{color:var(--ia-warn)}
       .pd-chip.none{border-style:dashed;color:var(--ia-text-muted)}
       a.pd-chip:hover{background:var(--ia-hover)}
     </style>
@@ -665,7 +665,7 @@
               <tr>
                 <td>{{ $loc->name }} @if($loc->is_default)<span class="ia-badge">default</span>@endif</td>
                 <td style="text-align:right">
-                  <span @if($il && 0 > $il->computed_stock_count) style="color:#E24B4A;font-weight:600" @endif>{{ $il ? $il->computed_stock_count : 0 }}</span>
+                  <span @if($il && 0 > $il->computed_stock_count) style="color:var(--ia-bad);font-weight:600" @endif>{{ $il ? $il->computed_stock_count : 0 }}</span>
                   @if($il && $il->isLowStock())<span class="ia-badge ia-badge--amber">Low</span>@endif
                 </td>
                 <td style="text-align:right" @if($il && $il->reserved_count > 0) title="Held on layaway" @endif>
@@ -842,10 +842,10 @@
     </div>
     @foreach($serNeed as $serLoc => $serGap)
       <form method="POST" action="{{ route('tenant.inventory.units.store', $item->id) }}"
-            style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;margin-bottom:8px;border:1px dashed rgba(233,162,59,.4);border-radius:8px">
+            style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;margin-bottom:8px;border:1px dashed color-mix(in srgb, var(--ia-warn) 40%, transparent);border-radius:8px">
         @csrf
         <input type="hidden" name="location_id" value="{{ $serLoc }}">
-        <span style="font-size:13px"><b style="color:#f0c78a">{{ $serGap }} need{{ $serGap === 1 ? 's' : '' }} a serial</b>{{ $isMultiLocation ? ' · ' . ($serLocName[$serLoc] ?? '') : '' }}</span>
+        <span style="font-size:13px"><b style="color:var(--ia-warn)">{{ $serGap }} need{{ $serGap === 1 ? 's' : '' }} a serial</b>{{ $isMultiLocation ? ' · ' . ($serLocName[$serLoc] ?? '') : '' }}</span>
         <input type="text" name="serial" class="ia-input" placeholder="Scan or type a serial" maxlength="100" required style="flex:1;min-width:160px;font-family:var(--ia-font-mono,monospace)">
         <button type="submit" class="ia-btn ia-btn--primary ia-btn--sm">Add serial</button>
       </form>
@@ -966,30 +966,30 @@
   .ia-sum-stock .row:last-child{border-bottom:0}
   .ia-sum-stock .row span:first-child{color:var(--ia-text-muted)}
   .ia-sum-stock .n{font-variant-numeric:tabular-nums;font-weight:600}
-  .ia-sum-stock .n.neg{color:#E24B4A}
+  .ia-sum-stock .n.neg{color:var(--ia-bad)}
 
   table.ia-cmp{width:100%;border-collapse:collapse;font-size:13px}
   table.ia-cmp th,table.ia-cmp td{padding:9px 10px;border-bottom:1px solid var(--ia-border);text-align:right;font-variant-numeric:tabular-nums}
   table.ia-cmp th:first-child,table.ia-cmp td:first-child{text-align:left;color:var(--ia-text-muted)}
   table.ia-cmp thead th{color:var(--ia-text-muted);font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
   table.ia-cmp .ia-cmp-eff{color:var(--ia-text);font-weight:600}
-  table.ia-cmp thead .ia-cmp-eff{color:var(--ia-accent)}
+  table.ia-cmp thead .ia-cmp-eff{color:var(--ia-link)}
   table.ia-cmp tr:last-child td{border-bottom:0}
 
   .ia-tabbar{display:flex;gap:4px;border-bottom:1px solid var(--ia-border);padding:0 4px;margin-bottom:14px}
   .ia-tab{background:none;border:0;color:var(--ia-text-muted);font:inherit;font-size:13px;font-weight:600;
     padding:11px 14px;border-bottom:2px solid transparent;cursor:pointer}
   .ia-tab.is-active{color:var(--ia-text);border-bottom-color:var(--ia-accent)}
-  .ia-tab-badge{display:inline-block;font-size:11px;background:var(--ia-accent);color:#1a1206;border-radius:99px;padding:1px 7px;margin-left:5px;font-weight:700}
+  .ia-tab-badge{display:inline-block;font-size:11px;background:var(--ia-accent);color:var(--ia-accent-text);border-radius:99px;padding:1px 7px;margin-left:5px;font-weight:700}
   .ia-tabpanel[hidden]{display:none}
 
   .so-status{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-  .so-status--needed{background:rgba(167,139,250,.10);color:#A78BFA}
-  .so-status--ordered{background:rgba(96,165,250,.10);color:#60A5FA}
-  .so-status--arrived{background:rgba(190,242,100,.10);color:var(--ia-accent)}
+  .so-status--needed{background:color-mix(in srgb, var(--ia-violet) 10%, transparent);color:var(--ia-violet)}
+  .so-status--ordered{background:color-mix(in srgb, var(--ia-info) 10%, transparent);color:var(--ia-info)}
+  .so-status--arrived{background:color-mix(in srgb, var(--ia-tint) 10%, transparent);color:var(--ia-link)}
   .so-status--pulled{background:rgba(200,200,200,.06);color:var(--ia-text-muted)}
-  .so-status--cancelled{background:rgba(248,113,113,.10);color:#F87171;text-decoration:line-through}
-  .so-status--overdue{background:rgba(248,113,113,.15);color:#F87171}
+  .so-status--cancelled{background:color-mix(in srgb, var(--ia-bad) 10%, transparent);color:var(--ia-bad);text-decoration:line-through}
+  .so-status--overdue{background:color-mix(in srgb, var(--ia-bad) 15%, transparent);color:var(--ia-bad)}
 
   @media(max-width:900px){
     .ia-show-grid{grid-template-columns:1fr}
@@ -1024,9 +1024,9 @@
   .ia-img-cell[draggable="true"]{cursor:grab}
   .ia-img-cell.dragging{opacity:.4}
   .ia-img-badge{position:absolute;left:3px;bottom:3px;font-size:9px;padding:1px 5px;
-    border-radius:999px;background:rgba(0,0,0,.72);color:#fff;pointer-events:none}
+    border-radius:999px;background:rgba(0,0,0,.72);color:var(--ia-text);pointer-events:none}
   .ia-img-x{position:absolute;top:2px;right:2px;width:18px;height:18px;line-height:1;
-    border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;cursor:pointer;font-size:12px}
+    border-radius:50%;border:0;background:rgba(0,0,0,.72);color:var(--ia-text);cursor:pointer;font-size:12px}
   .ia-img-add{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .ia-img-status{font-size:11.5px;color:var(--ia-text-dim)}
 </style>

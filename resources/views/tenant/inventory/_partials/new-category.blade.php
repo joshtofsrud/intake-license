@@ -20,7 +20,7 @@
 </div>
 <style>
   .nc-lbl{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .nc-add{background:none;border:0;padding:0;font-size:12.5px;font-weight:500;color:var(--ia-accent);cursor:pointer}
+  .nc-add{background:none;border:0;padding:0;font-size:12.5px;font-weight:500;color:var(--ia-link);cursor:pointer}
   .nc-add:hover{text-decoration:underline}
   .nc-panel{margin-top:10px;padding:12px 14px;border:.5px dashed var(--ia-border-strong);border-radius:var(--ia-r-md)}
   .nc-h{font-size:12.5px;font-weight:500;margin-bottom:8px}

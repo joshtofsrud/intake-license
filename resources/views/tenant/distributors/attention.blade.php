@@ -10,11 +10,11 @@
 /* a tile is a control now, so it looks like one. */
 a.at-chip{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
 a.at-chip:hover{border-color:var(--ia-border-strong)}
-a.at-chip.on{border-color:var(--ia-accent);background:rgba(224,166,75,.10)}
-a.at-chip.on .k{color:var(--ia-accent)}
+a.at-chip.on{border-color:var(--ia-accent);background:color-mix(in srgb, var(--ia-warn) 10%, transparent)}
+a.at-chip.on .k{color:var(--ia-link)}
 .at-chip .v{font-size:22px;font-weight:700;font-family:var(--ia-mono)}
 .at-chip .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);font-weight:600;margin-top:2px}
-.at-tbl input[type=checkbox],.at-bar input[type=checkbox]{accent-color:var(--ia-accent);width:15px;height:15px;cursor:pointer;vertical-align:middle}
+.at-tbl input[type=checkbox],.at-bar input[type=checkbox]{accent-color:var(--ia-switch-on);width:15px;height:15px;cursor:pointer;vertical-align:middle}
 .at-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .at-tbl th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--ia-border)}
 .at-tbl td{padding:11px 10px;border-bottom:.5px solid var(--ia-border);vertical-align:middle}
@@ -29,16 +29,16 @@ a.at-chip.on .k{color:var(--ia-accent)}
 /* the only new rules; fonts and everything else are the page's own. */
 .at-dup{border-color:var(--ia-accent);background:linear-gradient(0deg,var(--ia-accent-soft),var(--ia-accent-soft)),var(--ia-surface)}
 .at-dup-num{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center}
-.at-dup-v{font-size:34px;font-weight:700;line-height:1;color:var(--ia-accent)}
+.at-dup-v{font-size:34px;font-weight:700;line-height:1;color:var(--ia-link)}
 .at-dup-split{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .at-dup-split span{background:var(--ia-surface-2);border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:4px 10px;font-size:12px;color:var(--ia-text-muted)}
 .at-dup-split b{color:var(--ia-text);font-weight:700}
-.at-dup-split .look b{color:var(--ia-accent)}
+.at-dup-split .look b{color:var(--ia-link)}
 .at-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.at-dot.ok{background:#8FD14F}.at-dot.bad{background:#F26D6D}.at-dot.run{background:var(--ia-accent)}.at-dot.idle{background:var(--ia-text-muted)}
+.at-dot.ok{background:var(--ia-accent)}.at-dot.bad{background:var(--ia-bad)}.at-dot.run{background:var(--ia-accent)}.at-dot.idle{background:var(--ia-text-muted)}
 .at-chg{font-size:12.5px;line-height:1.6;max-width:430px}
-.at-chg .old{color:var(--ia-text-muted);text-decoration:line-through;text-decoration-color:rgba(242,109,109,.55)}
-.at-hl{background:rgba(205,233,138,.16);border-radius:3px;padding:0 2px;color:#cde98a}
+.at-chg .old{color:var(--ia-text-muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb, var(--ia-bad) 55%, transparent)}
+.at-hl{background:color-mix(in srgb, var(--ia-tint) 16%, transparent);border-radius:3px;padding:0 2px;color:var(--ia-link)}
 .at-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;
   color:var(--ia-text-dim);margin:6px 2px 10px}
 .at-legend-more{background:none;border:0;padding:0;font:inherit;font-size:11.5px;
@@ -57,14 +57,14 @@ body.at-bar-open .ia-mobile-nav{display:none}
    checkboxes selection depends on, so this is done by changing how they are
    displayed rather than by rebuilding them. */
 
-.at-chg .nb{color:#F26D6D;font-weight:700}
+.at-chg .nb{color:var(--ia-bad);font-weight:700}
 .at-chg .when{font-size:11px;color:var(--ia-text-muted)}
 .at-rowact{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .at-rowact .at-btn{padding:5px 11px;font-size:12px}
-.at-b-map{background:rgba(226,75,74,.16);color:#f0a3a3}
-.at-b-msrp{background:rgba(239,159,39,.16);color:#f0c78a}
-.at-b-van{background:rgba(120,140,170,.16);color:#aebbcf}
-.at-b-title{background:rgba(190,242,100,.15);color:#cde98a}
+.at-b-map{background:color-mix(in srgb, var(--ia-bad) 16%, transparent);color:var(--ia-bad)}
+.at-b-msrp{background:color-mix(in srgb, var(--ia-warn) 16%, transparent);color:var(--ia-warn)}
+.at-b-van{background:color-mix(in srgb, var(--ia-info) 16%, transparent);color:var(--ia-info)}
+.at-b-title{background:color-mix(in srgb, var(--ia-tint) 15%, transparent);color:var(--ia-link)}
 .at-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .at-sel{padding:7px 10px;border-radius:var(--ia-r-md);font-size:13px;border:1px solid var(--ia-border-strong);background:var(--ia-surface-2);color:var(--ia-text)}
 .at-seg{display:inline-flex;border:1px solid var(--ia-border-strong);border-radius:var(--ia-r-md);overflow:hidden;margin-bottom:14px}
@@ -79,12 +79,12 @@ body.at-bar-open .ia-mobile-nav{display:none}
 .at-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--ia-r-md);font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--ia-border-strong);background:var(--ia-surface-2);color:var(--ia-text)}
 .at-btn.primary{background:var(--ia-accent);color:var(--ia-accent-text);border-color:var(--ia-accent)}
 .at-banner{padding:11px 15px;border-radius:var(--ia-r-md);font-size:13px;margin-bottom:16px;border:1px solid}
-.at-ok{background:rgba(99,153,34,.15);border-color:rgba(99,153,34,.4);color:#cfe6ab}
+.at-ok{background:color-mix(in srgb, var(--ia-tint) 15%, transparent);border-color:color-mix(in srgb, var(--ia-tint) 40%, transparent);color:var(--ia-link)}
 .at-empty{text-align:center;padding:48px 20px;color:var(--ia-text-dim)}
 .at-empty .big{font-size:34px;margin-bottom:8px}
 .at-dim{color:var(--ia-text-dim)}
 .at-toggle{font-size:12px;color:var(--ia-text-dim)}
-.at-toggle a{color:var(--ia-accent);text-decoration:none}
+.at-toggle a{color:var(--ia-link);text-decoration:none}
 
 /* the mobile block lives at the END of the sheet.
    It was at the top, ahead of the base .at-btn and .at-sel rules; equal
@@ -325,7 +325,7 @@ body.at-bar-open .ia-mobile-nav{display:none}
         @if($nightlyNewer)
           nightly check
         @elseif($lastSyncRun && $lastSyncRun->error)
-          <span style="color:#f0a3a3">{{ \Illuminate\Support\Str::limit($lastSyncRun->error, 60) }}</span>
+          <span style="color:var(--ia-bad)">{{ \Illuminate\Support\Str::limit($lastSyncRun->error, 60) }}</span>
         @elseif(!empty($srStats))
           {{ number_format($srStats['linked'] ?? 0) }} items ·
           {{ number_format($srStats['cost_updated'] ?? 0) }} costs updated{{ !empty($lastSyncRun->dry_run) ? ' · preview only' : '' }}
@@ -381,20 +381,20 @@ body.at-bar-open .ia-mobile-nav{display:none}
       <div class="v">{{ $counts['total'] }}</div><div class="k">Open</div></a>
 
     <a class="at-chip {{ $tileOn === 'title_changed' ? 'on' : '' }}" href="{{ $tileHref('title_changed') }}">
-      <div class="v" style="color:#cde98a">{{ $counts['title'] ?? 0 }}</div><div class="k">Titles</div></a>
+      <div class="v" style="color:var(--ia-link)">{{ $counts['title'] ?? 0 }}</div><div class="k">Titles</div></a>
 
     <a class="at-chip {{ $tileOn === 'details_changed' ? 'on' : '' }}" href="{{ $tileHref('details_changed') }}">
-      <div class="v" style="color:#9fd0e8">{{ $counts['details'] ?? 0 }}</div><div class="k">Details</div></a>
+      <div class="v" style="color:var(--ia-st-confirmed)">{{ $counts['details'] ?? 0 }}</div><div class="k">Details</div></a>
 
     <a class="at-chip {{ $tileOn === 'below_map' ? 'on' : '' }}" href="{{ $tileHref('below_map') }}">
-      <div class="v" style="color:#f0a3a3">{{ $counts['below_map'] }}</div><div class="k">Below MAP</div></a>
+      <div class="v" style="color:var(--ia-bad)">{{ $counts['below_map'] }}</div><div class="k">Below MAP</div></a>
 
     <a class="at-chip {{ $tileOn === 'off_msrp' ? 'on' : '' }}" href="{{ $tileHref('off_msrp') }}">
-      <div class="v" style="color:#f0c78a">{{ $counts['off_msrp'] }}</div><div class="k">Off MSRP</div></a>
+      <div class="v" style="color:var(--ia-warn)">{{ $counts['off_msrp'] }}</div><div class="k">Off MSRP</div></a>
 
     {{-- the dropdown calls this one "Cost removed"; same flag, one name. --}}
     <a class="at-chip {{ $tileOn === 'cost_vanished' ? 'on' : '' }}" href="{{ $tileHref('cost_vanished') }}">
-      <div class="v" style="color:#aebbcf">{{ $counts['vanished'] }}</div><div class="k">Cost removed</div></a>
+      <div class="v" style="color:var(--ia-info)">{{ $counts['vanished'] }}</div><div class="k">Cost removed</div></a>
   </div>
 
   <form method="GET" action="{{ route('tenant.distributors.attention') }}" class="at-filter" id="at-filter-form">
@@ -467,7 +467,7 @@ body.at-bar-open .ia-mobile-nav{display:none}
     @if($flags->total() > $flags->count())
       <span style="margin-left:10px">
         <a href="#" onclick="atScope(true);return false;"
-           style="color:var(--ia-accent);font-weight:600;text-decoration:underline">Select all {{ number_format($flags->total()) }}</a>
+           style="color:var(--ia-link);font-weight:600;text-decoration:underline">Select all {{ number_format($flags->total()) }}</a>
         <span style="opacity:.45">·</span>
         <a href="#" onclick="atScope(false);atSelectPage(true);return false;"
            style="color:var(--ia-text-muted);text-decoration:underline">Select this page ({{ $flags->count() }})</a>
@@ -637,10 +637,10 @@ body.at-bar-open .ia-mobile-nav{display:none}
 
 @push('styles')
 <style>
-  .at-scope{background:rgba(224,166,75,.10);border:.5px solid rgba(224,166,75,.4);
+  .at-scope{background:color-mix(in srgb, var(--ia-warn) 10%, transparent);border:.5px solid color-mix(in srgb, var(--ia-warn) 40%, transparent);
     border-radius:var(--ia-r-md);padding:10px 13px;margin-bottom:10px;font-size:12.5px;line-height:1.6}
-  .at-scope.armed{background:rgba(240,138,138,.10);border-color:rgba(240,138,138,.45)}
-  .at-scope a{color:var(--ia-accent);font-weight:600;text-decoration:underline;margin-left:6px}
+  .at-scope.armed{background:color-mix(in srgb, var(--ia-bad) 10%, transparent);border-color:color-mix(in srgb, var(--ia-bad) 45%, transparent)}
+  .at-scope a{color:var(--ia-link);font-weight:600;text-decoration:underline;margin-left:6px}
   @media(max-width:720px){
     .at-bar{flex-wrap:wrap}
     .at-bar .at-btn{flex:1 1 46%}

@@ -5,8 +5,8 @@
 @push('styles')
 <style>
 /* "Best on desktop" mobile notice (patch #38). Hidden on >640px. */
-.recv-mobile-notice{display:none;background:rgba(250,180,106,.08);border:0.5px solid rgba(250,180,106,.25);border-radius:var(--ia-r-lg);padding:14px 16px;margin-bottom:16px}
-.recv-mobile-notice-title{font-size:13px;font-weight:600;color:#FAB46A;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.recv-mobile-notice{display:none;background:color-mix(in srgb, var(--ia-warn) 8%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-warn) 25%, transparent);border-radius:var(--ia-r-lg);padding:14px 16px;margin-bottom:16px}
+.recv-mobile-notice-title{font-size:13px;font-weight:600;color:var(--ia-warn);margin-bottom:4px;display:flex;align-items:center;gap:6px}
 .recv-mobile-notice-body{font-size:12px;color:var(--ia-text-muted);line-height:1.5}
 @media(max-width:640px){
   .recv-mobile-notice{display:block}
@@ -145,7 +145,7 @@
         box.innerHTML = '<div class="rcvn-h">Open ' + esc(vname) + ' POs for ' + esc(lname) + '</div>'
           + '<div class="ia-table-wrap"><table class="ia-table rcvn-pos"><thead><tr><th style="width:32px"></th><th>PO</th><th>Placed</th><th style="text-align:right">Lines still owed</th><th style="text-align:right">Units still owed</th><th>Expected</th></tr></thead><tbody>'
           + d.pos.map(function (p) {
-              return '<tr><td><input type="checkbox" name="po_ids[]" value="' + esc(p.id) + '" checked style="accent-color:var(--ia-accent)"></td><td><b>' + esc(p.po_number) + '</b></td><td>' + esc(p.placed || '') + '</td><td style="text-align:right">' + p.lines + '</td><td style="text-align:right">' + p.units + '</td><td>' + esc(p.expected || '') + '</td></tr>';
+              return '<tr><td><input type="checkbox" name="po_ids[]" value="' + esc(p.id) + '" checked style="accent-color:var(--ia-switch-on)"></td><td><b>' + esc(p.po_number) + '</b></td><td>' + esc(p.placed || '') + '</td><td style="text-align:right">' + p.lines + '</td><td style="text-align:right">' + p.units + '</td><td>' + esc(p.expected || '') + '</td></tr>';
             }).join('') + '</tbody></table></div>'
           + (other ? '<div class="rcvn-fine" style="margin-top:8px">' + esc(other) + '. A shipment receives at one location.</div>' : '');
       }).catch(function () { box.innerHTML = '<div class="rcvn-fine">Couldn\'t load POs. You can still start the shipment.</div>'; });

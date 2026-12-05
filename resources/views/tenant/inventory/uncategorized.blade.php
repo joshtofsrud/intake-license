@@ -33,9 +33,9 @@
       </span>
     </div>
     <style>
-      .uc-bkmode{color:var(--ia-text-dim);background:none;border:0;cursor:pointer;font:inherit} .uc-bkmode.on{background:rgba(190,242,100,.13);color:var(--ia-text);font-weight:600}
-      .uc-sug{font-size:10.5px;padding:1px 7px;border-radius:100px;background:rgba(125,184,232,.15);color:#9fd0f5;border:.5px solid rgba(125,184,232,.35)}
-      .uc-sug.rule{background:rgba(190,242,100,.12);color:var(--ia-accent);border-color:rgba(190,242,100,.35)}
+      .uc-bkmode{color:var(--ia-text-dim);background:none;border:0;cursor:pointer;font:inherit} .uc-bkmode.on{background:color-mix(in srgb, var(--ia-tint) 13%, transparent);color:var(--ia-text);font-weight:600}
+      .uc-sug{font-size:10.5px;padding:1px 7px;border-radius:100px;background:color-mix(in srgb, var(--ia-info) 15%, transparent);color:var(--ia-info);border:.5px solid color-mix(in srgb, var(--ia-info) 35%, transparent)}
+      .uc-sug.rule{background:color-mix(in srgb, var(--ia-tint) 12%, transparent);color:var(--ia-link);border-color:color-mix(in srgb, var(--ia-tint) 35%, transparent)}
       .uc-chip[hidden]{display:none !important}
     </style>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" id="ucBuckets">
@@ -72,7 +72,7 @@
         @foreach($live->take(3) as $a)
           <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:.5px solid var(--ia-border);border-radius:100px;color:var(--ia-text-muted)">
             <b style="color:var(--ia-text)">{{ number_format($a->item_count) }}</b> {{ $a->bucket_key ?: 'selected' }} → <b style="color:var(--ia-text)">{{ $a->category_name }}</b>
-            <button type="button" onclick="ucUndoPreview(@js($a->id))" style="background:none;border:0;color:var(--ia-accent);cursor:pointer;font-size:12px;text-decoration:underline;padding:0">Undo</button>
+            <button type="button" onclick="ucUndoPreview(@js($a->id))" style="background:none;border:0;color:var(--ia-link);cursor:pointer;font-size:12px;text-decoration:underline;padding:0">Undo</button>
           </span>
         @endforeach
         @if($live->count() > 3)<button type="button" id="ucRailMore" onclick="document.getElementById('ucRailAll').hidden=false;this.hidden=true" style="background:none;border:0;color:var(--ia-text-dim);cursor:pointer;text-decoration:underline;font-size:12px">+ {{ $live->count() - 3 }} more</button>@endif
@@ -81,7 +81,7 @@
         @foreach($live->slice(3) as $a)
           <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:.5px solid var(--ia-border);border-radius:100px;color:var(--ia-text-muted)">
             <b style="color:var(--ia-text)">{{ number_format($a->item_count) }}</b> {{ $a->bucket_key ?: 'selected' }} → <b style="color:var(--ia-text)">{{ $a->category_name }}</b>
-            <button type="button" onclick="ucUndoPreview(@js($a->id))" style="background:none;border:0;color:var(--ia-accent);cursor:pointer;font-size:12px;text-decoration:underline;padding:0">Undo</button>
+            <button type="button" onclick="ucUndoPreview(@js($a->id))" style="background:none;border:0;color:var(--ia-link);cursor:pointer;font-size:12px;text-decoration:underline;padding:0">Undo</button>
           </span>
         @endforeach
       </div>
@@ -127,7 +127,7 @@
               g.disabled = false;
               g.textContent = 'Undo ' + (d.count - d.kept).toLocaleString();
             })
-            .catch(function () { list.innerHTML = '<div style="padding:12px 0;color:#F08A8A">Could not load the items.</div>'; });
+            .catch(function () { list.innerHTML = '<div style="padding:12px 0;color:var(--ia-bad)">Could not load the items.</div>'; });
         };
       </script>
     @endif
@@ -196,8 +196,8 @@
   .uc-lab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-dim)}
   .uc-inp{font-size:12.5px;padding:6px 9px;border-radius:6px;border:.5px solid var(--ia-border);background:var(--ia-input-bg);color:var(--ia-text);font-family:inherit}
   .uc-chk{font-size:12px;color:var(--ia-text-dim);display:flex;align-items:center;gap:5px}
-  .uc-chk input{accent-color:var(--ia-accent)}
-  .uc-count{font-size:13px;color:var(--ia-accent)}
+  .uc-chk input{accent-color:var(--ia-switch-on)}
+  .uc-count{font-size:13px;color:var(--ia-link)}
   .uc-of{font-size:11.5px;color:var(--ia-text-dim)}
   .uc-carve-act{display:flex;align-items:center;gap:10px;margin-top:10px}
   .uc-tried{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -267,7 +267,7 @@
               </tbody>
             </table>
           </div>
-          <div style="margin:10px 2px 0;font-size:12px;color:var(--ia-text-dim)"><b id="ucN" style="color:var(--ia-accent);font-family:var(--ia-mono)">0</b> selected</div>
+          <div style="margin:10px 2px 0;font-size:12px;color:var(--ia-text-dim)"><b id="ucN" style="color:var(--ia-link);font-family:var(--ia-mono)">0</b> selected</div>
           @if($bucketTotal >= 500)<p style="font-size:12px;color:var(--ia-text-mute);margin-top:8px">Showing first 500 of this bucket. Assign some, then more will load.</p>@endif
         </div>
 
@@ -285,7 +285,7 @@
             </div>
           @endif
           @if(!empty($activeSuggestion) && $activeSuggestion['kind'] === 'rule')
-            <div style="margin:12px 14px 4px;border:.5px solid rgba(190,242,100,.35);background:rgba(190,242,100,.10);border-radius:12px;padding:13px 15px">
+            <div style="margin:12px 14px 4px;border:.5px solid color-mix(in srgb, var(--ia-tint) 35%, transparent);background:color-mix(in srgb, var(--ia-tint) 10%, transparent);border-radius:12px;padding:13px 15px">
               <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-dim);margin-bottom:5px">Suggested for this bucket</div>
               <div style="font-size:16px;font-weight:600">{{ $activeSuggestion['category_name'] }}</div>
               <div style="font-size:12.5px;color:var(--ia-text-muted);margin-top:5px;line-height:1.5">
@@ -322,19 +322,19 @@
                 {{ $node['name'] }} <span style="margin-left:auto;font-size:11px;color:var(--ia-text-mute);font-family:var(--ia-mono)">{{ $node['count'] }}</span>
               </div>
             @empty
-              <div style="padding:14px;font-size:12.5px;color:var(--ia-text-dim)">No categories yet. <a href="{{ route('tenant.inventory.categories.index') }}" style="color:var(--ia-accent)">Create one</a> first.</div>
+              <div style="padding:14px;font-size:12.5px;color:var(--ia-text-dim)">No categories yet. <a href="{{ route('tenant.inventory.categories.index') }}" style="color:var(--ia-link)">Create one</a> first.</div>
             @endforelse
           </div>
           <div style="padding:13px 15px;border-top:1px solid var(--ia-border)">
             <div id="ucCrumb" style="font-size:12px;color:var(--ia-text-dim);font-family:var(--ia-mono);margin-bottom:10px;min-height:16px">Pick a destination.</div>
             <div id="ucDelta" style="display:none;align-items:center;gap:9px;font-size:13px;color:var(--ia-text-dim);margin-bottom:12px">
-              <span id="ucHave" style="font-family:var(--ia-mono);font-size:17px;font-weight:700;color:var(--ia-text)">0</span><span>&rarr;</span><span id="ucAfter" style="font-family:var(--ia-mono);font-size:17px;font-weight:700;color:var(--ia-accent)">0</span>
-              <span id="ucAdding" style="margin-left:auto;font-size:12px;color:var(--ia-accent)"></span>
+              <span id="ucHave" style="font-family:var(--ia-mono);font-size:17px;font-weight:700;color:var(--ia-text)">0</span><span>&rarr;</span><span id="ucAfter" style="font-family:var(--ia-mono);font-size:17px;font-weight:700;color:var(--ia-link)">0</span>
+              <span id="ucAdding" style="margin-left:auto;font-size:12px;color:var(--ia-link)"></span>
             </div>
             <button type="submit" class="ia-btn ia-btn--primary" id="ucAssign" disabled style="width:100%;justify-content:center">Select items to assign</button>
           </div>
           <div style="padding:11px 15px;border-top:1px solid var(--ia-border)">
-            <span onclick="ucToggleNew()" style="color:var(--ia-accent);font-size:13px;font-weight:600;cursor:pointer">&#65291; New category&hellip;</span>
+            <span onclick="ucToggleNew()" style="color:var(--ia-link);font-size:13px;font-weight:600;cursor:pointer">&#65291; New category&hellip;</span>
             <div id="ucNewForm" style="display:none;flex-direction:column;gap:8px;margin-top:10px">
               <input id="ucNewName" placeholder="Category name" style="padding:8px 10px;border-radius:6px;border:1px solid var(--ia-border-strong);background:var(--ia-bg);color:var(--ia-text);font-size:13px">
               <select id="ucNewParent" style="padding:8px 10px;border-radius:6px;border:1px solid var(--ia-border-strong);background:var(--ia-bg);color:var(--ia-text);font-size:13px">
@@ -356,6 +356,8 @@
   function ucSel(){ return document.querySelectorAll('.uc-cb:checked').length; }
   function ucUpd(){
     const n = ucSel();
+    // nothing left to sort: the mapper isn't on the page, so there is nothing to update
+    if (!document.getElementById('ucN')) return;
     document.getElementById('ucN').textContent = n;
     const btn = document.getElementById('ucAssign');
     if (n === 0){ btn.disabled = true; btn.textContent = 'Select items to assign'; }
@@ -422,9 +424,9 @@
     let c;
     try {
       const res = await fetch(UC_QUICK, { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':token,'Accept':'application/json'}, body: JSON.stringify({ name, parent_id: parent }) });
-      if (!res.ok){ alert('Could not create category.'); return; }
+      if (!res.ok){ iaSay('Could not create category.'); return; }
       c = await res.json();
-    } catch (e){ alert('Could not create category.'); return; }
+    } catch (e){ iaSay('Could not create category.'); return; }
     const tree = document.getElementById('ucTree');
     const div = document.createElement('div');
     div.className = 'uc-node';

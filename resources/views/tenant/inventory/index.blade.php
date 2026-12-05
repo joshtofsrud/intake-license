@@ -44,23 +44,23 @@
 .inv-row-m:last-child{border-bottom:none}
 .inv-row-m:active{background:var(--ia-hover)}
 .inv-dot{width:8px;height:8px;border-radius:50%;background:var(--ia-accent);flex-shrink:0}
-.inv-dot.low{background:#FAB46A}
-.inv-dot.out{background:#F47373}
+.inv-dot.low{background:var(--ia-warn)}
+.inv-dot.out{background:var(--ia-bad)}
 .inv-identity-m{min-width:0;flex:1}
 .inv-name-m{font-size:14.5px;font-weight:500;color:var(--ia-text);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .inv-meta-m{font-size:11.5px;color:var(--ia-text-muted);margin-top:2px;line-height:1.3;display:flex;gap:6px;flex-wrap:wrap}
 .inv-sku-m{font-family:ui-monospace,monospace;font-size:11px;color:var(--ia-text-dim,rgba(255,255,255,.38))}
 .inv-right-m{text-align:right;flex-shrink:0;min-width:64px}
 .inv-stock-m{font-size:17px;font-weight:600;color:var(--ia-text);font-variant-numeric:tabular-nums;line-height:1}
-.inv-stock-m.low{color:#FAB46A}
-.inv-stock-m.out{color:#F47373}
+.inv-stock-m.low{color:var(--ia-warn)}
+.inv-stock-m.out{color:var(--ia-bad)}
 .inv-price-m{font-size:11.5px;color:var(--ia-text-muted);font-variant-numeric:tabular-nums;margin-top:4px}
 
 /* Page-head: stack on mobile, icon-button row right */
 .inv-head-m{display:none}
 .inv-actions-m{display:flex;gap:6px;align-items:center}
 .inv-icon-btn-m{width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--ia-surface);border:0.5px solid var(--ia-border);color:var(--ia-text-muted);text-decoration:none;font-family:inherit;font-size:16px;cursor:pointer}
-.inv-icon-btn-m.primary{background:var(--ia-accent);color:#000;border-color:var(--ia-accent);font-weight:600}
+.inv-icon-btn-m.primary{background:var(--ia-accent);color:var(--ia-accent-text);border-color:var(--ia-accent);font-weight:600}
 
 /* Toolbar (search + filter sheet trigger) */
 .inv-tb-m{display:none;gap:8px;margin-bottom:12px;align-items:center}
@@ -88,8 +88,8 @@
 .inv-sheet-group-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-muted);font-weight:500;margin-bottom:8px}
 .inv-sheet-options{display:flex;flex-wrap:wrap;gap:6px}
 .inv-sheet-option{padding:8px 14px;border-radius:8px;background:var(--ia-surface);border:0.5px solid var(--ia-border);color:var(--ia-text);font-size:13px;cursor:pointer;font-family:inherit}
-.inv-sheet-option.active{background:var(--ia-accent);color:#000;border-color:var(--ia-accent)}
-.inv-sheet-primary{width:100%;padding:14px;background:var(--ia-accent);color:#000;border:none;border-radius:var(--ia-r-md);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:4px}
+.inv-sheet-option.active{background:var(--ia-accent);color:var(--ia-accent-text);border-color:var(--ia-accent)}
+.inv-sheet-primary{width:100%;padding:14px;background:var(--ia-accent);color:var(--ia-accent-text);border:none;border-radius:var(--ia-r-md);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:4px}
 .inv-sheet-secondary{width:100%;padding:12px;background:transparent;color:var(--ia-text-muted);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);font-size:14px;margin-top:8px;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none;display:block}
 
 @media(max-width:640px){
@@ -126,14 +126,14 @@
 .inv-cattree .hd{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ia-text-muted);padding:4px 8px 8px}
 .inv-cattree a{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ia-text);font-size:13px}
 .inv-cattree a:hover{background:var(--ia-hover)}
-.inv-cattree a.sel{background:color-mix(in srgb, var(--ia-accent) 14%, transparent);color:var(--ia-accent);font-weight:700}
+.inv-cattree a.sel{background:color-mix(in srgb, var(--ia-accent) 14%, transparent);color:var(--ia-link);font-weight:700}
 .inv-cattree a .cnt{margin-left:auto;font-size:11.5px;color:var(--ia-text-muted);font-variant-numeric:tabular-nums}
-.inv-cattree a.sel .cnt{color:var(--ia-accent)}
+.inv-cattree a.sel .cnt{color:var(--ia-link)}
 .inv-cattree .kids{margin-left:12px;border-left:0.5px solid var(--ia-border);padding-left:5px}
 .inv-cattree .kids a{font-size:12.5px;color:var(--ia-text-2,var(--ia-text-muted))}
 .inv-scope{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px}
 .inv-loc{font-size:10.5px;font-weight:600;border-radius:100px;padding:2px 8px;border:0.5px solid var(--ia-border);color:var(--ia-text-muted);white-space:nowrap}
-.inv-loc.here{background:color-mix(in srgb, var(--ia-accent) 12%, transparent);border-color:color-mix(in srgb, var(--ia-accent) 40%, transparent);color:var(--ia-accent)}
+.inv-loc.here{background:color-mix(in srgb, var(--ia-accent) 12%, transparent);border-color:color-mix(in srgb, var(--ia-accent) 40%, transparent);color:var(--ia-link)}
 .inv-loc.zero{opacity:.45}
 .inv-locs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 .inv-catpath .par{color:var(--ia-text-muted)}
@@ -162,7 +162,7 @@
 .ivp .l{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ia-text-muted)}
 .ivp .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.2}
 .ivp .v.wait{color:var(--ia-text-dim)}
-.ivp .w .v:not(.wait){color:#EF9F27}
+.ivp .w .v:not(.wait){color:var(--ia-warn)}
 .ivp .s{font-size:11.5px;color:var(--ia-text-muted);margin-top:2px}
 .ivp .bars{display:flex;flex-direction:column;gap:3px;margin-top:6px}
 .ivp .bar{display:grid;grid-template-columns:112px 1fr 52px;gap:8px;align-items:center;font-size:11px;line-height:1.35;text-decoration:none;color:inherit}
@@ -267,7 +267,7 @@
 @endif
 
 @if(!$hasCategories)
-  <div class="ia-card" style="border-left: 4px solid var(--ia-accent); margin-bottom: 20px">
+  <div class="ia-card" style="border-left: 4px solid var(--ia-tint); margin-bottom: 20px">
     <div class="ia-card-body">
       <strong>Get started:</strong> Create at least one category before adding items. Categories help you organize and filter your inventory — Parts, Accessories, Supplies, etc.
     </div>
@@ -440,7 +440,7 @@
 @if(!empty($searchMissing))
   <div style="margin:0 0 12px;font-size:13px;color:var(--ia-text-muted)">
     No match for every word — showing results without
-    @foreach($searchMissing as $mw)<s style="color:#f2777a">{{ $mw }}</s>@if(! $loop->last), @endif @endforeach.
+    @foreach($searchMissing as $mw)<s style="color:var(--ia-bad)">{{ $mw }}</s>@if(! $loop->last), @endif @endforeach.
   </div>
 @elseif(!empty($searchCorrected))
   <div style="margin:0 0 12px;font-size:13px;color:var(--ia-text-muted)">
@@ -478,7 +478,7 @@
 <style>
   .inv-th-sort{color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
   .inv-th-sort:hover{color:var(--ia-text)}
-  .inv-th-sort.on{color:var(--ia-accent)}
+  .inv-th-sort.on{color:var(--ia-link)}
   .inv-pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px}
   /* MARKER-PAGER-RULES: no rules; the table's own rounded box separates them */
   .inv-pager--mobile{justify-content:center}
@@ -494,7 +494,7 @@
     min-width:28px;height:28px;padding:0 6px;border-radius:var(--ia-r-sm,6px);
     font-size:12px;color:var(--ia-text-muted);text-decoration:none}
   .inv-pager-num:hover{background:var(--ia-surface-2,rgba(255,255,255,.06));color:var(--ia-text)}
-  .inv-pager-num.is-here{background:var(--ia-accent,#7cc00a);color:#0b0b0b;font-weight:600}
+  .inv-pager-num.is-here{background:var(--ia-accent,#7cc00a);color:var(--ia-accent-text);font-weight:600}
   .inv-pager-gap{color:var(--ia-text-muted);font-size:12px;padding:0 2px}
   .ia-btn.is-off{opacity:.35;pointer-events:none}
   @media(max-width:640px){.inv-pager--top{display:none}}
@@ -664,7 +664,7 @@
 
 {{-- MARKER-LABELS: the selection bar is for everyone (Print labels); Merge only for those who may --}}
   <div id="inv-merge-bar" style="display:none;align-items:center;gap:12px;padding:10px 14px;margin-bottom:12px;
-       background:rgba(190,242,100,.08);border:0.5px solid rgba(190,242,100,.3);border-radius:8px;font-size:12.5px">
+       background:color-mix(in srgb, var(--ia-tint) 8%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-tint) 30%, transparent);border-radius:8px;font-size:12.5px">
     <span id="inv-merge-count"></span>
     {{-- MARKER-INV-BULK: change the ticked items in one go --}}
     <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
@@ -697,7 +697,7 @@
     <div class="ia-confirm-title" id="inv-sc-title">Set category</div>
     <input type="text" class="ia-input" id="inv-sc-q" placeholder="Find or make a category" autocomplete="off" style="width:100%;margin-top:6px">
     <div id="inv-sc-new" style="display:none;margin-top:8px;padding:9px 12px;border:.5px dashed var(--ia-border-strong);border-radius:var(--ia-r-md);font-size:13px">
-      <button type="button" class="nc-add" id="inv-sc-newbtn" style="background:none;border:0;color:var(--ia-accent);font-weight:500;cursor:pointer;padding:0"></button>
+      <button type="button" class="nc-add" id="inv-sc-newbtn" style="background:none;border:0;color:var(--ia-link);font-weight:500;cursor:pointer;padding:0"></button>
       <span style="color:var(--ia-text-muted)">under</span>
       <select class="ia-input" id="inv-sc-parent" style="width:auto;display:inline-block;padding:3px 8px;margin-left:4px">
         <option value="">Top level</option>
@@ -716,7 +716,7 @@
     </div>
   </div>
 </div>
-<style>.inv-sc-opt:hover{background:var(--ia-hover)}.inv-sc-opt.on{background:var(--ia-hover);color:var(--ia-accent);font-weight:600}</style>
+<style>.inv-sc-opt:hover{background:var(--ia-hover)}.inv-sc-opt.on{background:var(--ia-hover);color:var(--ia-link);font-weight:600}</style>
 
 @if(($canMergeItems ?? false))
 
@@ -1254,7 +1254,7 @@
     var warn = '';
     if (promised.length) {
       warn =
-        '<div style="margin-top:13px;background:rgba(242,119,122,.07);border:0.5px solid rgba(242,119,122,.35);'
+        '<div style="margin-top:13px;background:color-mix(in srgb, var(--ia-bad) 7%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-bad) 35%, transparent);'
         + 'border-radius:8px;padding:11px 13px;font-size:12px;color:var(--ia-text-muted);line-height:1.5">'
         + '<strong style="color:var(--ia-text)">Someone is waiting on this item.</strong> '
         + promised.map(esc).join(', ') + '. '
@@ -1285,17 +1285,17 @@
     }
 
     document.getElementById('inv-merge-body').innerHTML =
-      '<div style="border:0.5px dashed rgba(242,119,122,.5);border-radius:8px;padding:12px 14px;position:relative">'
+      '<div style="border:0.5px dashed color-mix(in srgb, var(--ia-bad) 50%, transparent);border-radius:8px;padding:12px 14px;position:relative">'
       + '<button type="button" class="ia-btn ia-btn--sm" style="position:absolute;right:10px;top:10px" onclick="invSwapMerge()">Swap</button>'
-      + '<div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#f2777a;margin-bottom:6px">MERGES AWAY</div>'
+      + '<div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--ia-bad);margin-bottom:6px">MERGES AWAY</div>'
       + '<div style="font-weight:650;font-size:13.5px;padding-right:64px">' + esc(p.loser.name) + '</div>'
       + '<div style="color:var(--ia-text-dim);font-size:11.5px">SKU ' + esc(p.loser.sku) + '</div>'
       + '</div>'
       + '<div style="text-align:center;margin:-8px 0;position:relative;z-index:2">'
       + '<span style="display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;'
-      + 'background:var(--ia-surface);border:0.5px solid rgba(126,224,129,.5);color:#7ee081">↓</span></div>'
-      + '<div style="border:0.5px solid rgba(126,224,129,.45);background:rgba(126,224,129,.05);border-radius:8px;padding:12px 14px">'
-      + '<div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#7ee081;margin-bottom:6px">KEPT</div>'
+      + 'background:var(--ia-surface);border:0.5px solid color-mix(in srgb, var(--ia-good) 50%, transparent);color:var(--ia-good)">↓</span></div>'
+      + '<div style="border:0.5px solid color-mix(in srgb, var(--ia-good) 45%, transparent);background:color-mix(in srgb, var(--ia-good) 5%, transparent);border-radius:8px;padding:12px 14px">'
+      + '<div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--ia-good);margin-bottom:6px">KEPT</div>'
       + '<div style="font-weight:650;font-size:13.5px">' + esc(p.survivor.name) + '</div>'
       + '<div style="color:var(--ia-text-dim);font-size:11.5px">SKU ' + esc(p.survivor.sku) + '</div>'
       + '</div>'
@@ -1314,7 +1314,7 @@
       + warn
       // this used to warn that old labels would stop
       // scanning. They no longer do, so it says what happens instead.
-      + '<div style="margin-top:13px;background:rgba(126,224,129,.06);border:0.5px solid rgba(126,224,129,.3);'
+      + '<div style="margin-top:13px;background:color-mix(in srgb, var(--ia-good) 6%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-good) 30%, transparent);'
       + 'border-radius:8px;padding:11px 13px;font-size:12px;color:var(--ia-text-muted);line-height:1.5">'
       + '<strong style="color:var(--ia-text)">Old labels keep scanning.</strong> '
       + '<strong>' + esc(p.loser.sku) + '</strong> and its barcodes become aliases of the kept item, '
@@ -1410,7 +1410,7 @@
 </script>
 <style>
   .mg-opt{opacity:.55}
-  .mg-opt.on{opacity:1;border-color:var(--ia-accent);color:var(--ia-accent)}
+  .mg-opt.on{opacity:1;border-color:var(--ia-accent);color:var(--ia-link)}
 </style>
 @endpush
 

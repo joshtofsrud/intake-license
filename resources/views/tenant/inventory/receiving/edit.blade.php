@@ -16,8 +16,8 @@
 @push('styles')
 <style>
 /* "Best on desktop" mobile notice (patch #38). Hidden on >640px. */
-.recv-mobile-notice{display:none;background:rgba(250,180,106,.08);border:0.5px solid rgba(250,180,106,.25);border-radius:var(--ia-r-lg);padding:14px 16px;margin-bottom:16px}
-.recv-mobile-notice-title{font-size:13px;font-weight:600;color:#FAB46A;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.recv-mobile-notice{display:none;background:color-mix(in srgb, var(--ia-warn) 8%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-warn) 25%, transparent);border-radius:var(--ia-r-lg);padding:14px 16px;margin-bottom:16px}
+.recv-mobile-notice-title{font-size:13px;font-weight:600;color:var(--ia-warn);margin-bottom:4px;display:flex;align-items:center;gap:6px}
 .recv-mobile-notice-body{font-size:12px;color:var(--ia-text-muted);line-height:1.5}
 @media(max-width:640px){
   .recv-mobile-notice{display:block}
@@ -148,7 +148,7 @@
       <button type="button" class="ia-btn ia-btn--ghost" id="rcv-pull" style="padding:4px 10px;font-size:12.5px">+ Lines from another {{ $vendor->name }} PO</button>
     @endif
     <button type="button" class="ia-btn ia-btn--ghost" onclick="rcvNewItem()"
-            style="padding:4px 10px;font-size:12.5px;color:var(--ia-accent,#BEF264)">+ New item</button>
+            style="padding:4px 10px;font-size:12.5px;color:var(--ia-link)">+ New item</button>
   </span>
 </div>
 
@@ -176,47 +176,43 @@
 <style>
   .rcv-legend{font-size:12.5px;color:var(--ia-text-muted);line-height:1.55;border-left:2px solid var(--ia-border-strong,var(--ia-border));padding:2px 0 2px 12px;margin:0 0 14px;max-width:900px}
   .rcv-legend b{color:var(--ia-text);font-weight:600}
-  .rcv-banner{border:0.5px solid rgba(245,196,81,.4);background:rgba(245,196,81,.08);border-radius:var(--ia-r-md);padding:10px 12px;font-size:13px;margin:0 0 14px;line-height:1.5}
-  .rcv-banner b{color:#c9972a}
+  .rcv-banner{border:0.5px solid color-mix(in srgb, var(--ia-warn) 40%, transparent);background:color-mix(in srgb, var(--ia-warn) 8%, transparent);border-radius:var(--ia-r-md);padding:10px 12px;font-size:13px;margin:0 0 14px;line-height:1.5}
+  .rcv-banner b{color:var(--ia-warn)}
   .rcv-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ia-border);border-bottom:1px solid var(--ia-border);margin-bottom:14px}
   .rcv-stats div{padding:10px 14px;border-right:1px solid var(--ia-border)}
   .rcv-stats div:last-child{border-right:0}
   .rcv-stats span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ia-text-muted)}
   .rcv-stats b{font-size:22px;font-weight:600}
-  .rcv-stats b.acc{color:var(--ia-accent)} .rcv-stats b.amb{color:#c9972a}
-  body.ia-theme-b .rcv-stats b.acc{color:#3B6D11}
+  .rcv-stats b.acc{color:var(--ia-link)} .rcv-stats b.amb{color:var(--ia-warn)}
   #rcv-lines td{vertical-align:top}
   .rcv-item{min-width:170px}
   .rcv-nm{font-weight:500}
   .rcv-sub{font-size:11.5px;color:var(--ia-text-muted);margin-top:2px}
-  .rcv-sub code{font-size:11px;color:var(--ia-accent)}
-  .rcv-warn{color:#c9972a}
+  .rcv-sub code{font-size:11px;color:var(--ia-link)}
+  .rcv-warn{color:var(--ia-warn)}
   .rcv-muted{color:var(--ia-text-muted)}
   .rcv-r{text-align:right}
   .rcv-nw{white-space:nowrap}
-  .rcv-a{color:var(--ia-accent);text-decoration:none}
-  body.ia-theme-b .rcv-a{color:#3B6D11}
+  .rcv-a{color:var(--ia-link);text-decoration:none}
   .rcv-num{width:70px;padding:3px 6px;text-align:right}
   .rcv-cost{width:80px}
   .rcv-sel{padding:3px 6px;font-size:12px}
   .rcv-date{width:136px;padding:3px 6px;font-size:12px}
   .rcv-icon{padding:2px 6px;color:var(--ia-text-muted)}
-  .rcv-unexp td{background:rgba(244,180,0,.05)}
-  .rcv-chip{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px;margin:1px 4px 1px 0;background:rgba(143,184,240,.10);color:#8FB8F0;white-space:nowrap}
-  .rcv-chip.done{background:rgba(190,242,100,.10);color:var(--ia-accent)}
-  body.ia-theme-b .rcv-chip.done{color:#3B6D11}
+  .rcv-unexp td{background:color-mix(in srgb, var(--ia-warn) 5%, transparent)}
+  .rcv-chip{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px;margin:1px 4px 1px 0;background:color-mix(in srgb, var(--ia-info) 10%, transparent);color:var(--ia-info);white-space:nowrap}
+  .rcv-chip.done{background:color-mix(in srgb, var(--ia-tint) 10%, transparent);color:var(--ia-link)}
   .rcv-chip.stock{background:rgba(200,200,200,.08);color:var(--ia-text-muted)}
   .rcv-pill{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;background:rgba(200,200,200,.08);color:var(--ia-text-muted);margin-right:6px}
-  .rcv-pill.ok{background:rgba(190,242,100,.10);color:var(--ia-accent)}
-  body.ia-theme-b .rcv-pill.ok{color:#3B6D11}
-  .rcv-pill.warn{background:rgba(245,196,81,.12);color:#c9972a}
-  .rcv-pill.bad{background:rgba(248,113,113,.12);color:#F87171}
+  .rcv-pill.ok{background:color-mix(in srgb, var(--ia-tint) 10%, transparent);color:var(--ia-link)}
+  .rcv-pill.warn{background:color-mix(in srgb, var(--ia-warn) 12%, transparent);color:var(--ia-warn)}
+  .rcv-pill.bad{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);color:var(--ia-bad)}
   .rcv-rest{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12px}
   .rcv-rest label{display:flex;align-items:center;gap:6px;white-space:nowrap}
-  .rcv-rest input[type=radio]{accent-color:var(--ia-accent)}
+  .rcv-rest input[type=radio]{accent-color:var(--ia-switch-on)}
   .rcv-link{display:inline-block;font-size:11.5px;color:var(--ia-text-muted);text-decoration:underline;margin-right:6px}
-  .rcv-addlbl{color:var(--ia-accent,#BEF264);font-weight:500;font-size:13px}
-  #rcv-newline td{background:rgba(190,242,100,.03)}
+  .rcv-addlbl{color:var(--ia-link);font-weight:500;font-size:13px}
+  #rcv-newline td{background:color-mix(in srgb, var(--ia-tint) 3%, transparent)}
   #rcv-newline-sku{padding:5px 9px;font-size:12.5px;width:100%;max-width:360px}
   .rcv-dlg .ia-confirm-card{max-width:560px}
   .rcv-dlg table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px}
@@ -248,7 +244,7 @@
   .rcvs-chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ia-font-mono, monospace); font-size: 12px;
     background: var(--ia-surface-2, rgba(255,255,255,.05)); border: .5px solid var(--ia-border); border-radius: 99px; padding: 3px 4px 3px 10px; }
   .rcvs-chip button { background: none; border: 0; color: var(--ia-text-muted); cursor: pointer; font-size: 13px; padding: 0 4px; }
-  .rcvs-ok { color: var(--ia-accent); font-size: 12px; font-weight: 600; }
+  .rcvs-ok { color: var(--ia-link); font-size: 12px; font-weight: 600; }
   .rcvs-short { color: var(--ia-text-muted); font-size: 12px; font-weight: 500; } /* not a warning */
 </style>
 <script>
@@ -318,8 +314,8 @@
 
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--ia-border)">
   <div id="rcv-commit-note" style="font-size:13px;color:var(--ia-text-muted)">
-    Commits <strong id="rcv-commit-lines" style="color:var(--ia-accent)">0 items</strong>,
-    <strong id="rcv-commit-units" style="color:var(--ia-accent)">0 units</strong>.
+    Commits <strong id="rcv-commit-lines" style="color:var(--ia-link)">0 items</strong>,
+    <strong id="rcv-commit-units" style="color:var(--ia-link)">0 units</strong>.
     @if($pos->isNotEmpty()) Lines left at 0 stay owed on their PO unless you cancel them. @else Backorder + unexpected lines stay on the shipment but won't write movements. @endif
   </div>
   {{-- patch-90 SO auto-link card — appears before commit form.
@@ -327,7 +323,7 @@
        Hidden inputs (so_arrivals[so_id] = qty) ride along with the commit POST. --}}
   @isset($matchedSos)
     @if($matchedSos->isNotEmpty() || ($neededHintCount ?? 0) > 0)
-      <div class="ia-card" style="margin-bottom:14px;border-left:3px solid var(--ia-accent)">
+      <div class="ia-card" style="margin-bottom:14px;border-left:3px solid var(--ia-tint)">
         <div class="ia-card-body" style="padding:14px 18px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
             <strong style="font-size:13px">Match special orders</strong>
@@ -391,7 +387,7 @@
           @endif
 
           @if(($neededHintCount ?? 0) > 0)
-            <p style="font-size:12px;color:var(--ia-amber);margin:8px 0 0;padding:8px 10px;background:rgba(245,158,11,0.06);border-radius:4px">
+            <p style="font-size:12px;color:var(--ia-amber);margin:8px 0 0;padding:8px 10px;background:color-mix(in srgb, var(--ia-warn) 6%, transparent);border-radius:4px">
               <strong>{{ $neededHintCount }} 'needed' SO{{ $neededHintCount === 1 ? '' : 's' }}</strong> also exist{{ $neededHintCount === 1 ? 's' : '' }} for these items. They won't auto-link — promote them to 'ordered' first if you want to fulfill from this shipment.
             </p>
           @endif
@@ -429,7 +425,7 @@
       <button type="button" class="ia-btn ia-btn--ghost" onclick="rcvCloseItemModal()" style="padding:2px 8px">×</button>
     </div>
 
-    <div id="rcv-item-modal-error" style="display:none;padding:8px 12px;background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.3);border-radius:4px;margin-bottom:12px;font-size:12.5px;color:#ff8080"></div>
+    <div id="rcv-item-modal-error" style="display:none;padding:8px 12px;background:color-mix(in srgb, var(--ia-bad) 12%, transparent);border:1px solid color-mix(in srgb, var(--ia-bad) 30%, transparent);border-radius:4px;margin-bottom:12px;font-size:12.5px;color:var(--ia-bad)"></div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px">
       <div class="ia-field">
@@ -715,7 +711,7 @@
       + ((plan.fill || []).length ? '<tr><td>Special orders arrive</td><td>' + plan.fill.map(esc).join(', ') + '</td></tr>' : '')
       + (plan.still || []).map(function (x) { return '<tr><td>' + esc(x.name) + ' on ' + esc(x.po) + '</td><td>' + (x.cancel ? x.qty + ' cancelled' : x.qty + ' still owed' + (x.date ? ', expected ' + esc(x.date) : '')) + '</td></tr>'; }).join('')
       + (plan.rejected || []).map(function (x) { return '<tr><td>' + esc(x.name) + ' not accepted</td><td>' + x.qty + (x.replace ? ' still owed' : ' cancelled') + '</td></tr>'; }).join('')
-      + (plan.invoiceFlag ? '<tr><td colspan="2" style="color:#c9972a;text-align:left">Invoice doesn\'t match — the shipment stays flagged.</td></tr>' : '');
+      + (plan.invoiceFlag ? '<tr><td colspan="2" style="color:var(--ia-warn);text-align:left">Invoice doesn\'t match — the shipment stays flagged.</td></tr>' : '');
     dialog('Commit {{ $shipment->shipment_number }}?', 'This puts the received units into stock. It can\'t be edited afterwards.', '<table>' + rows + '</table>', [
       { label: 'Go back' },
       { label: 'Commit', kind: 'primary', run: function () { form.dataset.rcvOk = '1'; if (typeof form.requestSubmit === 'function') { form.requestSubmit(); } else { form.submit(); } } },

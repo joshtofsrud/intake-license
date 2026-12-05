@@ -29,16 +29,16 @@
 .dc-prog-x{background:none;border:0;color:var(--ia-text-dim);font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
 .dc-prog-dot{width:8px;height:8px;border-radius:50%;background:var(--ia-accent);flex:none}
 .dc-prog[data-s="queued"] .dc-prog-dot,.dc-prog[data-s="running"] .dc-prog-dot{animation:dcPulse 1.2s ease-in-out infinite}
-.dc-prog[data-s="done"] .dc-prog-dot{background:#7fb33a}
-.dc-prog[data-s="failed"] .dc-prog-dot{background:#E24B4A}
+.dc-prog[data-s="done"] .dc-prog-dot{background:var(--ia-accent)}
+.dc-prog[data-s="failed"] .dc-prog-dot{background:var(--ia-bad)}
 .dc-prog[data-s="stalled"] .dc-prog-dot{background:var(--ia-warn,#D9A441)}
 @keyframes dcPulse{50%{opacity:.35}}
 .dc-prog-bar{height:4px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden;margin:8px 0 7px}
 .dc-prog-bar i{display:block;height:100%;width:0;background:var(--ia-accent);transition:width .6s ease}
-.dc-prog[data-s="done"] .dc-prog-bar i{background:#7fb33a}
-.dc-prog[data-s="failed"] .dc-prog-bar i{background:#E24B4A}
+.dc-prog[data-s="done"] .dc-prog-bar i{background:var(--ia-accent)}
+.dc-prog[data-s="failed"] .dc-prog-bar i{background:var(--ia-bad)}
 .dc-prog-text{color:var(--ia-text-muted);line-height:1.5}
-.dc-prog-err{margin:7px 0 0;padding-left:16px;color:#f0a3a3;font-size:12px;line-height:1.5}
+.dc-prog-err{margin:7px 0 0;padding-left:16px;color:var(--ia-bad);font-size:12px;line-height:1.5}
 .dc-prog-act{margin-top:9px}
 </style>
 @endpush

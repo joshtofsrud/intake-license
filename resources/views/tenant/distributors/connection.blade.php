@@ -5,7 +5,7 @@
 @push('styles')
 <style>
 .dc-toggle{width:38px;height:21px;border-radius:99px;border:.5px solid var(--ia-border);background:rgba(127,127,127,.18);position:relative;cursor:pointer;flex:none;padding:0;transition:.15s}
-.dc-toggle span{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#8a8a88;transition:.15s}
+.dc-toggle span{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--ia-border-strong);transition:.15s}
 .dc-toggle.on{background:var(--ia-accent-soft);border-color:var(--ia-accent)}
 .dc-toggle.on span{left:20px;background:var(--ia-accent)}
 .dc-card{background:var(--ia-surface);border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:22px;margin-bottom:18px}
@@ -24,9 +24,9 @@
 .dc-stat .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);font-weight:600}
 .dc-stat .v{font-size:20px;font-weight:700;font-family:var(--ia-mono);margin-top:3px}
 .dc-banner{padding:11px 15px;border-radius:var(--ia-r-md);font-size:13px;margin-bottom:16px;border:1px solid}
-.dc-ok{background:rgba(99,153,34,.15);border-color:rgba(99,153,34,.4);color:#cfe6ab}
-.dc-err{background:rgba(226,75,74,.12);border-color:rgba(226,75,74,.4);color:#f0a3a3}
-.dc-note{font-size:12px;color:var(--ia-text-dim);background:var(--ia-accent-soft);border:1px solid rgba(190,242,100,.2);border-radius:var(--ia-r-md);padding:10px 13px;margin-bottom:16px;line-height:1.5}
+.dc-ok{background:color-mix(in srgb, var(--ia-tint) 15%, transparent);border-color:color-mix(in srgb, var(--ia-tint) 40%, transparent);color:var(--ia-link)}
+.dc-err{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);border-color:color-mix(in srgb, var(--ia-bad) 40%, transparent);color:var(--ia-bad)}
+.dc-note{font-size:12px;color:var(--ia-text-dim);background:var(--ia-accent-soft);border:1px solid color-mix(in srgb, var(--ia-tint) 20%, transparent);border-radius:var(--ia-r-md);padding:10px 13px;margin-bottom:16px;line-height:1.5}
 .dc-unlock{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;font-size:12.5px;color:var(--ia-text-muted)}
 .dc-unlock b{color:var(--ia-text)}
 .dc-dim{color:var(--ia-text-dim)}
@@ -40,8 +40,8 @@
 .dc-wh-pos{font-size:11px;color:var(--ia-text-dim);margin-left:6px;font-family:var(--ia-mono);vertical-align:middle}
 .dc-wh-t .dc-toggle{vertical-align:middle}
 .dc-wh-t .dc-toggle[disabled]{opacity:.5;cursor:wait}
-.dc-wh-msg{font-size:11.5px;color:var(--ia-accent);margin-left:6px}
-.dc-wh-msg.err{color:#f0a3a3}
+.dc-wh-msg{font-size:11.5px;color:var(--ia-link);margin-left:6px}
+.dc-wh-msg.err{color:var(--ia-bad)}
 .dc-tip{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:.5px solid var(--ia-border-strong);font-size:9.5px;color:var(--ia-text-dim);cursor:help;position:relative;text-transform:none;letter-spacing:0;margin-left:3px}
 .dc-tip:hover::after,.dc-tip:focus::after{content:attr(data-tip);position:absolute;top:18px;right:-8px;width:240px;padding:8px 10px;background:var(--ia-surface);border:.5px solid var(--ia-border-strong);border-radius:var(--ia-r-md);font-size:11.5px;font-weight:400;line-height:1.45;color:var(--ia-text-muted);white-space:normal;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 </style>
@@ -76,7 +76,7 @@
           @endif
         </span>
       </div>
-      <a href="{{ route('tenant.cpos.home') }}" style="color:var(--ia-accent);text-decoration:none;white-space:nowrap">Open Connected POS →</a>
+      <a href="{{ route('tenant.cpos.home') }}" style="color:var(--ia-link);text-decoration:none;white-space:nowrap">Open Connected POS →</a>
     </div>
   @endif
 
@@ -125,9 +125,9 @@
                auth_failed on the same card. It now reflects the last test. --}}
           @php $st = $b['sub']->last_sync_status; @endphp
           @if ($st === 'connected')
-            <span style="color:var(--ia-accent)">connected</span><br>
+            <span style="color:var(--ia-link)">connected</span><br>
           @elseif ($st === 'auth_failed')
-            <span style="color:#E24B4A">credentials rejected</span><br>
+            <span style="color:var(--ia-bad)">credentials rejected</span><br>
           @elseif ($st === 'unreachable')
             {{-- not a credential problem. --}}
             <span style="color:var(--ia-warn,#D9A441)">couldn't reach it</span><br>
@@ -265,7 +265,7 @@
               Switches save straight away. <span class="dc-wh-msg" aria-live="polite"></span>
               @if ($wh['can_ship'] && \Illuminate\Support\Facades\Route::has('tenant.storefront.settings'))
                 Change the order online orders try them in on
-                <a href="{{ route('tenant.storefront.settings', ['tab' => 'ful']) }}" style="color:var(--ia-accent)">Online store, Fulfillment</a>.
+                <a href="{{ route('tenant.storefront.settings', ['tab' => 'ful']) }}" style="color:var(--ia-link)">Online store, Fulfillment</a>.
               @endif
             </div>
           @endif
@@ -422,7 +422,7 @@
 
             if (s.change > 0 && !d.running) {
               html += '<div style="font-size:12px;color:var(--ia-text-dim);background:var(--ia-accent-soft);'
-                + 'border:1px solid rgba(233,162,59,.25);border-radius:var(--ia-r-md);padding:10px 13px;margin-top:14px;line-height:1.55">'
+                + 'border:1px solid color-mix(in srgb, var(--ia-warn) 25%, transparent);border-radius:var(--ia-r-md);padding:10px 13px;margin-top:14px;line-height:1.55">'
                 + '<b>What this does.</b> ' + s.change.toLocaleString() + ' items still at the price the import gave them move to '
                 + t + ', ' + (s.delta_cents >= 0 ? 'raising' : 'lowering') + ' them by ' + money(s.delta_cents)
                 + ' in total, ' + Math.abs(s.avg_pct) + '% each on average. Prices you set yourself, and items with no '
@@ -527,15 +527,15 @@
   <div class="dc-card">
     <div style="font-size:12.5px;color:var(--ia-text-muted);padding:6px 0 2px">
       Each box refreshes its own distributor. To check every distributor at once and review
-      what changed, use <a href="{{ route('tenant.distributors.attention') }}" style="color:var(--ia-accent)">Catalog attention</a>.
+      what changed, use <a href="{{ route('tenant.distributors.attention') }}" style="color:var(--ia-link)">Catalog attention</a>.
     </div>
   </div>
 
   <div class="dc-card">
     <h2 class="dc-h">What your key unlocks</h2>
-    <div class="dc-unlock"><span style="color:var(--ia-accent)">&check;</span><div><b>Your dealer cost</b> — per-account pricing on every linked item.</div></div>
-    <div class="dc-unlock"><span style="color:var(--ia-accent)">&check;</span><div><b>Live availability</b> — per-warehouse stock on the item.</div></div>
-    <div class="dc-unlock"><span style="color:var(--ia-accent)">&check;</span><div><b>Pricing attention</b> — vanished cost/MAP/MSRP flags on items you stock.</div></div>
+    <div class="dc-unlock"><span style="color:var(--ia-link)">&check;</span><div><b>Your dealer cost</b> — per-account pricing on every linked item.</div></div>
+    <div class="dc-unlock"><span style="color:var(--ia-link)">&check;</span><div><b>Live availability</b> — per-warehouse stock on the item.</div></div>
+    <div class="dc-unlock"><span style="color:var(--ia-link)">&check;</span><div><b>Pricing attention</b> — vanished cost/MAP/MSRP flags on items you stock.</div></div>
     <div class="dc-unlock"><span class="dc-dim">&cir;</span><div class="dc-dim">Without a key: catalog, MAP and MSRP are visible, but cost, availability and flags stay hidden.</div></div>
   </div>
 </div>
