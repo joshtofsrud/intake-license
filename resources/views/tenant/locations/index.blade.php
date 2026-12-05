@@ -6,12 +6,9 @@
 @push('styles')
 <style>
 .loc-add-card {
-  background: var(--ia-surface);
-  border: 0.5px solid var(--ia-border);
-  border-radius: var(--ia-r-lg);
-  padding: 20px 24px;
   margin-bottom: 24px;
   display: none;
+  border-top:1px solid var(--ia-border);padding:18px 0 6px;
 }
 .loc-add-card.open { display: block; }
 
@@ -19,14 +16,12 @@
   display: flex; flex-direction: column; gap: 10px;
 }
 .loc-card {
-  background: var(--ia-surface);
-  border: 0.5px solid var(--ia-border);
-  border-radius: var(--ia-r-lg);
   padding: 16px 18px;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 16px;
   align-items: center;
+  border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px;
 }
 .loc-card.is-inactive { opacity: .55; }
 

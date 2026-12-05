@@ -3,7 +3,7 @@
 
 @push('styles')
 <style>
-.wls-group{background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:20px 24px;margin-bottom:16px}
+.wls-group{ margin-bottom:16px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .wls-group-title{font-size:14px;font-weight:500;margin-bottom:4px}
 .wls-group-sub{font-size:12.5px;color:var(--ia-text-muted);margin-bottom:16px}
 .wls-field{margin-bottom:14px}

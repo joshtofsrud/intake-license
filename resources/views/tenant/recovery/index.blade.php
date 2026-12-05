@@ -35,8 +35,8 @@
   .rs-inp .u{font-size:11.5px;color:var(--ia-text-muted);padding:0 10px 0 6px;border-left:0.5px solid var(--ia-border);align-self:stretch;display:flex;align-items:center}
   .rs-tog{appearance:none;-webkit-appearance:none;width:40px;height:23px;border-radius:99px;background:var(--ia-surface-2);border:0.5px solid var(--ia-border);position:relative;flex:none;cursor:pointer;transition:.15s;margin:0}
   .rs-tog::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--ia-border-strong);transition:.15s}
-  .rs-tog:checked{background:var(--ia-accent-soft);border-color:var(--ia-accent)}
-  .rs-tog:checked::after{left:19px;background:var(--ia-accent)}
+  .rs-tog:checked{background:var(--ia-switch-on);border-color:var(--ia-switch-on)}
+  .rs-tog:checked::after{left:19px;background:#fff}
   .rs-seg{display:flex;gap:4px;background:var(--ia-bg,rgba(0,0,0,.3));border:0.5px solid var(--ia-border);border-radius:9px;padding:3px;flex:none}
   .rs-seg label{font-size:12px;font-weight:500;color:var(--ia-text-muted);padding:6px 12px;border-radius:6px;cursor:pointer}
   .rs-seg input{display:none}
@@ -46,12 +46,9 @@
 
   /* Funnel card */
   .rec-funnel {
-    background: var(--ia-surface);
-    border: 0.5px solid var(--ia-border);
-    border-radius: var(--ia-r-lg);
-    padding: 20px 22px;
-    margin-bottom: 28px;
-  }
+  margin-bottom: 28px;
+  border-top:1px solid var(--ia-border);padding:18px 0 6px;
+}
   .rec-funnel-head {
     display: flex; align-items: baseline; justify-content: space-between;
     margin-bottom: 18px;
@@ -60,12 +57,10 @@
   .rec-funnel-head span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .45; }
   .rec-stages { display: flex; align-items: stretch; gap: 8px; }
   .rec-stage {
-    flex: 1; text-align: center;
-    background: var(--ia-surface-2);
-    border: 0.5px solid var(--ia-border);
-    border-radius: var(--ia-r-md);
-    padding: 16px 8px;
-  }
+  flex: 1;
+  text-align: center;
+  border-left:1px solid var(--ia-border);padding:2px 0 2px 16px;
+}
   .rec-stage-n { font-size: 28px; font-weight: 700; line-height: 1; }
   .rec-stage-l { font-size: 11px; color: var(--ia-text-muted); margin-top: 6px; }
   .rec-arrow {
@@ -88,15 +83,13 @@
   /* Worklist rows */
   .rec-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 30px; }
   .rec-row {
-    background: var(--ia-surface);
-    border: 0.5px solid var(--ia-border);
-    border-radius: var(--ia-r-lg);
-    padding: 16px 18px;
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 18px;
-    align-items: center;
-  }
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 18px;
+  align-items: center;
+  border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px;
+}
   .rec-name { font-size: 14px; font-weight: 600; }
   .rec-meta { font-size: 12px; color: var(--ia-text-muted); margin-top: 3px; }
   .rec-contact { font-size: 12px; color: var(--ia-text-muted); margin-top: 4px; word-break: break-word; }
@@ -182,11 +175,11 @@
   <p style="font-size:12.5px;color:var(--ia-text-muted);margin:0 0 14px">Regulars overdue against their own visit rhythm. A flagged reason comes from their last experience. @if(collect($atRisk)->contains(fn ($c) => ! empty($c['pos_visits']))) A day someone bought in your Connected POS counts as a visit, and is marked <b>From Connected POS</b>. @endif</p>
   @foreach($atRisk as $c)
     @php $flagged = !empty($c['reason']); @endphp
-    <div style="border:1px solid {{ $flagged ? 'rgba(224,162,60,.4)' : 'var(--ia-border)' }};background:{{ $flagged ? 'rgba(224,162,60,.08)' : 'var(--ia-surface)' }};border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <div style="border-bottom:1px solid var(--ia-border);{{ $flagged ? 'border-left:3px solid var(--ia-warn);padding-left:12px;' : 'padding-left:2px;' }}padding-top:13px;padding-bottom:13px;padding-right:2px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <div style="flex:1;min-width:190px">
         <div style="font-size:14px;font-weight:600">{{ $c['name'] ?: 'Customer' }}</div>
         <div style="font-size:11.5px;color:var(--ia-text-muted);margin-top:2px">
-          Normally every ~{{ $c['avg_gap_days'] }}d &middot; <b style="color:{{ $flagged ? '#e0a23c' : 'var(--ia-text)' }}">{{ $c['days_since'] }}d</b> since last visit &middot; {{ $c['visit_count'] }} visits{!! ! empty($c['pos_visits']) ? ' &middot; ' . (int) $c['pos_visits'] . ' From Connected POS' : '' !!}
+          Normally every ~{{ $c['avg_gap_days'] }}d &middot; <b style="color:{{ $flagged ? 'var(--ia-warn)' : 'var(--ia-text)' }}">{{ $c['days_since'] }}d</b> since last visit &middot; {{ $c['visit_count'] }} visits{!! ! empty($c['pos_visits']) ? ' &middot; ' . (int) $c['pos_visits'] . ' From Connected POS' : '' !!}
         </div>
         @if($flagged)
           <div style="font-size:12px;color:var(--ia-warn);margin-top:6px">&#8618; Likely why: {{ $c['reason'] }}</div>

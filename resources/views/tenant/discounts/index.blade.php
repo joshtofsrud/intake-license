@@ -5,10 +5,10 @@
 @push('styles')
 <style>
   .dc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-  .dc-card{background:var(--ia-surface);border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:16px 18px}
+  .dc-card{ border-left:1px solid var(--ia-border);padding:2px 0 2px 16px }
   .dc-num{font-size:23px;font-weight:740;letter-spacing:-.02em;color:var(--ia-text)}
   .dc-lbl{font-size:11.5px;color:var(--ia-text-dim);margin-top:3px}
-  .dc-box{background:var(--ia-surface);border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:18px;margin-bottom:20px}
+  .dc-box{ margin-bottom:20px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
   .dc-box h2{font-size:13px;font-weight:640;margin:0 0 12px;color:var(--ia-text)}
   .dc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
   .dc-f label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ia-text-dim);margin-bottom:5px}

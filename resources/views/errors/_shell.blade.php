@@ -30,6 +30,37 @@
       --mk-red:         #F47373;
       --mk-blue:        #75A8E0;
     }
+    @php
+      // MARKER-UNIFIED-ADMIN: an error inside a shop's admin wears the admin look
+      // (master admin's Theme values). Everywhere else (marketing site, a shop's
+      // public site, master admin) keeps the marketing colors above.
+      $errAdmin = false;
+      try {
+          // a shop's admin lives on its own subdomain; a missing page never reaches the
+          // shop lookup, so this is worked out from the address
+          $errHost = strtolower(request()->getHost());
+          $errRoot = strtolower((string) config('intake.domain', 'intake.works'));
+          $errSub  = str_ends_with($errHost, '.' . $errRoot) ? substr($errHost, 0, -strlen('.' . $errRoot)) : '';
+          $errAdmin = request()->is('admin', 'admin/*') && $errSub !== ''
+              && ! in_array($errSub, (array) config('intake.reserved_subdomains', []), true);
+      } catch (\Throwable $e) { $errAdmin = false; }
+      $errLk = fn (string $k) => \App\Support\AdminLook::value($k);
+    @endphp
+    @if($errAdmin)
+    :root {
+      --mk-accent:      {{ $errLk('ia-tint') }};
+      --mk-bg:          {{ $errLk('ia-bg') }};
+      --mk-bg2:         {{ $errLk('ia-surface') }};
+      --mk-text:        {{ $errLk('ia-text') }};
+      --mk-muted:       {{ $errLk('ia-text-muted') }};
+      --mk-border:      {{ $errLk('ia-border') }};
+      --mk-border-strong: {{ $errLk('ia-border-strong') }};
+    }
+    body { background-image: radial-gradient(1200px 520px at 20% -10%, {{ $errLk('ia-glow-1') }}, transparent 60%), radial-gradient(900px 500px at 100% 0%, {{ $errLk('ia-glow-2') }}, transparent 55%); background-repeat: no-repeat; background-attachment: fixed; }
+    .err-body { background: none !important; }
+    .btn-primary { background: {{ $errLk('ia-accent') }} !important; color: {{ $errLk('ia-accent-text') }} !important; }
+    .err-logo-mark { background: {{ $errLk('ia-accent') }} !important; }
+    @endif
     * { box-sizing: border-box; }
     html, body { height: 100%; }
     body {

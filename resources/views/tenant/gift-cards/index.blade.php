@@ -10,7 +10,7 @@
 @push('styles')
 <style>
   .gc-stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin-bottom:24px }
-  .gc-stat { padding:16px; border-radius:var(--ia-r-md); background:var(--ia-surface); border:0.5px solid var(--ia-border) }
+  .gc-stat { border-left:1px solid var(--ia-border);padding:2px 0 2px 16px }
   .gc-stat-label { font-size:11px; text-transform:uppercase; letter-spacing:.07em; font-weight:500; margin-bottom:8px; color:var(--ia-text-dim) }
   .gc-stat-value { font-size:24px; font-weight:500; line-height:1 }
   .gc-stat-sub { font-size:12px; margin-top:5px; color:var(--ia-text-dim) }
@@ -115,7 +115,7 @@
 </form>
 
 @if($rows->isEmpty())
-  <div class="ia-empty" style="background:var(--ia-surface);border:0.5px dashed var(--ia-border)">
+  <div class="ia-empty">
     <div class="ia-empty-title">No gift cards yet</div>
     <div class="ia-empty-desc">Sell one at the register with "+ Sell gift card", or issue one from here.</div>
   </div>

@@ -180,10 +180,9 @@
 
 /* Provider toggle (Stripe / PayPal) — preserved from old settings page */
 .provider-card {
-  border:0.5px solid var(--ia-border);
-  border-radius:var(--ia-r-lg);
-  padding:20px; margin-bottom:16px;
+  margin-bottom:16px;
   transition:border-color .12s;
+  border-top:1px solid var(--ia-border);padding:18px 0 6px;
 }
 .provider-card.enabled { border-color:var(--ia-accent); }
 .provider-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0; }
@@ -213,9 +212,9 @@
   border-radius:20px; font-weight:500; margin-left:8px;
 }
 .domain-badge.basic   { background:var(--ia-surface-2); color:var(--ia-text-muted); }
-.domain-badge.branded { background:#EEEDFE; color:var(--ia-info); }
-.domain-badge.scale   { background:#E1F5EE; color:var(--ia-good); }
-.domain-badge.custom  { background:#EAF3DE; color:var(--ia-link); }
+.domain-badge.branded { background:color-mix(in srgb, var(--ia-info) 14%, transparent); color:var(--ia-info); }
+.domain-badge.scale   { background:color-mix(in srgb, var(--ia-good) 14%, transparent); color:var(--ia-good); }
+.domain-badge.custom  { background:var(--ia-accent-soft); color:var(--ia-link); }
 
 /* notif-row styles removed — patch-406 (toggles moved to Communication Center) */
 
@@ -1760,8 +1759,8 @@
     .wot-row-l .d{font-size:11.5px;color:var(--ia-muted);margin-top:2px}
     .wot-switch{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:99px;background:var(--ia-input-bg);border:0.5px solid var(--ia-border);position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;margin:0}
     .wot-switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ia-muted);transition:all .15s}
-    .wot-switch:checked{background:var(--ia-accent);border-color:var(--ia-accent)}
-    .wot-switch:checked::after{left:18px;background:var(--ia-surface)}
+    .wot-switch:checked{background:var(--ia-switch-on);border-color:var(--ia-switch-on)}
+    .wot-switch:checked::after{left:18px;background:#fff}
     .wot-seg{display:flex;gap:6px;background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:8px;padding:4px;max-width:240px}
     .wot-seg label{flex:1;text-align:center;padding:8px;border-radius:5px;font-size:13px;cursor:pointer;color:var(--ia-muted);position:relative}
     .wot-seg input{position:absolute;opacity:0;pointer-events:none}

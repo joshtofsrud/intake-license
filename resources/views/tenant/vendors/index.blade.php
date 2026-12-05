@@ -105,7 +105,7 @@
 @if($vendors->isEmpty())
   <div class="ia-empty">
     <p>No vendors yet.</p>
-    <p class="ia-empty-sub">Add the vendors you buy from — QBP, Hawley, Amazon Business, the local distributor. Vendors are required for special orders and useful for tracking receiving.</p>
+    <p class="ia-empty-sub">Add the vendors you buy from. Vendors are required for special orders and useful for tracking receiving.</p>
   </div>
 @else
 
@@ -299,13 +299,12 @@
 
   .vendor-cards { display: flex; flex-direction: column; gap: 8px; }
   .vendor-card {
-    background: var(--ia-surface);
-    border: 0.5px solid var(--ia-border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-decoration: none; color: inherit;
-    display: block;
-  }
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px;
+}
   .vendor-card-top {
     display: flex; align-items: center; justify-content: space-between;
     gap: 10px; margin-bottom: 4px;

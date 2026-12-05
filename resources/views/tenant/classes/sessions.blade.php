@@ -38,7 +38,7 @@
 .cl-input,.cl-select{padding:8px 11px;background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);color:var(--ia-text);font-size:13px;outline:none;transition:border var(--ia-t);width:100%;font-family:inherit}
 .cl-input:focus,.cl-select:focus{border-color:var(--ia-accent)}
 .cl-select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none' stroke='rgba(255,255,255,.4)'><path d='M2 4l3 3 3-3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
-.cl-empty-week{padding:48px;text-align:center;background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-lg)}
+.cl-empty-week{ padding:48px;text-align:center }
 .cl-empty-week-title{font-size:15px;font-weight:500;color:var(--ia-text);margin-bottom:6px}
 .cl-empty-week-body{font-size:13px;color:var(--ia-text-muted)}
 .cl-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:400;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .15s}
@@ -85,7 +85,7 @@
 .cl-sched-day-group{margin-bottom:18px}
 .cl-sched-day-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-muted);font-weight:600;padding:0 4px 6px}
 .cl-sched-day-label.is-today{color:var(--ia-link)}
-.cl-sess-card-m{background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:12px;padding:14px;margin-bottom:8px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:background var(--ia-t)}
+.cl-sess-card-m{ padding:14px;margin-bottom:8px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:background var(--ia-t);border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px }
 .cl-sess-card-m:hover{background:var(--ia-hover)}
 .cl-sess-top-m{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .cl-sess-left-m{min-width:0;flex:1}

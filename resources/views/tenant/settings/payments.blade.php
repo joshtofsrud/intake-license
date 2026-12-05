@@ -5,7 +5,7 @@
 
 @push('styles')
 <style>
-.pay-card { background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: var(--ia-r-lg); padding: 24px; margin-bottom: 20px; }
+.pay-card { margin-bottom: 20px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .pay-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
 .pay-card-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
 .pay-card-sub { font-size: 12px; color: var(--ia-text-dim); font-weight: 400; margin-top: 4px; }
@@ -20,7 +20,7 @@
 .pay-features svg { width: 14px; height: 14px; color: var(--ia-link); flex-shrink: 0; margin-top: 3px; }
 
 .pay-status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 22px; }
-.pay-status-item { background: var(--ia-surface-2); border: 0.5px solid var(--ia-border); border-radius: var(--ia-r-md); padding: 14px 16px; }
+.pay-status-item { border-left:1px solid var(--ia-border);padding:2px 0 2px 16px }
 .pay-status-item-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ia-text-dim); margin-bottom: 8px; }
 .pay-status-item-value { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
 

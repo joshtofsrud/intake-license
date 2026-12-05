@@ -64,7 +64,7 @@
 .cp-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 
 /* ---- from distributor Import ---- */
-.im-card{background:var(--ia-surface);border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:22px;margin-bottom:18px}
+.im-card{ margin-bottom:18px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .im-h{font-size:15px;font-weight:600;margin:0 0 4px}
 .im-sub{font-size:12.5px;color:var(--ia-text-dim);margin-bottom:16px;line-height:1.5}
 .im-row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
@@ -77,7 +77,7 @@
 .im-btn.primary{background:var(--ia-accent);color:var(--ia-accent-text);border-color:var(--ia-accent)}
 .im-btn:disabled{opacity:.5;cursor:not-allowed}
 .im-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:6px 0 16px}
-.im-stat{background:var(--ia-surface-2);border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:13px 14px;text-align:center}
+.im-stat{ text-align:center;border-left:1px solid var(--ia-border);padding:2px 0 2px 16px }
 .im-stat .v{font-size:24px;font-weight:700;font-family:var(--ia-mono)}
 .im-stat .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);font-weight:600;margin-top:3px}
 .im-banner{padding:11px 15px;border-radius:var(--ia-r-md);font-size:13px;margin-bottom:16px;border:1px solid}

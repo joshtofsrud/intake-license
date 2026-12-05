@@ -9,12 +9,9 @@
 <style>
   /* Panel-specific traffic styles. Page chrome, tab bar, sections, strips and tables come from report-builder.css. */
   .rep-zone {
-    background: var(--ia-surface);
-    border: 1px solid var(--ia-border);
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 18px;
-  }
+  margin-bottom: 18px;
+  border-top:1px solid var(--ia-border);padding:18px 0 6px;
+}
   .rep-zone-head {
     display: flex; align-items: flex-start; justify-content: space-between;
     gap: 14px; flex-wrap: wrap; margin-bottom: 18px;

@@ -27,10 +27,10 @@
   .ml-archive:hover { background:rgba(0,0,0,.8); }
   .ml-del:hover { background:var(--ia-bad); }
   .ml-chip--arch { margin-left:6px; }
-  .ml-empty { border:.5px dashed var(--ia-border,rgba(255,255,255,.13)); border-radius:12px; padding:48px; text-align:center; color:var(--ia-dim,rgba(255,255,255,.5)); font-size:13.5px; }
+  .ml-empty { padding:48px;text-align:center;color:var(--ia-dim,rgba(255,255,255,.5));font-size:13.5px }
   .ml-upload-btn { position:relative; overflow:hidden; }
   .ml-upload-btn input { position:absolute; inset:0; opacity:0; cursor:pointer; }
-  .ml-meter { border:.5px solid var(--ia-border,rgba(255,255,255,.13)); border-radius:11px; padding:12px 14px; margin-bottom:18px; background:var(--ia-surface,#1c1c1c); }
+  .ml-meter { padding:12px 14px;margin-bottom:18px;border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px }
   .ml-meter-row { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-size:13px; }
   .ml-meter-row b { font-weight:600; font-variant-numeric:tabular-nums; }
   .ml-meter-plan { font-size:11.5px; color:var(--ia-dim,rgba(255,255,255,.55)); }

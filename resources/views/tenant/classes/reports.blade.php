@@ -10,7 +10,7 @@
 
 /* Headline strip */
 .rp-headline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
-.rp-head-card { background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: var(--ia-r-lg); padding: 18px 20px; position: relative; }
+.rp-head-card { position: relative;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .rp-head-card::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 2px; border-radius: 1px; }
 .rp-head-card.green::before { background: var(--ia-accent); }
 .rp-head-card.amber::before { background: var(--ia-warn); }
@@ -27,7 +27,7 @@
 /* Panel grid */
 .rp-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .rp-panel.full { grid-column: span 2; }
-.rp-panel { background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: var(--ia-r-lg); padding: 18px 20px 8px; display: flex; flex-direction: column; }
+.rp-panel { display: flex;flex-direction: column;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .rp-panel-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; gap: 12px; }
 .rp-panel-title-wrap { flex: 1; min-width: 0; }
 .rp-panel-title { font-size: 14px; font-weight: 600; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }

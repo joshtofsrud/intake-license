@@ -9,7 +9,7 @@
 .av-sub { display:flex; gap:20px; border-bottom:.5px solid var(--ia-border); margin-bottom:18px; }
 .av-sub a { padding:11px 2px; font-size:13px; color:var(--ia-text-muted); border-bottom:2px solid transparent; margin-bottom:-.5px; text-decoration:none; }
 .av-sub a.on { color:var(--ia-text); border-bottom-color:var(--ia-accent); font-weight:600; }
-.av-card { border:.5px solid var(--ia-border); border-radius:12px; background:var(--ia-surface); padding:18px; max-width:640px; }
+.av-card { padding:18px;max-width:640px }
 .av-grid { display:grid; grid-template-columns:96px repeat(7,1fr); gap:5px; }
 .av-h { font-size:10px; color:var(--ia-text-muted); text-align:center; padding:4px; text-transform:uppercase; letter-spacing:.04em; }
 .av-d { font-size:11.5px; color:var(--ia-text-muted); display:flex; align-items:center; }

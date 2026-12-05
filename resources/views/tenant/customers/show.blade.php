@@ -435,12 +435,9 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
     margin-bottom: 20px;
   }
   .cmd-stat {
-    background: var(--ia-surface);
-    border: 0.5px solid var(--ia-border);
-    border-radius: 10px;
-    padding: 10px 8px;
-    text-align: center;
-  }
+  text-align: center;
+  border-left:1px solid var(--ia-border);padding:2px 0 2px 16px;
+}
   .cmd-stat-value {
     font-size: 16px;
     font-weight: 600;
@@ -584,12 +581,10 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
 
   /* Notes */
   .cmd-note {
-    background: var(--ia-surface);
-    border: 0.5px solid var(--ia-border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-  }
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px;
+}
   .cmd-note-head {
     display: flex; align-items: center; justify-content: space-between;
     font-size: 11px;

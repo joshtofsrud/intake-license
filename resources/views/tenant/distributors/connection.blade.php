@@ -8,7 +8,7 @@
 .dc-toggle span{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--ia-border-strong);transition:.15s}
 .dc-toggle.on{background:var(--ia-accent-soft);border-color:var(--ia-accent)}
 .dc-toggle.on span{left:20px;background:var(--ia-accent)}
-.dc-card{background:var(--ia-surface);border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:22px;margin-bottom:18px}
+.dc-card{ margin-bottom:18px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .dc-h{font-size:15px;font-weight:600;margin:0 0 4px}
 .dc-sub{font-size:12.5px;color:var(--ia-text-dim);margin-bottom:16px;line-height:1.5}
 .dc-row{display:flex;gap:16px;flex-wrap:wrap}
@@ -20,7 +20,7 @@
 .dc-btn:disabled{opacity:.5;cursor:default}
 .dc-btn.primary{background:var(--ia-accent);color:var(--ia-accent-text);border-color:var(--ia-accent)}
 .dc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
-.dc-stat{background:var(--ia-surface-2);border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:13px 14px}
+.dc-stat{ border-left:1px solid var(--ia-border);padding:2px 0 2px 16px }
 .dc-stat .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);font-weight:600}
 .dc-stat .v{font-size:20px;font-weight:700;font-family:var(--ia-mono);margin-top:3px}
 .dc-banner{padding:11px 15px;border-radius:var(--ia-r-md);font-size:13px;margin-bottom:16px;border:1px solid}

@@ -19,7 +19,7 @@
 <style>
   .od-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
   @media(max-width:900px){.od-grid{grid-template-columns:1fr}}
-  .od-card{background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  .od-card{ margin-bottom:14px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
   .od-card h3{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ia-text-muted);margin-bottom:11px;font-weight:600}
   .od-line{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--ia-border);font-size:13px;align-items:center}
   .od-line:last-child{border-bottom:0}

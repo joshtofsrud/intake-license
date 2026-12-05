@@ -7,7 +7,7 @@
 <style>
 .wof-layout { display: flex; flex-direction: column; gap: 16px; }
 .wof-info-banner {
-  background: #E6F1FB;
+  background: color-mix(in srgb, var(--ia-info) 12%, transparent);
   color: var(--ia-info);
   border-left: 2px solid var(--ia-info);
   padding: 10px 14px;

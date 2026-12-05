@@ -20,7 +20,7 @@
   .od-st.completed{background:rgba(255,255,255,.06);color:var(--ia-text-muted)}
   .od-st.cancelled{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);color:var(--ia-bad)}
   .od-ful{font-size:11px;color:var(--ia-text-muted)}
-  .od-empty{text-align:center;padding:60px 20px;color:var(--ia-text-muted);background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:12px}
+  .od-empty{ text-align:center;padding:60px 20px;color:var(--ia-text-muted) }
   .od-pickbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:8px 12px;border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);font-size:13px}
   .od-tbl input[type=checkbox]{accent-color:var(--ia-switch-on)}
 </style>

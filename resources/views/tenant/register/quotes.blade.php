@@ -83,13 +83,13 @@
     gap:12px;margin-bottom:24px
   }
   .q-card{
-    background:var(--ia-surface);border:0.5px solid var(--ia-border);
-    border-radius:var(--ia-r-lg);padding:16px;cursor:pointer;
-    transition:border-color var(--ia-t),background var(--ia-t);
-    position:relative
-  }
-  .q-card:hover{border-color:var(--ia-border-strong);background:var(--ia-hover)}
-  .q-card.active{border-color:var(--ia-accent);background:color-mix(in srgb, var(--ia-tint) 4%, transparent)}
+  cursor:pointer;
+  transition:border-color var(--ia-t),background var(--ia-t);
+  position:relative;
+  border-left:1px solid var(--ia-border);padding:2px 0 2px 16px;
+}
+  .q-card:hover{background:var(--ia-hover)}
+  .q-card.active{box-shadow:inset 0 -2px 0 var(--ia-accent)}
   .q-card .q-card-label{
     font-size:11px;text-transform:uppercase;letter-spacing:.06em;
     color:var(--ia-text-dim);font-weight:600;margin-bottom:8px

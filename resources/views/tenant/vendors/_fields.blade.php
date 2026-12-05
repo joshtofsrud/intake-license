@@ -6,7 +6,7 @@
   <div class="ia-form-group">
     <label class="ia-form-label">Vendor name <span class="ia-required">*</span></label>
     <input type="text" name="name" class="ia-input" required value="{{ old('name') }}"
-           placeholder="e.g. QBP, Hawley, Amazon Business">
+           placeholder="Vendor name">
   </div>
   <div class="ia-form-group">
     <label class="ia-form-label">Account number</label>

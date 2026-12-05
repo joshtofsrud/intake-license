@@ -8,7 +8,7 @@
 
 @push('styles')
 <style>
-.tm-invite { background:var(--ia-surface); border:0.5px solid var(--ia-border); border-radius:var(--ia-r-lg); padding:20px 24px; margin-bottom:24px; display:none; }
+.tm-invite { margin-bottom:24px;display:none;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .tm-invite.open { display:block; }
 .tm-name { font-weight:500; font-size:13px; }
 .tm-name-sub { font-size:11px; color:var(--ia-text-dim); margin-top:1px; }

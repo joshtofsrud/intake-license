@@ -4,11 +4,8 @@
 @push('styles')
 <style>
 .cm-new-card {
-  background: var(--ia-surface);
-  border: 0.5px solid var(--ia-border);
-  border-radius: var(--ia-r-lg);
-  padding: 18px;
   margin-bottom: 20px;
+  border-top:1px solid var(--ia-border);padding:18px 0 6px;
 }
 .cm-new-form { display: flex; gap: 10px; align-items: stretch; }
 .cm-new-form input {
@@ -46,12 +43,10 @@
   gap: 16px;
   align-items: center;
   padding: 14px 16px;
-  background: var(--ia-surface);
-  border: 0.5px solid var(--ia-border);
-  border-radius: var(--ia-r-md);
   text-decoration: none;
   color: inherit;
   transition: background .1s;
+  border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px;
 }
 .cm-row:hover { background: var(--ia-hover); }
 
@@ -83,8 +78,15 @@
 }
 
 @media (max-width: 700px) {
-  .cm-row { grid-template-columns: 1fr; gap: 8px; }
-  .cm-row-stat { text-align: left; }
+  /* name on the left, status on the right, the figures on a line beneath;
+     it used to stack into a full-width pill, a stat and a stray chevron */
+  .cm-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .cm-row > :first-child { min-width: 0; }
+  .cm-status-pill { justify-self: end; }
+  .cm-row-stat { grid-column: 1 / -1; text-align: left; min-width: 0; }
+  .cm-row-stat br { display: none; }
+  .cm-row-stat-value::after { content: '\00a0'; }
+  .cm-row > div:last-child:not(.cm-row-stat) { display: none; }
   .cm-new-form { flex-direction: column; }
 }
 </style>

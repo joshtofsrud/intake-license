@@ -340,13 +340,11 @@
 /* Mobile cards */
 .so-cards { flex-direction: column; gap: 8px; }
 .so-card {
-  background: var(--ia-surface);
-  border: 0.5px solid var(--ia-border);
-  border-radius: 10px;
   padding: 14px 16px;
   text-decoration: none;
   color: inherit;
   display: block;
+  border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px;
 }
 .so-card-top {
   display: flex; align-items: center; justify-content: space-between;

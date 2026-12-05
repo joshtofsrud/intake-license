@@ -19,7 +19,7 @@
   .bm-section-h { font-size: 13px; font-weight: 600; margin: 0 0 4px; }
   .bm-section-sub { font-size: 12px; color: var(--ia-text-muted); margin-bottom: 16px; max-width: 620px; line-height: 1.5; }
   .bm-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ia-text-muted); margin: 20px 0 8px; }
-  .bm-item { display: flex; align-items: center; gap: 14px; background: var(--ia-surface); border: .5px solid var(--ia-border); border-radius: var(--ia-r-md); padding: 12px 14px; margin-bottom: 8px; }
+  .bm-item { display: flex;align-items: center;gap: 14px;padding: 12px 14px;margin-bottom: 8px;border-bottom:1px solid var(--ia-border);padding-left:2px;padding-right:2px }
   .bm-toggle { flex: none; }
   .bm-toggle input { width: 18px; height: 18px; accent-color: var(--ia-accent); cursor: pointer; }
   .bm-item-main { flex: 1; min-width: 0; }

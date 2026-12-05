@@ -13,8 +13,8 @@
 .pmx-tog input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; z-index:2; width:100%; height:100%; }
 .pmx-tog i { position:absolute; inset:0; border-radius:10px; background:var(--ia-surface-2,#1a1a1a); border:1px solid var(--ia-border-2,rgba(255,255,255,.2)); }
 .pmx-tog i::after { content:''; position:absolute; top:1.5px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--ia-border-strong); transition:left .15s; }
-.pmx-tog input:checked + i { background:var(--ia-accent); border-color:var(--ia-accent); }
-.pmx-tog input:checked + i::after { left:16px; background:var(--ia-accent-text,#0a0a0a); }
+.pmx-tog input:checked + i { background:var(--ia-switch-on); border-color:var(--ia-switch-on); }
+.pmx-tog input:checked + i::after { left:16px; background:#fff; }
 .pmx-b { border-top:.5px solid var(--ia-border); padding:14px 15px; display:none; }
 .pmx.open .pmx-b { display:block; }
 .pmx-row { display:grid; grid-template-columns:140px 1fr; gap:10px; align-items:center; margin-bottom:10px; font-size:12px; }

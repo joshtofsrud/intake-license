@@ -4,7 +4,7 @@
 
 @push('styles')
 <style>
-.at-card{background:var(--ia-surface);border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:20px;margin-bottom:18px}
+.at-card{ margin-bottom:18px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
 .at-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .at-chip{background:var(--ia-surface-2);border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:11px 16px;min-width:120px}
 /* a tile is a control now, so it looks like one. */

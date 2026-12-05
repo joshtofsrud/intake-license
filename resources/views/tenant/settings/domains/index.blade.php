@@ -51,7 +51,7 @@
   .dm-pill.suspended::before { background:var(--ia-text-3,#888); }
   @keyframes dm-pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
 
-  .dm-pitch { background:color-mix(in srgb, var(--ia-tint) 3%, transparent); border:1px solid color-mix(in srgb, var(--ia-tint) 18%, transparent); border-radius:12px; padding:24px; margin-bottom:16px; }
+  .dm-pitch { margin-bottom:16px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
   .dm-pitch-row { display:flex; gap:20px; align-items:flex-start; }
   .dm-pitch-icon { font-size:28px; }
   .dm-pitch-title { font-size:14px; font-weight:700; margin-bottom:6px; }

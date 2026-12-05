@@ -35,7 +35,7 @@
   .reg-tab-link:hover{color:var(--ia-text)}
   .reg-tab-link.active{color:var(--ia-text);border-bottom-color:var(--ia-accent)}
 
-  .rs-card{background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:20px 24px;margin-bottom:16px;max-width:720px}
+  .rs-card{ margin-bottom:16px;max-width:720px;border-top:1px solid var(--ia-border);padding:18px 0 6px }
   .rs-card h2{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
   .rs-card .rs-desc{font-size:13px;color:var(--ia-text-dim);margin-bottom:14px;line-height:1.55}
   .rs-row{display:flex;align-items:center;gap:12px}

@@ -10,7 +10,7 @@
 .td-meta { font-size:11px; color:var(--ia-text-dim); margin-top:3px; }
 .td-back { font-size:12px; color:var(--ia-text-dim); display:inline-flex; align-items:center; gap:4px; margin-bottom:12px; text-decoration:none; }
 .td-back:hover { color:var(--ia-text-muted); }
-.td-empty { padding:28px; text-align:center; border:0.5px dashed var(--ia-border-strong); border-radius:var(--ia-r-md); font-size:12px; color:var(--ia-text-dim); }
+.td-empty { padding:22px 0; text-align:left; font-size:13px; color:var(--ia-text-dim); }
 </style>
 @endpush
 

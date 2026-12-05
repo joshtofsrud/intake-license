@@ -122,7 +122,7 @@
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .inv-row-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; flex-wrap: wrap; }
 .inv-split{display:flex;gap:16px;align-items:flex-start}
-.inv-cattree{width:230px;flex:none;background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-lg);padding:10px}
+.inv-cattree{ width:230px;flex:none;padding:10px }
 .inv-cattree .hd{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ia-text-muted);padding:4px 8px 8px}
 .inv-cattree a{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ia-text);font-size:13px}
 .inv-cattree a:hover{background:var(--ia-hover)}
@@ -153,7 +153,9 @@
 
 <style>
 /* MARKER-INV-FAST-LOAD: numbers strip, chart, placeholders */
-.ivp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);border:.5px solid var(--ia-border);border-radius:var(--ia-r-lg);margin-bottom:10px;overflow:hidden}
+/* a ruled strip, not a box: dividers between the figures, nothing around them */
+.ivp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);margin-bottom:10px;overflow:hidden}
+.ivp>:first-child{padding-left:2px}
 .ivp>a,.ivp>div{padding:13px 16px;border-right:.5px solid var(--ia-border);min-width:0;text-decoration:none;color:inherit}
 .ivp>:last-child{border-right:0}
 .ivp-t{transition:background .15s}

@@ -422,9 +422,13 @@ html.ia-sb-collapsed .ia-sidebar { padding-top: 10px; }
 .ia-card-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 14px; }
 .ia-card-title { font-size: 15px; font-weight: 600; letter-spacing: -.005em; text-transform: none; color: var(--ia-text); }
 
+/* a figure with a rule beside it, not a tile */
 .ia-stat {
-  background: color-mix(in srgb, var(--ia-surface) 72%, transparent);
-  border: 1px solid var(--ia-border);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--ia-border);
+  border-radius: 0;
+  padding: 2px 0 2px 16px;
 }
 .ia-stat-label { color: var(--ia-text-dim); font-weight: 600; letter-spacing: .08em; }
 .ia-stat-value { color: var(--ia-text); font-weight: 700; letter-spacing: -.02em; }
@@ -460,7 +464,8 @@ body.ia-theme-c .ia-badge { font-weight: 600; }
 .ia-note-body   { color: var(--ia-text); }
 
 /* Empty state */
-.ia-empty { background: color-mix(in srgb, var(--ia-surface) 72%, transparent); border: 1px solid var(--ia-border); }
+/* empty states sit on the page: no box around a sentence */
+.ia-empty { background: transparent; border: 0; padding: 40px 24px; }
 .ia-empty-icon { background: var(--ia-surface-2); }
 
 /* Flash */
@@ -548,3 +553,7 @@ body.ia-theme-c .sa-panel {
 body.ia-theme-c input[type="checkbox"],
 body.ia-theme-c input[type="radio"],
 body.ia-theme-c input[type="range"] { accent-color: var(--ia-switch-on); }
+
+/* Sections that set their own padding inline were written as boxes; as flat
+   sections their content lines up with everything else on the page. */
+.ia-card:not(.ia-card--box)[style*="padding"] { padding-left: 0 !important; padding-right: 0 !important; }

@@ -331,10 +331,7 @@
   .vendor-stats { grid-template-columns: repeat(2, 1fr); }
 }
 .vendor-stat {
-  background: var(--ia-surface);
-  border: 0.5px solid var(--ia-border);
-  border-radius: var(--ia-r-lg);
-  padding: 14px 16px;
+  border-left:1px solid var(--ia-border);padding:2px 0 2px 16px;
 }
 .vendor-stat-label {
   font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;

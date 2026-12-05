@@ -134,8 +134,7 @@
   .np-del { background:none; border:none; color:var(--ia-text-dim); font-size:17px; line-height:1; cursor:pointer;
             padding:0 2px; }
   .np-del:hover { color:var(--ia-warn); }
-  .np-empty { padding:28px; text-align:center; font-size:13px; color:var(--ia-text-dim);
-              border:.5px dashed var(--ia-border); border-radius:10px; }
+  .np-empty { padding:22px 0; font-size:13px; color:var(--ia-text-dim); }
 </style>
 
 
