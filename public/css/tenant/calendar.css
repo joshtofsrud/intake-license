@@ -239,7 +239,7 @@
    Overrides the resource-color border-left with a clear "attention needed" signal.
    Admin should click through, confirm or adjust the time, then clear the flag. */
 .ia-cal-appt.needs-review {
-  border: 1px dashed #d97706;
+  border: 1px dashed var(--ia-warn);
   border-left-width: 3px;
 }
 .ia-cal-appt.needs-review::after {
@@ -249,8 +249,8 @@
   right: 4px;
   width: 12px;
   height: 12px;
-  background: #d97706;
-  color: #fff;
+  background: var(--ia-warn);
+  color: var(--ia-accent-text);
   border-radius: 50%;
   font-size: 9px;
   font-weight: 700;
@@ -347,7 +347,7 @@
   border: 0.5px dashed var(--ia-accent, #BEF264);
   background: var(--ia-accent-soft, rgba(190,242,100,.12));
   border-radius: var(--ia-r-sm, 4px);
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   font-size: 10px;
   display: flex;
   align-items: center;
@@ -371,7 +371,7 @@
   left: 0;
   height: 0;
   border-top: 1.5px solid var(--ia-accent, #BEF264);
-  box-shadow: 0 0 6px rgba(190,242,100,.5);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ia-tint) 50%, transparent);
   z-index: 4;
   pointer-events: none;
 }
@@ -418,7 +418,7 @@
   line-height: 1.6;
 }
 .ia-cal-empty-body a {
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   font-weight: 500;
   margin-left: 4px;
 }
@@ -594,9 +594,9 @@ body.ia-theme-c .ia-cal-appt:hover {
 .qb-result-email { font-size: 11px; color: var(--ia-text-muted, #888); }
 
 .qb-error {
-  background: rgba(226, 75, 74, .1);
-  border: 0.5px solid rgba(226, 75, 74, .25);
-  color: #d04444;
+  background: color-mix(in srgb, var(--ia-bad) 10%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent);
+  color: var(--ia-bad);
   padding: 8px 12px;
   border-radius: var(--ia-r-md, 6px);
   font-size: 12px;
@@ -655,9 +655,10 @@ body.ia-theme-c .ia-cal-appt:hover {
   border-color: var(--ia-border-strong, rgba(0,0,0,.18));
 }
 .ia-cal-fchip.is-on {
-  background: var(--ia-text, #111);
-  color: var(--ia-bg, #fff);
-  border-color: var(--ia-text, #111);
+  /* shown: a soft fill, not a row of bright buttons */
+  background: var(--ia-accent-soft);
+  color: var(--ia-text);
+  border-color: color-mix(in srgb, var(--ia-tint) 40%, transparent);
 }
 .ia-cal-fchip.is-on:hover {
   opacity: 0.92;
@@ -712,10 +713,6 @@ body.ia-theme-c .ia-cal-appt:hover {
 }
 
 /* Theme C dark mode adjustments */
-body.ia-theme-c .ia-cal-fchip.is-on {
-  background: var(--ia-text, #f0f0f0);
-  color: var(--ia-bg, #111);
-}
 body.ia-theme-c .ia-cal-fchip-solo {
   background: var(--ia-surface, #1a1a1a);
 }
@@ -882,7 +879,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 .ia-cal-sheet-check {
   font-size: 18px;
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   font-weight: 600;
   margin-left: 4px;
 }
@@ -902,7 +899,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 /* In progress: thicker accent border-left to signal active work */
 .ia-cal-appt.status-in-progress {
   border-left-width: 4px;
-  box-shadow: inset 2px 0 0 var(--ia-accent);
+  box-shadow: inset 2px 0 0 var(--ia-st-progress);
 }
 
 /* Completed: muted, with a subtle check overlay in the top-right */
@@ -917,7 +914,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #3B6D11;
+  background: var(--ia-accent);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M2 5l2 2 4-4' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
   background-repeat: no-repeat;
   background-position: center;
@@ -939,8 +936,8 @@ body.ia-theme-c .ia-cal-fchip-solo {
 /* Refunded: similar to cancelled but with amber tint */
 .ia-cal-appt.status-refunded {
   opacity: .45;
-  background: rgba(186, 117, 23, .15) !important;
-  border-left-color: #BA7517 !important;
+  background: color-mix(in srgb, var(--ia-st-cancelled) 15%, transparent) !important;
+  border-left-color: var(--ia-st-cancelled) !important;
 }
 .ia-cal-appt.status-refunded .ia-cal-appt-name {
   text-decoration: line-through;
@@ -996,7 +993,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   background: rgba(255, 255, 255, 0.015);
 }
 .ia-cal-week-day-head.is-today {
-  background: rgba(204, 246, 51, 0.08);
+  background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
 }
 .ia-cal-week-day-short {
   text-transform: uppercase;
@@ -1010,7 +1007,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   color: var(--ia-text, #E8E8E0);
 }
 .ia-cal-week-day-head.is-today .ia-cal-week-day-num {
-  color: var(--ia-accent, #CCF633);
+  color: var(--ia-link);
   font-weight: 600;
 }
 
@@ -1071,10 +1068,10 @@ body.ia-theme-c .ia-cal-fchip-solo {
   background: rgba(255, 255, 255, 0.015);
 }
 .ia-cal-week-cell.is-today {
-  background: rgba(204, 246, 51, 0.04);
+  background: color-mix(in srgb, var(--ia-tint) 4%, transparent);
 }
 .ia-cal-week-cell.is-today:hover {
-  background: rgba(204, 246, 51, 0.08);
+  background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
 }
 
 .ia-cal-week-cell-empty {
@@ -1124,7 +1121,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 .ia-cal-week-item.status-in-progress {
   border-left-width: 4px;
-  box-shadow: inset 2px 0 0 var(--ia-accent, #CCF633);
+  box-shadow: inset 2px 0 0 var(--ia-st-progress);
 }
 .ia-cal-week-item.status-completed {
   opacity: 0.55;
@@ -1210,10 +1207,10 @@ body.ia-theme-c .ia-cal-fchip-solo {
   background: rgba(255, 255, 255, 0.015);
 }
 .ia-cal-month-cell.is-today {
-  background: rgba(204, 246, 51, 0.06);
+  background: color-mix(in srgb, var(--ia-tint) 6%, transparent);
 }
 .ia-cal-month-cell.is-today:hover {
-  background: rgba(204, 246, 51, 0.12);
+  background: color-mix(in srgb, var(--ia-tint) 12%, transparent);
 }
 
 .ia-cal-month-num {
@@ -1222,7 +1219,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   color: var(--ia-text, #E8E8E0);
 }
 .ia-cal-month-cell.is-today .ia-cal-month-num {
-  color: var(--ia-accent, #CCF633);
+  color: var(--ia-link);
   font-weight: 700;
 }
 .ia-cal-month-cell.is-out-month .ia-cal-month-num {
@@ -1239,7 +1236,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 .ia-cal-month-bar {
   height: 4px;
   border-radius: 2px;
-  background: #888;
+  background: var(--ia-border-strong);
   cursor: help;
 }
 .ia-cal-month-bar.status-pending {
@@ -1251,11 +1248,11 @@ body.ia-theme-c .ia-cal-fchip-solo {
     transparent 2px,
     transparent 4px
   ) !important;
-  background-color: #888;
+  background-color: var(--ia-border-strong);
 }
 .ia-cal-month-bar.status-in-progress {
   height: 5px;
-  box-shadow: 0 0 0 1px var(--ia-accent, #CCF633);
+  box-shadow: 0 0 0 1px var(--ia-st-progress);
 }
 .ia-cal-month-bar.status-completed {
   opacity: 0.4;
@@ -1371,7 +1368,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   color: var(--ia-text, #E8E8E0);
 }
 .ia-cal-legend-text a {
-  color: var(--ia-accent, #CCF633);
+  color: var(--ia-link);
   text-decoration: none;
 }
 .ia-cal-legend-text a:hover { text-decoration: underline; }
@@ -1403,7 +1400,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 .ia-cal-legend-swatch.is-status-in-progress {
   border-left-width: 4px;
-  box-shadow: inset 2px 0 0 var(--ia-accent, #CCF633);
+  box-shadow: inset 2px 0 0 var(--ia-st-progress);
 }
 .ia-cal-legend-swatch.is-status-completed {
   opacity: 0.55;
@@ -1416,7 +1413,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #3B6D11;
+  background: var(--ia-accent);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M2 5l2 2 4-4' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
   background-repeat: no-repeat;
   background-position: center;
@@ -1436,7 +1433,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 
 .ia-cal-legend-swatch.is-hold {
   border: 1px dashed var(--ia-accent, #CCF633);
-  background: rgba(204, 246, 51, 0.08);
+  background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
 }
 
 .ia-cal-legend-swatch.is-break {
@@ -1478,9 +1475,9 @@ body.ia-theme-c .ia-cal-fchip-solo {
   letter-spacing: 0.04em;
   padding: 1px 4px;
   border-radius: 2px;
-  background: rgba(239, 159, 39, 0.18);
-  color: #EF9F27;
-  border: 1px solid rgba(239, 159, 39, 0.35);
+  background: color-mix(in srgb, var(--ia-warn) 18%, transparent);
+  color: var(--ia-warn);
+  border: 1px solid color-mix(in srgb, var(--ia-warn) 35%, transparent);
   line-height: 1.2;
   pointer-events: none;
 }
@@ -1488,7 +1485,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 /* In-progress override: keep the inset accent visible alongside cluster shadow */
 .ia-cal-appt.is-clustered.status-in-progress {
   box-shadow: 0 0 0 1px var(--ia-surface, #18181a),
-              inset 2px 0 0 var(--ia-accent, #CCF633);
+              inset 2px 0 0 var(--ia-st-progress);
 }
 
 /* Bookends in clusters — match the lane width with a thinner border to read */
@@ -1550,8 +1547,8 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 .qb-mode-btn:hover { color: var(--ia-text, #E8E8E0); }
 .qb-mode-btn.is-active {
-  background: rgba(204, 246, 51, 0.15);
-  color: var(--ia-accent, #CCF633);
+  background: color-mix(in srgb, var(--ia-tint) 15%, transparent);
+  color: var(--ia-link);
 }
 .qb-mode-btn.is-disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -1575,9 +1572,9 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 .qb-chip:hover { border-color: var(--ia-text-muted, #6A6A62); }
 .qb-chip.is-active {
-  background: rgba(204, 246, 51, 0.12);
+  background: color-mix(in srgb, var(--ia-tint) 12%, transparent);
   border-color: var(--ia-accent, #CCF633);
-  color: var(--ia-accent, #CCF633);
+  color: var(--ia-link);
 }
 
 .qb-field-inline label {
@@ -1601,7 +1598,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   margin-bottom: 14px;
 }
 .qb-rest-helper strong {
-  color: var(--ia-accent, #CCF633);
+  color: var(--ia-link);
   font-weight: 600;
 }
 .qb-rest-helper.is-unavailable { color: var(--ia-text-muted, #6A6A62); }
@@ -1631,12 +1628,12 @@ body.ia-theme-c .ia-cal-fchip-solo {
   position: fixed;
   pointer-events: none;
   z-index: 9999;
-  background: rgba(204, 246, 51, 0.18);
-  border: 1.5px solid #CCF633;
+  background: color-mix(in srgb, var(--ia-tint) 18%, transparent);
+  border: 1.5px solid var(--ia-tint);
   border-radius: 4px;
   padding: 6px 10px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  color: #E8E8E0;
+  color: var(--ia-accent-text);
   font-family: 'Inter', -apple-system, sans-serif;
   font-size: 11px;
   line-height: 1.3;
@@ -1644,7 +1641,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 
 .ia-cal-drag-ghost-name {
-  color: #CCF633;
+  color: var(--ia-link);
   font-weight: 600;
   font-size: 11px;
   margin-bottom: 2px;
@@ -1654,7 +1651,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 
 .ia-cal-drag-ghost-time {
-  color: #E8E8E0;
+  color: var(--ia-text);
   font-size: 10px;
   opacity: 0.8;
 }
@@ -1663,11 +1660,11 @@ body.ia-theme-c .ia-cal-fchip-solo {
   position: fixed;
   pointer-events: none;
   z-index: 10000;
-  background: #0a0a0a;
-  border: 1px solid #CCF633;
+  background: var(--ia-surface);
+  border: 1px solid var(--ia-tint);
   border-radius: 3px;
   padding: 4px 8px;
-  color: #CCF633;
+  color: var(--ia-link);
   font-family: 'Inter', -apple-system, sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -1676,17 +1673,18 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 
 .ia-cal-drag-time-label.is-invalid {
-  border-color: #E15F5F;
-  color: #E15F5F;
+  border-color: var(--ia-bad);
+  color: var(--ia-bad);
 }
 
 
 /* CALENDAR-FIRST-PLACEMENT v1 */
 /* + New Appointment button (toolbar) */
 .ia-cal-new-appt-btn {
-  background: var(--ia-accent, #BEF264);
-  color: var(--ia-accent-text, #0a0a0a);
-  border: 1px solid var(--ia-accent, #BEF264);
+  /* secondary: the page header holds the one primary New appointment */
+  background: rgba(255, 255, 255, .03);
+  color: var(--ia-text);
+  border: 1px solid var(--ia-border-strong);
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 600;
@@ -1700,8 +1698,8 @@ body.ia-theme-c .ia-cal-fchip-solo {
 }
 .ia-cal-new-appt-btn:hover { filter: brightness(1.08); }
 .ia-cal-new-appt-btn[data-armed="1"] {
-  background: rgba(190,242,100,0.08);
-  color: var(--ia-accent, #BEF264);
+  background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
+  color: var(--ia-link);
 }
 .ia-cal-new-appt-btn-armed { display: none; }
 .ia-cal-new-appt-btn[data-armed="1"] .ia-cal-new-appt-btn-idle { display: none; }
@@ -1727,7 +1725,7 @@ body.ia-theme-c .ia-cal-fchip-solo {
   width: 18px; height: 18px;
   border-radius: 50%;
   background: var(--ia-accent-text, #0a0a0a);
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 11px; font-weight: 700;
 }
@@ -1748,13 +1746,13 @@ body.ia-theme-c .ia-cal-fchip-solo {
 /* Ghost block — absolute positioned, shown by JS */
 .ia-cal-ghost-block {
   position: absolute;
-  background: rgba(190,242,100,0.18);
+  background: color-mix(in srgb, var(--ia-tint) 18%, transparent);
   border: 1.5px dashed var(--ia-accent, #BEF264);
   border-radius: 6px;
   padding: 6px 8px;
   pointer-events: none;
   z-index: 50;
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   font-size: 11px;
   font-weight: 500;
   box-sizing: border-box;
@@ -1767,3 +1765,20 @@ body.ia-theme-c .ia-cal-fchip-solo {
 /* Placement-mode active: cell hover hint */
 body.ia-cal-placement-armed .ia-cal-resource-col { cursor: crosshair; }
 body.ia-cal-placement-armed .ia-cal-appt { cursor: crosshair; }
+
+
+/* MARKER-SCHEDULE-STATUS: the calendar keeps the resource colour on each
+   block and adds the status colour as a dot (a check once done), the same
+   five colours the list, the work order and the drop-off cards use. */
+.ia-cal-appt.status-completed::after, .ia-cal-legend-swatch.is-status-completed::after { background-color: var(--ia-st-completed) !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M2 5l2 2 4-4' stroke='%2307110b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") !important; }
+.ia-cal-appt.st-pending:not(.needs-review)::after, .ia-cal-appt.st-confirmed:not(.needs-review)::after, .ia-cal-appt.st-in_progress:not(.needs-review)::after {
+  content: ''; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--st); box-shadow: 0 0 0 2px color-mix(in srgb, var(--st) 25%, transparent); }
+.ia-cal-legend-swatch.is-status-pending { --st: var(--ia-st-pending); }
+.ia-cal-legend-swatch.is-status-confirmed { --st: var(--ia-st-confirmed); }
+.ia-cal-legend-swatch.is-status-in-progress { --st: var(--ia-st-progress); }
+.ia-cal-legend-swatch.is-status-pending::after, .ia-cal-legend-swatch.is-status-confirmed::after, .ia-cal-legend-swatch.is-status-in-progress::after {
+  content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--st); }
+.ia-cal-week-item.st-pending, .ia-cal-week-item.st-confirmed, .ia-cal-week-item.st-in_progress, .ia-cal-week-item.st-completed { box-shadow: inset -3px 0 0 var(--st); }
+.ia-cal-month-bar.st-in_progress { box-shadow: 0 0 0 1px var(--ia-st-progress); }
+.ia-cal-legend-pills { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }

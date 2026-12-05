@@ -118,7 +118,6 @@ body.ia-theme-c .ap .ap-track-wrap .appt-progress-step.is-done .appt-progress-do
 .ap-ma .ma-page-head.sd-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin: 0 0 18px; padding: 0; border: 0; }
 .ap-ma .ma-layout { --ia-border: var(--ia-border-base, rgba(255,255,255,.1)); }
 body.ia-theme-c .ap-ma .ma-layout { --ia-border: rgba(255,255,255,.1); }
-body:not(.ia-theme-c) .ap-ma .ma-layout { --ia-border: rgba(0,0,0,.1); }
 .ap-ma .ma-layout .ma-top-tile, .ap-ma .ma-layout .ma-asset { box-shadow: none; }
 
 /* layout: work left; customer then rail on the right */

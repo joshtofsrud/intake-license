@@ -15,17 +15,17 @@
   .adp-nm{font-weight:600;font-size:13.5px}
   .adp-meta{font-size:11.5px;color:var(--ia-text-muted);margin-top:2px}
   .adp-why{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;padding:3px 9px;white-space:nowrap;flex:none}
-  .adp-why.none{background:rgba(240,149,149,.1);color:#F09595;border:0.5px solid rgba(240,149,149,.3)}
-  .adp-why.sent{background:rgba(232,163,61,.1);color:#E8A33D;border:0.5px solid rgba(232,163,61,.32)}
-  .adp-why.replied{background:rgba(143,184,240,.1);color:#8FB8F0;border:0.5px solid rgba(143,184,240,.32)}
+  .adp-why.none{background:color-mix(in srgb, var(--ia-bad) 10%, transparent);color:var(--ia-bad);border:0.5px solid color-mix(in srgb, var(--ia-bad) 30%, transparent)}
+  .adp-why.sent{background:color-mix(in srgb, var(--ia-warn) 10%, transparent);color:var(--ia-warn);border:0.5px solid color-mix(in srgb, var(--ia-warn) 32%, transparent)}
+  .adp-why.replied{background:color-mix(in srgb, var(--ia-info) 10%, transparent);color:var(--ia-info);border:0.5px solid color-mix(in srgb, var(--ia-info) 32%, transparent)}
   .adp-age{font-size:11.5px;color:var(--ia-text-muted);white-space:nowrap;flex:none}
-  .adp-age.old{color:#F09595;font-weight:700}
+  .adp-age.old{color:var(--ia-bad);font-weight:700}
   .adp-acts{display:flex;gap:6px;flex-wrap:wrap;flex:none}
   .adp-btn{font-family:inherit;font-size:11.5px;font-weight:700;border-radius:8px;padding:7px 11px;cursor:pointer;border:0.5px solid var(--ia-border);background:transparent;color:var(--ia-text);white-space:nowrap;text-decoration:none;display:inline-block}
   .adp-btn:hover{border-color:var(--ia-accent)}
-  .adp-btn.done{color:#7FD98F;border-color:rgba(127,217,143,.4)}
+  .adp-btn.done{color:var(--ia-good);border-color:color-mix(in srgb, var(--ia-good) 40%, transparent)}
   .adp-btn.muted{color:var(--ia-text-muted)}
-  .adp-ok{font-size:11.5px;color:#7FD98F;font-weight:600;white-space:nowrap}
+  .adp-ok{font-size:11.5px;color:var(--ia-good);font-weight:600;white-space:nowrap}
 </style>
 
 <div class="adp" id="adp">

@@ -21,7 +21,7 @@
 .appt-promised-row{display:grid;grid-template-columns:80px 1fr;padding:6px 0;font-size:13px;border-top:0.5px solid var(--ia-border);align-items:center;}
 .appt-promised-lbl{color:var(--ia-text-faint,#52525b);font-size:11px;text-transform:uppercase;letter-spacing:.06em;align-self:center;}
 .appt-promised-val{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:24px;}
-.appt-promised-link{background:none;border:none;color:var(--ia-accent,#BEF264);font-size:12px;cursor:pointer;padding:0;font-family:inherit;}
+.appt-promised-link{background:none;border:none;color:var(--ia-link);font-size:12px;cursor:pointer;padding:0;font-family:inherit;}
 .appt-promised-link:hover{opacity:.8;}
 .appt-promised-form{display:none;align-items:center;gap:8px;}
 .appt-promised-input{background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:6px;color:var(--ia-text);font-size:12px;padding:4px 8px;font-family:var(--ia-mono,ui-monospace,monospace);}

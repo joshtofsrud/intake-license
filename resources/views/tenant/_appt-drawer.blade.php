@@ -45,7 +45,7 @@
   .adw-pay-total{display:flex;justify-content:space-between;font-weight:600;font-size:14px;padding-top:9px;margin-top:4px;border-top:0.5px solid var(--ia-border)}
   .adw-balance{display:flex;justify-content:space-between;align-items:center;margin-top:11px;border:0.5px solid var(--ia-border);border-radius:9px;padding:10px 12px;font-size:13px}
   .adw-balance .v{font-weight:600;font-size:15px}
-  .adw-balance.clear{color:#86efac}
+  .adw-balance.clear{color:var(--ia-good)}
   .adw-kv{display:flex;flex-direction:column;gap:11px}
   .adw-kv .k{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ia-text-muted)}
   .adw-kv .v{font-size:13.5px;margin-top:2px;line-height:1.5}
@@ -57,8 +57,8 @@
   .adw-act-item{position:relative;padding-bottom:13px}
   .adw-act-item:last-child{padding-bottom:0}
   .adw-act-item::before{content:'';position:absolute;left:-18px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--ia-border);box-shadow:0 0 0 2px var(--ia-surface)}
-  .adw-act-item.sent::before{background:#86efac}
-  .adw-act-item.failed::before{background:#f87171}
+  .adw-act-item.sent::before{background:var(--ia-good)}
+  .adw-act-item.failed::before{background:var(--ia-bad)}
   .adw-act-item .at{font-size:13px}
   .adw-act-item .ad{font-size:11px;color:var(--ia-text-muted);margin-top:1px}
 

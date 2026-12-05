@@ -47,27 +47,11 @@
 <div class="ia-cal-legend" id="ia-cal-legend" hidden style="margin-bottom:16px">
   <div class="ia-cal-legend-section">
     <div class="ia-cal-legend-heading">Appointment status</div>
-    <div class="ia-cal-legend-rows">
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-pending"></span>
-        <span class="ia-cal-legend-text"><strong>Pending</strong> · dashed border. Booked but not yet confirmed.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-confirmed"></span>
-        <span class="ia-cal-legend-text"><strong>Confirmed</strong> · solid block. Customer is locked in.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-in-progress"></span>
-        <span class="ia-cal-legend-text"><strong>In progress</strong> · accent border. Work has started.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-completed"></span>
-        <span class="ia-cal-legend-text"><strong>Completed</strong> · muted with check. Done and closed.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-text ia-cal-legend-note">Cancelled appointments are hidden from the grid by default. Find them in the Appointments list with the status filter.</span>
-      </div>
+    {{-- MARKER-SCHEDULE-STATUS: the colours every Schedule screen uses --}}
+    <div class="ia-cal-legend-pills">
+      <span class="ia-st st-pending">Pending</span><span class="ia-st st-confirmed">Confirmed</span><span class="ia-st st-in_progress">In progress</span><span class="ia-st st-completed">Completed</span>
     </div>
+    <div class="ia-cal-legend-text ia-cal-legend-note">A job that takes more than one spot says so on its card; the number at the top of each column counts spots. Cancelled jobs are hidden here; the Appointments list shows them.</div>
   </div>
 </div>
 
@@ -80,7 +64,7 @@
     <div class="ia-empty-title">No active resources</div>
     <div class="ia-empty-body" style="margin-top:6px">
       Add at least one resource on the
-      <a href="{{ route('tenant.resources.index') }}" style="color:var(--ia-accent)">resources page</a>
+      <a href="{{ route('tenant.resources.index') }}" style="color:var(--ia-link)">resources page</a>
       to see your calendar.
     </div>
   </div>
@@ -125,7 +109,7 @@
           @if($r->id !== 'unassigned')
           <a href="{{ route('tenant.appointments.index', ['resource_id' => $r->id, 'date_from' => $date->format('Y-m-d')]) }}"
              class="cal-dropoff-col-cap {{ $atCap ? 'is-full' : ($nearCap ? 'is-near' : '') }}"
-             title="See {{ $r->name }}'s appointments">
+             title="{{ $cap !== null ? $count . ' of ' . $cap . ' spots taken' : $count . ' ' . \Illuminate\Support\Str::plural('spot', $count) . ' taken' }} · see {{ $r->name }}'s appointments">
             {{ $count }}@if($cap !== null)<span class="cap-of">/{{ $cap }}</span>@endif<span class="cap-go" aria-hidden="true">&rarr;</span>
           </a>
           @else
@@ -147,11 +131,13 @@
               <div class="cal-dropoff-card" data-appointment-id="{{ $appt->id }}" data-status="{{ $appt->status }}" data-weight="{{ max(1, (int) ($appt->slot_weight ?? 1)) }}">
                 <div class="cal-dropoff-card-head">
                   <span class="cal-dropoff-card-ra">{{ $appt->ra_number }}</span>
-                  <span class="cal-dropoff-card-status status-{{ $appt->status }}">{{ ucfirst(str_replace('_', ' ', $appt->status)) }}</span>
+                  <span class="ia-st st-{{ $appt->status }} cal-dropoff-card-status">{{ \App\Support\AppointmentStatus::label((string) $appt->status) }}</span>
                 </div>
                 <div class="cal-dropoff-card-customer">{{ $appt->customer_first_name }} {{ $appt->customer_last_name }} @include('partials.asset-count')</div>
-                @if($appt->receiving_method_snapshot)
-                  <div class="cal-dropoff-card-method">{{ $appt->receiving_method_snapshot }}</div>
+                @php $cdWeight = max(1, (int) ($appt->slot_weight ?? 1)); @endphp
+                @if($appt->receiving_method_snapshot || $cdWeight > 1)
+                  {{-- MARKER-SCHEDULE-STATUS: a job that takes more than one spot says so, so the column count adds up --}}
+                  <div class="cal-dropoff-card-method">{{ $appt->receiving_method_snapshot }}@if($appt->receiving_method_snapshot && $cdWeight > 1) · @endif @if($cdWeight > 1)<span title="This job takes {{ $cdWeight }} of the day's spots">{{ $cdWeight }} spots</span>@endif</div>
                 @endif
                 @if($isPool)
                   <button type="button" class="cal-claim-btn" data-claim="{{ $appt->id }}" title="Move to your column">Claim</button>
@@ -194,7 +180,7 @@
 .cal-view-tab:hover { color: var(--ia-text); }
 .cal-view-tab.is-active {
   background: var(--ia-accent-soft);
-  color: var(--ia-accent);
+  color: var(--ia-link);
 }
 
 .cal-date-nav {
@@ -239,7 +225,7 @@
   letter-spacing: 0.02em;
 }
 .cal-dropoff-col-seeall:hover {
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
 }
 .cal-dropoff-col-head {
   display: flex;
@@ -261,7 +247,7 @@
 }
 .cal-cap-meter { height: 2px; background: rgba(127,127,127,0.14); }
 .cal-cap-meter i { display: block; height: 100%; background: var(--res, var(--ia-accent)); transition: width 0.2s; }
-.cal-cap-meter i.is-full { background: #d97a7a; }
+.cal-cap-meter i.is-full { background: var(--ia-bad); }
 .cal-dropoff-col-name {
   font-weight: 600;
   font-size: 14px;
@@ -295,14 +281,14 @@
 .cal-dropoff-col-cap .cap-go { opacity: 0; margin-left: 3px; font-size: 11px; transition: opacity 0.15s; }
 .cal-dropoff-col:hover .cap-go { opacity: 0.55; }
 .cal-dropoff-col-cap.is-near {
-  color: #F59E0B;
-  border-color: rgba(245,158,11,0.4);
-  background: rgba(245,158,11,0.10);
+  color: var(--ia-warn);
+  border-color: color-mix(in srgb, var(--ia-warn) 40%, transparent);
+  background: color-mix(in srgb, var(--ia-warn) 10%, transparent);
 }
 .cal-dropoff-col-cap.is-full {
-  color: #d97a7a;
-  border-color: rgba(217,122,122,0.45);
-  background: rgba(217,122,122,0.12);
+  color: var(--ia-bad);
+  border-color: color-mix(in srgb, var(--ia-bad) 45%, transparent);
+  background: color-mix(in srgb, var(--ia-bad) 12%, transparent);
 }
 .cap-of {
   color: var(--ia-text-3);
@@ -366,18 +352,8 @@
   color: var(--ia-text-3);
   font-feature-settings: "tnum";
 }
-.cal-dropoff-card-status {
-  font-size: 9.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 1px 6px;
-  border-radius: 3px;
-}
-.status-pending      { background: rgba(245,158,11,0.15);  color: #F59E0B; }
-.status-confirmed    { background: rgba(212,255,63,0.15);  color: var(--ia-accent); }
-.status-in_progress  { background: rgba(59,130,246,0.15);  color: #3B82F6; }
-.status-completed    { background: rgba(108,108,108,0.15); color: var(--ia-text-3); }
+.cal-dropoff-card-status { font-size: 11px; padding: 2px 8px; }
+/* status colours: .ia-st in theme-c.css (MARKER-SCHEDULE-STATUS) */
 
 .cal-dropoff-card-customer {
   font-size: 13px;

@@ -23,7 +23,7 @@
 {{-- an override is only honest if the day shows it.
      $overCapacityDays is keyed by date: ['used' => n, 'max' => m]. --}}
 @if(!empty($overCapacityDays))
-  <div style="border:0.5px solid rgba(248,113,113,.32);background:rgba(248,113,113,.09);border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:12.5px;color:#f87171">
+  <div style="border:0.5px solid color-mix(in srgb, var(--ia-bad) 32%, transparent);background:color-mix(in srgb, var(--ia-bad) 9%, transparent);border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:12.5px;color:var(--ia-bad)">
     <b>Over capacity:</b>
     @foreach($overCapacityDays as $d => $c)
       <span style="margin-right:12px">{{ \Carbon\Carbon::parse($d)->format('D M j') }} — {{ $c['used'] }} of {{ $c['max'] }}</span>
@@ -84,7 +84,7 @@
         <button type="button" class="ia-cal-new-appt-btn" id="ia-cal-new-appt-btn"
                 data-armed="0"
                 aria-label="Place a new appointment on the calendar">
-          <span class="ia-cal-new-appt-btn-idle">+ New Appointment</span>
+          <span class="ia-cal-new-appt-btn-idle" title="Click a free time on the calendar to book it">Place on calendar</span>
           <span class="ia-cal-new-appt-btn-armed">◉ Placing appointment</span>
         </button>
       @endif

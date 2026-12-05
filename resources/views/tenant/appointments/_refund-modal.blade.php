@@ -19,8 +19,8 @@
   .wor .quick{display:flex;gap:6px;margin:-8px 0 14px}
   .wor .quick button{border:.5px solid var(--ia-border);background:none;color:var(--ia-text-muted);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
   .wor .quick button:hover{color:var(--ia-text)}
-  .wor .hint{font-size:11.5px;color:#FBBF24;margin:-8px 0 14px;line-height:1.4}
-  .wor .msg{font-size:12.5px;min-height:16px;margin-bottom:10px;color:#F09595}
+  .wor .hint{font-size:11.5px;color:var(--ia-warn);margin:-8px 0 14px;line-height:1.4}
+  .wor .msg{font-size:12.5px;min-height:16px;margin-bottom:10px;color:var(--ia-bad)}
   .wor .foot{display:flex;gap:10px}
   .wor .foot .ia-btn{flex:1}
 </style>
@@ -47,7 +47,7 @@
     <input id="woRefundNote" type="text" maxlength="500" placeholder="e.g. part didn't fit, labor adjusted">
     @php $woEmail = $appointment->customer?->email; @endphp
     @if($woEmail)
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 12px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ia-text)"><input type="checkbox" id="woRefundEmail" checked style="width:16px;height:16px;margin:0;accent-color:var(--ia-accent)"> Email the customer <span style="color:var(--ia-text-muted)">{{ $woEmail }}</span></label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 12px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ia-text)"><input type="checkbox" id="woRefundEmail" checked style="width:16px;height:16px;margin:0;accent-color:var(--ia-switch-on)"> Email the customer <span style="color:var(--ia-text-muted)">{{ $woEmail }}</span></label>
     @else
       <div style="font-size:12px;color:var(--ia-text-muted);margin:0 0 12px">No email on file, so the customer won't be emailed.</div>
     @endif

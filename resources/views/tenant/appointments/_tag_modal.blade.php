@@ -8,13 +8,13 @@
   .tag-h .t{font-size:15px;font-weight:600}.tag-h .s{font-size:12px;color:var(--ia-text-dim,rgba(255,255,255,.55));margin-top:2px}
   .tag-x{background:none;border:none;color:var(--ia-text-dim,rgba(255,255,255,.55));font-size:18px;cursor:pointer;line-height:1;padding:2px 6px}
   .tag-x:hover{color:var(--ia-text,#f0f0f0)}
-  .tag-preview{background:#3a3b3e;padding:20px;overflow:auto;max-height:62vh;display:flex;align-items:flex-start;justify-content:center}
+  .tag-preview{background:var(--ia-surface-2);padding:20px;overflow:auto;max-height:62vh;display:flex;align-items:flex-start;justify-content:center}
   .tag-frame{border:none;background:#fff;display:block;width:302px;height:60vh;min-height:380px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
   .tag-f{display:flex;gap:8px;align-items:center;padding:14px 22px;border-top:0.5px solid var(--ia-border,rgba(255,255,255,.13));background:var(--ia-surface-2,#262626)}
   .tag-f .spacer{flex:1}
   .tag-btn{padding:9px 16px;border-radius:8px;border:0.5px solid var(--ia-border,rgba(255,255,255,.18));background:transparent;color:var(--ia-text,#f0f0f0);font-size:13px;cursor:pointer;font-family:inherit}
   .tag-btn:hover{background:var(--ia-hover,rgba(255,255,255,.06))}
-  .tag-btn--primary{background:var(--ia-accent,#BEF264);color:#0a0a0a;font-weight:600;border-color:transparent}
+  .tag-btn--primary{background:var(--ia-accent,#BEF264);color:var(--ia-accent-text);font-weight:600;border-color:transparent}
   .tag-btn--primary:hover{filter:brightness(1.05);background:var(--ia-accent,#BEF264)}
 </style>
 <dialog id="tagModal" class="tag-dialog">

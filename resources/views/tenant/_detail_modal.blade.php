@@ -17,7 +17,7 @@
 @keyframes dm-success{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 .dm-head{padding:24px 28px 0;display:flex;justify-content:space-between;align-items:flex-start;}
 .dm-head-left{display:flex;gap:14px;align-items:flex-start;}
-.dm-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0;background:var(--ia-accent-soft);color:var(--ia-accent);}
+.dm-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0;background:var(--ia-accent-soft);color:var(--ia-link);}
 .dm-head-info{flex:1;}
 .dm-title{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap;word-break:break-all;}
 @media (max-width:600px){
@@ -34,7 +34,7 @@
 }
 .dm-title-ito{cursor:pointer;position:relative;}
 .dm-title-ito:hover{opacity:.7;}
-.dm-copied{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#22C55E;color:#fff;font-size:10px;padding:2px 8px;border-radius:4px;white-space:nowrap;animation:dm-copied-fade 1.5s forwards;pointer-events:none;}
+.dm-copied{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--ia-good);color:var(--ia-text);font-size:10px;padding:2px 8px;border-radius:4px;white-space:nowrap;animation:dm-copied-fade 1.5s forwards;pointer-events:none;}
 @keyframes dm-copied-fade{0%{opacity:1;transform:translateX(-50%) translateY(0)}70%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
 .dm-subtitle{font-size:13px;opacity:.5;margin-top:4px;}
 .dm-age{font-size:11px;opacity:.35;margin-top:2px;}
@@ -50,35 +50,22 @@
 .dm-status-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:14px 18px;border-radius:var(--ia-r-lg);background:rgba(255,255,255,.03);border:.5px solid var(--ia-border);}
 .dm-status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:.02em;}
 .dm-status-badge .dm-status-dot{width:8px;height:8px;border-radius:50%;}
-.dm-badge--pending .dm-status-dot{background:#EAB308;}
-.dm-badge--confirmed .dm-status-dot{background:#3B82F6;}
-.dm-badge--in-progress .dm-status-dot{background:#A855F7;}
-.dm-badge--completed .dm-status-dot{background:#22C55E;}
-.dm-badge--shipped .dm-status-dot{background:#06B6D4;}
-.dm-badge--closed .dm-status-dot{background:#6B7280;}
-.dm-badge--cancelled .dm-status-dot{background:#EF4444;}
-.dm-badge--refunded .dm-status-dot{background:#EF4444;}
+/* MARKER-SCHEDULE-STATUS: one colour per status, as on every Schedule screen */
+.dm-badge--pending{--st:var(--ia-st-pending)} .dm-badge--confirmed{--st:var(--ia-st-confirmed)} .dm-badge--in-progress{--st:var(--ia-st-progress)}
+.dm-badge--completed,.dm-badge--shipped,.dm-badge--closed{--st:var(--ia-st-completed)} .dm-badge--cancelled,.dm-badge--refunded{--st:var(--ia-st-cancelled)}
+.dm-status-badge .dm-status-dot{background:var(--st,var(--ia-text-muted));}
 .dm-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;}
-.dm-badge--pending{background:rgba(234,179,8,.15);color:#EAB308;}
-.dm-badge--confirmed{background:rgba(59,130,246,.15);color:#3B82F6;}
-.dm-badge--in-progress{background:rgba(168,85,247,.15);color:#A855F7;}
-.dm-badge--completed{background:rgba(34,197,94,.15);color:#22C55E;}
-.dm-badge--shipped{background:rgba(6,182,212,.15);color:#06B6D4;}
-.dm-badge--closed{background:rgba(107,114,128,.15);color:#6B7280;}
-.dm-badge--cancelled{background:rgba(239,68,68,.15);color:#EF4444;}
-.dm-badge--refunded{background:rgba(239,68,68,.15);color:#EF4444;}
-.dm-badge--unpaid{background:rgba(239,68,68,.15);color:#EF4444;}
-.dm-badge--partial{background:rgba(234,179,8,.15);color:#EAB308;}
-.dm-badge--paid{background:rgba(34,197,94,.15);color:#22C55E;}
+.dm-badge[class*="dm-badge--"]{background:color-mix(in srgb, var(--st,var(--ia-text-muted)) 15%, transparent);color:var(--st,var(--ia-text-muted));}
+.dm-badge--unpaid{--st:var(--ia-text-muted)} .dm-badge--partial{--st:var(--ia-warn)} .dm-badge--paid{--st:var(--ia-good)}
 .dm-progress{display:flex;gap:3px;flex:1;margin-left:12px;}
 .dm-progress-step{height:4px;border-radius:2px;flex:1;background:rgba(255,255,255,.08);}
-.dm-progress-step.done{background:var(--ia-accent);}
+.dm-progress-step.done{background:var(--ia-tint);}
 .dm-progress-step.current{background:var(--ia-accent);opacity:.5;}
 .dm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
 .dm-btn{padding:8px 16px;border-radius:var(--ia-r-md,8px);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;border:none;transition:all .12s;}
-.dm-btn--primary{background:var(--ia-accent,#BEF264);color:#000;}
+.dm-btn--primary{background:var(--ia-accent,#BEF264);color:var(--ia-accent-text);}
 .dm-btn--secondary{background:rgba(255,255,255,.08);color:var(--ia-text,#f0f0f0);}
-.dm-btn--danger{background:rgba(239,68,68,.15);color:#EF4444;}
+.dm-btn--danger{background:color-mix(in srgb, var(--ia-bad) 15%, transparent);color:var(--ia-bad);}
 .dm-btn--ghost{background:none;color:var(--ia-text);opacity:.5;}
 .dm-btn--ghost:hover{opacity:1;}
 .dm-btn:hover{filter:brightness(.9);}
@@ -96,12 +83,12 @@
 .dm-tl-item{position:relative;padding:8px 0;padding-left:16px;}
 .dm-tl-dot{position:absolute;left:-20px;top:12px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ia-border);background:var(--ia-surface);}
 .dm-tl-item.system .dm-tl-dot{background:var(--ia-accent);border-color:var(--ia-accent);}
-.dm-tl-item.staff .dm-tl-dot{background:#3B82F6;border-color:#3B82F6;}
+.dm-tl-item.staff .dm-tl-dot{background:var(--ia-info);border-color:var(--ia-info);}
 .dm-tl-head{display:flex;gap:8px;align-items:center;margin-bottom:2px;}
 .dm-tl-author{font-size:12px;font-weight:600;}
 .dm-tl-time{font-size:11px;opacity:.35;}
 .dm-tl-body{font-size:13px;opacity:.75;line-height:1.5;}
-.dm-tl-delete{background:none;border:none;color:#EF4444;cursor:pointer;font-size:11px;opacity:.4;padding:0 4px;margin-left:4px;}
+.dm-tl-delete{background:none;border:none;color:var(--ia-bad);cursor:pointer;font-size:11px;opacity:.4;padding:0 4px;margin-left:4px;}
 .dm-tl-delete:hover{opacity:1;}
 .dm-input{width:100%;padding:8px 12px;background:rgba(255,255,255,.04);border:.5px solid var(--ia-border);border-radius:var(--ia-r-md,8px);color:var(--ia-text);font-size:13px;font-family:inherit;}
 .dm-input:focus{outline:none;border-color:var(--ia-accent);}
@@ -119,14 +106,14 @@
 .dm-edit-inline{display:none;gap:6px;align-items:center;}
 .dm-edit-inline.open{display:flex;}
 .dm-loading{text-align:center;padding:60px 0;opacity:.4;font-size:14px;}
-.dm-err{background:rgba(226,75,74,.12);color:#f39999;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:12px;display:none;}
+.dm-err{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);color:var(--ia-bad);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:12px;display:none;}
 .dm-tabs{display:flex;gap:0;border-bottom:.5px solid var(--ia-border);margin-bottom:16px;}
 .dm-tab{padding:10px 16px;font-size:13px;font-weight:600;opacity:.4;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-.5px;transition:all .12s;}
 .dm-tab:hover{opacity:.7;}
 .dm-tab.active{opacity:1;border-color:var(--ia-accent);}
 .dm-tab-content{display:none;}
 .dm-tab-content.active{display:block;}
-.dm-cust-link{color:var(--ia-accent);cursor:pointer;font-size:12px;margin-top:4px;display:inline-block;}
+.dm-cust-link{color:var(--ia-link);cursor:pointer;font-size:12px;margin-top:4px;display:inline-block;}
 .dm-cust-link:hover{text-decoration:underline;}
 @media(max-width:600px){.dm-grid{grid-template-columns:1fr;}}
 </style>
@@ -264,7 +251,8 @@ var DM = {
       h += '<div class="dm-actions" style="margin-bottom:16px">';
       for (var i = 0; i < tr.length; i++) {
         var t = tr[i];
-        var confirmAttr = t.destructive ? ' onclick="if(!confirm(\'Are you sure you want to ' + t.label.toLowerCase() + ' this appointment?\'))return;DM.updateAppt(\'status\',{status:\'' + t.status + '\'})"' : ' onclick="DM.updateAppt(\'status\',{status:\'' + t.status + '\'})"';
+        // MARKER-NO-NATIVE-DIALOGS: a destructive move asks in the app's own dialog
+        var confirmAttr = t.destructive ? ' onclick="iaConfirm(\'' + t.label.replace(/'/g, '') + ' this appointment?\').then(function(ok){if(ok)DM.updateAppt(\'status\',{status:\'' + t.status + '\'})})"' : ' onclick="DM.updateAppt(\'status\',{status:\'' + t.status + '\'})"';
         h += '<button class="dm-btn ' + (t.destructive ? 'dm-btn--danger' : 'dm-btn--secondary') + '"' + confirmAttr + '>' + this.esc(t.label) + '</button>';
       }
       h += '</div>';
@@ -356,10 +344,10 @@ var DM = {
     }
     h += '<div class="dm-revenue-total"><span>Total</span><span>' + a.total_display + '</span></div>';
     if (a.paid_cents > 0) {
-      h += '<div class="dm-stat-row"><span class="dm-stat-label">Paid</span><span class="dm-stat-value" style="color:#22C55E">' + a.paid_display + '</span></div>';
+      h += '<div class="dm-stat-row"><span class="dm-stat-label">Paid</span><span class="dm-stat-value" style="color:var(--ia-good)">' + a.paid_display + '</span></div>';
       if (a.total_cents > a.paid_cents) {
         var remaining = a.total_cents - a.paid_cents;
-        h += '<div class="dm-stat-row"><span class="dm-stat-label" style="color:#EF4444">Remaining</span><span class="dm-stat-value" style="color:#EF4444">$' + (remaining/100).toFixed(2) + '</span></div>';
+        h += '<div class="dm-stat-row"><span class="dm-stat-label" style="color:var(--ia-bad)">Remaining</span><span class="dm-stat-value" style="color:var(--ia-bad)">$' + (remaining/100).toFixed(2) + '</span></div>';
       }
     }
     h += '</div>';
@@ -671,9 +659,9 @@ var DM = {
       .then(function(r) { return r.json(); })
       .then(function(resp) {
         if (resp.ok) { if (onSuccess) onSuccess(resp); }
-        else { alert(resp.message || 'Error'); }
+        else { iaSay(resp.message || 'That didn\'t save. Try again.'); }
       })
-      .catch(function(e) { alert('Network error: ' + e.message); });
+      .catch(function() { iaSay('Couldn\'t reach Intake. Check your connection and try again.'); });
   },
 
   esc: function(str) {

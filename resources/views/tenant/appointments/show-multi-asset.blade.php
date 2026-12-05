@@ -64,9 +64,9 @@
 .ma-mhero-cust { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .ma-mhero-when { color: var(--ia-text-dim); font-size: 12.5px; margin-top: 2px; }
 .ma-mhero-bal { display: flex; align-items: baseline; justify-content: space-between; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--ia-border); }
-.ma-mhero-bal .l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #e0a82e; font-weight: 600; }
+.ma-mhero-bal .l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ia-warn); font-weight: 600; }
 .ma-mhero-bal .a { font-size: 22px; font-weight: 760; font-variant-numeric: tabular-nums; }
-.ma-mhero-bal--paid .l { color: #86efac; }
+.ma-mhero-bal--paid .l { color: var(--ia-good); }
 .ma-mtabs { background: rgba(255,255,255,0.04); border: 1px solid var(--ia-border); border-radius: 11px; padding: 3px; margin-bottom: 14px; }
 .ma-mtabs button { flex: 1; border: none; background: none; font: inherit; font-size: 12px; font-weight: 600; color: var(--ia-text-dim); padding: 8px 3px; border-radius: 8px; cursor: pointer; }
 .ma-mtabs button.on { background: rgba(255,255,255,0.07); color: var(--ia-text); }
@@ -168,7 +168,7 @@
 .ma-top-view-link {
   flex-shrink: 0;
   font-size: 12px;
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   text-decoration: none;
 }
 .ma-top-view-link:hover { text-decoration: underline; }
@@ -215,11 +215,12 @@
   color: var(--ia-text-dim);
   border: 1px solid var(--ia-border);
 }
-.ma-status-pill--scheduled  { background: rgba(96,165,250,0.12); color: #93c5fd; border-color: rgba(96,165,250,0.25); }
-.ma-status-pill--confirmed  { background: rgba(96,165,250,0.12); color: #93c5fd; border-color: rgba(96,165,250,0.25); }
-.ma-status-pill--in_progress{ background: rgba(251,191,36,0.12); color: #fcd34d; border-color: rgba(251,191,36,0.25); }
-.ma-status-pill--completed  { background: rgba(74,222,128,0.10); color: #86efac; border-color: rgba(74,222,128,0.25); }
-.ma-status-pill--pending    { background: var(--ia-surface-3, rgba(255,255,255,0.04)); color: var(--ia-text-dim); border-color: var(--ia-border); }
+/* MARKER-SCHEDULE-STATUS: one colour per status, as everywhere in Schedule */
+.ma-status-pill--pending, .ma-status-pill--confirmed, .ma-status-pill--in_progress, .ma-status-pill--completed, .ma-status-pill--closed, .ma-status-pill--shipped, .ma-status-pill--cancelled, .ma-status-pill--refunded {
+  color: var(--st); background: color-mix(in srgb, var(--st) 13%, transparent); border-color: color-mix(in srgb, var(--st) 25%, transparent); }
+.ma-status-pill--pending { --st: var(--ia-st-pending); } .ma-status-pill--confirmed { --st: var(--ia-st-confirmed); }
+.ma-status-pill--in_progress { --st: var(--ia-st-progress); } .ma-status-pill--completed, .ma-status-pill--closed, .ma-status-pill--shipped { --st: var(--ia-st-completed); }
+.ma-status-pill--cancelled, .ma-status-pill--refunded { --st: var(--ia-st-cancelled); }
 .ma-page-sub {
   margin-top: 6px;
   font-size: 13px; color: var(--ia-text-dim);
@@ -230,8 +231,8 @@
 /* Customer avatar + name + meta — used in the top-row tile (G3) */
 .ma-customer-avatar {
   width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(190,242,100,0.15);
-  color: var(--ia-accent, #BEF264);
+  background: color-mix(in srgb, var(--ia-tint) 15%, transparent);
+  color: var(--ia-link);
   display: inline-flex; align-items: center; justify-content: center;
   font-weight: 500; font-size: 13px;
   flex-shrink: 0;
@@ -293,7 +294,7 @@
   cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.ma-asset-detach:hover { color: #f87171; background: rgba(248,113,113,0.08); }
+.ma-asset-detach:hover { color: var(--ia-bad); background: color-mix(in srgb, var(--ia-bad) 8%, transparent); }
 .ma-add-svc-btn {
   width: 100%;
   font: inherit; font-size: 12px;
@@ -307,7 +308,7 @@
 }
 .ma-add-svc-btn:hover {
   border-color: var(--ia-accent, #BEF264);
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   border-style: solid;
 }
 .ma-add-asset-btn {
@@ -323,7 +324,7 @@
 }
 .ma-add-asset-btn:hover {
   border-color: var(--ia-accent, #BEF264);
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
   border-style: solid;
 }
 .ma-asset-num {
@@ -344,9 +345,9 @@
   color: var(--ia-text-dim);
 }
 .ma-pill--persistent {
-  background: rgba(190,242,100,0.1);
-  color: var(--ia-accent, #BEF264);
-  border: 1px solid rgba(190,242,100,0.3);
+  background: color-mix(in srgb, var(--ia-tint) 10%, transparent);
+  color: var(--ia-link);
+  border: 1px solid color-mix(in srgb, var(--ia-tint) 30%, transparent);
 }
 .ma-asset-meta {
   font-size: 12px; color: var(--ia-text-dim); margin-top: 2px;
@@ -385,8 +386,8 @@
   color: var(--ia-text-dim);
 }
 .ma-service-tag--addon {
-  background: rgba(96,165,250,0.08);
-  color: #93c5fd;
+  background: color-mix(in srgb, var(--ia-info) 8%, transparent);
+  color: var(--ia-info);
 }
 .ma-service-price {
   font-size: 13px;
@@ -413,18 +414,18 @@
   color: var(--ia-text-dim); margin-bottom: 12px;
 }
 /* assign-later holding state */
-.ma-loose-card--needs { border-color: rgba(245,158,11,.38); background: rgba(245,158,11,.06); }
+.ma-loose-card--needs { border-color: color-mix(in srgb, var(--ia-warn) 38%, transparent); background: color-mix(in srgb, var(--ia-warn) 6%, transparent); }
 .ma-loose-title--row { display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; }
 .ma-loose-count { display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:rgba(255,255,255,.08);color:var(--ia-text-dim);font-size:11px;font-weight:600;margin-left:4px; }
-.ma-loose-needs { color:#f59e0b;border:0.5px solid rgba(245,158,11,.45);border-radius:99px;padding:2px 9px;font-size:10px;font-weight:600;text-transform:none;letter-spacing:0; }
-.ma-assign-loose-btn { margin-top:7px;padding:4px 10px;border-radius:7px;border:0.5px solid rgba(245,158,11,.4);background:rgba(245,158,11,.08);color:#f59e0b;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .12s; }
-.ma-assign-loose-btn:hover { background:rgba(245,158,11,.16); }
+.ma-loose-needs { color:var(--ia-warn);border:0.5px solid color-mix(in srgb, var(--ia-warn) 45%, transparent);border-radius:99px;padding:2px 9px;font-size:10px;font-weight:600;text-transform:none;letter-spacing:0; }
+.ma-assign-loose-btn { margin-top:7px;padding:4px 10px;border-radius:7px;border:0.5px solid color-mix(in srgb, var(--ia-warn) 40%, transparent);background:color-mix(in srgb, var(--ia-warn) 8%, transparent);color:var(--ia-warn);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .12s; }
+.ma-assign-loose-btn:hover { background:color-mix(in srgb, var(--ia-warn) 16%, transparent); }
 .ma-assign-loose-list { display:flex;flex-direction:column;gap:7px; }
 .ma-assign-opt { text-align:left;padding:12px 14px;border-radius:9px;border:1px solid var(--ia-border);background:var(--ia-surface,rgba(255,255,255,.02));color:var(--ia-text,#f0f0f0);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .12s; }
 .ma-assign-opt:hover { border-color:var(--ia-accent,#BEF264);background:var(--ia-accent-soft,rgba(190,242,100,.08)); }
 .ma-assign-opt { display:flex;flex-direction:column;gap:0; }
 .ma-assign-opt-sub { font-size:11px;color:var(--ia-text-dim);font-weight:400;margin-top:2px; }
-.ma-assign-opt--new { border-style:dashed;color:var(--ia-accent,#BEF264);font-weight:600; }
+.ma-assign-opt--new { border-style:dashed;color:var(--ia-link);font-weight:600; }
 .ma-assign-sec-label { font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);margin:12px 2px 6px; }
 .ma-assign-sec-label:first-child { margin-top:0; }
 .ma-assign-opt--later { color:var(--ia-text-dim);border-style:dashed; }
@@ -628,7 +629,7 @@
   cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.ma-service-remove:hover { color: #f87171; background: rgba(248,113,113,0.08); }
+.ma-service-remove:hover { color: var(--ia-bad); background: color-mix(in srgb, var(--ia-bad) 8%, transparent); }
 
 /* ============== Charges + Payment ============== */
 .ma-charges-card {
@@ -727,7 +728,7 @@
   background: transparent; border: 1px solid var(--ia-border);
   border-radius: 7px; color: var(--ia-text-dim); cursor: pointer;
 }
-.ma-parts-blank-btn:hover { border-color: var(--ia-accent, #BEF264); color: var(--ia-accent, #BEF264); }
+.ma-parts-blank-btn:hover { border-color: var(--ia-accent, #BEF264); color: var(--ia-link); }
 
 /* Per-asset picker: same styles as the loose .ma-part-picker, but scoped */
 .ma-asset-part-pickerwrap {
@@ -906,7 +907,7 @@
   background: var(--ia-surface-2, rgba(255,255,255,0.02));
   border-top: 0.5px solid var(--ia-border);
   font-size: 12.5px;
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
 }
 .ma-part-picker-custom:hover {
   background: var(--ia-surface-3, rgba(255,255,255,0.04));
@@ -966,8 +967,8 @@
   color: var(--ia-text-dim);
 }
 .ma-note-visibility--customer {
-  background: rgba(96, 165, 250, 0.10);
-  color: #93c5fd;
+  background: color-mix(in srgb, var(--ia-info) 10%, transparent);
+  color: var(--ia-info);
 }
 .ma-note-delete {
   background: transparent;
@@ -980,7 +981,7 @@
   margin-left: auto;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.ma-note-delete:hover { color: #f87171; background: rgba(248, 113, 113, 0.08); }
+.ma-note-delete:hover { color: var(--ia-bad); background: color-mix(in srgb, var(--ia-bad) 8%, transparent); }
 .ma-note-body {
   font-size: 13px;
   white-space: pre-wrap;
@@ -1005,14 +1006,14 @@
   margin-bottom: 14px;
 }
 .ma-so-warning {
-  background: rgba(245, 158, 11, 0.08);
+  background: color-mix(in srgb, var(--ia-warn) 8%, transparent);
   border-radius: 6px;
   padding: 10px 12px;
   margin-bottom: 12px;
   font-size: 12.5px;
   line-height: 1.5;
 }
-.ma-so-warning strong { color: #F59E0B; }
+.ma-so-warning strong { color: var(--ia-warn); }
 .ma-so-warning span { color: var(--ia-text-dim); }
 .ma-so-table {
   width: 100%;
@@ -1051,12 +1052,12 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.ma-so-status--needed   { background: rgba(167,139,250,0.10); color: #A78BFA; }
-.ma-so-status--ordered  { background: rgba(96,165,250,0.10);  color: #60A5FA; }
-.ma-so-status--arrived  { background: rgba(190,242,100,0.10); color: var(--ia-accent, #BEF264); }
+.ma-so-status--needed   { background: color-mix(in srgb, var(--ia-violet) 10%, transparent); color: var(--ia-violet); }
+.ma-so-status--ordered  { background: color-mix(in srgb, var(--ia-info) 10%, transparent);  color: var(--ia-info); }
+.ma-so-status--arrived  { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
 .ma-so-status--pulled   { background: rgba(200,200,200,0.06); color: var(--ia-text-dim); }
-.ma-so-status--cancelled{ background: rgba(248,113,113,0.10); color: #F87171; text-decoration: line-through; }
-.ma-so-status--overdue  { background: rgba(248,113,113,0.15); color: #F87171; }
+.ma-so-status--cancelled{ background: color-mix(in srgb, var(--ia-bad) 10%, transparent); color: var(--ia-bad); text-decoration: line-through; }
+.ma-so-status--overdue  { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
 
 /* System notes — visually differentiated as activity-log entries */
 .ma-note--system {
@@ -1104,16 +1105,16 @@
   margin-top: 2px;
 }
 .ma-sale-banner--checkout {
-  background: rgba(251, 191, 36, 0.10);
-  border: 0.5px solid rgba(251, 191, 36, 0.35);
+  background: color-mix(in srgb, var(--ia-warn) 10%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--ia-warn) 35%, transparent);
 }
 .ma-sale-banner--paid {
-  background: rgba(132, 204, 22, 0.08);
-  border: 0.5px solid rgba(132, 204, 22, 0.30);
+  background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--ia-tint) 30%, transparent);
 }
 .ma-sale-banner--overage {
-  background: rgba(251, 191, 36, 0.10);
-  border: 0.5px solid rgba(251, 191, 36, 0.45);
+  background: color-mix(in srgb, var(--ia-warn) 10%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--ia-warn) 45%, transparent);
 }
 
 /* Rail action stack (reschedule + cancel) */
@@ -1128,14 +1129,14 @@
    Without this, ia-btn--danger renders too light against the dark surface. */
 .ma-cancel-btn.ia-btn--danger,
 button.ma-cancel-btn {
-  background: #6B1F1F !important;
-  color: #FFD0D0 !important;
-  border: 1px solid #8C2C2C !important;
+  background: color-mix(in srgb, var(--ia-bad) 22%, var(--ia-surface)) !important;
+  color: var(--ia-bad) !important;
+  border: 1px solid var(--ia-bad) !important;
 }
 .ma-cancel-btn.ia-btn--danger:hover,
 button.ma-cancel-btn:hover {
-  background: #8C2C2C !important;
-  color: #FFE5E5 !important;
+  background: var(--ia-bad) !important;
+  color: var(--ia-text) !important;
 }
 
 /* Payment status badge */
@@ -1151,21 +1152,21 @@ button.ma-cancel-btn:hover {
   color: var(--ia-text-dim);
 }
 .ma-payment-badge--paid {
-  background: rgba(74, 222, 128, 0.12);
-  color: #86efac;
+  background: color-mix(in srgb, var(--ia-good) 12%, transparent);
+  color: var(--ia-good);
 }
 .ma-payment-badge--partial,
 .ma-payment-badge--deposit_paid {
-  background: rgba(251, 191, 36, 0.12);
-  color: #fcd34d;
+  background: color-mix(in srgb, var(--ia-warn) 12%, transparent);
+  color: var(--ia-warn);
 }
 .ma-payment-badge--unpaid {
   background: var(--ia-surface-3, rgba(255,255,255,0.04));
   color: var(--ia-text-dim);
 }
 .ma-payment-badge--refunded {
-  background: rgba(248, 113, 113, 0.10);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--ia-bad) 10%, transparent);
+  color: var(--ia-bad);
 }
 
 /* Asset name inline edit */
@@ -1290,7 +1291,7 @@ input.ma-asset-name-edit:focus {
 .ma-picker-row:hover { background: var(--ia-surface-3, rgba(255,255,255,0.04)); }
 .ma-picker-radio {
   width: 14px; height: 14px;
-  accent-color: var(--ia-accent, #BEF264);
+  accent-color: var(--ia-switch-on);
   cursor: pointer;
 }
 .ma-picker-main { flex: 1; min-width: 0; }
@@ -1334,18 +1335,18 @@ input.ma-asset-name-edit:focus {
 }
 /* per-line special-order checkbox */
 .ma-part-so { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11px; color: var(--ia-text-dim); cursor: pointer; user-select: none; }
-.ma-part-so input { width: 13px; height: 13px; accent-color: var(--ia-accent, #BEF264); cursor: pointer; margin: 0; }
-.ma-part-so-badge { font-family: ui-monospace, 'SF Mono', monospace; font-size: 10px; letter-spacing: .02em; color: var(--ia-accent, #BEF264); opacity: .85; }
+.ma-part-so input { width: 13px; height: 13px; accent-color: var(--ia-switch-on); cursor: pointer; margin: 0; }
+.ma-part-so-badge { font-family: ui-monospace, 'SF Mono', monospace; font-size: 10px; letter-spacing: .02em; color: var(--ia-link); opacity: .85; }
 .ma-part-so-badge:empty { display: none; }
 /* mobile contact actions in the appointment customer tile */
 .ma-mcontact { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ma-mcontact-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: 10px; padding: 12px 6px; color: var(--ia-text); text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.ma-mcontact-tile svg { color: var(--ia-accent); }
+.ma-mcontact-tile svg { color: var(--ia-link); }
 .ma-mcontact-tile:active { transform: scale(0.97); }
 .ma-mcontact-label { font-size: 11px; color: var(--ia-text-muted); font-weight: 500; }
 .ma-mcontact-tile.is-disabled { opacity: .35; pointer-events: none; }
 .ma-mcontact-tile.is-disabled svg { color: var(--ia-text-muted); }
-.ma-mcontact-view { display: none; margin-top: 12px; padding-bottom: 12px; text-align: center; font-size: 12px; color: var(--ia-accent); text-decoration: none; }
+.ma-mcontact-view { display: none; margin-top: 12px; padding-bottom: 12px; text-align: center; font-size: 12px; color: var(--ia-link); text-decoration: none; }
 @media (max-width: 640px) {
   #ma-appt .ma-top-customer { display: none; }
   #ma-appt .ma-top-resource { display: none; }
@@ -1414,7 +1415,7 @@ input.ma-asset-name-edit:focus {
       <button type="button" class="ia-btn ia-btn--primary" onclick="window.openPrintComposer ? openPrintComposer('appointment', '{{ $appointment->id }}', {type:'tag', number:'{{ $appointment->ra_number }}'}) : openTagModal()">&#9113; Print &amp; Send</button>
       @endif
       @unless($isTerminal)
-      <button type="button" class="ia-btn ia-btn--secondary" style="background:#ffffff;color:#0d0d0d;border-color:#ffffff;" onclick="var b=document.querySelector('.appt-b-reschedule-btn'); if(b) b.click();">&#8635; Reschedule</button>
+      <button type="button" class="ia-btn ia-btn--secondary" onclick="var b=document.querySelector('.appt-b-reschedule-btn'); if(b) b.click();">&#8635; Reschedule</button>
       @endunless
     </div>
   </div>
@@ -1455,7 +1456,7 @@ input.ma-asset-name-edit:focus {
   @endphp
   @if($bannerPendingLink)
     {{-- a payment link is out and awaiting the customer. --}}
-    <div class="ma-sale-banner" style="background:rgba(96,165,250,.10);border:0.5px solid rgba(96,165,250,.35)">
+    <div class="ma-sale-banner" style="background:color-mix(in srgb, var(--ia-info) 10%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-info) 35%, transparent)">
       <span class="ma-sale-banner-icon">🔗</span>
       <div class="ma-sale-banner-body">
         <div class="ma-sale-banner-title">Payment link sent — awaiting customer · {{ format_money($bannerPendingLink->total_cents) }}</div>
@@ -1560,7 +1561,7 @@ input.ma-asset-name-edit:focus {
           @if($maCurrentResource)
             <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:{{ $maCurrentResource->color_hex ?: '#888' }};flex-shrink:0;"></span>
           @else
-            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#666;flex-shrink:0;"></span>
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ia-border-strong);flex-shrink:0;"></span>
           @endif
           <select class="ia-input ia-input--sm" data-appt-resource-select style="flex: 1; min-width: 0;">
             @foreach($availableResources as $r)
@@ -2210,7 +2211,7 @@ input.ma-asset-name-edit:focus {
           $unArrivedSos = $specialOrdersForAppt->whereIn('status', ['needed', 'ordered']);
           $showBlockWarning = $appointment->status === 'in_progress' && $unArrivedSos->isNotEmpty();
         @endphp
-        <div class="ma-so-card" id="ma-so-parts-card" style="{{ $showBlockWarning ? 'border-left: 3px solid #F59E0B;' : '' }}">
+        <div class="ma-so-card" id="ma-so-parts-card" style="{{ $showBlockWarning ? 'border-left: 3px solid var(--ia-warn);' : '' }}">
           <div class="ma-so-head">
             <div class="ma-section-title">Special-order parts</div>
             <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm"
@@ -2284,7 +2285,7 @@ input.ma-asset-name-edit:focus {
             style="width: 100%; resize: vertical; font-family: inherit;"></textarea>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px;">
             <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ia-text-dim); cursor: pointer;">
-              <input type="checkbox" id="ma-note-customer-visible" style="accent-color: var(--ia-accent, #BEF264);">
+              <input type="checkbox" id="ma-note-customer-visible" style="accent-color: var(--ia-switch-on);">
               Customer can see
             </label>
             <div style="display: flex; align-items: center; gap: 10px;">
@@ -2294,7 +2295,7 @@ input.ma-asset-name-edit:focus {
               </button>
             </div>
           </div>
-          <p id="ma-note-error" style="font-size: 12px; color: #f87171; margin-top: 6px; display: none;"></p>
+          <p id="ma-note-error" style="font-size: 12px; color: var(--ia-bad); margin-top: 6px; display: none;"></p>
           <p class="nv-hint">Notes marked "Customer can see" show on the customer's work order page in their account. Flip the switch on any note to change it later.</p>
         </div>
         @include('tenant.appointments._note-visibility-js')
@@ -2434,7 +2435,7 @@ input.ma-asset-name-edit:focus {
 
           <div class="ma-rail-row" style="margin-top: 8px;">
             <span class="k">Paid so far</span>
-            <span class="v" style="color: #A8D670;">${{ number_format(($appointment->paid_cents ?? 0) / 100, 2) }}
+            <span class="v" style="color: var(--ia-link);">${{ number_format(($appointment->paid_cents ?? 0) / 100, 2) }}
               @if((int) ($appointment->paid_cents ?? 0) > 0)<button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" style="margin-left:8px;padding:2px 10px" onclick="woRefundOpen()">Refund</button>@endif
             </span>
           </div>
@@ -2455,13 +2456,13 @@ input.ma-asset-name-edit:focus {
             </div>
           @elseif($overage > 0)
             <div class="ma-rail-row" style="font-weight: 500;">
-              <span class="k" style="color: #FBBF24;">Customer is owed</span>
-              <span class="v" style="font-size: 14px; font-weight: 500; color: #FBBF24;">${{ number_format($overage / 100, 2) }}</span>
+              <span class="k" style="color: var(--ia-warn);">Customer is owed</span>
+              <span class="v" style="font-size: 14px; font-weight: 500; color: var(--ia-warn);">${{ number_format($overage / 100, 2) }}</span>
             </div>
           @else
             <div class="ma-rail-row" style="font-weight: 500;">
               <span class="k">Balance owed</span>
-              <span class="v" style="font-size: 14px; font-weight: 500; color: #A8D670;">$0.00</span>
+              <span class="v" style="font-size: 14px; font-weight: 500; color: var(--ia-link);">$0.00</span>
             </div>
           @endif
 
@@ -2791,11 +2792,11 @@ input.ma-asset-name-edit:focus {
     let result;
     if (activeTab === 'existing') {
       const sel = document.querySelector('input[name="picker_asset_id"]:checked');
-      if (!sel) { alert('Pick an asset first, or use the "Add new asset" tab.'); btn.disabled = false; return; }
+      if (!sel) { iaSay('Pick an asset first, or use the "Add new asset" tab.'); btn.disabled = false; return; }
       result = await post({ op: 'attach_existing_asset', customer_asset_id: sel.value });
     } else {
       const name = document.getElementById('ma-new-name').value.trim();
-      if (!name) { alert('Name is required.'); btn.disabled = false; return; }
+      if (!name) { iaSay('Name is required.'); btn.disabled = false; return; }
       result = await post({
         op: 'attach_new_asset',
         name,
@@ -2805,7 +2806,7 @@ input.ma-asset-name-edit:focus {
     }
 
     btn.disabled = false;
-    if (!result.ok) { alert('Attach failed: ' + result.message); return; }
+    if (!result.ok) { iaSay('Attach failed: ' + result.message); return; }
     location.reload();
   };
 
@@ -2861,7 +2862,7 @@ input.ma-asset-name-edit:focus {
     }
     const result = await post(payload);
     if (!result.ok) {
-      if (window.IntakeToast) IntakeToast.error('Could not add: ' + result.message); else alert('Could not add: ' + result.message);
+      iaSay('Could not add: ' + result.message);
       return;
     }
     closeModal('ma-assign-loose-modal');
@@ -2881,7 +2882,7 @@ input.ma-asset-name-edit:focus {
   };
   window.maAssignNewSubmit = function() {
     const name = document.getElementById('ma-assign-new-name').value.trim();
-    if (!name) { alert('Name is required.'); return; }
+    if (!name) { iaSay('Name is required.'); return; }
     maDoAssign({ target: 'new', name: name, identifier: document.getElementById('ma-assign-new-identifier').value.trim(), notes: document.getElementById('ma-assign-new-notes').value.trim() });
   };
   window.maAssignLoose = function(itemId, kind) {
@@ -3010,7 +3011,7 @@ input.ma-asset-name-edit:focus {
 
   window.maSubmitAddService = async function() {
     const sel = document.querySelector('input[name="svc_choice"]:checked');
-    if (!sel) { alert('Pick a service or add-on first.'); return; }
+    if (!sel) { iaSay('Pick a service or add-on first.'); return; }
     const [kind, id] = sel.value.split(':');
     if (maServiceFirst) {
       // service-first: capture the service, then ask which asset
@@ -3028,7 +3029,7 @@ input.ma-asset-name-edit:focus {
     else                    payload.addon_id        = id;
     const result = await post(payload);
     btn.disabled = false;
-    if (!result.ok) { alert('Add failed: ' + result.message); return; }
+    if (!result.ok) { iaSay('Add failed: ' + result.message); return; }
     location.reload();
   };
 
@@ -3036,7 +3037,7 @@ input.ma-asset-name-edit:focus {
   window.maDetachAsset = async function(appointmentAssetId, assetName) {
     if (!(await iaConfirm('Detach "' + assetName + '" from this appointment?\n\nServices on this asset will move to "Unassigned services" rather than being deleted.'))) return;
     const result = await post({ op: 'detach_asset', appointment_asset_id: appointmentAssetId });
-    if (!result.ok) { alert('Detach failed: ' + result.message); return; }
+    if (!result.ok) { iaSay('Detach failed: ' + result.message); return; }
     location.reload();
   };
 
@@ -3066,8 +3067,7 @@ input.ma-asset-name-edit:focus {
           const result = await post({ op: 'status', status: newStatus });
           step.classList.remove('is-saving');
           if (!result.ok) {
-            if (window.IntakeToast) IntakeToast.error('Could not change status: ' + result.message);
-            else alert('Could not change status: ' + result.message);
+            iaSay('Could not change status: ' + result.message);
             return;
           }
           if (window.IntakeToast) IntakeToast.success(label);
@@ -3117,8 +3117,7 @@ input.ma-asset-name-edit:focus {
       if (!proceed) return;
       const result = await post({ op: 'status', status: 'pending' });
       if (!result.ok) {
-        if (window.IntakeToast) IntakeToast.error('Could not reopen: ' + result.message);
-        else alert('Could not reopen: ' + result.message);
+        iaSay('Could not reopen: ' + result.message);
         return;
       }
       if (window.IntakeToast) IntakeToast.success('Reopened');
@@ -3148,8 +3147,7 @@ input.ma-asset-name-edit:focus {
         duration_minutes: (duration === null || isNaN(duration)) ? '' : duration,
       });
       if (!result.ok) {
-        if (window.IntakeToast) IntakeToast.error('Could not save: ' + result.message);
-        else alert('Could not save: ' + result.message);
+        iaSay('Could not save: ' + result.message);
       } else if (window.IntakeToast) {
         IntakeToast.success('Saved');
       }
@@ -3172,8 +3170,7 @@ input.ma-asset-name-edit:focus {
         [kind === 'addon' ? 'addon_id' : 'item_id']: id,
       });
       if (!result.ok) {
-        if (window.IntakeToast) IntakeToast.error('Could not remove: ' + result.message);
-        else alert('Could not remove: ' + result.message);
+        iaSay('Could not remove: ' + result.message);
         return;
       }
       location.reload();
@@ -3196,8 +3193,7 @@ input.ma-asset-name-edit:focus {
       });
       if (!result.ok) {
         input.value = originalValue;
-        if (window.IntakeToast) IntakeToast.error('Could not rename: ' + result.message);
-        else alert('Could not rename: ' + result.message);
+        iaSay('Could not rename: ' + result.message);
         return;
       }
       originalValue = newName;
@@ -3235,7 +3231,7 @@ input.ma-asset-name-edit:focus {
       const dollars = parseFloat(dollarsInput.value);
       if (isNaN(dollars) || dollars <= 0) {
         e.preventDefault();
-        alert('Enter a valid amount.');
+        iaSay('Enter a valid amount.');
         return;
       }
       centsInput.value = Math.round(dollars * 100);
@@ -3263,14 +3259,13 @@ input.ma-asset-name-edit:focus {
     });
     if (goBtn) goBtn.addEventListener('click', async function() {
       const dollars = parseFloat(amtInput.value);
-      if (isNaN(dollars) || dollars <= 0) { alert('Enter a valid amount.'); return; }
+      if (isNaN(dollars) || dollars <= 0) { iaSay('Enter a valid amount.'); return; }
       const cents = Math.round(dollars * 100);
       goBtn.disabled = true;
       const result = await post({ op: 'record_deposit', amount_cents: cents });
       goBtn.disabled = false;
       if (!result.ok) {
-        if (window.IntakeToast) IntakeToast.error(result.message);
-        else alert(result.message);
+        iaSay(result.message);
         return;
       }
       // Redirect to register
@@ -3298,8 +3293,7 @@ input.ma-asset-name-edit:focus {
       });
       if (!result.ok) {
         input.value = originalValue;
-        if (window.IntakeToast) IntakeToast.error('Could not update quantity: ' + result.message);
-        else alert('Could not update quantity: ' + result.message);
+        iaSay('Could not update quantity: ' + result.message);
         return;
       }
       // Reload so the Totals card recomputes from the
@@ -3320,8 +3314,7 @@ input.ma-asset-name-edit:focus {
       const partId = btn.dataset.partId;
       const result = await post({ op: 'remove_part', part_id: partId });
       if (!result.ok) {
-        if (window.IntakeToast) IntakeToast.error('Could not remove: ' + result.message);
-        else alert('Could not remove: ' + result.message);
+        iaSay('Could not remove: ' + result.message);
         return;
       }
       location.reload();
@@ -3335,8 +3328,7 @@ input.ma-asset-name-edit:focus {
       const result = await post({ op: 'toggle_part_special_order', part_id: partId, enabled: box.checked ? 1 : 0 });
       if (!result.ok) {
         box.checked = !box.checked;
-        if (window.IntakeToast) IntakeToast.error('Could not update: ' + result.message);
-        else alert('Could not update: ' + result.message);
+        iaSay('Could not update: ' + result.message);
         return;
       }
       box.checked = !!result.data.is_special_order;
@@ -3416,8 +3408,7 @@ input.ma-asset-name-edit:focus {
           input.value = '';
           const result = await post({ op: 'add_part', inventory_item_id: id, quantity: 1 });
           if (!result.ok) {
-            if (window.IntakeToast) IntakeToast.error('Could not add: ' + result.message);
-            else alert('Could not add: ' + result.message);
+            iaSay('Could not add: ' + result.message);
             return;
           }
           location.reload();
@@ -3478,8 +3469,8 @@ input.ma-asset-name-edit:focus {
       const name  = document.getElementById('ma-custom-item-name').value.trim();
       const price = parseFloat(document.getElementById('ma-custom-item-price').value);
       const qty   = parseInt(document.getElementById('ma-custom-item-qty').value, 10) || 1;
-      if (!name) { alert('Name is required.'); return; }
-      if (isNaN(price) || price < 0) { alert('Enter a valid price.'); return; }
+      if (!name) { iaSay('Name is required.'); return; }
+      if (isNaN(price) || price < 0) { iaSay('Enter a valid price.'); return; }
       customSave.disabled = true;
       const result = await post({
         op: 'add_custom_item',
@@ -3489,8 +3480,7 @@ input.ma-asset-name-edit:focus {
       });
       customSave.disabled = false;
       if (!result.ok) {
-        if (window.IntakeToast) IntakeToast.error('Could not add: ' + result.message);
-        else alert('Could not add: ' + result.message);
+        iaSay('Could not add: ' + result.message);
         return;
       }
       location.reload();
@@ -3581,8 +3571,7 @@ input.ma-asset-name-edit:focus {
               appointment_asset_id: aaId,
             });
             if (!result.ok) {
-              if (window.IntakeToast) IntakeToast.error('Could not add: ' + result.message);
-              else alert('Could not add: ' + result.message);
+              iaSay('Could not add: ' + result.message);
               return;
             }
             location.reload();
@@ -3635,8 +3624,8 @@ input.ma-asset-name-edit:focus {
         const name  = customForm.querySelector('.ma-asset-custom-name').value.trim();
         const price = parseFloat(customForm.querySelector('.ma-asset-custom-price').value);
         const qty   = parseInt(customForm.querySelector('.ma-asset-custom-qty').value, 10) || 1;
-        if (!name) { alert('Name is required.'); return; }
-        if (isNaN(price) || price < 0) { alert('Enter a valid price.'); return; }
+        if (!name) { iaSay('Name is required.'); return; }
+        if (isNaN(price) || price < 0) { iaSay('Enter a valid price.'); return; }
         saveBtn.disabled = true;
         const result = await post({
           op: 'add_custom_item',
@@ -3647,8 +3636,7 @@ input.ma-asset-name-edit:focus {
         });
         saveBtn.disabled = false;
         if (!result.ok) {
-          if (window.IntakeToast) IntakeToast.error('Could not add: ' + result.message);
-          else alert('Could not add: ' + result.message);
+          iaSay('Could not add: ' + result.message);
           return;
         }
         location.reload();
@@ -3842,8 +3830,7 @@ input.ma-asset-name-edit:focus {
       const noteId = btn.dataset.noteId;
       const result = await post({ op: 'delete_note', note_id: noteId });
       if (!result.ok) {
-        if (window.IntakeToast) IntakeToast.error('Could not delete: ' + result.message);
-        else alert('Could not delete: ' + result.message);
+        iaSay('Could not delete: ' + result.message);
         return;
       }
       // Remove the note element directly without reload
@@ -3896,8 +3883,7 @@ input.ma-asset-name-edit:focus {
     let data = null;
     try { data = await r.json(); } catch(e) {}
     if (!r.ok || !data || !data.ok) {
-      if (window.IntakeToast) IntakeToast.error((data && data.message) || 'Could not cancel.');
-      else alert((data && data.message) || 'Could not cancel.');
+      iaSay((data && data.message) || 'Could not cancel.');
       return;
     }
     if (window.IntakeToast) IntakeToast.success('Cancelled');

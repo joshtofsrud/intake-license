@@ -66,7 +66,7 @@
     .appt-cust-row .meta { font-size: 11px; opacity: .55; }
     .appt-cust-attached { background: var(--ia-surface-2, #222); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
     .appt-cust-attached .clear { font-size: 11px; opacity: .55; cursor: pointer; }
-    .appt-cust-attached .clear:hover { opacity: 1; color: #f39999; }
+    .appt-cust-attached .clear:hover { opacity: 1; color: var(--ia-bad); }
 
     /* Service picker */
     .appt-svc-list { display: flex; flex-direction: column; gap: 6px; }
@@ -74,9 +74,9 @@
     .appt-svc-row .name { font-weight: 500; }
     .appt-svc-row .meta { font-size: 11px; opacity: .55; }
     .appt-svc-price-edit { width: 88px; padding: 5px 8px; background: rgba(255,255,255,.04); border: 0.5px solid var(--ia-border, rgba(255,255,255,.1)); border-radius: 6px; color: inherit; font-size: 13px; text-align: right; }
-    .appt-svc-price-edit.overridden { border-color: var(--ia-accent, #BEF264); color: var(--ia-accent, #BEF264); }
+    .appt-svc-price-edit.overridden { border-color: var(--ia-accent, #BEF264); color: var(--ia-link); }
     .appt-svc-remove { font-size: 14px; opacity: .55; cursor: pointer; padding: 4px 8px; }
-    .appt-svc-remove:hover { opacity: 1; color: #f39999; }
+    .appt-svc-remove:hover { opacity: 1; color: var(--ia-bad); }
     .appt-svc-totals { margin-top: 8px; padding-top: 8px; border-top: 0.5px solid var(--ia-border, rgba(255,255,255,.1)); display: flex; justify-content: space-between; font-size: 12px; opacity: .8; }
     .appt-svc-totals strong { font-weight: 600; opacity: 1; }
     .appt-svc-add-btn { margin-top: 8px; width: 100%; padding: 8px; background: transparent; border: 0.5px dashed var(--ia-border, rgba(255,255,255,.2)); border-radius: 8px; color: inherit; opacity: .65; font-size: 12px; font-family: inherit; cursor: pointer; }
@@ -102,7 +102,7 @@
     }
     .appt-strip-day:hover { border-color: var(--ia-border-strong, rgba(255,255,255,.2)); }
     .appt-strip-day.selected {
-      background: rgba(190, 242, 100, 0.08);
+      background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
       border-color: var(--ia-accent, #BEF264);
     }
     .appt-strip-day.disabled { opacity: .35; cursor: not-allowed; }
@@ -111,8 +111,8 @@
     .appt-strip-num { font-size: 14px; font-weight: 500; margin: 1px 0; }
     .appt-strip-meta { font-size: 9px; opacity: .55; }
     .appt-strip-day.selected .appt-strip-dow,
-    .appt-strip-day.selected .appt-strip-meta { color: var(--ia-accent, #BEF264); opacity: 1; }
-    .appt-strip-day.selected .appt-strip-num { color: var(--ia-accent, #BEF264); }
+    .appt-strip-day.selected .appt-strip-meta { color: var(--ia-link); opacity: 1; }
+    .appt-strip-day.selected .appt-strip-num { color: var(--ia-link); }
 
     .appt-times-label { font-size: 11px; opacity: .55; margin-bottom: 6px; }
     .appt-times-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -128,31 +128,31 @@
     }
     .appt-time-btn:hover { border-color: var(--ia-border-strong, rgba(255,255,255,.2)); }
     .appt-time-btn.selected {
-      background: rgba(190, 242, 100, 0.08);
+      background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
       border-color: var(--ia-accent, #BEF264);
-      color: var(--ia-accent, #BEF264);
+      color: var(--ia-link);
       font-weight: 500;
     }
     .appt-times-empty { font-size: 12px; opacity: .55; padding: 12px; text-align: center; background: var(--ia-surface-2, #222); border-radius: 6px; }
     .appt-resolved-resource { font-size: 11px; opacity: .65; margin-top: 10px; }
-    .appt-resolved-resource a { color: var(--ia-accent, #BEF264); cursor: pointer; }
+    .appt-resolved-resource a { color: var(--ia-link); cursor: pointer; }
 
     /* Availability section */
     .appt-when-empty { padding: 14px; background: var(--ia-surface-2, #222); border-radius: 8px; font-size: 12px; opacity: .55; text-align: center; }
     .appt-when-loading { padding: 14px; background: var(--ia-surface-2, #222); border-radius: 8px; font-size: 12px; opacity: .65; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .appt-when-card {
       padding: 14px;
-      background: rgba(190, 242, 100, 0.08);
+      background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
       border: 0.5px solid var(--ia-accent, #BEF264);
       border-radius: 8px;
       margin-bottom: 8px;
     }
     .appt-when-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .appt-when-card-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ia-accent, #BEF264); }
-    .appt-when-card-pick { font-size: 11px; color: var(--ia-accent, #BEF264); cursor: pointer; opacity: .85; }
+    .appt-when-card-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ia-link); }
+    .appt-when-card-pick { font-size: 11px; color: var(--ia-link); cursor: pointer; opacity: .85; }
     .appt-when-card-pick:hover { opacity: 1; }
     .appt-when-card-time { font-size: 15px; font-weight: 500; color: var(--ia-text, #f0f0f0); }
-    .appt-when-none { padding: 14px; background: rgba(226,75,74,.10); border: 0.5px solid rgba(226,75,74,.25); border-radius: 8px; font-size: 13px; color: #f39999; }
+    .appt-when-none { padding: 14px; background: color-mix(in srgb, var(--ia-bad) 10%, transparent); border: 0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent); border-radius: 8px; font-size: 13px; color: var(--ia-bad); }
     .appt-when-alts { margin-top: 10px; }
     .appt-when-alts-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .appt-when-alts-label { font-size: 11px; opacity: .55; }
@@ -164,7 +164,7 @@
     .appt-when-alts-track::-webkit-scrollbar { display: none; }
     .appt-when-alt-row { flex: 0 0 calc((100% - 12px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 10px 12px; border: 0.5px solid var(--ia-border, rgba(255,255,255,.1)); border-radius: 8px; cursor: pointer; font-size: 13px; min-height: 52px; box-sizing: border-box; }
     .appt-when-alt-row:hover { border-color: var(--ia-accent, #BEF264); }
-    .appt-when-alt-row.selected { background: rgba(190, 242, 100, 0.08); border-color: var(--ia-accent, #BEF264); }
+    .appt-when-alt-row.selected { background: color-mix(in srgb, var(--ia-tint) 8%, transparent); border-color: var(--ia-accent, #BEF264); }
     .appt-when-alt-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .appt-when-alt-time { font-size: 11px; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .appt-when-manual-toggle { font-size: 11px; color: var(--ia-text-muted, #999); cursor: pointer; margin-top: 10px; display: inline-block; }
@@ -174,10 +174,10 @@
     .appt-foot { padding: 16px 26px 22px; border-top: 0.5px solid var(--ia-border, rgba(255,255,255,.1)); display: flex; justify-content: flex-end; gap: 10px; }
     .appt-btn { padding: 10px 18px; border-radius: var(--ia-r-md, 8px); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; border: none; transition: filter .12s; }
     .appt-btn--cancel { background: rgba(255,255,255,.06); color: var(--ia-text, #f0f0f0); }
-    .appt-btn--create { background: var(--ia-accent, #BEF264); color: #000; }
+    .appt-btn--create { background: var(--ia-accent, #BEF264); color: var(--ia-accent-text); }
     .appt-btn:hover { filter: brightness(.92); }
     .appt-btn:disabled { opacity: .5; cursor: not-allowed; }
-    .appt-err { background: rgba(226,75,74,.12); color: #f39999; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; display: none; }
+    .appt-err { background: color-mix(in srgb, var(--ia-bad) 12%, transparent); color: var(--ia-bad); border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; display: none; }
     .appt-spin { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: appt-spin .6s linear infinite; vertical-align: -2px; margin-right: 6px; }
     @keyframes appt-spin { to { transform: rotate(360deg); } }
     
@@ -199,7 +199,7 @@
     .appt-sp-week-label { opacity: .65; min-width: 100px; text-align: center; }
     .appt-sp-refresh-state { font-size:11px; color:var(--ia-text-dim); margin-left:8px; }
     .appt-sp-refresh-state a { color:var(--ia-text-muted); text-decoration:underline; }
-    .appt-day-changed { margin-top:10px; font-size:12px; color:#f0c46a; border-left:2px solid rgba(240,196,106,.5); padding-left:9px; }
+    .appt-day-changed { margin-top:10px; font-size:12px; color:var(--ia-warn); border-left:2px solid color-mix(in srgb, var(--ia-warn) 50%, transparent); padding-left:9px; }
 
     /* a short list of choices, shown rather than hidden */
     .appt-tiles-grid { display:grid; gap:7px; }
@@ -217,11 +217,11 @@
     .appt-day { position:relative; border:0.5px solid var(--ia-border); border-radius:8px; padding:10px 11px; cursor:pointer; background:var(--ia-surface-2); transition:all .12s ease; }
     .appt-day:hover { border-color:var(--ia-border-strong); }
     .appt-day.sel { border-color:var(--ia-accent); background:var(--ia-accent-soft); }
-    .appt-day.notice { border-style:dashed; border-color:rgba(240,196,106,.4); }
-    .appt-day.notice .appt-day-c { color:#f0c46a; }
-    .appt-day.over { border-color:rgba(248,113,113,.4); }
-    .appt-day.over .appt-day-c { color:#f87171; }
-    .appt-day.over .appt-day-bar i { background:#f87171; }
+    .appt-day.notice { border-style:dashed; border-color:color-mix(in srgb, var(--ia-warn) 40%, transparent); }
+    .appt-day.notice .appt-day-c { color:var(--ia-warn); }
+    .appt-day.over { border-color:color-mix(in srgb, var(--ia-bad) 40%, transparent); }
+    .appt-day.over .appt-day-c { color:var(--ia-bad); }
+    .appt-day.over .appt-day-bar i { background:var(--ia-bad); }
     .appt-day.shut { opacity:.42; cursor:not-allowed; }
     .appt-day-d { font-size:13px; font-weight:600; }
     .appt-day-c { font-size:11.5px; color:var(--ia-text-dim); margin-top:2px; }
@@ -229,11 +229,11 @@
     .appt-day-bar i { display:block; height:100%; background:var(--ia-accent); }
     .appt-day-flag { position:absolute; top:6px; right:8px; font-size:9px; letter-spacing:.05em; text-transform:uppercase; color:var(--ia-text-dim); }
     .appt-day-note { font-size:11.5px; color:var(--ia-text-dim); margin-top:10px; }
-    .appt-day-warn { margin-top:12px; border-radius:8px; padding:10px 12px; font-size:12.5px; line-height:1.5; background:rgba(240,196,106,.1); border:0.5px solid rgba(240,196,106,.32); color:#f0c46a; }
-    .appt-day-warn.bad { background:rgba(248,113,113,.1); border-color:rgba(248,113,113,.32); color:#f87171; }
+    .appt-day-warn { margin-top:12px; border-radius:8px; padding:10px 12px; font-size:12.5px; line-height:1.5; background:color-mix(in srgb, var(--ia-warn) 10%, transparent); border:0.5px solid color-mix(in srgb, var(--ia-warn) 32%, transparent); color:var(--ia-warn); }
+    .appt-day-warn.bad { background:color-mix(in srgb, var(--ia-bad) 10%, transparent); border-color:color-mix(in srgb, var(--ia-bad) 32%, transparent); color:var(--ia-bad); }
     .appt-day-sub { margin-top:7px; }
     .appt-day-sw { display:flex; align-items:center; gap:8px; color:var(--ia-text); font-size:12.5px; margin-bottom:5px; cursor:pointer; }
-    .appt-day-sw input { accent-color:var(--ia-accent); }
+    .appt-day-sw input { accent-color:var(--ia-switch-on); }
     .appt-day-warn .appt-input { margin-top:7px; font-size:12.5px; }
 
     .appt-sp-times-list {
@@ -253,7 +253,7 @@
       border-radius: 0;
       background: none;
     }
-  .appt-sp-short{margin-left:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#f0c46a;border:0.5px solid rgba(240,196,106,.35);border-radius:99px;padding:1px 7px}
+  .appt-sp-short{margin-left:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-warn);border:0.5px solid color-mix(in srgb, var(--ia-warn) 35%, transparent);border-radius:99px;padding:1px 7px}
     .appt-sp-time-row {
       display: flex;
       justify-content: space-between;
@@ -264,8 +264,8 @@
       font-size: 13px;
     }
     .appt-sp-time-row:last-child { border-bottom: none; }
-    .appt-sp-time-row:hover { background: rgba(190,242,100,0.06); }
-    .appt-sp-time-row.selected { background: rgba(190,242,100,0.12); border-left: 2px solid var(--ia-accent, #BEF264); padding-left: 12px; }
+    .appt-sp-time-row:hover { background: color-mix(in srgb, var(--ia-tint) 6%, transparent); }
+    .appt-sp-time-row.selected { background: color-mix(in srgb, var(--ia-tint) 12%, transparent); border-left: 2px solid var(--ia-tint); padding-left: 12px; }
     .appt-sp-time-date { opacity: .65; font-size: 12px; }
     .appt-sp-time-time { font-weight: 500; }
     .appt-sp-times-empty {
@@ -274,7 +274,7 @@
       font-size: 12px;
       opacity: .55;
     }
-    .appt-sp-times-empty.error { color: #f39999; opacity: .8; }
+    .appt-sp-times-empty.error { color: var(--ia-bad); opacity: .8; }
   
     /* MARKER-MULTI-ASSET-MODAL — the Items list */
     #new-appt-card select.appt-input { -webkit-appearance: none; appearance: none; padding-right: 36px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
@@ -991,7 +991,7 @@ window.ApptModal = (function () {
       row.className = 'appt-svc-row';
       row.innerHTML = '<div>'
         + '<div class="name">' + escapeHtml(line.name) + '</div>'
-        + '<div class="meta">' + line.duration + ' min · catalog ' + fmt(line.price) + (overridden ? ' · <span style="color:#BEF264">overridden</span>' : '') + '</div>'
+        + '<div class="meta">' + line.duration + ' min · catalog ' + fmt(line.price) + (overridden ? ' · <span style="color:var(--ia-link)">overridden</span>' : '') + '</div>'
         + '</div>'
         + '<input type="text" class="appt-svc-price-edit ' + (overridden ? 'overridden' : '') + '" value="' + displayValue + '" data-idx="' + idx + '">'
         + '<span class="appt-svc-remove" data-idx="' + idx + '">&times;</span>';

@@ -15,27 +15,27 @@
   <div style="display:flex;flex-direction:column;gap:7px">
     @if($rtPickup)
       <div style="display:flex;align-items:center;gap:9px;font-size:12.5px">
-        <span style="font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7bbf6a;background:rgba(123,191,106,.14);border-radius:99px;padding:2px 9px;width:64px;text-align:center;flex:none">Pickup</span>
+        <span style="font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ia-good);background:color-mix(in srgb, var(--ia-good) 14%, transparent);border-radius:99px;padding:2px 9px;width:64px;text-align:center;flex:none">Pickup</span>
         <span style="font-weight:600">{{ tlocal_datetime($rtPickup->scheduled_at, 'D M j · g:i A') }}</span>
         <span style="color:var(--ia-text-muted);font-size:11.5px">
           @if($rtPickup->status === 'completed') · picked up {{ tlocal($rtPickup->completed_at ?? $rtPickup->scheduled_at, 'g:i A') }}
           @elseif($rtPickup->status === 'cancelled') · cancelled
           @else · scheduled @endif
         </span>
-        <a href="{{ route('tenant.deliveries.index') }}" style="margin-left:auto;font-size:11px;color:var(--ia-accent);text-decoration:none">Route →</a>
+        <a href="{{ route('tenant.deliveries.index') }}" style="margin-left:auto;font-size:11px;color:var(--ia-link);text-decoration:none">Route →</a>
       </div>
     @endif
 
     @if($appointment->need_by)
       <div style="display:flex;align-items:center;gap:9px;font-size:12.5px">
-        <span style="font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ia-accent);background:var(--ia-accent-soft);border-radius:99px;padding:2px 9px;width:64px;text-align:center;flex:none">Need by</span>
+        <span style="font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ia-link);background:var(--ia-accent-soft);border-radius:99px;padding:2px 9px;width:64px;text-align:center;flex:none">Need by</span>
         <span style="font-weight:600">{{ \Carbon\Carbon::parse($appointment->need_by)->format('D M j') }}</span>
         <span style="color:var(--ia-text-muted);font-size:11.5px">· customer deadline</span>
       </div>
     @endif
 
     <div style="display:flex;align-items:center;gap:9px;font-size:12.5px">
-      <span style="font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ia-accent);background:var(--ia-accent-soft);border-radius:99px;padding:2px 9px;width:64px;text-align:center;flex:none">Deliver</span>
+      <span style="font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ia-link);background:var(--ia-accent-soft);border-radius:99px;padding:2px 9px;width:64px;text-align:center;flex:none">Deliver</span>
       @if($rtDropoff)
         <span style="font-weight:600">{{ tlocal_datetime($rtDropoff->scheduled_at, 'D M j · g:i A') }}</span>
         <span style="color:var(--ia-text-muted);font-size:11.5px">· {{ $rtDropoff->status }}</span>

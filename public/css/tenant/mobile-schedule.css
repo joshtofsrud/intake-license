@@ -93,10 +93,10 @@
     color: var(--ia-text);
   }
   .ia-msched-strip-chip.is-today {
-    border-color: rgba(190, 242, 100, .3);
+    border-color: color-mix(in srgb, var(--ia-tint) 30%, transparent);
   }
   .ia-msched-strip-chip.is-today .ia-msched-strip-num {
-    color: var(--ia-accent);
+    color: var(--ia-link);
   }
   .ia-msched-strip-chip.is-active {
     background: var(--ia-accent);
@@ -127,8 +127,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   .ia-msched-nav-btn.is-today {
-    color: var(--ia-accent);
-    border-color: rgba(190, 242, 100, .35);
+    color: var(--ia-link);
+    border-color: color-mix(in srgb, var(--ia-tint) 35%, transparent);
     font-weight: 500;
   }
 
@@ -221,12 +221,13 @@
     align-self: center;
     background: var(--ia-text-dim, #888);
   }
-  .ia-msched-row-status.is-confirmed { background: #34D399; }
-  .ia-msched-row-status.is-pending   { background: #F59E0B; }
-  .ia-msched-row-status.is-in-progress { background: var(--ia-accent, #BEF264); }
-  .ia-msched-row-status.is-completed { background: #6b7280; }
+  /* MARKER-SCHEDULE-STATUS: the same five colours as every Schedule screen */
+  .ia-msched-row-status.is-pending     { background: var(--ia-st-pending); }
+  .ia-msched-row-status.is-confirmed   { background: var(--ia-st-confirmed); }
+  .ia-msched-row-status.is-in-progress { background: var(--ia-st-progress); }
+  .ia-msched-row-status.is-completed, .ia-msched-row-status.is-closed, .ia-msched-row-status.is-shipped { background: var(--ia-st-completed); }
   .ia-msched-row-status.is-cancelled,
-  .ia-msched-row-status.is-refunded  { background: #EF4444; opacity: .6; }
+  .ia-msched-row-status.is-refunded  { background: var(--ia-st-cancelled); opacity: .6; }
 
   /* Status colors ARE the only chrome — keep it minimal. The colored
      left stripe handles resource identity. The status dot is the only
@@ -342,8 +343,8 @@
   }
   .ia-msched-resfilter-chip.is-active {
     background: var(--ia-accent-soft);
-    border-color: rgba(190, 242, 100, .35);
-    color: var(--ia-accent);
+    border-color: color-mix(in srgb, var(--ia-tint) 35%, transparent);
+    color: var(--ia-link);
   }
   .ia-msched-resfilter-dot {
     display: inline-block;
@@ -418,7 +419,7 @@
 .ia-msched-month input[type="date"] { position: absolute; inset: 0; width: 100%; height: 100%;
   opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; border: 0; }
 /* The 1st of each month shows its month, in the accent, so the boundary is plain. */
-.ia-msched-strip-chip.is-month-start .ia-msched-strip-dow { color: var(--ia-accent); opacity: 1; font-weight: 700; }
+.ia-msched-strip-chip.is-month-start .ia-msched-strip-dow { color: var(--ia-link); opacity: 1; font-weight: 700; }
 .ia-msched-strip-chip.is-month-start.is-active .ia-msched-strip-dow { color: var(--ia-accent-text); }
 
 /* month grid on phones: small cells, one bar per
@@ -436,7 +437,7 @@
   -webkit-tap-highlight-color: transparent; }
 .ia-mm-day.is-out { opacity: .3; }
 .ia-mm-day.is-today { box-shadow: inset 0 0 0 1px var(--ia-accent); }
-.ia-mm-day.is-today .ia-mm-n { color: var(--ia-accent); }
+.ia-mm-day.is-today .ia-mm-n { color: var(--ia-link); }
 .ia-mm-day.is-sel { background: var(--ia-accent); }
 .ia-mm-day.is-sel .ia-mm-n { color: var(--ia-accent-text); }
 .ia-mm-n { font-size: 14px; font-weight: 500; line-height: 1; }

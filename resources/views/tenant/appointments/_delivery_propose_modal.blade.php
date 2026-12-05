@@ -24,13 +24,13 @@
          Styled apart from the action row so it reads as a resolution rather
          than a second way to dismiss the modal. --}}
     <button type="button" id="dp-modal-done"
-      style="width:100%;margin-top:8px;background:none;border:1px solid rgba(127,217,143,.4);color:#7FD98F;border-radius:10px;padding:11px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer">
+      style="width:100%;margin-top:8px;background:none;border:1px solid color-mix(in srgb, var(--ia-good) 40%, transparent);color:var(--ia-good);border-radius:10px;padding:11px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer">
       &#10003; No delivery needed &mdash; they have it
     </button>
   </div>
 </div>
 <style>
-  .dp-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ia-accent);background:var(--ia-accent-soft,rgba(212,255,63,.08));color:var(--ia-accent);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;user-select:none}
+  .dp-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ia-accent);background:var(--ia-accent-soft,rgba(212,255,63,.08));color:var(--ia-link);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;user-select:none}
   .dp-pill[data-on="0"]{border-color:var(--ia-border);background:none;color:var(--ia-text-muted)}
   .dp-pill[data-on="0"] .dp-tick{visibility:hidden}
   .dp-win{display:flex;align-items:center;gap:10px;border:0.5px solid var(--ia-border);border-radius:11px;padding:11px 13px;font-size:13px;background:none;color:var(--ia-text);font-family:inherit;cursor:pointer;width:100%;text-align:left}

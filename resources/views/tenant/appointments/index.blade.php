@@ -48,10 +48,12 @@
   transition: border-color var(--ia-t);
 }
 .ia-inline-select:focus {
-  border-color: var(--ia-accent);
+  border-color: var(--ia-tint);
 }
+.ia-inline-select--st { color: var(--st); background-color: color-mix(in srgb, var(--st) 13%, transparent); border-color: transparent; font-weight: 600; }
+.ia-inline-select--st option { color: var(--ia-text); background: var(--ia-surface-2); }
 .ia-inline-select.is-dirty {
-  border-color: var(--ia-accent);
+  border-color: var(--ia-tint);
   box-shadow: 0 0 0 1px var(--ia-accent);
 }
 .ia-inline-actions {
@@ -79,10 +81,10 @@ tr.is-dirty .ia-inline-actions {
   font-family: inherit;
 }
 .ia-inline-btn:hover { color: var(--ia-text); border-color: var(--ia-border-strong); }
-.ia-inline-btn--save { color: var(--ia-accent); border-color: var(--ia-accent); }
+.ia-inline-btn--save { color: var(--ia-link); border-color: var(--ia-accent); }
 .ia-inline-btn--save:hover { background: var(--ia-accent); color: var(--ia-bg); }
 .ia-inline-btn--save:disabled { opacity: .5; cursor: wait; }
-.ia-inline-btn--cancel:hover { color: #EF4444; border-color: #EF4444; }
+.ia-inline-btn--cancel:hover { color: var(--ia-bad); border-color: var(--ia-bad); }
 .appt-resource-chip {
   display: inline-flex;
   align-items: center;
@@ -108,7 +110,7 @@ tr.is-dirty .ia-inline-actions {
   font-size: 11px;
 }
 .appt-resource-clear:hover {
-  color: var(--ia-accent, #BEF264);
+  color: var(--ia-link);
 }
 .ia-inline-resource {
   display: inline-flex;
@@ -133,8 +135,8 @@ tr.is-dirty .ia-inline-actions {
   left: 0;
   margin-top: 4px;
   padding: 4px 8px;
-  background: #EF4444;
-  color: #fff;
+  background: var(--ia-bad);
+  color: var(--ia-text);
   font-size: 11px;
   border-radius: var(--ia-r-md);
   white-space: nowrap;
@@ -181,6 +183,55 @@ td.ia-inline-cell { cursor: default; }
   }
 @endphp
 
+<div class="appt-desktop-only appt-dtabs"><x-tenant.schedule-tabs active="appointments" /></div>
+
+{{-- MARKER-SCHEDULE-STATUS: the list's quick filters, one row on desktop and
+     phone alike (they replace the attention cards that used to sit here). Each
+     filters this list; clicking the lit one clears it. Only filters of this
+     list appear: Low stock, Win-back and the like live on their own pages and
+     on the dashboard. Pickup filters are left out for time-slot shops. --}}
+@php
+  $amlTs = (tenant()->booking_mode ?? 'drop_off') === 'time_slots';
+  $amlDropOnly = ['pickup_outreach', 'ready_pickup', 'stale_pickups'];
+  $amlNames = [
+      'overdue_unstarted'    => 'Overdue',
+      'overdue_in_progress'  => 'Running late',
+      'unpaid_completed'     => 'Done, unpaid',
+      'unconfirmed_bookings' => 'Unconfirmed',
+  ];
+  $amlIndex = route('tenant.appointments.index');
+  $amlChips = [];
+  foreach (($attentionForBar['cards'] ?? []) as $amlCard) {
+      $amlLink = (string) ($amlCard['link'] ?? '');
+      $amlQ = [];
+      parse_str((string) parse_url($amlLink, PHP_URL_QUERY), $amlQ);
+      $amlSlug = $amlQ['filter'] ?? null;
+      if (! $amlSlug || ! str_starts_with($amlLink, $amlIndex)) { continue; }
+      if ($amlTs && in_array($amlSlug, $amlDropOnly, true)) { continue; }
+      $amlOn = ($filter ?? '') === $amlSlug;
+      $amlChips[] = ['label' => $amlNames[$amlSlug] ?? ($amlCard['title'] ?? $amlSlug), 'count' => (int) ($amlCard['count'] ?? 0),
+                     'tone' => $amlCard['tone'] ?? '', 'href' => $amlOn ? $amlIndex : $amlLink, 'on' => $amlOn];
+  }
+  $amlToday    = tenant()->localToday();
+  $amlTodayStr = $amlToday->toDateString();
+  $amlTomorrow = $amlToday->copy()->addDay()->toDateString();
+  $amlBase = \App\Models\Tenant\TenantAppointment::where('tenant_id', tenant()->id)->whereNotIn('status', ['cancelled', 'refunded']);
+  $amlOnToday = $dateFrom === $amlTodayStr && $dateTo === $amlTodayStr;
+  $amlOnUp    = $dateFrom === $amlTomorrow && ! $dateTo;
+  $amlChips[] = ['label' => 'Today', 'count' => (clone $amlBase)->whereDate('appointment_date', $amlTodayStr)->count(), 'tone' => '',
+                 'href' => $amlOnToday ? $amlIndex : route('tenant.appointments.index', ['date_from' => $amlTodayStr, 'date_to' => $amlTodayStr]), 'on' => $amlOnToday];
+  $amlChips[] = ['label' => 'Upcoming', 'count' => (clone $amlBase)->whereDate('appointment_date', '>=', $amlTomorrow)->count(), 'tone' => '',
+                 'href' => $amlOnUp ? $amlIndex : route('tenant.appointments.index', ['date_from' => $amlTomorrow, 'sort' => 'date_asc']), 'on' => $amlOnUp];
+@endphp
+<div class="appt-mchips" role="tablist" aria-label="Quick filters">
+  @foreach($amlChips as $amlChip)
+    <a href="{{ $amlChip['href'] }}" class="appt-mchip {{ $amlChip['on'] ? 'is-on' : '' }} {{ $amlChip['tone'] === 'red' ? 'is-red' : ($amlChip['tone'] === 'amber' ? 'is-amber' : '') }}"
+       role="tab" aria-selected="{{ $amlChip['on'] ? 'true' : 'false' }}">
+      <b>{{ number_format($amlChip['count']) }}</b> {{ $amlChip['label'] }}
+    </a>
+  @endforeach
+</div>
+
 {{-- resource filter chip --}}
 @if(!empty($resourceFilter))
   <div class="appt-resource-chip">
@@ -190,15 +241,6 @@ td.ia-inline-cell { cursor: default; }
   </div>
 @endif
 
-@if(!empty($attentionForBar['cards']))
-  {{-- the tiles stay on desktop; phones get chips. --}}
-  <div class="appt-desktop-only" style="margin-bottom: 24px;">
-    @include('tenant.dashboard._attention_cards', [
-      'cards' => $attentionForBar['cards'],
-      'activeFilter' => $filter ?? '',
-    ])
-  </div>
-@endif
 
 <form method="get" action="{{ route('tenant.appointments.index') }}" class="ia-toolbar appt-desktop-only" id="appt-desktop-form">
   <input type="search" name="s" class="ia-input" value="{{ $search }}"
@@ -274,51 +316,6 @@ td.ia-inline-cell { cursor: default; }
   </button>
 </form>
 
-{{-- the attention tiles as one row of chips: each
-     filters the list; tapping the active one clears it. Only filters of this
-     list appear (Low stock, Win-back and the like live on their own pages),
-     and pickup filters are left out for time-slot shops. --}}
-@php
-  $amlTs = (tenant()->booking_mode ?? 'drop_off') === 'time_slots';
-  $amlDropOnly = ['pickup_outreach', 'ready_pickup', 'stale_pickups'];
-  $amlNames = [
-      'overdue_unstarted'    => 'Overdue',
-      'overdue_in_progress'  => 'Running late',
-      'unpaid_completed'     => 'Done, unpaid',
-      'unconfirmed_bookings' => 'Unconfirmed',
-  ];
-  $amlIndex = route('tenant.appointments.index');
-  $amlChips = [];
-  foreach (($attentionForBar['cards'] ?? []) as $amlCard) {
-      $amlLink = (string) ($amlCard['link'] ?? '');
-      $amlQ = [];
-      parse_str((string) parse_url($amlLink, PHP_URL_QUERY), $amlQ);
-      $amlSlug = $amlQ['filter'] ?? null;
-      if (! $amlSlug || ! str_starts_with($amlLink, $amlIndex)) { continue; }
-      if ($amlTs && in_array($amlSlug, $amlDropOnly, true)) { continue; }
-      $amlOn = ($filter ?? '') === $amlSlug;
-      $amlChips[] = ['label' => $amlNames[$amlSlug] ?? ($amlCard['title'] ?? $amlSlug), 'count' => (int) ($amlCard['count'] ?? 0),
-                     'tone' => $amlCard['tone'] ?? '', 'href' => $amlOn ? $amlIndex : $amlLink, 'on' => $amlOn];
-  }
-  $amlToday    = tenant()->localToday();
-  $amlTodayStr = $amlToday->toDateString();
-  $amlTomorrow = $amlToday->copy()->addDay()->toDateString();
-  $amlBase = \App\Models\Tenant\TenantAppointment::where('tenant_id', tenant()->id)->whereNotIn('status', ['cancelled', 'refunded']);
-  $amlOnToday = $dateFrom === $amlTodayStr && $dateTo === $amlTodayStr;
-  $amlOnUp    = $dateFrom === $amlTomorrow && ! $dateTo;
-  $amlChips[] = ['label' => 'Today', 'count' => (clone $amlBase)->whereDate('appointment_date', $amlTodayStr)->count(), 'tone' => '',
-                 'href' => $amlOnToday ? $amlIndex : route('tenant.appointments.index', ['date_from' => $amlTodayStr, 'date_to' => $amlTodayStr]), 'on' => $amlOnToday];
-  $amlChips[] = ['label' => 'Upcoming', 'count' => (clone $amlBase)->whereDate('appointment_date', '>=', $amlTomorrow)->count(), 'tone' => '',
-                 'href' => $amlOnUp ? $amlIndex : route('tenant.appointments.index', ['date_from' => $amlTomorrow, 'sort' => 'date_asc']), 'on' => $amlOnUp];
-@endphp
-<div class="appt-mobile-only appt-mchips" role="tablist" aria-label="Quick filters">
-  @foreach($amlChips as $amlChip)
-    <a href="{{ $amlChip['href'] }}" class="appt-mchip {{ $amlChip['on'] ? 'is-on' : '' }} {{ $amlChip['tone'] === 'red' ? 'is-red' : ($amlChip['tone'] === 'amber' ? 'is-amber' : '') }}"
-       role="tab" aria-selected="{{ $amlChip['on'] ? 'true' : 'false' }}">
-      <b>{{ number_format($amlChip['count']) }}</b> {{ $amlChip['label'] }}
-    </a>
-  @endforeach
-</div>
 
 {{-- Filter bottom sheet --}}
 <div class="appt-filter-backdrop" id="appt-filter-backdrop" onclick="ApptFilter.close()" aria-hidden="true"></div>
@@ -339,7 +336,7 @@ td.ia-inline-cell { cursor: default; }
       <div class="appt-filter-grouplabel">Status</div>
       <div class="appt-filter-chips" data-field="status">
         <button type="button" class="appt-filter-chip {{ !$status ? 'is-active' : '' }}" data-value="">All statuses</button>
-        @foreach($statusLabels as $val => $label)
+        @foreach(\App\Support\AppointmentStatus::selectable() as $val => $label)
           <button type="button" class="appt-filter-chip {{ $status === $val ? 'is-active' : '' }}" data-value="{{ $val }}">{{ $label }}</button>
         @endforeach
       </div>
@@ -385,7 +382,6 @@ td.ia-inline-cell { cursor: default; }
 
 {{-- section tabs sit below the controls, right above the list --}}
 {{-- on phones they're at the top instead --}}
-<div class="appt-desktop-only"><x-tenant.schedule-tabs active="appointments" /></div>
 
 <div id="appt-live">
 {{-- Mobile result header --}}
@@ -473,7 +469,7 @@ td.ia-inline-cell { cursor: default; }
               </select>
             </td>
             <td class="ia-inline-cell" data-field="status">
-              <select class="ia-inline-select" data-field="status">
+              <select class="ia-inline-select ia-inline-select--st st-{{ $appt->status }}" data-field="status" aria-label="Status">
                 @foreach($statusOptions as $s)
                   <option value="{{ $s }}" @selected($appt->status === $s)>{{ $statusLabels[$s] ?? $s }}</option>
                 @endforeach
@@ -526,7 +522,7 @@ td.ia-inline-cell { cursor: default; }
         $paymentTone = match($appt->payment_status) {
           'paid'     => 'success',
           'partial'  => 'warning',
-          'unpaid'   => 'danger',
+          'unpaid'   => 'neutral', // most open jobs are unpaid until pickup; red is for late
           'refunded' => 'cancelled',
           default    => 'neutral',
         };
@@ -635,6 +631,10 @@ td.ia-inline-cell { cursor: default; }
       const field = sel.dataset.field;
       const orig = tr.dataset['orig' + field.charAt(0).toUpperCase() + field.slice(1)];
       sel.classList.toggle('is-dirty', sel.value !== orig);
+      // MARKER-SCHEDULE-STATUS: the status menu wears the colour of what it says
+      if (field === 'status') {
+        sel.className = sel.className.replace(/\bst-[a-z_]+/g, '').trim() + ' st-' + sel.value;
+      }
     });
   }
 
@@ -845,6 +845,17 @@ td.ia-inline-cell { cursor: default; }
 /* APPT-LIST-MOBILE-CSS v1 */
 
 .appt-mobile-only { display: none; }
+/* MARKER-SCHEDULE-STATUS: quick filters, every width */
+.appt-dtabs { margin: 0 0 16px; }
+.appt-mchips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+.appt-mchip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: 12.5px;
+  border: 1px solid var(--ia-border-strong); color: var(--ia-text-muted); text-decoration: none; transition: background .12s, color .12s; }
+.appt-mchip:hover { color: var(--ia-text); background: var(--ia-hover); }
+.appt-mchip b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ia-text); }
+.appt-mchip.is-red b { color: var(--ia-bad); }
+.appt-mchip.is-amber b { color: var(--ia-warn); }
+.appt-mchip.is-on { background: var(--ia-accent); border-color: var(--ia-accent); color: var(--ia-accent-text); }
+.appt-mchip.is-on b { color: var(--ia-accent-text); }
 
 @media (max-width: 600px) {
   .appt-desktop-only { display: none !important; }
@@ -853,15 +864,15 @@ td.ia-inline-cell { cursor: default; }
   /* tabs up top, no header button, chips not tiles */
   .appt-mtabs { margin-bottom: 12px; }
   .appt-mtabs ~ .ia-page-head .ia-page-actions { display: none !important; }
-  .appt-mchips { display: flex !important; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  .appt-mchips { display: flex !important; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none;
     margin: 12px -16px 4px; padding: 0 16px; -webkit-overflow-scrolling: touch; }
   .appt-mchips::-webkit-scrollbar { display: none; }
   .appt-mchip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 99px;
     border: 0.5px solid var(--ia-border-strong, rgba(255,255,255,.22)); font-size: 13px; font-weight: 500;
     color: var(--ia-text-muted); text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
   .appt-mchip b { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .appt-mchip.is-red b { color: #f08a8a; }
-  .appt-mchip.is-amber b { color: #f0c78a; }
+  .appt-mchip.is-red b { color: var(--ia-bad); }
+  .appt-mchip.is-amber b { color: var(--ia-warn); }
   .appt-mchip.is-on { background: var(--ia-accent); border-color: var(--ia-accent); color: var(--ia-accent-text); }
   .appt-mchip.is-on b { color: var(--ia-accent-text); }
 
@@ -911,9 +922,9 @@ td.ia-inline-cell { cursor: default; }
   }
   .appt-mfilter-iconbtn:active { transform: scale(0.95); }
   .appt-mfilter-iconbtn.is-active {
-    color: var(--ia-accent);
-    border-color: rgba(190,242,100,.3);
-    background: rgba(190,242,100,.08);
+    color: var(--ia-link);
+    border-color: color-mix(in srgb, var(--ia-tint) 30%, transparent);
+    background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
   }
   .appt-mfilter-badge {
     position: absolute;
@@ -937,7 +948,7 @@ td.ia-inline-cell { cursor: default; }
     font-weight: 500;
   }
   .appt-list-clear {
-    color: var(--ia-accent);
+    color: var(--ia-link);
     text-decoration: none;
     font-size: 11px;
   }
@@ -973,11 +984,12 @@ td.ia-inline-cell { cursor: default; }
     flex-shrink: 0;
     background: var(--ia-text-muted);
   }
-  .appt-card-status.is-pending     { background: #F59E0B; }
-  .appt-card-status.is-confirmed   { background: #34D399; }
-  .appt-card-status.is-in-progress { background: var(--ia-accent); }
-  .appt-card-status.is-completed   { background: #6b7280; }
-  .appt-card-status.is-cancelled   { background: #EF4444; opacity: .6; }
+  /* MARKER-SCHEDULE-STATUS: the same five colours as every other Schedule screen */
+  .appt-card-status.is-pending     { background: var(--ia-st-pending); }
+  .appt-card-status.is-confirmed   { background: var(--ia-st-confirmed); }
+  .appt-card-status.is-in-progress { background: var(--ia-st-progress); }
+  .appt-card-status.is-completed   { background: var(--ia-st-completed); }
+  .appt-card-status.is-cancelled   { background: var(--ia-st-cancelled); opacity: .6; }
 
   .appt-card-ito {
     font-size: 12px;
@@ -1026,14 +1038,14 @@ td.ia-inline-cell { cursor: default; }
     font-weight: 500;
     white-space: nowrap;
   }
-  .appt-card-pill--pending     { background: rgba(245,158,11,.15); color: #F59E0B; }
-  .appt-card-pill--confirmed   { background: rgba(52,211,153,.15); color: #34D399; }
-  .appt-card-pill--in-progress { background: rgba(190,242,100,.15); color: var(--ia-accent); }
-  .appt-card-pill--completed   { background: rgba(107,114,128,.15); color: #9ca3af; }
-  .appt-card-pill--cancelled   { background: rgba(239,68,68,.15);  color: #EF4444; }
-  .appt-card-pill--success     { background: rgba(190,242,100,.15); color: var(--ia-accent); }
-  .appt-card-pill--warning     { background: rgba(245,158,11,.15); color: #F59E0B; }
-  .appt-card-pill--danger      { background: rgba(239,68,68,.15);  color: #EF4444; }
+  .appt-card-pill--pending     { background: color-mix(in srgb, var(--ia-st-pending) 15%, transparent); color: var(--ia-st-pending); }
+  .appt-card-pill--confirmed   { background: color-mix(in srgb, var(--ia-st-confirmed) 15%, transparent); color: var(--ia-st-confirmed); }
+  .appt-card-pill--in-progress { background: color-mix(in srgb, var(--ia-st-progress) 15%, transparent); color: var(--ia-st-progress); }
+  .appt-card-pill--completed   { background: color-mix(in srgb, var(--ia-st-completed) 15%, transparent); color: var(--ia-st-completed); }
+  .appt-card-pill--cancelled   { background: color-mix(in srgb, var(--ia-st-cancelled) 15%, transparent); color: var(--ia-st-cancelled); }
+  .appt-card-pill--success     { background: color-mix(in srgb, var(--ia-good) 15%, transparent); color: var(--ia-good); }
+  .appt-card-pill--warning     { background: color-mix(in srgb, var(--ia-warn) 15%, transparent); color: var(--ia-warn); }
+  .appt-card-pill--danger      { background: color-mix(in srgb, var(--ia-bad) 15%, transparent);  color: var(--ia-bad); }
   .appt-card-pill--neutral     { background: var(--ia-surface-2);  color: var(--ia-text-muted); }
 }
 
@@ -1073,7 +1085,6 @@ td.ia-inline-cell { cursor: default; }
   margin: 12px auto 8px;
   flex-shrink: 0;
 }
-body.ia-theme-b .appt-filter-handle { background: rgba(0,0,0,.18); }
 
 .appt-filter-header {
   display: flex;
@@ -1134,9 +1145,9 @@ body.ia-theme-b .appt-filter-handle { background: rgba(0,0,0,.18); }
 }
 .appt-filter-chip:active { transform: scale(0.96); }
 .appt-filter-chip.is-active {
-  background: rgba(190,242,100,.12);
-  color: var(--ia-accent);
-  border-color: rgba(190,242,100,.35);
+  background: color-mix(in srgb, var(--ia-tint) 12%, transparent);
+  color: var(--ia-link);
+  border-color: color-mix(in srgb, var(--ia-tint) 35%, transparent);
 }
 
 .appt-filter-daterange {

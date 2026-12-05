@@ -239,7 +239,7 @@
             </div>
           @endif
 
-          <div class="ia-cal-appt status-{{ $appt->status }} {{ $appt->needs_time_review ? 'needs-review' : '' }} {{ $isClustered ? 'is-clustered' : '' }}"
+          <div class="ia-cal-appt status-{{ str_replace('_', '-', $appt->status) }} st-{{ $appt->status }} {{ $appt->needs_time_review ? 'needs-review' : '' }} {{ $isClustered ? 'is-clustered' : '' }}"
                style="top: {{ $coreTop }}px;
                       height: {{ $coreHeight }}px;
                       border-left-color: {{ $resourceColor }};

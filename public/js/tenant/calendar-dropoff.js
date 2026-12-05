@@ -23,8 +23,11 @@
   var justDragged = false;
 
   document.addEventListener( 'DOMContentLoaded', function () {
+    // cards open their drawer (and Claim works) whether or not dragging is
+    // available: the drag library comes from a CDN and can fail to load.
+    initClickHandler();
     if ( !window.Sortable ) {
-      console.warn( 'calendar-dropoff: SortableJS not loaded' );
+      console.warn( 'calendar-dropoff: SortableJS not loaded; drag is off, clicks still work' );
       return;
     }
 
@@ -37,8 +40,6 @@
       if ( boot.view === 'day' )  initDayView();
       if ( boot.view === 'week' ) initWeekView();
     }
-
-    initClickHandler();
   } );
 
   // ------------------------------------------------------------------
@@ -279,21 +280,14 @@
           return;
         }
         var msg = ( resp && resp.message ) ? resp.message : 'unknown error';
-        if ( window.IntakeToast ) {
-          window.IntakeToast.error( 'Could not move that appointment: ' + msg );
-        } else {
-          alert( 'Could not move that appointment: ' + msg );
-        }
-        window.location.reload();
+        window.iaSay( 'Could not move that appointment: ' + msg + ' Putting the calendar back…' );
+        // let the message be read before the page puts the card back
+        setTimeout( function () { window.location.reload(); }, 2200 );
       } )
       .catch( function ( err ) {
         console.error( 'Drop-off reschedule failed:', err );
-        if ( window.IntakeToast ) {
-          window.IntakeToast.error( 'Network error. Reloading to restore the calendar.' );
-        } else {
-          alert( 'Network error. Reloading to restore the calendar.' );
-        }
-        window.location.reload();
+        window.iaSay( 'Couldn\'t reach Intake, so the move wasn\'t saved. Putting the calendar back…' );
+        setTimeout( function () { window.location.reload(); }, 2200 );
       } );
   }
 

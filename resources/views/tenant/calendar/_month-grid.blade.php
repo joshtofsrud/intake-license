@@ -57,7 +57,7 @@
                   ucfirst(str_replace('_', ' ', $appt->status))
                 );
               @endphp
-              <span class="ia-cal-month-bar status-{{ $appt->status }}"
+              <span class="ia-cal-month-bar status-{{ str_replace('_', '-', $appt->status) }} st-{{ $appt->status }}"
                     style="background: {{ $color }};"
                     title="{{ $tip }}"></span>
             @endforeach

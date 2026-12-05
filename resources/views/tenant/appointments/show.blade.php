@@ -57,7 +57,7 @@
   background: var(--ia-surface); border: 0.5px solid var(--ia-border);
   display: flex; align-items: center; justify-content: center;
   transition: background var(--ia-t), border-color var(--ia-t);
-  color: #fff;
+  color: var(--ia-text);
 }
 .appt-progress-step.is-done .appt-progress-dot { background: var(--ia-accent); border-color: var(--ia-accent); color: var(--ia-accent-text); }
 .appt-progress-step.is-current .appt-progress-dot { border: 2px solid var(--ia-accent); background: var(--ia-surface); }
@@ -69,9 +69,9 @@
 
 /* Terminal state card (cancelled / refunded) */
 .appt-terminal-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; margin-bottom: 20px; }
-.appt-terminal-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
-.appt-terminal-icon--cancelled { background: #A32D2D; }
-.appt-terminal-icon--refunded { background: #BA7517; }
+.appt-terminal-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ia-text); }
+.appt-terminal-icon--cancelled { background: var(--ia-bad); }
+.appt-terminal-icon--refunded { background: var(--ia-warn); }
 .appt-terminal-title { font-size: 15px; font-weight: 500; }
 .appt-terminal-sub { font-size: 13px; color: var(--ia-text-muted); margin-top: 2px; }
 .appt-terminal-card .appt-reopen-btn { margin-left: auto; }
@@ -88,7 +88,7 @@
 .appt-b-when {
   background: var(--ia-surface);
   border: 0.5px solid var(--ia-border);
-  border-left: 3px solid var(--ia-accent);
+  border-left: 3px solid var(--ia-tint);
   border-radius: var(--ia-r-md);
   padding: 14px 16px;
 }
@@ -280,13 +280,13 @@
 .resch-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 
 .resch-to {
-  background: rgba(190,242,100,.07);
-  border: 1px solid rgba(190,242,100,.25);
+  background: color-mix(in srgb, var(--ia-tint) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ia-tint) 25%, transparent);
   border-radius: var(--ia-r-md, 8px);
   padding: 12px 14px;
   margin-top: 12px;
 }
-.resch-to-label { color: var(--ia-accent); opacity: 1; }
+.resch-to-label { color: var(--ia-link); opacity: 1; }
 
 .resch-field { margin-bottom: 14px; }
 .resch-label {
@@ -322,7 +322,7 @@
   border-radius: var(--ia-r-md, 6px);
 }
 .resch-times-empty { padding: 24px 16px; text-align: center; font-size: 12px; opacity: .5; }
-.resch-times-empty.error { color: #f59999; }
+.resch-times-empty.error { color: var(--ia-bad); }
 .resch-time-row {
   display: flex; justify-content: space-between; align-items: center;
   padding: 10px 14px;
@@ -334,8 +334,8 @@
 .resch-time-row:last-child { border-bottom: none; }
 .resch-time-row:hover { background: rgba(255,255,255,.04); }
 .resch-time-row.selected {
-  background: rgba(190,242,100,.1);
-  color: var(--ia-accent);
+  background: color-mix(in srgb, var(--ia-tint) 10%, transparent);
+  color: var(--ia-link);
   font-weight: 500;
 }
 .resch-time-date { opacity: .7; }
@@ -343,13 +343,13 @@
 
 /* CANCEL-RED-DARK v1 — rail Cancel needs visible red on dark surface */
 .appt-b-cancel-btn.ia-btn--danger {
-  background: #6B1F1F;
-  color: #FFD0D0;
-  border: 1px solid #8C2C2C;
+  background: color-mix(in srgb, var(--ia-bad) 22%, var(--ia-surface));
+  color: var(--ia-bad);
+  border: 1px solid var(--ia-bad);
 }
 .appt-b-cancel-btn.ia-btn--danger:hover {
-  background: #8C2C2C;
-  color: #FFE5E5;
+  background: var(--ia-bad);
+  color: var(--ia-text);
 }
 
 /* APPT-MOBILE-OVERFLOW-FIX v1 — keep the page from exceeding viewport width.
@@ -409,8 +409,8 @@
   }
   .appt-b-rail .appt-progress-step.is-done {
     background: var(--ia-accent-soft);
-    border-color: rgba(190,242,100,.3);
-    color: var(--ia-accent);
+    border-color: color-mix(in srgb, var(--ia-tint) 30%, transparent);
+    color: var(--ia-link);
   }
   .appt-b-rail .appt-progress-step.is-current {
     background: var(--ia-accent);
@@ -788,12 +788,12 @@
   .appt-m-hr { height: 0.5px; background: var(--ia-border); margin: 14px 0; }
   .appt-m-cust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .appt-m-cust b { font-size: 17px; font-weight: 600; }
-  .appt-m-cust a { font-size: 12.5px; color: var(--ia-accent); text-decoration: none; }
+  .appt-m-cust a { font-size: 12.5px; color: var(--ia-link); text-decoration: none; }
   .appt-m-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
   .appt-m-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--ia-surface);
     border: 0.5px solid var(--ia-border); border-radius: 10px; padding: 12px 6px; color: var(--ia-text);
     text-decoration: none; -webkit-tap-highlight-color: transparent; }
-  .appt-m-tile svg { color: var(--ia-accent); }
+  .appt-m-tile svg { color: var(--ia-link); }
   .appt-m-tile span { font-size: 11px; color: var(--ia-text-muted); font-weight: 500; }
   .appt-m-tile.is-disabled { opacity: .35; pointer-events: none; }
   .appt-m-svc { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 4px 0; }
@@ -805,30 +805,29 @@
   .appt-m-paid { display: flex; justify-content: flex-end; margin-top: 6px; }
   .appt-m-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 11px;
     font-weight: 500; background: var(--ia-surface-2); color: var(--ia-text-muted); border: 0.5px solid var(--ia-border); }
-  .appt-m-pill.is-ok { background: rgba(190,242,100,.10); color: var(--ia-accent); border-color: rgba(190,242,100,.25); }
+  .appt-m-pill.is-ok { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); border-color: color-mix(in srgb, var(--ia-tint) 25%, transparent); }
   .appt-m-ref { font-size: 11.5px; color: var(--ia-text-dim); margin-top: 12px; }
 
   /* status lives in the chip; the pill row is hidden
      (kept in the page, since the chip and the sheet drive it). */
   .appt-progress-card { display: none !important; }
   .appt-m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .appt-m-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px;
-    font: 600 12.5px var(--ia-font); cursor: pointer; background: rgba(239,159,39,.14); color: #f0c78a;
-    border: 0.5px solid rgba(239,159,39,.35); }
+  /* MARKER-SCHEDULE-STATUS: the status colours every Schedule screen uses */
+  .appt-m-chip { --st: var(--ia-st-pending); flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px;
+    font: 600 12.5px var(--ia-font); cursor: pointer; background: color-mix(in srgb, var(--st) 14%, transparent); color: var(--st);
+    border: 0.5px solid color-mix(in srgb, var(--st) 35%, transparent); }
   .appt-m-chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   .appt-m-chip span { opacity: .7; font-size: 10px; }
-  .appt-m-chip.s-confirmed { background: rgba(96,165,250,.14); color: #93c5fd; border-color: rgba(96,165,250,.35); }
-  .appt-m-chip.s-in_progress { background: rgba(167,139,250,.14); color: #c4b5fd; border-color: rgba(167,139,250,.35); }
-  .appt-m-chip.s-completed, .appt-m-chip.s-closed, .appt-m-chip.s-shipped {
-    background: rgba(190,242,100,.12); color: var(--ia-accent); border-color: rgba(190,242,100,.3); }
-  .appt-m-chip.s-cancelled, .appt-m-chip.s-refunded, .appt-m-chip.s-no_show {
-    background: rgba(226,75,74,.14); color: #f0a3a3; border-color: rgba(226,75,74,.35); }
+  .appt-m-chip.s-confirmed { --st: var(--ia-st-confirmed); }
+  .appt-m-chip.s-in_progress { --st: var(--ia-st-progress); }
+  .appt-m-chip.s-completed, .appt-m-chip.s-closed, .appt-m-chip.s-shipped { --st: var(--ia-st-completed); }
+  .appt-m-chip.s-cancelled, .appt-m-chip.s-refunded, .appt-m-chip.s-no_show { --st: var(--ia-st-cancelled); }
   .appt-m-chip:disabled { cursor: default; }
 
   .appt-m-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 0 0 8px; }
   .appt-m-actions .ia-btn { padding: 11px 6px; font-size: 13px; }
   .appt-m-actions .ia-btn:disabled { opacity: .4; cursor: default; }
-  .appt-m-cancel-btn:not(:disabled) { color: #f0a3a3 !important; border-color: rgba(226,75,74,.45) !important; }
+  .appt-m-cancel-btn:not(:disabled) { color: var(--ia-bad) !important; border-color: color-mix(in srgb, var(--ia-bad) 45%, transparent) !important; }
   .appt-m-opt:disabled { cursor: default; }
   .appt-m-actions .ia-btn { width: 100%; justify-content: center; }
   /* the rail's own buttons stay in the page for the actions above to drive;
@@ -836,7 +835,7 @@
   .appt-b-actions { display: block !important; background: transparent !important; border: 0 !important;
     padding: 0 !important; box-shadow: none !important; margin: 0 !important; }
   .appt-b-actions > .ia-btn, .appt-b-actions-divider { display: none !important; }
-  .appt-m-cancel { display: block; margin: 18px auto 6px; background: none; border: 0; color: #f0a3a3;
+  .appt-m-cancel { display: block; margin: 18px auto 6px; background: none; border: 0; color: var(--ia-bad);
     font-size: 13.5px; font-weight: 500; cursor: pointer; }
 
   .appt-m-sheet { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; }
@@ -848,7 +847,7 @@
   .appt-m-opt { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--ia-text);
     padding: 13px 12px; border-radius: 10px; font-size: 15px; cursor: pointer; }
   .appt-m-opt.is-on { background: rgba(255,255,255,.07); font-weight: 600; }
-  .appt-m-opt.is-on::after { content: '✓'; float: right; color: var(--ia-accent); }
+  .appt-m-opt.is-on::after { content: '✓'; float: right; color: var(--ia-link); }
   .appt-m-sheet-note { font-size: 12px; color: var(--ia-text-dim); margin-top: 10px; }
 
   /* one list, as in the mockup: sentence-case titles,
@@ -1022,7 +1021,7 @@ document.addEventListener('DOMContentLoaded', function () {
             · Tax exempt
               @if($appointment->customer->tax_exempt_certificate) (cert {{ $appointment->customer->tax_exempt_certificate }})@endif
           @endif
-          @if($appointment->customer->po_required) · <span style="color:#E8A33D">PO required</span>@endif
+          @if($appointment->customer->po_required) · <span style="color:var(--ia-warn)">PO required</span>@endif
         </div>
       @endif
       <div style="font-size:13px;opacity:.6;margin-bottom:2px">
@@ -1156,7 +1155,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       <div class="sidebar-stat" style="margin-top:8px">
         <span class="sidebar-stat-label">Paid so far</span>
-        <span class="sidebar-stat-value" style="color:#A8D670">{{ format_money($appointment->paid_cents) }}
+        <span class="sidebar-stat-value" style="color:var(--ia-link)">{{ format_money($appointment->paid_cents) }}
           @if((int) $appointment->paid_cents > 0)<button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" style="margin-left:8px;padding:2px 10px" onclick="woRefundOpen()">Refund</button>@endif
         </span>
       </div>
@@ -1177,13 +1176,13 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       @elseif($overage > 0)
         <div class="sidebar-stat">
-          <span class="sidebar-stat-label" style="font-weight:500;color:#FBBF24">Customer is owed</span>
-          <span class="sidebar-stat-value" style="font-size:15px;font-weight:500;color:#FBBF24">{{ format_money($overage) }}</span>
+          <span class="sidebar-stat-label" style="font-weight:500;color:var(--ia-warn)">Customer is owed</span>
+          <span class="sidebar-stat-value" style="font-size:15px;font-weight:500;color:var(--ia-warn)">{{ format_money($overage) }}</span>
         </div>
       @else
         <div class="sidebar-stat">
           <span class="sidebar-stat-label" style="font-weight:500">Balance owed</span>
-          <span class="sidebar-stat-value" style="font-size:15px;font-weight:500;color:#A8D670">$0.00</span>
+          <span class="sidebar-stat-value" style="font-size:15px;font-weight:500;color:var(--ia-link)">$0.00</span>
         </div>
       @endif
 
@@ -1319,12 +1318,12 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
       @if($appointment->slot_weight_overridden)
       <div class="sidebar-stat" style="margin-bottom:4px">
-        <span class="sidebar-stat-label" style="color:#EF9F27">Overridden</span>
-        <span class="sidebar-stat-value" style="color:#EF9F27">{{ $appointment->slot_weight }}</span>
+        <span class="sidebar-stat-label" style="color:var(--ia-warn)">Overridden</span>
+        <span class="sidebar-stat-value" style="color:var(--ia-warn)">{{ $appointment->slot_weight }}</span>
       </div>
       @endif
       <details class="appt-b-cap-override" style="margin-top:8px">
-        <summary style="cursor:pointer;font-size:12px;color:var(--ia-accent);padding:4px 0;list-style:none">
+        <summary style="cursor:pointer;font-size:12px;color:var(--ia-link);padding:4px 0;list-style:none">
           Override slot weight ▾
         </summary>
         <div data-appt-slot-weight-card style="margin-top:10px">
@@ -1655,7 +1654,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $showBlockWarning = $appointment->status === 'in_progress' && $unArrivedSos->isNotEmpty();
       @endphp
 
-      <div class="ia-card" id="so-parts-card" style="order:45;{{ $showBlockWarning ? 'border-left:3px solid #F59E0B;' : '' }}">
+      <div class="ia-card" id="so-parts-card" style="order:45;{{ $showBlockWarning ? 'border-left:3px solid var(--ia-warn);' : '' }}">
         <div class="appt-section-label" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
           <span>Special orders</span>
           <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm"
@@ -1665,8 +1664,8 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
 
         @if($showBlockWarning)
-          <div style="background:rgba(245,158,11,0.08);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12.5px">
-            <strong style="color:#F59E0B">⚠ {{ $unArrivedSos->count() }} part{{ $unArrivedSos->count() === 1 ? '' : 's' }} not yet arrived.</strong>
+          <div style="background:color-mix(in srgb, var(--ia-warn) 8%, transparent);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12.5px">
+            <strong style="color:var(--ia-warn)">⚠ {{ $unArrivedSos->count() }} part{{ $unArrivedSos->count() === 1 ? '' : 's' }} not yet arrived.</strong>
             <span style="color:var(--ia-text-muted)">
               Completing this appointment will leave the customer waiting on parts. Consider waiting until parts arrive, or proceed if customer is OK with split pickup.
             </span>
@@ -1775,12 +1774,12 @@ document.addEventListener('DOMContentLoaded', function () {
         font-size: 10.5px; font-weight: 600;
         text-transform: uppercase; letter-spacing: 0.05em;
       }
-      .so-status--needed   { background: rgba(167,139,250,0.10); color: #A78BFA; }
-      .so-status--ordered  { background: rgba(96,165,250,0.10);  color: #60A5FA; }
-      .so-status--arrived  { background: rgba(190,242,100,0.10); color: var(--ia-accent); }
+      .so-status--needed   { background: color-mix(in srgb, var(--ia-violet) 10%, transparent); color: var(--ia-violet); }
+      .so-status--ordered  { background: color-mix(in srgb, var(--ia-info) 10%, transparent);  color: var(--ia-info); }
+      .so-status--arrived  { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
       .so-status--pulled   { background: rgba(200,200,200,0.06); color: var(--ia-text-muted); }
-      .so-status--cancelled{ background: rgba(248,113,113,0.10); color: #F87171; text-decoration: line-through; }
-      .so-status--overdue  { background: rgba(248,113,113,0.15); color: #F87171; }
+      .so-status--cancelled{ background: color-mix(in srgb, var(--ia-bad) 10%, transparent); color: var(--ia-bad); text-decoration: line-through; }
+      .so-status--overdue  { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
       </style>
       @endpush
     @endif
@@ -1930,7 +1929,7 @@ document.addEventListener('DOMContentLoaded', function () {
           placeholder="Add a note… type @ to notify a teammate" style="width:100%;border-radius:var(--ia-r-md);border:0.5px solid var(--ia-border);background:var(--ia-input-bg);color:var(--ia-text);padding:8px 10px;font-size:13px;resize:none;font-family:var(--ia-font)"></textarea>
         <div class="ia-note-add-footer">
           <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ia-text-dim);cursor:pointer;margin-right:auto">
-            <input type="checkbox" id="note-customer-visible" style="accent-color:var(--ia-accent)"> Customer can see
+            <input type="checkbox" id="note-customer-visible" style="accent-color:var(--ia-switch-on)"> Customer can see
           </label>
           <span class="ia-char-count" id="note-chars">500</span>
           <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" id="note-submit"
@@ -1938,7 +1937,7 @@ document.addEventListener('DOMContentLoaded', function () {
             Add note
           </button>
         </div>
-        <p id="note-error" style="font-size:12px;color:#E24B4A;margin-top:4px;display:none"></p>
+        <p id="note-error" style="font-size:12px;color:var(--ia-bad);margin-top:4px;display:none"></p>
         <p class="nv-hint">Notes marked "Customer can see" show on the customer's work order page in their account. Flip the switch on any note to change it later.</p>
       </div>
       @include('tenant.appointments._note-visibility-js')
@@ -1995,7 +1994,7 @@ document.addEventListener('DOMContentLoaded', function () {
             · Tax exempt
               @if($appointment->customer->tax_exempt_certificate) (cert {{ $appointment->customer->tax_exempt_certificate }})@endif
           @endif
-          @if($appointment->customer->po_required) · <span style="color:#E8A33D">PO required</span>@endif
+          @if($appointment->customer->po_required) · <span style="color:var(--ia-warn)">PO required</span>@endif
         </div>
       @endif
       <div style="font-size:13px;opacity:.6;margin-bottom:2px">
@@ -2648,7 +2647,7 @@ document.addEventListener('keydown', function (e) {
   // users have an obvious escape hatch when no inventory match exists.
   var customItemPinHtml =
       '<div class="part-pick-row part-pick-custom" style="padding:9px 12px;cursor:pointer;border-bottom:0.5px solid var(--ia-border);background:var(--ia-surface-2)">'
-    + '<div style="font-weight:500;font-size:13px;color:var(--ia-accent)">+ Custom item</div>'
+    + '<div style="font-weight:500;font-size:13px;color:var(--ia-link)">+ Custom item</div>'
     + '<div style="font-size:11px;opacity:.55;margin-top:2px">One-off item not in inventory</div>'
     + '</div>';
 
@@ -2660,7 +2659,7 @@ document.addEventListener('keydown', function (e) {
       html += items.map(function(it) {
         var stockClass = it.stock <= 0 && !it.allow_oversell ? 'opacity:.4' : '';
         var stockNote  = it.stock <= 0 && !it.allow_oversell
-          ? '<span style="color:#F09595">Out of stock</span>'
+          ? '<span style="color:var(--ia-bad)">Out of stock</span>'
           : 'In stock: ' + it.stock;
         return '<div class="part-pick-row" data-id="' + it.id + '" style="padding:9px 12px;cursor:pointer;border-bottom:0.5px solid var(--ia-border);' + stockClass + '">'
              + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">'
@@ -2745,7 +2744,7 @@ document.addEventListener('keydown', function (e) {
       return r.json().then(function(d) { return { ok: r.ok, body: d }; });
     }).then(function(res) {
       if (!res.ok || !res.body.ok) {
-        alert(res.body && res.body.message || 'Could not add item.');
+        iaSay(res.body && res.body.message || 'Could not add item.');
         return;
       }
       // Reload — easiest way to get fresh totals + stock displays everywhere.
@@ -2803,14 +2802,14 @@ document.addEventListener('keydown', function (e) {
         return r.json().then(function(d) { return { ok: r.ok, body: d }; });
       }).then(function(res) {
         if (!res.ok || !res.body.ok) {
-          alert(res.body && res.body.message || 'Could not add custom item.');
+          iaSay(res.body && res.body.message || 'Could not add custom item.');
           customAdd.disabled = false;
           customAdd.textContent = 'Add';
           return;
         }
         window.location.reload();
       }).catch(function() {
-        alert('Network error.');
+        iaSay('Network error.');
         customAdd.disabled = false;
         customAdd.textContent = 'Add';
       });
@@ -2840,7 +2839,7 @@ document.addEventListener('keydown', function (e) {
         return r.json().then(function(d) { return { ok: r.ok, body: d }; });
       }).then(function(res) {
         if (!res.ok || !res.body.ok) {
-          alert(res.body && res.body.message || 'Could not remove item.');
+          iaSay(res.body && res.body.message || 'Could not remove item.');
           return;
         }
         window.location.reload();
@@ -2865,7 +2864,7 @@ document.addEventListener('keydown', function (e) {
         return r.json().then(function(d) { return { ok: r.ok, body: d }; });
       }).then(function(res) {
         if (!res.ok || !res.body.ok) {
-          alert(res.body && res.body.message || 'Could not update quantity.');
+          iaSay(res.body && res.body.message || 'Could not update quantity.');
           window.location.reload();
           return;
         }
@@ -2920,7 +2919,7 @@ document.addEventListener('keydown', function (e) {
         return r.json().then(function (d) { return { ok: r.ok, body: d }; });
       }).then(function (res) {
         if (!res.ok || !res.body.ok) {
-          alert(res.body && res.body.message || 'Could not create deposit sale.');
+          iaSay(res.body && res.body.message || 'Could not create deposit sale.');
           depositGo.disabled = false;
           depositGo.textContent = 'Send to register';
           return;
@@ -2928,7 +2927,7 @@ document.addEventListener('keydown', function (e) {
         // Redirect to the register draft
         window.location.href = res.body.redirect_url;
       }).catch(function () {
-        alert('Network error.');
+        iaSay('Network error.');
         depositGo.disabled = false;
         depositGo.textContent = 'Send to register';
       });
@@ -2961,14 +2960,14 @@ document.addEventListener('keydown', function (e) {
         return r.json().then(function (d) { return { ok: r.ok, body: d }; });
       }).then(function (res) {
         if (!res.ok || !res.body.ok) {
-          alert(res.body && res.body.message || 'Could not void sale.');
+          iaSay(res.body && res.body.message || 'Could not void sale.');
           btn.disabled = false;
           btn.textContent = '🔒 Edit (voids draft)';
           return;
         }
         window.location.reload();
       }).catch(function () {
-        alert('Network error.');
+        iaSay('Network error.');
         btn.disabled = false;
         btn.textContent = '🔒 Edit (voids draft)';
       });

@@ -429,3 +429,17 @@ window.iaConfirm = function (msg) {
     danger: /\b(delete|remove|erase|void|cancel|detach|reset|discard|refund)\b/i.test(msg)
   });
 };
+
+// MARKER-NO-NATIVE-DIALOGS: the one call that replaces window.alert(). A short
+// message (a failed save, a missing field) shows as an error toast; with no
+// toast on the page it opens the app's own dialog. Never the browser's.
+window.iaSay = function (msg, opts) {
+  opts = opts || {};
+  msg = String(msg == null ? '' : msg);
+  if (window.IntakeToast && !opts.dialog) {
+    return window.IntakeToast[opts.type || 'error'](msg);
+  }
+  if (window.IntakeConfirm && typeof window.IntakeConfirm.alert === 'function') {
+    return window.IntakeConfirm.alert({ title: opts.title || 'Heads up', message: msg });
+  }
+};

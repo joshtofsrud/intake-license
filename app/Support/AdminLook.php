@@ -55,6 +55,19 @@ class AdminLook
             'ia-hover'       => ['Hover overlay',                    'rgba(255,255,255,.05)'],
             'ia-input-bg'    => ['Input background',                 'rgba(255,255,255,.05)'],
         ],
+        // MARKER-SCHEDULE-STATUS: one colour per appointment status, used by every
+        // Schedule screen (calendar, list, work order, drawer) and the dashboard.
+        'Status colors' => [
+            'ia-good'          => ['Good (paid, ready, done)',  '#4ade80'],
+            'ia-warn'          => ['Needs attention',           '#fbbf24'],
+            'ia-bad'           => ['Problem (late, cancelled)', '#f87171'],
+            'ia-info'          => ['Information',               '#8fb4f5'],
+            'ia-st-pending'    => ['Appointment: Pending',      '#fbbf24'],
+            'ia-st-confirmed'  => ['Appointment: Confirmed',    '#5eead4'],
+            'ia-st-progress'   => ['Appointment: In progress',  '#8fb4f5'],
+            'ia-st-completed'  => ['Appointment: Completed',    '#4ade80'],
+            'ia-st-cancelled'  => ['Appointment: Cancelled',    '#f87171'],
+        ],
         'Sidebar' => [
             'ia-side-bg'          => ['Sidebar panel (floating and phone)', '#0c1a11'],
             'ia-side-text'        => ['Sidebar text',                      '#93a698'],

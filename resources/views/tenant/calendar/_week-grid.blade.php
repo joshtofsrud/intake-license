@@ -68,7 +68,7 @@
                 $name = trim(($appt->customer_first_name ?? '') . ' ' . ($appt->customer_last_name ?? ''));
                 $svc  = optional($appt->items->first())->item_name_snapshot ?? '';
               @endphp
-              <span class="ia-cal-week-item status-{{ $appt->status }}"
+              <span class="ia-cal-week-item status-{{ str_replace('_', '-', $appt->status) }} st-{{ $appt->status }}"
                     style="border-left-color: {{ $resourceColor }};">
                 <span class="ia-cal-week-item-time">{{ $timeStr }}</span>
                 <span class="ia-cal-week-item-name">{{ $name ?: 'Appt' }}</span>

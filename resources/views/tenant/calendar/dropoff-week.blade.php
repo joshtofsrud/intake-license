@@ -47,27 +47,11 @@
 <div class="ia-cal-legend" id="ia-cal-legend" hidden style="margin-bottom:16px">
   <div class="ia-cal-legend-section">
     <div class="ia-cal-legend-heading">Appointment status</div>
-    <div class="ia-cal-legend-rows">
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-pending"></span>
-        <span class="ia-cal-legend-text"><strong>Pending</strong> · dashed border. Booked but not yet confirmed.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-confirmed"></span>
-        <span class="ia-cal-legend-text"><strong>Confirmed</strong> · solid block. Customer is locked in.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-in-progress"></span>
-        <span class="ia-cal-legend-text"><strong>In progress</strong> · accent border. Work has started.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-swatch is-status-completed"></span>
-        <span class="ia-cal-legend-text"><strong>Completed</strong> · muted with check. Done and closed.</span>
-      </div>
-      <div class="ia-cal-legend-row">
-        <span class="ia-cal-legend-text ia-cal-legend-note">Cancelled appointments are hidden from the grid by default. Find them in the Appointments list with the status filter.</span>
-      </div>
+    {{-- MARKER-SCHEDULE-STATUS: the colours every Schedule screen uses --}}
+    <div class="ia-cal-legend-pills">
+      <span class="ia-st st-pending">Pending</span><span class="ia-st st-confirmed">Confirmed</span><span class="ia-st st-in_progress">In progress</span><span class="ia-st st-completed">Completed</span>
     </div>
+    <div class="ia-cal-legend-text ia-cal-legend-note">Each card's left edge is its status color. Cancelled jobs are hidden here; the Appointments list shows them.</div>
   </div>
 </div>
 
@@ -80,7 +64,7 @@
     <div class="ia-empty-title">No active resources</div>
     <div class="ia-empty-body" style="margin-top:6px">
       Add at least one resource on the
-      <a href="{{ route('tenant.resources.index') }}" style="color:var(--ia-accent)">resources page</a>
+      <a href="{{ route('tenant.resources.index') }}" style="color:var(--ia-link)">resources page</a>
       to see your calendar.
     </div>
   </div>
@@ -161,7 +145,7 @@
 .cal-view-toggle{display:inline-flex;background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:6px;padding:2px;gap:2px}
 .cal-view-tab{padding:6px 12px;font-size:12px;color:var(--ia-text-muted);border-radius:4px;text-decoration:none;font-weight:500;white-space:nowrap}
 .cal-view-tab:hover{color:var(--ia-text)}
-.cal-view-tab.is-active{background:var(--ia-accent-soft);color:var(--ia-accent)}
+.cal-view-tab.is-active{background:var(--ia-accent-soft);color:var(--ia-link)}
 .cal-date-nav{display:inline-flex;align-items:center;gap:4px}
 .cal-date-btn{padding:5px 12px;border-radius:6px;font-size:13px;color:var(--ia-text-muted);text-decoration:none;border:0.5px solid var(--ia-border);background:var(--ia-surface);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:34px;box-sizing:border-box}
 .cal-date-btn:hover{color:var(--ia-text);border-color:var(--ia-border-strong)}
@@ -183,8 +167,8 @@
 
 .cal-week-cell{border-bottom:0.5px solid var(--ia-border);border-right:0.5px solid var(--ia-border);padding:6px;min-height:80px;display:flex;flex-direction:column;gap:4px;position:relative}
 .cal-week-cell:last-child{border-right:none}
-.cal-week-cell.is-today{background:rgba(212,255,63,0.025)}
-.cal-week-cell.is-full{background:rgba(217,122,122,0.04)}
+.cal-week-cell.is-today{background:color-mix(in srgb, var(--ia-tint) 2%, transparent)}
+.cal-week-cell.is-full{background:color-mix(in srgb, var(--ia-bad) 4%, transparent)}
 .cal-week-cell-empty{flex:1}
 .cal-week-cell-count{position:absolute;top:4px;right:6px;font-size:10px;color:var(--ia-text-3);font-feature-settings:"tnum"}
 .cap-of{color:var(--ia-text-3);opacity:0.6}
@@ -204,11 +188,11 @@
    the time-slot status system. Left border carries the status color; pending
    uses a dashed left border (booked-not-confirmed). */
 .cal-week-card{border-left-width:3px;border-left-style:solid;border-left-color:var(--ia-border)}
-.cal-week-card[data-status="pending"]{border-left-style:dashed;border-left-color:#F59E0B}
-.cal-week-card[data-status="confirmed"]{border-left-color:var(--ia-accent)}
-.cal-week-card[data-status="in_progress"]{border-left-color:#3B82F6}
-.cal-week-card[data-status="completed"]{border-left-color:#6C6C6C;opacity:0.7}
-.cal-week-card[data-status="completed"] .cal-week-card-name::after{content:" ✓";color:#6C6C6C}
+.cal-week-card[data-status="pending"]{border-left-style:dashed;border-left-color:var(--ia-st-pending)}
+.cal-week-card[data-status="confirmed"]{border-left-color:var(--ia-st-confirmed)}
+.cal-week-card[data-status="in_progress"]{border-left-color:var(--ia-st-progress)}
+.cal-week-card[data-status="completed"],.cal-week-card[data-status="closed"],.cal-week-card[data-status="shipped"]{border-left-color:var(--ia-st-completed);opacity:0.7}
+.cal-week-card[data-status="completed"] .cal-week-card-name::after,.cal-week-card[data-status="closed"] .cal-week-card-name::after{content:" ✓";color:var(--ia-st-completed)}
 
 /* mobile: full-width controls. Day/Week toggle and the
    date selector share one full-width row; schedule pill spans full width.
