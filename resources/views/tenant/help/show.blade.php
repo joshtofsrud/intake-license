@@ -31,6 +31,22 @@
   .hlp-locked-box{border:1px solid color-mix(in srgb, var(--ia-tint) 35%, transparent);background:color-mix(in srgb, var(--ia-tint) 8%, transparent);border-radius:14px;padding:20px 22px}
   .hlp-locked-box h2{font-size:15px;font-weight:700;margin:0 0 6px}
   .hlp-locked-box p{margin:0 0 4px;font-size:13.5px;color:var(--ia-text-2,#aaa);line-height:1.6}
+  /* MARKER-HELP-MORE: questions and what's next share one closing row under the
+     guide, in the guide's own type, instead of a website FAQ tacked on below */
+  .hlp-body .sg-main{top:84px}
+  .hlp-more{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;margin-top:22px;padding-top:22px;border-top:1px solid var(--ia-border,#1f1f1f)}
+  .hlp-more.solo{grid-template-columns:minmax(0,1fr)}
+  @media(max-width:1000px){.hlp-more{grid-template-columns:1fr;gap:24px}}
+  .hlp-more section{padding:0 !important;background:transparent !important}
+  .hlp-more .p-faq-wrap{max-width:none !important;margin:0 !important;padding:0 !important}
+  .hlp-more .p-faq-head{text-align:left !important;margin:0 0 6px !important;max-width:none !important}
+  .hlp-more .p-faq-eyebrow{display:none !important}
+  .hlp-more .p-faq-heading,.hlp-h2{font-size:12px !important;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-3,#888) !important;font-weight:700 !important;margin:0 0 6px !important;line-height:1.4 !important}
+  .hlp-more .p-faq-heading .p-faq-accent{color:inherit !important}
+  .hlp-more .p-faq-item{padding-left:0 !important;padding-right:0 !important}
+  .hlp-side .hlp-rel{border-top:0;margin-top:0;padding-top:0}
+  .hlp-side .hlp-all{display:inline-block;margin-top:14px;font-size:13px;color:var(--ia-text-3,#888);text-decoration:none}
+  .hlp-side .hlp-all:hover{color:inherit}
   .hlp-rel{border-top:1px solid var(--ia-border,#1f1f1f);margin-top:28px;padding-top:16px}
   .hlp-rel h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-3,#888);font-weight:700;margin:0 0 8px}
   .hlp-rel a{display:flex;align-items:center;gap:10px;padding:11px 0;color:inherit;text-decoration:none;
@@ -56,8 +72,13 @@
       @endif
     </div>
   @else
+    @php
+      $hasGuide  = $sections->contains('section_type', 'screen_guide');
+      $mainSecs  = $hasGuide ? $sections->where('section_type', 'screen_guide') : $sections;
+      $moreSecs  = $hasGuide ? $sections->where('section_type', '!=', 'screen_guide') : collect();
+    @endphp
     <div class="hlp-body">
-      @forelse($sections as $section)
+      @forelse($mainSecs as $section)
         @php
           $type    = $section->section_type;
           $allowed = in_array($type, \App\Http\Controllers\Tenant\HelpController::DOC_SECTIONS, true);
@@ -84,7 +105,36 @@
     </div>
   @endif
 
-  @if($related->count())
+  @if(! $locked && ($hasGuide ?? false))
+    {{-- questions beside what to read next, closing the guide --}}
+    <div class="hlp-more {{ $moreSecs->isEmpty() ? 'solo' : '' }}">
+      @if($moreSecs->isNotEmpty())
+        <div class="hlp-body">
+          @foreach($moreSecs as $section)
+            @php
+              $type = $section->section_type;
+              $partial = 'public.sections._' . $type;
+              $sc = \App\Http\Controllers\Tenant\HelpController::docContent($section->content ?? []);
+            @endphp
+            @if(in_array($type, \App\Http\Controllers\Tenant\HelpController::DOC_SECTIONS, true) && view()->exists($partial))
+              @include($partial, ['c' => $sc, 'section' => $section, 'navItems' => [], 'catalog' => null, 'tenant' => $platform])
+            @endif
+          @endforeach
+        </div>
+      @endif
+      <aside class="hlp-side">
+        @if($related->count())
+          <div class="hlp-rel">
+            <h2>Next up</h2>
+            @foreach($related as $r)
+              <a href="{{ route('tenant.help.article', $r->slug) }}">{{ $r->title }}<span>›</span></a>
+            @endforeach
+          </div>
+        @endif
+        <a class="hlp-all" href="{{ route('tenant.help.index') }}">All guides ›</a>
+      </aside>
+    </div>
+  @elseif($related->count())
     <div class="hlp-rel">
       <h2>Next</h2>
       @foreach($related as $r)

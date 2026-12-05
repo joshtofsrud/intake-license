@@ -18,11 +18,11 @@
     padding:4px 0 8px;color:var(--sg-txt)}
   .sg-intro{margin:0 0 6px;color:var(--sg-mut);font-size:14px}
   .sg-meta{font-size:12px;color:var(--sg-mut);opacity:.8;margin-bottom:14px}
-  .sg-grid{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+  .sg-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
   @media(max-width:1000px){.sg-grid{grid-template-columns:1fr}.sg-steps{order:2}.sg-main{position:static !important}}
   /* MARKER-HELP-CLEAN: the picture stays in view while the step list scrolls past it */
   .sg-steps{display:flex;flex-direction:column}
-  .sg-main{position:sticky;top:16px}
+  .sg-main{position:sticky;top:16px;min-width:0}
   .sg-view{max-width:calc((100vh - 210px - var(--ia-demo-bar-h, 0px)) * var(--sg-ar, 1.5));margin:0 auto}
   .sg-scr{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--sg-mut);opacity:.75;padding:12px 10px 4px}
   .sg-scr:first-child{padding-top:2px}
@@ -37,10 +37,25 @@
   .sg-step.on .sg-n{background:var(--sg-acc);border-color:var(--sg-acc);color:#0a0a0a}
   .sg-step.on .sg-sd{max-height:200px;opacity:1}
   .sg-step.done .sg-n{border-color:var(--sg-mut)}
-  /* Back / Next sit right under the picture, which stays in view; under the
-     step list they ended up far below it on long guides and tall screens */
-  .sg-nav{display:flex;gap:8px;align-items:center;margin:12px auto 0;padding:0;
-    max-width:calc((100vh - 210px - var(--ia-demo-bar-h, 0px)) * var(--sg-ar, 1.5))}
+  /* MARKER-SG-BAR: one bar over the picture: fold the steps, pick a screen, Back / Next */
+  .sg-bar{display:flex;align-items:center;gap:10px;margin:0 auto 10px;max-width:calc((100vh - 210px - var(--ia-demo-bar-h, 0px)) * var(--sg-ar, 1.5))}
+  .sg-bar .sg-tabs{flex:1;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .sg-bar .sg-tabs::-webkit-scrollbar{display:none}
+  .sg-bar .sg-tab{flex:none;white-space:nowrap}
+  .sg-bar-sp{flex:1}
+  .sg-nav{display:flex;gap:8px;align-items:center;flex:none}
+  .sg-nav .sg-prog{flex:none;width:72px}
+  .sg-fold{flex:none;width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:8px;border:1px solid var(--sg-line);background:transparent;color:var(--sg-mut);cursor:pointer}
+  .sg-fold:hover{color:var(--sg-txt)}
+  .sg-fold svg{width:16px;height:16px}
+  .sg-tab .sg-c{opacity:.6;font-variant-numeric:tabular-nums}
+  .sg-scr .sg-c{opacity:.7}
+  /* folded: the steps shrink to their numbers and the picture takes the room */
+  .sg.sg-folded .sg-grid{grid-template-columns:44px minmax(0,1fr)}
+  .sg.sg-folded .sg-step{grid-template-columns:30px;padding:6px 4px;gap:0}
+  .sg.sg-folded .sg-st,.sg.sg-folded .sg-sd{display:none}
+  .sg.sg-folded .sg-scr{font-size:0;padding:0;height:1px;background:var(--sg-line);margin:8px 6px}
+  @media(max-width:1000px){.sg-fold{display:none}.sg.sg-folded .sg-grid{grid-template-columns:1fr}}
   .sg-btn{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:8px;border:1px solid var(--sg-line);background:transparent;color:var(--sg-txt);cursor:pointer}
   .sg-btn--go{background:var(--sg-acc);border-color:var(--sg-acc);color:#0a0a0a;font-weight:600}
   .sg-btn[disabled]{opacity:.35;cursor:default}
@@ -88,7 +103,12 @@
   <div class="sg-grid">
     <div class="sg-steps" data-sg-list></div>
     <div class="sg-main" data-sg-main style="--sg-ar:{{ ($sgFirst['w'] && $sgFirst['h']) ? round($sgFirst['w'] / $sgFirst['h'], 4) : '1.3333' }}">
-      @if($sgMulti)<div class="sg-tabs" data-sg-tabs></div>@endif
+      <div class="sg-bar" data-sg-bar>
+        <button type="button" class="sg-fold" data-sg-fold title="Hide the steps" aria-label="Hide the steps" aria-pressed="false">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2"/><path d="M6 3v10"/></svg>
+        </button>
+        @if($sgMulti)<div class="sg-tabs" data-sg-tabs></div>@else<span class="sg-bar-sp"></span>@endif
+      </div>
       <div class="sg-view">
         <div class="sg-stage" data-sg-stage style="aspect-ratio:{{ ($sgFirst['w'] && $sgFirst['h']) ? $sgFirst['w'] . '/' . $sgFirst['h'] : '4/3' }}">
           <div class="sg-layer" data-sg-layer><img src="{{ $sgFirst['u'] }}" alt="Screenshot for this guide" data-sg-img></div>
@@ -122,18 +142,30 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cur = -1, shown = 0, rows = [], pins = [], tabEls = [], busy = false;
     function label(k) { return SC[k].l || ('Screen ' + (k + 1)); }
+    function count(k) { return S.filter(function (x) { return x.s === k; }).length; }
 
     // steps list, with a heading wherever the screen changes
     var lastS = -1;
     S.forEach(function (s, i) {
-      if (multi && s.s !== lastS) { var h = document.createElement('div'); h.className = 'sg-scr'; h.textContent = 'On ' + label(s.s); list.appendChild(h); lastS = s.s; }
+      if (multi && s.s !== lastS) { var h = document.createElement('div'); h.className = 'sg-scr'; h.innerHTML = 'On ' + esc(label(s.s)) + ' <span class="sg-c">· ' + count(s.s) + '</span>'; list.appendChild(h); lastS = s.s; }
       var b = document.createElement('button'); b.type = 'button'; b.className = 'sg-step';
       b.innerHTML = '<span class="sg-n">' + (i + 1) + '</span><span class="sg-st">' + esc(s.t || ('Step ' + (i + 1))) + '</span>' + (s.d ? '<span class="sg-sd">' + esc(s.d) + '</span>' : '');
       b.addEventListener('click', function () { go(i); }); list.appendChild(b); rows.push(b);
     });
     var nav = document.createElement('div'); nav.className = 'sg-nav';
     nav.innerHTML = '<button type="button" class="sg-btn" data-p>Back</button><div class="sg-prog"><i></i></div><button type="button" class="sg-btn sg-btn--go" data-n>Start</button>';
-    main.appendChild(nav);
+    root.querySelector('[data-sg-bar]').appendChild(nav);
+    // fold the steps down to their numbers; remembered on this device
+    var fold = root.querySelector('[data-sg-fold]');
+    function setFold(on) {
+      root.classList.toggle('sg-folded', on);
+      fold.setAttribute('aria-pressed', on ? 'true' : 'false');
+      fold.title = on ? 'Show the steps' : 'Hide the steps'; fold.setAttribute('aria-label', fold.title);
+      try { localStorage.setItem('sgFold', on ? '1' : '0'); } catch (e) {}
+      setTimeout(function () { if (!busy) zoom(); }, 30);
+    }
+    fold.addEventListener('click', function () { setFold(!root.classList.contains('sg-folded')); });
+    try { if (localStorage.getItem('sgFold') === '1') root.classList.add('sg-folded'), fold.setAttribute('aria-pressed', 'true'), fold.title = 'Show the steps'; } catch (e) {}
     var prev = nav.querySelector('[data-p]'), next = nav.querySelector('[data-n]'), prog = nav.querySelector('i');
     prev.addEventListener('click', function () { go(cur - 1); });
     next.addEventListener('click', function () { go(cur + 1 >= S.length ? -1 : cur + 1); });
@@ -141,7 +173,7 @@
 
     if (tabs) SC.forEach(function (sc, k) {
       var t = document.createElement('button'); t.type = 'button'; t.className = 'sg-tab';
-      t.innerHTML = '<b>' + (k + 1) + '</b>' + esc(label(k));
+      t.innerHTML = '<b>' + (k + 1) + '</b>' + esc(label(k)) + ' <span class="sg-c">· ' + count(k) + '</span>';
       t.addEventListener('click', function () { go(-1, k); }); tabs.appendChild(t); tabEls.push(t);
     });
 
