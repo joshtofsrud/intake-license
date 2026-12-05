@@ -46,7 +46,6 @@
 {{-- ========== MOBILE HEAD (hidden on desktop via CSS) ========== --}}
 <div class="cust-mobile-only cust-mobile-head">
   <h1 class="cust-mobile-title">Customers</h1>
-  <p class="cust-mobile-sub">{{ number_format($total) }} total</p>
 </div>
 
 {{-- ========== NEW CUSTOMER FORM (shared, toggled by either mobile + or desktop button) ========== --}}
@@ -181,9 +180,9 @@
 
 <form method="get" action="{{ route('tenant.customers.index') }}" class="ia-toolbar cust-desktop-only" id="cust-desktop-form">
   <input type="search" name="s" class="ia-input" value="{{ $search }}"
-    placeholder="Search name, email, or phone…" style="max-width:300px">
+    placeholder="Search name, email, or phone…" style="flex:1 1 320px;max-width:460px">
 
-  <select name="sort" class="ia-input" style="width:auto">
+  <select name="sort" class="ia-input" style="flex:0 0 auto;width:auto;min-width:0" onchange="this.form.submit()" aria-label="Sort">
     @foreach($sortLabels as $val => $label)
       <option value="{{ $val }}" @selected($sort === $val)>{{ $label }}</option>
     @endforeach
@@ -192,6 +191,9 @@
   <button type="submit" class="ia-btn ia-btn--secondary">Search</button>
   @if($search || $sort !== 'name_asc')
     <a href="{{ route('tenant.customers.index') }}" class="ia-btn ia-btn--ghost">Reset</a>
+  @endif
+  @if($total > 0)
+    <span class="cust-range">{{ number_format(($page - 1) * 25 + 1) }}–{{ number_format(min($page * 25, $total)) }} of {{ number_format($total) }}</span>
   @endif
 </form>
 
@@ -276,11 +278,11 @@
   {{-- drag the border between any two headings to resize.
        The wrapper scrolls, so a column dragged past the screen edge is still
        reachable — before this, the right-hand columns were simply clipped. --}}
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+  <div class="cust-hints">
     @unless(tenant()->consentCleanupOpen())
-    <span style="font-size:11.5px;color:var(--ia-text-dim)">Marketing can be switched off any time. Switching it on needs a cleanup window from Intake.</span>
+    <span>Marketing can be switched off any time. Switching it on needs a cleanup window from Intake.</span>
     @endunless
-    <span style="font-size:11px;color:var(--ia-text-dim);margin-left:auto">Drag column edges to resize</span>
+    <span class="cust-desktop-only" style="margin-left:auto">Drag column edges to resize</span>
     <a href="#" data-reset-columns hidden style="font-size:11px;opacity:.6;text-decoration:underline">Reset columns</a>
   </div>
   <div class="ia-table-wrap cust-desktop-only cust-table-scroll" data-resizable-wrap>
@@ -321,12 +323,7 @@
                  its own clicks. --}}
             <td onclick="event.stopPropagation()">
               @php $accepts = $c->emailMarketingMailable(); @endphp
-              <label class="cm-toggle" title="{{ $accepts ? 'Accepts marketing email' : 'Not opted in' }}">
-                <input type="checkbox" {{ $accepts ? 'checked' : '' }}
-                  {{ $c->email ? '' : 'disabled' }}
-                  onchange="cmToggle(this, '{{ $c->id }}')">
-                <span></span>
-              </label>
+              @include('tenant.customers._marketing_cell', ['c' => $c, 'accepts' => $accepts])
             </td>
             @if(tenant()->customerAdminOpen())
               <td onclick="event.stopPropagation()">
@@ -340,47 +337,37 @@
     </table>
   </div>
 
-  {{-- ========== MOBILE CARD LIST ========== --}}
+  {{-- ========== MOBILE LIST ========== --}}
+  {{-- flat rows with a rule between, like the rest of the admin. Marketing sits
+       inside the row (it used to hang under each boxed card). --}}
   <div class="cust-mobile-only cust-cards">
     @foreach($customers as $c)
       @php
         $stat = $stats[$c->id] ?? null;
         $spend = (int)($stat?->total_spend_cents ?? 0);
         $lastSvc = $stat?->last_service_date
-          ? \Carbon\Carbon::parse($stat->last_service_date)->format('M j')
+          ? \Carbon\Carbon::parse($stat->last_service_date)->format('M j, Y')
           : null;
         $contactParts = array_filter([$c->email, $c->phone]);
+        $custUrl = route('tenant.customers.show', $c->id);
       @endphp
-      <button type="button" class="cust-card" onclick="window.location.href='{{ route('tenant.customers.show', $c->id) }}'">
-        <div class="cust-card-top">
-          <span class="cust-card-name">{{ $c->fullName() }}</span>
-          @if($spend > 0)
-            <span class="cust-card-spend">{{ format_money($spend) }}</span>
+      <div class="cust-row">
+        <a class="cust-card" href="{{ $custUrl }}">
+          <span class="cust-card-name">{{ $c->fullName() }}@if($c->is_vip)<span class="vip-list-star" title="VIP">★</span>@endif</span>
+          @if($contactParts)
+            <span class="cust-card-contact">{{ implode(' · ', $contactParts) }}</span>
+          @endif
+          <span class="cust-card-meta">
+            {{ $lastSvc ? 'Last service ' . $lastSvc : 'Added ' . tlocal($c->created_at, 'M j, Y') }}@if($c->password) · Account @endif
+          </span>
+        </a>
+        <div class="cust-row-side">
+          <a class="cust-card-spend" href="{{ $custUrl }}">{{ $spend > 0 ? format_money($spend) : '' }}</a>
+          @include('tenant.customers._marketing_cell', ['c' => $c, 'accepts' => $c->emailMarketingMailable(), 'withWord' => true])
+          @if(tenant()->customerAdminOpen())
+            <button type="button" class="cm-remove" onclick="cmRemove('{{ $c->id }}')">Remove</button>
           @endif
         </div>
-        @if($contactParts)
-          <div class="cust-card-contact">{{ implode(' · ', $contactParts) }}</div>
-        @endif
-        <div class="cust-card-meta">
-          @if($lastSvc)Last service {{ $lastSvc }} · @endif
-          Added {{ tlocal($c->created_at, 'M j, Y') }}
-          @if($c->password) · Account @endif
-        </div>
-      </button>
-      {{-- these were desktop-only, with nothing on
-           mobile saying so. Outside the card button: it navigates on click. --}}
-      <div class="cust-card-admin">
-        <label class="cm-toggle" title="{{ $c->emailMarketingMailable() ? 'Accepts marketing email' : 'Not opted in' }}">
-          <input type="checkbox" {{ $c->emailMarketingMailable() ? 'checked' : '' }}
-            {{ $c->email ? '' : 'disabled' }}
-            onchange="cmToggle(this, '{{ $c->id }}')">
-          <span></span>
-        </label>
-        <span class="cust-card-admin-lbl">Marketing</span>
-        @if(tenant()->customerAdminOpen())
-          <button type="button" class="cm-remove" style="margin-left:auto"
-            onclick="cmRemove('{{ $c->id }}')">Remove</button>
-        @endif
       </div>
     @endforeach
   </div>
@@ -583,49 +570,27 @@
     font-weight: 500;
   }
 
-  /* Customer cards */
-  .cust-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  /* Customer rows */
+  .cust-cards { display: flex; flex-direction: column; border-top: 1px solid var(--ia-border); }
+  .cust-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px;
+    align-items: start; padding: 12px 2px;
+    border-bottom: 1px solid var(--ia-border);
   }
   .cust-card {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: var(--ia-surface);
-    border: 0.5px solid var(--ia-border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    cursor: pointer;
-    font-family: inherit;
-    color: inherit;
+    display: flex; flex-direction: column; min-width: 0;
+    text-decoration: none; color: inherit;
     -webkit-tap-highlight-color: transparent;
   }
-  .cust-card:active { transform: scale(0.99); }
-  .cust-card-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
+  .cust-card:active { opacity: .7; }
   .cust-card-name {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ia-text);
-    letter-spacing: -.01em;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 15px; font-weight: 500; color: var(--ia-text); letter-spacing: -.01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
+  .cust-row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
   .cust-card-spend {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ia-text);
-    font-variant-numeric: tabular-nums;
-    flex-shrink: 0;
+    font-size: 14px; font-weight: 500; color: var(--ia-text);
+    font-variant-numeric: tabular-nums; text-decoration: none; min-height: 18px;
   }
   .cust-card-contact {
     font-size: 12px;
@@ -784,6 +749,22 @@
   .cm-toggle input:disabled + span { opacity:.3; cursor:not-allowed; }
 </style>
 <script>
+// The quiet On/Off opens into the switch; any other one that is open closes.
+function cmOpen(btn) {
+  var box = btn.closest('.cm-mk');
+  document.querySelectorAll('.cm-mk.is-open').forEach(function (o) { if (o !== box) o.classList.remove('is-open'); });
+  box.classList.add('is-open');
+}
+function cmLabel(el, on) {
+  var lbl = el.closest('.cm-mk') && el.closest('.cm-mk').querySelector('.cm-mk-lbl');
+  if (!lbl) return;
+  lbl.classList.toggle('is-on', on);
+  lbl.textContent = (lbl.dataset.word ? 'Marketing ' : '') + (on ? (lbl.dataset.word ? 'on' : 'On') : (lbl.dataset.word ? 'off' : 'Off'));
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.cm-mk')) return;
+  document.querySelectorAll('.cm-mk.is-open').forEach(function (o) { o.classList.remove('is-open'); });
+});
 function cmToggle(el, id) {
   var on = el.checked;
   el.disabled = true;
@@ -799,6 +780,7 @@ function cmToggle(el, id) {
     .then(function (r) { return r.json(); })
     .then(function (j) {
       el.disabled = false;
+      if (j && j.success !== false) { cmLabel(el, on); }
       if (!j || j.success === false) {
         el.checked = !on; // put it back — nothing was saved
         IntakeConfirm.alert({
@@ -882,9 +864,22 @@ function cmRemove(id) {
 
 
 <style>
-  .cust-card-admin {
-    display: flex; align-items: center; gap: 8px;
-    padding: 8px 14px 12px; margin-top: -6px;
+  .cust-range { margin-left: auto; font-size: 12.5px; color: var(--ia-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cust-hints { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 11.5px; color: var(--ia-text-dim); }
+  @media (max-width: 600px) { .cust-hints { padding: 0 2px 8px; margin: 0; line-height: 1.45; } }
+
+  /* Marketing: reads as a quiet On / Off; click it and it becomes the switch.
+     A column of 25 live switches was the loudest thing on a page it rarely matters on. */
+  .cm-mk { display: inline-flex; align-items: center; gap: 8px; min-height: 22px; }
+  .cm-mk-lbl {
+    font: inherit; font-size: 12.5px; color: var(--ia-text-dim); background: none; border: 0;
+    padding: 2px 0; cursor: pointer; border-bottom: 1px dashed transparent;
   }
-  .cust-card-admin-lbl { font-size: 11.5px; opacity: .5; }
+  .cm-mk-lbl.is-on { color: var(--ia-tint); }
+  .cm-mk-lbl:hover, .cm-mk-lbl:focus-visible { border-bottom-color: currentColor; outline: none; }
+  .cm-mk-none { font-size: 12.5px; color: var(--ia-text-dim); opacity: .6; }
+  .cm-mk .cm-toggle { display: none; }
+  .cm-mk.is-open .cm-toggle { display: inline-flex; }
+  .cm-mk.is-open .cm-mk-lbl { cursor: default; border-bottom-color: transparent; }
+  .cm-remove { font: inherit; font-size: 12px; }
 </style>

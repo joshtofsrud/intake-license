@@ -293,6 +293,9 @@ class CustomerTimelineService
                     'identifier'   => $a->ra_number,
                     'subtitle'     => $subtitle,
                     'status'       => $statusLabel,
+                    // the raw status: the phone "Visits" count reads this, and without
+                    // it the count was always 0 (the label above never matched)
+                    'status_key'   => $a->status,
                     'status_tone'  => $statusTone,
                     // sales-as-money model: the appointment
                     // is a service record, not a revenue row. Its money is

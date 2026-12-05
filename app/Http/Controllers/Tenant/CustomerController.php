@@ -78,8 +78,36 @@ class CustomerController extends Controller
             $q->where('customer_type', \App\Models\Tenant\TenantCustomer::TYPE_BUSINESS);
         }
 
-        // Sort
+        // "Last service" means finished work, whatever the finished status is called
+        // (completed, plus the older shipped/closed). It used to look for
+        // 'completed' only, which left the column blank for most customers.
+        $done    = \App\Support\AppointmentStatus::doneStatuses();
+        $doneIn  = implode(',', array_fill(0, count($done), '?'));
+        // by customer id, or by email for older work orders that carry no id
+        $lastServiceSql = "GREATEST(
+            COALESCE((SELECT MAX(a.appointment_date) FROM tenant_appointments a
+                       WHERE a.tenant_id = ? AND a.customer_id = tenant_customers.id AND a.status IN ($doneIn)), '0000-00-00'),
+            COALESCE((SELECT MAX(a.appointment_date) FROM tenant_appointments a
+                       WHERE a.tenant_id = ? AND a.customer_id IS NULL AND tenant_customers.email IS NOT NULL
+                         AND a.customer_email = tenant_customers.email AND a.status IN ($doneIn)), '0000-00-00'))";
+        $lastServiceBind = array_merge([$tenant->id], $done, [$tenant->id], $done);
+        $spendSql = "(SELECT COALESCE(SUM(p.amount_cents), 0) FROM tenant_sale_payments p
+                       JOIN tenant_sales s ON s.id = p.sale_id
+                      WHERE p.tenant_id = ? AND s.customer_id = tenant_customers.id)";
+
+        // Sort. Spend and last service are ordered in the query, across the whole
+        // list; they used to be re-sorted after the page was fetched, which only
+        // shuffled the 25 customers already on screen.
         switch ($sort) {
+            case 'spend_desc':
+                $q->orderByRaw("$spendSql DESC", [$tenant->id])->orderBy('last_name')->orderBy('first_name');
+                break;
+            case 'spend_asc':
+                $q->orderByRaw("$spendSql ASC", [$tenant->id])->orderBy('last_name')->orderBy('first_name');
+                break;
+            case 'last_service':
+                $q->orderByRaw("$lastServiceSql DESC", $lastServiceBind)->orderBy('last_name')->orderBy('first_name');
+                break;
             case 'name_desc':
                 $q->orderByDesc('last_name')->orderByDesc('first_name');
                 break;
@@ -99,45 +127,37 @@ class CustomerController extends Controller
                        ->limit($perPage)
                        ->get();
 
-        $emails = $customers->pluck('email')->toArray();
         $stats = [];
-        if (!empty($emails)) {
-            // last_service_date stays appointment-sourced (scheduling fact).
-            $rows = TenantAppointment::where('tenant_id', $tenant->id)
-                ->whereIn('customer_email', $emails)
-                ->selectRaw('
-                    customer_email,
-                    MAX(CASE WHEN status = \'completed\' THEN appointment_date END) AS last_service_date
-                ')
-                ->groupBy('customer_email')
-                ->get()
-                ->keyBy('customer_email');
+        if ($customers->isNotEmpty()) {
+            $ids    = $customers->pluck('id')->all();
+            $emails = $customers->pluck('email')->filter()->values()->all();
+
+            $lastById = TenantAppointment::where('tenant_id', $tenant->id)
+                ->whereIn('customer_id', $ids)->whereIn('status', $done)
+                ->selectRaw('customer_id, MAX(appointment_date) AS d')
+                ->groupBy('customer_id')->pluck('d', 'customer_id');
+            $lastByEmail = empty($emails) ? collect() : TenantAppointment::where('tenant_id', $tenant->id)
+                ->whereNull('customer_id')->whereIn('customer_email', $emails)->whereIn('status', $done)
+                ->selectRaw('customer_email, MAX(appointment_date) AS d')
+                ->groupBy('customer_email')->pluck('d', 'customer_email');
 
             // lifetime spend from the sale payment ledger,
             // keyed by the sale's customer_id (payments received).
             $spendByCustomer = \App\Models\Tenant\TenantSalePayment::where('tenant_sale_payments.tenant_id', $tenant->id)
                 ->join('tenant_sales as ts', 'ts.id', '=', 'tenant_sale_payments.sale_id')
-                ->whereNotNull('ts.customer_id')
+                ->whereIn('ts.customer_id', $ids)
                 ->selectRaw('ts.customer_id as customer_id, SUM(tenant_sale_payments.amount_cents) as total_spend_cents')
                 ->groupBy('ts.customer_id')
                 ->pluck('total_spend_cents', 'customer_id');
 
             foreach ($customers as $c) {
-                $row = $rows[$c->email] ?? null;
+                $a = $lastById[$c->id] ?? null;
+                $b = $c->email ? ($lastByEmail[$c->email] ?? null) : null;
                 $stats[$c->id] = (object) [
-                    'last_service_date' => $row->last_service_date ?? null,
+                    'last_service_date' => max($a, $b) ?: null,
                     'total_spend_cents' => (int) ($spendByCustomer[$c->id] ?? 0),
                 ];
             }
-        }
-
-        // Re-sort by spend/last service if needed (done in PHP since it's a joined stat)
-        if ($sort === 'spend_desc') {
-            $customers = $customers->sortByDesc(fn($c) => (int)($stats[$c->id]?->total_spend_cents ?? 0))->values();
-        } elseif ($sort === 'spend_asc') {
-            $customers = $customers->sortBy(fn($c) => (int)($stats[$c->id]?->total_spend_cents ?? 0))->values();
-        } elseif ($sort === 'last_service') {
-            $customers = $customers->sortByDesc(fn($c) => $stats[$c->id]?->last_service_date ?? '0000-00-00')->values();
         }
 
         $totalPages = max(1, ceil($total / $perPage));
@@ -336,7 +356,7 @@ class CustomerController extends Controller
             ->join('tenant_sales as ts', 'ts.id', '=', 'tenant_sale_payments.sale_id')
             ->where('ts.customer_id', $customer->id)
             ->sum('tenant_sale_payments.amount_cents');
-        $lastService = $appointments->where('status', 'completed')->first()?->appointment_date;
+        $lastService = $appointments->whereIn('status', \App\Support\AppointmentStatus::doneStatuses())->max('appointment_date');
         $updateUrl   = route('tenant.customers.update', $customer->id);
 
         // Unified activity timeline. Service merges appointments, sales,
@@ -542,7 +562,7 @@ class CustomerController extends Controller
             ->join('tenant_sales as ts', 'ts.id', '=', 'tenant_sale_payments.sale_id')
             ->where('ts.customer_id', $customer->id)
             ->sum('tenant_sale_payments.amount_cents');
-        $lastService = $appointments->where('status', 'completed')->max('appointment_date');
+        $lastService = $appointments->whereIn('status', \App\Support\AppointmentStatus::doneStatuses())->max('appointment_date');
         $totalAppts = $appointments->count();
 
         return response()->json([
