@@ -14,11 +14,11 @@
 
 @section('extra-styles')
   /* Force wizard colors over tenant theme injection. */
-  .screen { color: #f0f0f0; }
-  .screen .screen-eyebrow { color: #D4FF3F !important; }
-  .screen .screen-sub { color: #888 !important; }
-  .screen .btn-primary { color: #0a0a0a !important; background: #D4FF3F !important; }
-  .screen .btn-skip { color: #888 !important; }
+  .screen { color: var(--ia-text); }
+  .screen .screen-eyebrow { color: var(--ia-link) !important; }
+  .screen .screen-sub { color: var(--ia-text-muted) !important; }
+  .screen .btn-primary { color: var(--ia-accent-text) !important; background: var(--ia-accent) !important; }
+  .screen .btn-skip { color: var(--ia-text-muted) !important; }
 
   /* ── Step 1a: workflow cards ──────────────────────────── */
   .wf-cards {
@@ -30,8 +30,8 @@
   @media (max-width: 900px) { .wf-cards { grid-template-columns: 1fr; } }
 
   .wf-card {
-    background: #131313 !important;
-    border: 1px solid #2a2a2a;
+    background: var(--ia-surface) !important;
+    border: 1px solid var(--ia-border-strong);
     border-radius: 14px;
     padding: 26px 24px;
     cursor: pointer;
@@ -39,33 +39,33 @@
     display: flex;
     flex-direction: column;
     text-align: left;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
   .wf-card:hover {
-    border-color: #5a5a5a;
-    background: #1a1a1a !important;
+    border-color: var(--ia-border-strong);
+    background: var(--ia-surface-2) !important;
     transform: translateY(-1px);
   }
   .wf-card.selected {
-    border-color: #D4FF3F;
-    background: linear-gradient(180deg, rgba(212,255,63,0.08), #131313) !important;
+    border-color: var(--ia-tint);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ia-tint) 8%, transparent), var(--ia-surface)) !important;
   }
   .wf-icon { font-size: 30px; margin-bottom: 18px; line-height: 1; display: block; }
   .wf-title {
     font-size: 17px; font-weight: 600; margin: 0 0 8px;
     letter-spacing: -.005em; line-height: 1.3;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
   .wf-body {
-    font-size: 13px; color: #aaa !important;
+    font-size: 13px; color: var(--ia-text-muted) !important;
     line-height: 1.55; margin: 0 0 18px; flex: 1;
   }
   .wf-examples-label {
     font-size: 10px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: .12em; color: #888 !important; margin-bottom: 6px;
+    letter-spacing: .12em; color: var(--ia-text-muted) !important; margin-bottom: 6px;
   }
   .wf-examples {
-    font-size: 12px; color: #aaa !important; line-height: 1.55;
+    font-size: 12px; color: var(--ia-text-muted) !important; line-height: 1.55;
   }
 
   /* ── Step 1b: industry refinement ─────────────────────── */
@@ -73,20 +73,20 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    background: rgba(212,255,63,0.08) !important;
-    border: 1px solid rgba(212,255,63,0.35);
+    background: color-mix(in srgb, var(--ia-tint) 8%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--ia-tint) 35%, transparent);
     border-radius: 10px;
     padding: 12px 18px;
     margin-bottom: 28px;
   }
   .picked-icon { font-size: 20px; }
-  .picked-text { flex: 1; font-size: 13.5px; color: #f0f0f0 !important; }
-  .picked-text strong { color: #D4FF3F !important; }
+  .picked-text { flex: 1; font-size: 13.5px; color: var(--ia-text) !important; }
+  .picked-text strong { color: var(--ia-link) !important; }
   .picked-change {
-    color: #aaa !important;
+    color: var(--ia-text-muted) !important;
     font-size: 12.5px;
     cursor: pointer;
-    border-bottom: 1px dashed #444;
+    border-bottom: 1px dashed var(--ia-border-strong);
     padding-bottom: 1px;
     background: none;
     border-top: none;
@@ -94,7 +94,7 @@
     border-right: none;
     font-family: inherit;
   }
-  .picked-change:hover { color: #f0f0f0 !important; }
+  .picked-change:hover { color: var(--ia-text) !important; }
 
   .industry-grid {
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
@@ -104,24 +104,24 @@
   @media (max-width: 600px)  { .industry-grid { grid-template-columns: repeat(2, 1fr); } }
 
   .industry-tile {
-    background: #1a1a1a !important;
-    border: 1px solid #2a2a2a;
+    background: var(--ia-surface-2) !important;
+    border: 1px solid var(--ia-border-strong);
     border-radius: 10px;
     padding: 12px 12px;
     cursor: pointer;
     transition: all 0.15s;
     text-align: left;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
-  .industry-tile:hover { border-color: #5a5a5a; transform: translateY(-1px); }
+  .industry-tile:hover { border-color: var(--ia-border-strong); transform: translateY(-1px); }
   .industry-tile.selected {
-    border-color: #D4FF3F;
-    background: linear-gradient(180deg, rgba(212,255,63,0.08), #1a1a1a) !important;
+    border-color: var(--ia-tint);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ia-tint) 8%, transparent), var(--ia-surface-2)) !important;
   }
   .industry-tile-icon { font-size: 18px; margin-bottom: 4px; display: block; }
   .industry-tile-name {
     font-size: 12px; font-weight: 700; line-height: 1.25;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
 @endsection
 
@@ -218,7 +218,7 @@
 
     <div class="actions">
       <span></span>
-      <span style="color:#888; font-size:12px;">Pick a workflow to see matching industries</span>
+      <span style="color:var(--ia-text-muted); font-size:12px;">Pick a workflow to see matching industries</span>
     </div>
 
   @else

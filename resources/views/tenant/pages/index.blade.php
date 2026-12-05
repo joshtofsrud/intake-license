@@ -364,7 +364,7 @@
   <div class="ia-card-head sp-head">
     <div>
       <div class="ia-card-title">Splash pages</div>
-      <div class="sp-sub">A splash appears before a page loads. Pages without a row here are never interrupted.@if($welcome['enabled'])<br><span style="color:#FBBF24">The welcome page is on, so visitors never reach these.</span>@endif</div>
+      <div class="sp-sub">A splash appears before a page loads. Pages without a row here are never interrupted.@if($welcome['enabled'])<br><span style="color:var(--ia-warn)">The welcome page is on, so visitors never reach these.</span>@endif</div>
     </div>
     <label class="sp-switch" title="Turn every splash on or off">
       <input type="checkbox" id="sp-enabled" form="sp-form" name="splash_enabled" value="1" @checked($splashEnabled)>
@@ -447,7 +447,7 @@
     padding:12px 13px;border-bottom:.5px solid rgba(127,127,127,.14);cursor:pointer;width:100%;
     background:transparent;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:var(--ia-text)}
   .sp-row:last-of-type{border-bottom:0}
-  .sp-row.sel{background:rgba(224,164,88,.08);box-shadow:inset 3px 0 0 var(--ia-accent)}
+  .sp-row.sel{background:color-mix(in srgb, var(--ia-warn) 8%, transparent);box-shadow:inset 3px 0 0 var(--ia-accent)}
   .sp-row .v{font-size:13.5px;font-weight:600}
   .sp-row .p{font-size:11px;color:var(--ia-text-dim);font-family:var(--ia-font-mono);margin-top:2px}
   .sp-row .s{font-size:13.5px}
@@ -456,8 +456,8 @@
     padding:5px;border-radius:6px;cursor:pointer}
   .sp-x:hover{background:rgba(127,127,127,.14);color:var(--ia-text)}
   .sp-add{width:100%;padding:11px;background:transparent;border:0;border-top:.5px solid var(--ia-border);
-    color:var(--ia-accent);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
-  .sp-add:hover{background:rgba(224,164,88,.06)}
+    color:var(--ia-link);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+  .sp-add:hover{background:color-mix(in srgb, var(--ia-warn) 6%, transparent)}
   .sp-empty{padding:26px 18px;text-align:center;font-size:12.5px;color:var(--ia-text-dim);line-height:1.6}
 
   .sp-settings{border:.5px solid var(--ia-border);border-radius:11px;padding:15px}
@@ -471,14 +471,14 @@
   .sp-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:430px}
   .sp-tile{text-align:left;background:rgba(127,127,127,.06);border:1px solid var(--ia-border);
     border-radius:10px;padding:12px;cursor:pointer;font:inherit;color:var(--ia-text)}
-  .sp-tile.on{border-color:var(--ia-accent);background:rgba(224,164,88,.08)}
+  .sp-tile.on{border-color:var(--ia-accent);background:color-mix(in srgb, var(--ia-warn) 8%, transparent)}
   .sp-tile b{display:block;font-size:12.5px;margin-bottom:3px}
   .sp-tile span{font-size:11px;color:var(--ia-text-dim);line-height:1.45;display:block}
   .sp-note{margin-top:9px;padding:9px 11px;border-radius:9px;font-size:11.5px;line-height:1.55;max-width:430px;
-    background:rgba(190,242,100,.07);border:.5px solid rgba(190,242,100,.26);color:#8DBF3F}
-  .ia-theme-c .sp-note{color:#BEF264}
-  .sp-note.warn{background:rgba(245,197,107,.09);border-color:rgba(245,197,107,.32);color:#B07A1E}
-  .ia-theme-c .sp-note.warn{color:#F5C56B}
+    background:color-mix(in srgb, var(--ia-tint) 7%, transparent);border:.5px solid color-mix(in srgb, var(--ia-tint) 26%, transparent);color:var(--ia-link)}
+  .ia-theme-c .sp-note{color:var(--ia-link)}
+  .sp-note.warn{background:color-mix(in srgb, var(--ia-warn) 9%, transparent);border-color:color-mix(in srgb, var(--ia-warn) 32%, transparent);color:var(--ia-warn)}
+  .ia-theme-c .sp-note.warn{color:var(--ia-warn)}
   .sp-dates{display:flex;gap:9px;align-items:center;max-width:430px}
   .sp-dates input{max-width:155px}
   .sp-dates span{font-size:12px;color:var(--ia-text-dim)}
@@ -507,17 +507,17 @@
 /* inherits .ia-card padding so it
    sits on the same rhythm as the splash card below. */
 .wl-card{margin-top:22px}
-.wl-card.is-on{box-shadow:inset 3px 0 0 #FBBF24}
+.wl-card.is-on{box-shadow:inset 3px 0 0 var(--ia-warn)}
 .wl-head{align-items:flex-start;gap:14px}
 .wl-pill{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-  background:rgba(251,191,36,.16);color:#FBBF24;border-radius:99px;padding:2px 8px;margin-left:8px}
+  background:color-mix(in srgb, var(--ia-warn) 16%, transparent);color:var(--ia-warn);border-radius:99px;padding:2px 8px;margin-left:8px}
 .wl-sub{font-size:12px;color:var(--ia-text-dim);margin-top:3px;line-height:1.45}
 .wl-switch{margin-left:auto;position:relative;width:44px;height:25px;flex:0 0 44px;cursor:pointer}
 .wl-switch input{position:absolute;opacity:0;width:0;height:0}
 .wl-track{position:absolute;inset:0;border-radius:99px;background:rgba(127,127,127,.3);transition:background .16s}
 .wl-track::after{content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;
   border-radius:50%;background:#fff;transition:transform .16s}
-.wl-switch input:checked + .wl-track{background:#FBBF24}
+.wl-switch input:checked + .wl-track{background:var(--ia-warn)}
 .wl-switch input:checked + .wl-track::after{transform:translateX(19px)}
 .wl-switch input:focus-visible + .wl-track{outline:2px solid var(--ia-accent);outline-offset:2px}
 
@@ -531,13 +531,13 @@
 .wl-allow{display:flex;flex-direction:column;gap:8px}
 .wl-check{display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer}
 .wl-check code{font-size:11px;color:var(--ia-text-muted)}
-.wl-note{border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.06);
+.wl-note{border:1px solid color-mix(in srgb, var(--ia-warn) 35%, transparent);background:color-mix(in srgb, var(--ia-warn) 6%, transparent);
   border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.6;
   color:var(--ia-text-dim);margin-top:14px}
 .wl-note b{color:var(--ia-text)}
 
 /* Preview */
-.wl-prev{border:.5px solid var(--ia-border);border-radius:10px;overflow:hidden;background:#0d0d0d}
+.wl-prev{border:.5px solid var(--ia-border);border-radius:10px;overflow:hidden;background:var(--ia-surface)}
 .wl-prev-bar{background:rgba(255,255,255,.04);border-bottom:.5px solid var(--ia-border);
   padding:6px 10px;font-size:10.5px;color:var(--ia-text-muted);
   font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -546,8 +546,8 @@
 .wl-prev-logo{height:26px;margin:0 auto 12px;display:block;object-fit:contain}
 .wl-prev-mark{width:34px;height:34px;border-radius:9px;margin:0 auto 12px;
   display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
-  background:color-mix(in srgb, var(--ia-accent) 16%, transparent);color:var(--ia-accent)}
-.wl-prev-h{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:#f2f2f2}
+  background:color-mix(in srgb, var(--ia-accent) 16%, transparent);color:var(--ia-link)}
+.wl-prev-h{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--ia-text)}
 .wl-prev-p{font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.55;margin-top:7px}
 .wl-prev-cta{display:inline-block;margin-top:14px;padding:7px 16px;border-radius:7px;
   background:var(--ia-accent);color:var(--ia-accent-text,#0a0a0a);font-size:11.5px;font-weight:700}
@@ -561,9 +561,9 @@
   border:1px solid var(--ia-border);background:var(--ia-surface-2);border-radius:11px;padding:9px;
   color:var(--ia-text);transition:border-color .12s,background .12s}
 .lg-opt:hover:not(.is-disabled){border-color:var(--ia-border-strong,rgba(255,255,255,.2))}
-.lg-opt.sel{border-color:var(--ia-accent);background:rgba(190,242,100,.05)}
+.lg-opt.sel{border-color:var(--ia-accent);background:color-mix(in srgb, var(--ia-tint) 5%, transparent)}
 .lg-opt.is-disabled{opacity:.45;cursor:not-allowed}
-.lg-chip{height:56px;border-radius:8px;background:#0a0a0a;display:flex;align-items:center;
+.lg-chip{height:56px;border-radius:8px;background:var(--ia-surface);display:flex;align-items:center;
   justify-content:center;margin-bottom:8px;overflow:hidden}
 .lg-chip img{max-height:34px;max-width:80%}
 .lg-initials{font-size:16px;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.5)}
@@ -571,28 +571,28 @@
 .lg-name{display:block;font-size:11.5px;font-weight:600}
 .lg-hint{display:block;font-size:10.5px;color:var(--ia-text-muted);margin-top:1px;line-height:1.35}
 .lg-check{position:absolute;top:6px;right:6px;width:15px;height:15px;border-radius:99px;
-  background:var(--ia-accent);color:#0a0a0a;font-size:10px;font-weight:800;display:none;
+  background:var(--ia-accent);color:var(--ia-accent-text);font-size:10px;font-weight:800;display:none;
   align-items:center;justify-content:center;line-height:1}
 .lg-opt.sel .lg-check{display:flex}
-.lg-warnrow{display:flex;gap:9px;align-items:flex-start;border:1px solid rgba(251,191,36,.3);
-  background:rgba(251,191,36,.05);border-radius:9px;padding:9px 12px;margin-top:9px;
-  font-size:12px;color:#FBBF24}
-.lg-warnrow a{color:#FBBF24}
+.lg-warnrow{display:flex;gap:9px;align-items:flex-start;border:1px solid color-mix(in srgb, var(--ia-warn) 30%, transparent);
+  background:color-mix(in srgb, var(--ia-warn) 5%, transparent);border-radius:9px;padding:9px 12px;margin-top:9px;
+  font-size:12px;color:var(--ia-warn)}
+.lg-warnrow a{color:var(--ia-warn)}
 /* no horizontal margin: the card's own
    padding is the gutter, same as .wl-head and .wl-grid. .ia-card-head brings
    margin-bottom:16px, so the banner only needs its own bottom gap. */
 .wl-live{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:11px 13px;
-  border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.07);border-radius:9px}
-.wl-live-dot{width:8px;height:8px;border-radius:99px;background:#FBBF24;margin-top:4px;
-  flex-shrink:0;box-shadow:0 0 0 0 rgba(251,191,36,.6);animation:wlPulse 2.4s ease-out infinite}
+  border:1px solid color-mix(in srgb, var(--ia-warn) 40%, transparent);background:color-mix(in srgb, var(--ia-warn) 7%, transparent);border-radius:9px}
+.wl-live-dot{width:8px;height:8px;border-radius:99px;background:var(--ia-warn);margin-top:4px;
+  flex-shrink:0;box-shadow:0 0 0 0 color-mix(in srgb, var(--ia-warn) 60%, transparent);animation:wlPulse 2.4s ease-out infinite}
 @keyframes wlPulse{
-  0%{box-shadow:0 0 0 0 rgba(251,191,36,.55)}
-  70%{box-shadow:0 0 0 9px rgba(251,191,36,0)}
-  100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}
+  0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--ia-warn) 55%, transparent)}
+  70%{box-shadow:0 0 0 9px color-mix(in srgb, var(--ia-warn) 0%, transparent)}
+  100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--ia-warn) 0%, transparent)}
 }
-.wl-live-txt{font-size:11.5px;line-height:1.6;color:#FBBF24}
-.wl-live-txt b{color:#FCD34D}
-.wl-live-txt a{color:#FCD34D;text-decoration:underline}
+.wl-live-txt{font-size:11.5px;line-height:1.6;color:var(--ia-warn)}
+.wl-live-txt b{color:var(--ia-warn)}
+.wl-live-txt a{color:var(--ia-warn);text-decoration:underline}
 @media (prefers-reduced-motion:reduce){ .wl-live-dot{animation:none} }
 /* author display beats the UA's
    [hidden]{display:none}, so the logo and the initials mark both rendered. */
@@ -601,7 +601,7 @@
    visible at all, and says plainly that it won't be on the real page. */
 .lg-chip.is-dark-art{background:#e9eaec}
 .lg-flag{display:none;align-items:center;justify-content:center;gap:4px;margin-top:5px;
-  font-size:10px;font-weight:700;letter-spacing:.02em;color:#FBBF24;line-height:1.3}
+  font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--ia-warn);line-height:1.3}
 .lg-opt.has-dark-art .lg-flag{display:flex}
 @media (max-width:700px){ .lg-picker{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:900px){ .wl-grid{grid-template-columns:1fr} .wl-side{order:-1} }
@@ -811,7 +811,7 @@
   }
 
   $('sp-add').addEventListener('click', function () {
-    if (PAGES.length < 2) { alert('You need at least two published pages: one to visit, one to show.'); return; }
+    if (PAGES.length < 2) { iaSay('You need at least two published pages: one to visit, one to show.'); return; }
     var used = rows.map(function (r) { return r.visit_page_id; });
     var visit = (PAGES.find(function (p) { return used.indexOf(p.id) === -1; }) || PAGES[0]).id;
     var splash = (PAGES.find(function (p) { return p.id !== visit; }) || PAGES[0]).id;

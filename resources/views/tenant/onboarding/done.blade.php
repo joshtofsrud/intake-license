@@ -2,26 +2,26 @@
 
 @section('extra-styles')
   /* Force wizard colors over tenant theme injection. */
-  .screen { color: #f0f0f0; }
-  .screen .screen-eyebrow { color: #D4FF3F !important; }
-  .screen .screen-sub { color: #888 !important; }
-  .screen .btn-primary { color: #0a0a0a !important; background: #D4FF3F !important; }
-  .screen .btn-skip { color: #888 !important; }
+  .screen { color: var(--ia-text); }
+  .screen .screen-eyebrow { color: var(--ia-link) !important; }
+  .screen .screen-sub { color: var(--ia-text-muted) !important; }
+  .screen .btn-primary { color: var(--ia-accent-text) !important; background: var(--ia-accent) !important; }
+  .screen .btn-skip { color: var(--ia-text-muted) !important; }
 
   .done-center { text-align: center; padding: 12px 0 4px; }
   .done-icon {
     width: 64px; height: 64px; border-radius: 50%;
-    background: #D4FF3F; color: #0a0a0a;
+    background: var(--ia-accent); color: var(--ia-accent-text);
     display: flex; align-items: center; justify-content: center;
     font-size: 32px; font-weight: 800;
     margin: 0 auto 22px;
   }
   .done-title {
     font-size: 32px; font-weight: 800; letter-spacing: -0.02em;
-    margin-bottom: 10px; color: #f0f0f0 !important;
+    margin-bottom: 10px; color: var(--ia-text) !important;
   }
   .done-sub {
-    color: #c8c8c8 !important; font-size: 14.5px;
+    color: var(--ia-text-muted) !important; font-size: 14.5px;
     max-width: 480px; margin: 0 auto 26px;
     line-height: 1.55;
   }
@@ -29,14 +29,14 @@
   .booking-url-bar {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 10px 14px;
-    background: #131313; border: 1px solid #D4FF3F;
+    background: var(--ia-surface); border: 1px solid var(--ia-tint);
     border-radius: 10px;
     font-family: ui-monospace, monospace;
     font-size: 13px; font-weight: 600;
   }
-  .booking-url-bar code { color: #D4FF3F !important; background: transparent; }
+  .booking-url-bar code { color: var(--ia-link) !important; background: transparent; }
   .copy-btn {
-    background: #D4FF3F !important; color: #0a0a0a !important;
+    background: var(--ia-accent) !important; color: var(--ia-accent-text) !important;
     border: none; border-radius: 6px;
     padding: 5px 11px; font-weight: 700; font-size: 11px;
     cursor: pointer; font-family: inherit;
@@ -44,7 +44,7 @@
     transition: filter 0.12s;
   }
   .copy-btn:hover { filter: brightness(0.92); }
-  .copy-btn.copied { background: #34D399 !important; }
+  .copy-btn.copied { background: var(--ia-good) !important; }
 
   .next-grid {
     display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
@@ -53,44 +53,44 @@
   @media (max-width: 800px) { .next-grid { grid-template-columns: 1fr; } }
 
   .next-card {
-    background: #1a1a1a !important; border: 1px solid #2a2a2a;
+    background: var(--ia-surface-2) !important; border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 18px; text-align: left;
     cursor: pointer; transition: all 0.15s;
-    text-decoration: none; color: #f0f0f0 !important;
+    text-decoration: none; color: var(--ia-text) !important;
     display: block;
   }
-  .next-card:hover { border-color: #D4FF3F; transform: translateY(-1px); }
+  .next-card:hover { border-color: var(--ia-tint); transform: translateY(-1px); }
   .next-card-icon { font-size: 18px; margin-bottom: 8px; display: block; }
   .next-card-title {
     font-size: 13.5px; font-weight: 700; margin-bottom: 4px;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
   .next-card-desc {
-    font-size: 11.5px; color: #888 !important; line-height: 1.5;
+    font-size: 11.5px; color: var(--ia-text-muted) !important; line-height: 1.5;
   }
 
   /* MARKER-CONNECTED-POS-SECTION */
-  .pos-move-q { font-size: 15px; font-weight: 700; color: #f0f0f0 !important; margin-bottom: 4px; }
-  .pos-move-sub { font-size: 12.5px; color: #888 !important; line-height: 1.55; margin-bottom: 12px; }
+  .pos-move-q { font-size: 15px; font-weight: 700; color: var(--ia-text) !important; margin-bottom: 4px; }
+  .pos-move-sub { font-size: 12.5px; color: var(--ia-text-muted) !important; line-height: 1.55; margin-bottom: 12px; }
   .pos-move-opts { display: flex; gap: 8px; flex-wrap: wrap; }
   .pos-move-opt {
-    background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px;
-    padding: 9px 14px; color: #c8c8c8 !important; font-family: inherit; font-size: 13px;
+    background: var(--ia-surface-2); border: 1px solid var(--ia-border-strong); border-radius: 10px;
+    padding: 9px 14px; color: var(--ia-text-muted) !important; font-family: inherit; font-size: 13px;
     font-weight: 600; cursor: pointer; transition: border-color 0.15s;
   }
-  .pos-move-opt:hover { border-color: #5a5a5a; }
-  .pos-move-opt.on { border-color: #D4FF3F; color: #f0f0f0 !important; }
-  .pos-move-note { font-size: 12.5px; color: #c8c8c8 !important; line-height: 1.55; margin-top: 12px; }
-  .pos-move-note b { color: #f0f0f0 !important; }
+  .pos-move-opt:hover { border-color: var(--ia-border-strong); }
+  .pos-move-opt.on { border-color: var(--ia-tint); color: var(--ia-text) !important; }
+  .pos-move-note { font-size: 12.5px; color: var(--ia-text-muted) !important; line-height: 1.55; margin-top: 12px; }
+  .pos-move-note b { color: var(--ia-text) !important; }
   .summary-block.pos-move { margin-top: 16px; }
 
   .summary-block {
     margin-top: 28px; padding: 16px;
-    background: #131313; border: 1px solid #1f1f1f;
+    background: var(--ia-surface); border: 1px solid var(--ia-border-strong);
     border-radius: 10px;
   }
   .summary-label {
-    font-size: 10.5px; font-weight: 700; color: #888 !important;
+    font-size: 10.5px; font-weight: 700; color: var(--ia-text-muted) !important;
     text-transform: uppercase; letter-spacing: 0.08em;
     margin-bottom: 10px;
   }
@@ -98,8 +98,8 @@
     display: flex; justify-content: space-between; gap: 12px;
     padding: 6px 0; font-size: 13px;
   }
-  .summary-row .k { color: #888 !important; }
-  .summary-row .v { color: #f0f0f0 !important; font-weight: 600; }
+  .summary-row .k { color: var(--ia-text-muted) !important; }
+  .summary-row .v { color: var(--ia-text) !important; font-weight: 600; }
 @endsection
 
 @section('screen')

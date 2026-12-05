@@ -2,11 +2,11 @@
 
 @section('extra-styles')
   /* Force wizard colors over tenant theme injection. */
-  .screen { color: #f0f0f0; }
-  .screen .screen-eyebrow { color: #D4FF3F !important; }
-  .screen .screen-sub { color: #888 !important; }
-  .screen .btn-primary { color: #0a0a0a !important; background: #D4FF3F !important; }
-  .screen .btn-skip { color: #888 !important; }
+  .screen { color: var(--ia-text); }
+  .screen .screen-eyebrow { color: var(--ia-link) !important; }
+  .screen .screen-sub { color: var(--ia-text-muted) !important; }
+  .screen .btn-primary { color: var(--ia-accent-text) !important; background: var(--ia-accent) !important; }
+  .screen .btn-skip { color: var(--ia-text-muted) !important; }
 
   .pay-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
@@ -14,16 +14,16 @@
   @media (max-width: 700px) { .pay-grid { grid-template-columns: 1fr; } }
 
   .pay-card {
-    background: #1a1a1a !important; border: 1px solid #2a2a2a;
+    background: var(--ia-surface-2) !important; border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 20px;
     cursor: pointer; transition: all 0.15s;
     position: relative;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
-  .pay-card:hover:not(.disabled) { border-color: #5a5a5a; }
+  .pay-card:hover:not(.disabled) { border-color: var(--ia-border-strong); }
   .pay-card.selected {
-    border-color: #D4FF3F;
-    background: linear-gradient(180deg, rgba(212,255,63,0.05), #1a1a1a) !important;
+    border-color: var(--ia-tint);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ia-tint) 5%, transparent), var(--ia-surface-2)) !important;
   }
   .pay-card.disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -37,17 +37,17 @@
     flex-shrink: 0;
     color: white;
   }
-  .pay-card-logo.stripe  { background: #635BFF; }
-  .pay-card-logo.paypal  { background: #0070BA; }
-  .pay-card-logo.square  { background: #1a1a1a; border: 1px solid #2a2a2a; }
-  .pay-card-logo.offline { background: #131313; color: #f0f0f0; border: 1px solid #2a2a2a; }
+  .pay-card-logo.stripe  { background: var(--ia-info); }
+  .pay-card-logo.paypal  { background: var(--ia-info); }
+  .pay-card-logo.square  { background: var(--ia-surface-2); border: 1px solid var(--ia-border-strong); }
+  .pay-card-logo.offline { background: var(--ia-surface); color: var(--ia-text); border: 1px solid var(--ia-border-strong); }
 
   .pay-card-name {
     font-size: 14px; font-weight: 700;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
   .pay-card-desc {
-    font-size: 11.5px; color: #888 !important; line-height: 1.5;
+    font-size: 11.5px; color: var(--ia-text-muted) !important; line-height: 1.5;
   }
   .pay-card-status {
     position: absolute; top: 14px; right: 14px;
@@ -55,12 +55,12 @@
     text-transform: uppercase; letter-spacing: 0.08em;
     padding: 2px 7px; border-radius: 3px;
   }
-  .pay-card-status.coming   { background: #131313; color: #888 !important; border: 1px solid #2a2a2a; }
-  .pay-card-status.now      { background: rgba(212,255,63,0.18); color: #D4FF3F !important; }
-  .pay-card-status.next     { background: rgba(212,255,63,0.18); color: #D4FF3F !important; }
+  .pay-card-status.coming   { background: var(--ia-surface); color: var(--ia-text-muted) !important; border: 1px solid var(--ia-border-strong); }
+  .pay-card-status.now      { background: color-mix(in srgb, var(--ia-tint) 18%, transparent); color: var(--ia-link) !important; }
+  .pay-card-status.next     { background: color-mix(in srgb, var(--ia-tint) 18%, transparent); color: var(--ia-link) !important; }
 
   .helper-block {
-    font-size: 11.5px; color: #888 !important;
+    font-size: 11.5px; color: var(--ia-text-muted) !important;
     margin-top: 16px; line-height: 1.5;
   }
 @endsection

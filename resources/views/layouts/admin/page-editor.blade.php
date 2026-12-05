@@ -39,6 +39,24 @@
             --ia-accent-soft:  rgba(124,58,237,.12);
             --ia-r-md:         6px;
             --ia-r-lg:         10px;
+            /* The shared builder views name colors by these tokens too. They are
+               defined here so the marketing editor keeps its own (violet) look. */
+            --ia-text-muted:   rgba(255,255,255,.6);
+            --ia-text-dim:     rgba(255,255,255,.38);
+            --ia-border-strong:rgba(255,255,255,.18);
+            --ia-accent-text:  #ffffff;
+            --ia-link:         #C4B5FD;
+            --ia-tint:         #A78BFA;
+            --ia-switch-on:    #7C3AED;
+            --ia-hover:        rgba(255,255,255,.05);
+            --ia-good:         #4ade80;
+            --ia-warn:         #fbbf24;
+            --ia-bad:          #f87171;
+            --ia-info:         #8fb4f5;
+            --ia-violet:       #A78BFA;
+            --ia-st-confirmed: #5eead4;
+            --ia-font:         'Inter', -apple-system, sans-serif;
+            --ia-font-mono:    'JetBrains Mono', ui-monospace, monospace;
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html, body {

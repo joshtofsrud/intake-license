@@ -142,6 +142,7 @@
     }
     @yield('extra-styles')
   </style>
+  @include('tenant.onboarding._look')
 </head>
 <body>
 

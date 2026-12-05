@@ -2,50 +2,50 @@
 
 @section('extra-styles')
   /* Force wizard colors over tenant theme injection. */
-  .screen { color: #f0f0f0; }
-  .screen .screen-eyebrow { color: #D4FF3F !important; }
-  .screen .screen-sub { color: #888 !important; }
-  .screen .btn-primary { color: #0a0a0a !important; background: #D4FF3F !important; }
-  .screen .btn-skip { color: #888 !important; }
+  .screen { color: var(--ia-text); }
+  .screen .screen-eyebrow { color: var(--ia-link) !important; }
+  .screen .screen-sub { color: var(--ia-text-muted) !important; }
+  .screen .btn-primary { color: var(--ia-accent-text) !important; background: var(--ia-accent) !important; }
+  .screen .btn-skip { color: var(--ia-text-muted) !important; }
 
   .booking-section {
-    background: #1a1a1a; border: 1px solid #2a2a2a;
+    background: var(--ia-surface-2); border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 22px; margin-bottom: 16px;
   }
   .booking-section-title {
     font-size: 14px; font-weight: 700; margin-bottom: 4px;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
   .booking-section-sub {
-    font-size: 12px; color: #888 !important; margin-bottom: 16px;
+    font-size: 12px; color: var(--ia-text-muted) !important; margin-bottom: 16px;
   }
   .mode-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
   }
   @media (max-width: 700px) { .mode-grid { grid-template-columns: 1fr; } }
   .mode-card {
-    background: #131313 !important; border: 1px solid #2a2a2a;
+    background: var(--ia-surface) !important; border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 18px;
     cursor: pointer; transition: all 0.15s;
     position: relative;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
-  .mode-card:hover { border-color: #5a5a5a; }
+  .mode-card:hover { border-color: var(--ia-border-strong); }
   .mode-card.selected {
-    border-color: #D4FF3F;
-    background: linear-gradient(180deg, rgba(212,255,63,0.05), #131313) !important;
+    border-color: var(--ia-tint);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ia-tint) 5%, transparent), var(--ia-surface)) !important;
   }
   .mode-card-icon { font-size: 24px; margin-bottom: 8px; display: block; }
   .mode-card-name {
     font-size: 14px; font-weight: 700; margin-bottom: 4px;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
   .mode-card-desc {
-    font-size: 11.5px; color: #888 !important; line-height: 1.5;
+    font-size: 11.5px; color: var(--ia-text-muted) !important; line-height: 1.5;
   }
   .mode-rec {
     position: absolute; top: 12px; right: 12px;
-    background: #D4FF3F; color: #0a0a0a;
+    background: var(--ia-accent); color: var(--ia-accent-text);
     font-size: 8.5px; font-weight: 800; text-transform: uppercase;
     letter-spacing: 0.08em; padding: 2px 6px; border-radius: 3px;
   }
@@ -56,15 +56,15 @@
   }
   .classes-toggle-label { flex: 1; }
   .classes-toggle-label strong {
-    font-size: 14px; font-weight: 600; color: #f0f0f0 !important;
+    font-size: 14px; font-weight: 600; color: var(--ia-text) !important;
   }
   .classes-toggle-label .helper {
-    font-size: 11.5px; color: #888 !important; margin-top: 4px;
+    font-size: 11.5px; color: var(--ia-text-muted) !important; margin-top: 4px;
     line-height: 1.5;
   }
   .toggle {
     width: 44px; height: 24px;
-    background: #131313; border: 1px solid #2a2a2a;
+    background: var(--ia-surface); border: 1px solid var(--ia-border-strong);
     border-radius: 999px; position: relative;
     cursor: pointer; transition: all 0.15s;
     flex-shrink: 0;
@@ -72,11 +72,11 @@
   .toggle::after {
     content: ''; position: absolute;
     width: 18px; height: 18px;
-    background: #888; border-radius: 50%;
+    background: var(--ia-border-strong); border-radius: 50%;
     top: 2px; left: 2px; transition: all 0.18s;
   }
-  .toggle.on { background: #D4FF3F; border-color: #D4FF3F; }
-  .toggle.on::after { background: #0a0a0a; left: 22px; }
+  .toggle.on { background: var(--ia-switch-on); border-color: var(--ia-switch-on); }
+  .toggle.on::after { background: #fff; left: 22px; }
 @endsection
 
 @section('screen')

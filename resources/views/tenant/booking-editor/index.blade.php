@@ -23,7 +23,9 @@
 
 @push('styles')
 <style>
-.bke-editor { display: grid; grid-template-columns: 280px 1fr 280px; gap: 0; height: calc(100vh - 130px - var(--ia-top-h, 0px)); margin: -24px -24px 0; }
+/* the editor used to be pulled 24px up and out with negative margins, which
+   dragged its columns over the page heading */
+.bke-editor { display: grid; grid-template-columns: 280px 1fr 280px; gap: 0; height: calc(100vh - 150px - var(--ia-top-h, 0px)); min-height: 420px; margin: 14px 0 0; border: 1px solid var(--ia-border); border-radius: var(--ia-r-lg); overflow: hidden; }
 .bke-col { overflow-y: auto; border-right: 0.5px solid var(--ia-border); padding: 20px; }
 .bke-col:last-child { border-right: none; }
 .bke-col-label { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; opacity: .35; margin-bottom: 14px; }
@@ -106,12 +108,12 @@
 
 <div class="ia-page-head" style="margin-bottom:0">
   <div class="ia-page-head-left">
-    <h1 class="ia-page-title" style="font-size:16px">Booking Form Customizer</h1>
-    <p class="ia-page-subtitle" style="font-size:12px">Customize how your booking form looks and feels.</p>
+    <h1 class="ia-page-title">Booking Form Customizer</h1>
+    <p class="ia-page-subtitle">Customize how your booking form looks and feels.</p>
   </div>
   <div class="ia-page-actions">
-    <a href="{{ tenant_url('book') }}" target="_blank" class="ia-btn ia-btn--secondary ia-btn--sm">Open in new tab ↗</a>
-    <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" onclick="saveBookingSettings()">Save changes</button>
+    <a href="{{ tenant_url('book') }}" target="_blank" class="ia-btn ia-btn--secondary">Open in new tab ↗</a>
+    <button type="button" class="ia-btn ia-btn--primary" onclick="saveBookingSettings()">Save changes</button>
   </div>
 </div>
 

@@ -542,3 +542,9 @@ body.ia-theme-c .sa-panel {
 .ia-key-value td:first-child { color: var(--ia-text-muted); width: 42%; padding-right: 16px; }
 .ia-key-value td:last-child { text-align: right; color: var(--ia-text); }
 .ia-key-value code { font-size: 12px; color: var(--ia-text-muted); background: none; padding: 0; }
+
+/* Checkboxes, radios and sliders use the same "on" green as the switches
+   (the browser's stock blue was the one off-palette color left on forms). */
+body.ia-theme-c input[type="checkbox"],
+body.ia-theme-c input[type="radio"],
+body.ia-theme-c input[type="range"] { accent-color: var(--ia-switch-on); }

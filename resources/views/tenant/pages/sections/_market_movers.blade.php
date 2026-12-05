@@ -40,7 +40,7 @@
       <button type="button" class="pb2-btn pb2-btn-primary pb2-mf-open" data-mf-open>Open Moving fast</button>
       <div class="pb2-mf-legend"><b>Where the items come from:</b> how fast stock is leaving your vendors{{ $mfVendors ? ' (' . implode(', ', $mfVendors) . ')' : '' }}, across all the shops they sell to, not your own sales. Shoppers see your price and badges, never vendor names or numbers. Items you don't carry are added to your inventory as catalog items when they show, so shoppers can order them as special orders.</div>
       @unless ($mfVendors)
-        <div class="pb2-mf-legend" style="border-color:rgba(239,159,39,.4)"><b>No vendors linked yet.</b> Connect a distributor in <a href="{{ route('tenant.distributors.connection') }}">Inventory › Connection &amp; sync</a> and this section fills with what is moving there.</div>
+        <div class="pb2-mf-legend" style="border-color:color-mix(in srgb, var(--ia-warn) 40%, transparent)"><b>No vendors linked yet.</b> Connect a distributor in <a href="{{ route('tenant.distributors.connection') }}">Inventory › Connection &amp; sync</a> and this section fills with what is moving there.</div>
       @endunless
       <div class="pb2-mf-sum">
         <div class="row"><span>Items</span><span>{{ $cfg['mode'] === 'auto' ? $listName . ', automatic' : 'Picked by you' }}</span></div>

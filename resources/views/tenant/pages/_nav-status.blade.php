@@ -20,7 +20,7 @@
     <span style="width:7px;height:7px;border-radius:50%;background:var(--pb2-text-faint);flex:none"></span>
     <span>Not in the menu</span>
   @elseif(! $page->is_published)
-    <span style="width:7px;height:7px;border-radius:50%;background:#F0C46A;flex:none"></span>
+    <span style="width:7px;height:7px;border-radius:50%;background:var(--ia-warn);flex:none"></span>
     <span>In the menu · <b style="color:var(--pb2-text)">hidden until published</b></span>
   @else
     <span style="width:7px;height:7px;border-radius:50%;background:var(--pb2-accent);flex:none"></span>

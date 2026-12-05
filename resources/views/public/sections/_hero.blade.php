@@ -62,6 +62,15 @@
   // "undefined array key". ?? checks for existence first.
   $textColorBody = ($c['text_color_body'] ?? '') ?: null;
   $accentColor   = ($c['accent_color']    ?? '') ?: null;
+  // On a plain colour the words must be readable against it (stock white on a white page was a blank hero).
+  $heroFixedBody = false;
+  if (! $hasImage && $bgMode === 'color') {
+      $heroWas   = $textColor;
+      $textColor = \App\Support\SiteLook::readable($textColor, $bgColor);
+      if ($textColor !== $heroWas && $textColorBody === null) {
+          $textColorBody = \App\Support\SiteLook::readable('rgba(255,255,255,0.7)', $bgColor, true);
+      }
+  }
 
   // Buttons — prefer buttons[] array, fall back to legacy cta_primary/secondary
   $buttons = $c['buttons'] ?? [];

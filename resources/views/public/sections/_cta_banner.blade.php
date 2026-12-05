@@ -37,6 +37,13 @@
   $textColor     = ($c['text_color']      ?? '') ?: \App\Support\SiteLook::c('text', '#ffffff');
   $textColorBody = ($c['text_color_body'] ?? '') ?: \App\Support\SiteLook::c('muted', 'rgba(255,255,255,0.7)');
   $accentColor   = ($c['accent_color']    ?? '') ?: null;
+  // On a plain colour the words must be readable against it.
+  if (! $hasImage && $bgMode !== 'gradient') {
+      $textColor = \App\Support\SiteLook::readable($textColor, $bgColor);
+      if (($c['text_color_body'] ?? '') === '') {
+          $textColorBody = \App\Support\SiteLook::readable($textColorBody, $bgColor, true);
+      }
+  }
 
   // Buttons
   $buttons = $c['buttons'] ?? [];

@@ -2,45 +2,45 @@
 
 @section('extra-styles')
   /* Force wizard colors over tenant theme injection. */
-  .screen { color: #f0f0f0; }
-  .screen .screen-eyebrow { color: #D4FF3F !important; }
-  .screen .screen-sub { color: #888 !important; }
-  .screen .btn-primary { color: #0a0a0a !important; background: #D4FF3F !important; }
-  .screen .btn-skip { color: #888 !important; }
+  .screen { color: var(--ia-text); }
+  .screen .screen-eyebrow { color: var(--ia-link) !important; }
+  .screen .screen-sub { color: var(--ia-text-muted) !important; }
+  .screen .btn-primary { color: var(--ia-accent-text) !important; background: var(--ia-accent) !important; }
+  .screen .btn-skip { color: var(--ia-text-muted) !important; }
 
   .team-question {
-    background: #1a1a1a; border: 1px solid #2a2a2a;
+    background: var(--ia-surface-2); border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 22px; margin-bottom: 18px;
   }
   .team-q-label {
     font-size: 14px; font-weight: 600;
-    color: #f0f0f0 !important; margin-bottom: 14px;
+    color: var(--ia-text) !important; margin-bottom: 14px;
   }
   .team-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 700px) { .team-options { grid-template-columns: 1fr; } }
   .team-opt {
-    background: #131313 !important; border: 1px solid #2a2a2a;
+    background: var(--ia-surface) !important; border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 14px;
     cursor: pointer; text-align: center;
     transition: all 0.15s;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
-  .team-opt:hover { border-color: #5a5a5a; }
+  .team-opt:hover { border-color: var(--ia-border-strong); }
   .team-opt.selected {
-    border-color: #D4FF3F;
-    background: linear-gradient(180deg, rgba(212,255,63,0.05), #131313) !important;
+    border-color: var(--ia-tint);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ia-tint) 5%, transparent), var(--ia-surface)) !important;
   }
   .team-opt-label {
     font-weight: 600; font-size: 14px;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
   }
   .team-opt-meta {
-    font-size: 11px; color: #888 !important; margin-top: 4px;
+    font-size: 11px; color: var(--ia-text-muted) !important; margin-top: 4px;
   }
 
   .owner-card {
     display: flex; align-items: center; gap: 14px;
-    background: #131313; border: 1px solid #1f1f1f;
+    background: var(--ia-surface); border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 16px 18px;
     margin-top: 16px;
   }
@@ -49,21 +49,21 @@
     font-size: 9.5px; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.08em;
     padding: 3px 7px; border-radius: 3px;
-    background: #1a1a1a; color: #888 !important;
-    border: 1px solid #2a2a2a;
+    background: var(--ia-surface-2); color: var(--ia-text-muted) !important;
+    border: 1px solid var(--ia-border-strong);
   }
 
   .team-list { margin-top: 18px; }
   .team-list-label {
     font-size: 12px; font-weight: 600;
-    color: #c8c8c8 !important; margin-bottom: 8px;
+    color: var(--ia-text-muted) !important; margin-bottom: 8px;
   }
   .team-row {
     display: grid;
     grid-template-columns: 36px 1fr 1fr 32px;
     gap: 12px; align-items: center;
     padding: 11px 14px;
-    background: #131313 !important; border: 1px solid #2a2a2a;
+    background: var(--ia-surface) !important; border: 1px solid var(--ia-border-strong);
     border-radius: 10px; margin-bottom: 8px;
   }
   .team-row .swatch {
@@ -72,32 +72,32 @@
   }
   .team-input {
     background: transparent !important;
-    border: 1px solid #2a2a2a; border-radius: 6px;
+    border: 1px solid var(--ia-border-strong); border-radius: 6px;
     padding: 7px 10px;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
     font-family: inherit; font-size: 13px;
   }
-  .team-input:focus { outline: none; border-color: #D4FF3F; }
-  .team-input.invalid { border-color: #ef4444; }
+  .team-input:focus { outline: none; border-color: var(--ia-tint); }
+  .team-input.invalid { border-color: var(--ia-bad); }
   .team-x {
     background: transparent; border: none;
-    color: #888 !important; cursor: pointer;
+    color: var(--ia-text-muted) !important; cursor: pointer;
     font-size: 18px; padding: 4px;
     text-align: center;
   }
-  .team-x:hover { color: #ef4444 !important; }
+  .team-x:hover { color: var(--ia-bad) !important; }
   .team-add {
     margin-top: 6px;
-    background: transparent; border: 1px dashed #2a2a2a;
+    background: transparent; border: 1px dashed var(--ia-border-strong);
     border-radius: 10px; padding: 12px;
-    width: 100%; color: #888 !important;
+    width: 100%; color: var(--ia-text-muted) !important;
     font-family: inherit; font-size: 13px; cursor: pointer;
     transition: all 0.15s;
   }
-  .team-add:hover { border-color: #D4FF3F; color: #D4FF3F !important; }
+  .team-add:hover { border-color: var(--ia-tint); color: var(--ia-link) !important; }
 
   .helper-block {
-    font-size: 11.5px; color: #888 !important;
+    font-size: 11.5px; color: var(--ia-text-muted) !important;
     margin-top: 12px; line-height: 1.5;
   }
 @endsection
@@ -148,7 +148,7 @@
         <div class="swatch" style="background: {{ $owner->color_hex }}; width:32px; height:32px; border-radius:50%;"></div>
         <div>
           <div style="font-weight:600">{{ $owner->name }}</div>
-          <div style="font-size:12px; color:#888">{{ $owner->subtitle ?: 'Owner' }}</div>
+          <div style="font-size:12px; color:var(--ia-text-muted)">{{ $owner->subtitle ?: 'Owner' }}</div>
         </div>
         <div class="owner-tag">You</div>
       </div>

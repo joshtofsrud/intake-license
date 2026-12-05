@@ -2,14 +2,14 @@
 
 @section('extra-styles')
   /* Force wizard colors over tenant theme injection. */
-  .screen { color: #f0f0f0; }
-  .screen .screen-eyebrow { color: #D4FF3F !important; }
-  .screen .screen-sub { color: #888 !important; }
-  .screen .btn-primary { color: #0a0a0a !important; background: #D4FF3F !important; }
-  .screen .btn-skip { color: #888 !important; }
+  .screen { color: var(--ia-text); }
+  .screen .screen-eyebrow { color: var(--ia-link) !important; }
+  .screen .screen-sub { color: var(--ia-text-muted) !important; }
+  .screen .btn-primary { color: var(--ia-accent-text) !important; background: var(--ia-accent) !important; }
+  .screen .btn-skip { color: var(--ia-text-muted) !important; }
 
   .hours-card {
-    background: #1a1a1a !important; border: 1px solid #2a2a2a;
+    background: var(--ia-surface-2) !important; border: 1px solid var(--ia-border-strong);
     border-radius: 10px; padding: 8px 22px;
   }
   .hours-row {
@@ -17,30 +17,30 @@
     grid-template-columns: 110px 1fr 1fr 56px;
     gap: 12px; align-items: center;
     padding: 14px 0;
-    border-bottom: 1px solid #1f1f1f;
+    border-bottom: 1px solid var(--ia-border-strong);
   }
   .hours-row:last-child { border-bottom: none; }
   .hours-day {
-    font-weight: 600; color: #c8c8c8 !important; font-size: 14px;
+    font-weight: 600; color: var(--ia-text-muted) !important; font-size: 14px;
   }
   .hours-closed {
     grid-column: 2 / 4;
-    color: #5a5a5a !important; font-style: italic; font-size: 13px;
+    color: var(--ia-text-dim) !important; font-style: italic; font-size: 13px;
   }
   .hours-input {
-    width: 100%; background: #131313 !important;
-    border: 1px solid #2a2a2a; border-radius: 6px;
+    width: 100%; background: var(--ia-surface) !important;
+    border: 1px solid var(--ia-border-strong); border-radius: 6px;
     padding: 8px 10px;
-    color: #f0f0f0 !important;
+    color: var(--ia-text) !important;
     font-family: inherit; font-size: 13px;
     text-align: center;
   }
-  .hours-input:focus { outline: none; border-color: #D4FF3F; }
-  .hours-input.invalid { border-color: #ef4444; }
+  .hours-input:focus { outline: none; border-color: var(--ia-tint); }
+  .hours-input.invalid { border-color: var(--ia-bad); }
 
   .toggle {
     width: 36px; height: 20px;
-    background: #131313; border: 1px solid #2a2a2a;
+    background: var(--ia-surface); border: 1px solid var(--ia-border-strong);
     border-radius: 999px; position: relative;
     cursor: pointer; transition: all 0.15s;
     justify-self: end;
@@ -48,14 +48,14 @@
   .toggle::after {
     content: ''; position: absolute;
     width: 14px; height: 14px;
-    background: #888; border-radius: 50%;
+    background: var(--ia-border-strong); border-radius: 50%;
     top: 2px; left: 2px; transition: all 0.18s;
   }
-  .toggle.on { background: #D4FF3F; border-color: #D4FF3F; }
-  .toggle.on::after { background: #0a0a0a; left: 18px; }
+  .toggle.on { background: var(--ia-switch-on); border-color: var(--ia-switch-on); }
+  .toggle.on::after { background: #fff; left: 18px; }
 
   .hours-helper {
-    font-size: 11.5px; color: #888 !important;
+    font-size: 11.5px; color: var(--ia-text-muted) !important;
     margin-top: 12px;
   }
 @endsection

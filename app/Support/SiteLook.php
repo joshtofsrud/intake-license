@@ -460,6 +460,37 @@ class SiteLook
         return $content;
     }
 
+    /**
+     * A text colour that can be read on a section's plain background. A new hero's stock
+     * white text over a white page colour was invisible, so the section looked blank. When
+     * the two colours are that close, the shop's own text colour is used (or, if that
+     * doesn't read either, black or white, whichever does). Anything that isn't a plain hex
+     * pair (template roles, gradients, photos) is returned untouched.
+     */
+    public static function readable(string $color, ?string $bg, bool $soft = false): string
+    {
+        try { $tenant = function_exists('tenant') ? tenant() : null; } catch (\Throwable $e) { $tenant = null; }
+        $raw = strtolower(trim((string) $bg));
+        $bg  = self::hex($bg);
+        // "inherit", "transparent" or a faint wash all show the page colour through
+        if (! $bg) {
+            $wash = preg_match('/^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/', $raw, $w);
+            if (in_array($raw, ['inherit', 'transparent', ''], true) || ($wash && (float) $w[4] < .5)) {
+                $bg = self::hex($tenant?->bg_color ?: '') ?: '#ffffff';
+            } elseif ($wash) {
+                $bg = sprintf('#%02x%02x%02x', $w[1], $w[2], $w[3]);
+            }
+        }
+        $fg = self::hex($color);
+        if (! $fg && preg_match('/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/', $color, $m)) {
+            $fg = sprintf('#%02x%02x%02x', $m[1], $m[2], $m[3]);
+        }
+        if (! $bg || ! $fg || self::ratio($fg, $bg) >= 1.6) return $color;
+        $text = self::hex($tenant?->text_color ?: '') ?: '#111111';
+        if (self::ratio($text, $bg) < 3) $text = self::lum($bg) > .4 ? '#111111' : '#ffffff';
+        return $soft ? 'color-mix(in srgb, ' . $text . ' 68%, transparent)' : $text;
+    }
+
     // ------------------------------------------------------------------ colour maths
 
     public static function hex($v): ?string

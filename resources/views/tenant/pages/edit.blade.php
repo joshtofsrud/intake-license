@@ -194,48 +194,29 @@
   --pb2-info-dim:    rgba(96,165,250,0.16);
   --pb2-danger:      #F87171;
   --pb2-mono:        'JetBrains Mono', ui-monospace, monospace;
+  --pb2-on:          var(--pb2-accent);
 }
 
-/* ----------------------------------------------------
-   The builder used to hardcode a dark palette in :root, so it ignored the
-   admin theme entirely — pick Light Premium and every screen turned light
-   except this one. Values below are derived from theme-b's own --ia-*
-   palette so the builder matches the rest of the admin, rather than being
-   a separately-invented light grey.
-   Scoped to body so it beats the :root defaults above without !important. */
-body.ia-theme-b {
-  --pb2-bg:          #F7F8FA;
-  --pb2-surface:     #FFFFFF;
-  --pb2-surface-2:   #F1F3F6;
-  --pb2-surface-3:   #E7EAEF;
-  --pb2-border:      rgba(15,20,25,0.10);
-  --pb2-border-2:    rgba(15,20,25,0.20);
-  --pb2-text:        #0F1419;
-  --pb2-text-dim:    rgba(15,20,25,0.62);
-  --pb2-text-faint:  rgba(15,20,25,0.42);
-  --pb2-info:        #2563EB;
-  --pb2-info-dim:    rgba(37,99,235,0.12);
-}
-
-/* The accent is a light lime — legible on dark, not on white. Anything that
-   paints text or an icon in it needs a darker ink in light mode. */
-body.ia-theme-b .pb2-status.is-live .pb2-status-label,
-body.ia-theme-b .pb2-section-item.selected {
-  color: #3F6212;
-}
-body.ia-theme-b .pb2-status-btn--go {
-  color: #1A2E05;
-}
-
-/* The preview frame stays dark: it contains the tenant's real site, and a
-   bright surround makes their own colors hard to judge. */
-body.ia-theme-b .pb2-preview-col,
-body.ia-theme-b .pb2-preview-bar {
-  background: #131313;
-  color: rgba(245,245,244,0.55);
-}
-body.ia-theme-b .pb2-preview-frame-wrap {
-  background: #131313;
+/* MARKER-UNIFIED-ADMIN: inside the shop admin the builder wears the admin's own
+   look (green-shaded surfaces, off-white controls, Inter) instead of its
+   separate grey-and-lime palette. Scoped to the admin body class, so the
+   master-admin marketing editor, which uses this same file, keeps its own. */
+body.ia-theme-c {
+  --pb2-bg:          var(--ia-bg);
+  --pb2-surface:     var(--ia-surface);
+  --pb2-surface-2:   var(--ia-surface-2);
+  --pb2-surface-3:   color-mix(in srgb, var(--ia-surface-2) 80%, var(--ia-text) 6%);
+  --pb2-border:      var(--ia-border);
+  --pb2-border-2:    var(--ia-border-strong);
+  --pb2-text:        var(--ia-text);
+  --pb2-text-dim:    var(--ia-text-muted);
+  --pb2-text-faint:  var(--ia-text-dim);
+  --pb2-accent:      var(--ia-accent);
+  --pb2-info:        var(--ia-info);
+  --pb2-info-dim:    color-mix(in srgb, var(--ia-info) 16%, transparent);
+  --pb2-danger:      var(--ia-bad);
+  --pb2-mono:        var(--ia-font);
+  --pb2-on:          var(--ia-switch-on);
 }
 
 /* The editor takes over the full viewport, anchored past the tenant sidebar.
@@ -330,7 +311,6 @@ body.ia-theme-b .pb2-preview-frame-wrap {
   cursor: pointer; font: inherit; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px; }
 .pb2-guides-btn:hover { color: var(--pb2-text); }
 .pb2-guides-btn[aria-pressed="true"] { color: var(--pb2-accent); box-shadow: inset 0 0 0 .5px var(--pb2-accent); }
-body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shadow: inset 0 0 0 .5px #3F6212; }
 .pb2-device-btn:hover:not(.active) { color: var(--pb2-text); }
 
 .pb2-topbar-right {
@@ -368,7 +348,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
 .pb2-btn:hover { background: var(--pb2-surface-2); border-color: var(--pb2-text-faint); }
 .pb2-btn-primary {
   background: var(--pb2-accent);
-  color: #0a1a00;
+  color: var(--ia-accent-text);
   border-color: var(--pb2-accent);
   font-weight: 600;
 }
@@ -458,7 +438,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
 .pb2-section-item.selected {
   background: var(--pb2-info-dim);
   color: var(--pb2-text);
-  border-color: rgba(96,165,250,0.45);
+  border-color: color-mix(in srgb, var(--ia-info) 45%, transparent);
 }
 .pb2-section-item.selected::before {
   content: '';
@@ -507,7 +487,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
 .pb2-section-add:hover {
   border-color: var(--pb2-accent);
   color: var(--pb2-accent);
-  background: rgba(190,242,100,0.06);
+  background: color-mix(in srgb, var(--ia-tint) 6%, transparent);
 }
 
 .pb2-add-panel {
@@ -530,7 +510,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
   background: transparent; color: var(--pb2-text);
   border: 1px dashed var(--pb2-accent, #c6ff4a); border-radius: 6px; cursor: pointer; font: inherit;
 }
-.pb2-paste-card:hover { background: rgba(198, 255, 74, .06); }
+.pb2-paste-card:hover { background: color-mix(in srgb, var(--ia-tint) 6%, transparent); }
 .pb2-paste-card .pb2-paste-name { font-weight: 600; font-size: 12.5px; }
 .pb2-paste-card .pb2-paste-sub { font-size: 11px; color: var(--pb2-text-dim); margin-top: 1px; }
 .pb2-gallery-group-label {
@@ -637,10 +617,10 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
   white-space: nowrap;
 }
 .pb2-status-btn:hover { background: rgba(127,127,127,.08); }
-.pb2-status-btn--go { background: var(--pb2-accent); border-color: var(--pb2-accent); color: #10160a; }
+.pb2-status-btn--go { background: var(--pb2-accent); border-color: var(--pb2-accent); color: var(--ia-accent-text); }
 .pb2-status-btn--go:hover { filter: brightness(1.06); background: var(--pb2-accent); }
 .pb2-status-btn--go:disabled { opacity: .4; cursor: not-allowed; }
-.pb2-status-btn--off:hover { border-color: rgba(240,120,120,.5); color: #F0999B; }
+.pb2-status-btn--off:hover { border-color: color-mix(in srgb, var(--ia-bad) 50%, transparent); color: var(--ia-bad); }
 .pb2-status-hint { font-size: 11px; color: var(--pb2-text-faint); margin-top: 8px; line-height: 1.5; }
 .pb2-status-nav { margin: 10px 0 0; }
 .pb2-status-navbtn {
@@ -1044,7 +1024,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
 .pb2-insp-body .pb2-image-empty:hover {
   border-color: var(--pb2-accent);
   color: var(--pb2-accent);
-  background: rgba(190,242,100,0.04);
+  background: color-mix(in srgb, var(--ia-tint) 4%, transparent);
 }
 .pb2-insp-body .pb2-image-empty-icon { font-size: 18px; margin-bottom: 2px; }
 
@@ -1084,7 +1064,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
   cursor: pointer;
   color: var(--pb2-text);
 }
-.pb2-insp-body .pb2-checkbox-row input { accent-color: var(--pb2-accent); }
+.pb2-insp-body .pb2-checkbox-row input { accent-color: var(--pb2-on); }
 
 /* Add-row pseudo-button */
 .pb2-insp-body .pb2-addrow {
@@ -1181,7 +1161,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
   cursor: pointer;
 }
 .pb2-insp-body .pb2-navlist-meta label:hover { background: var(--pb2-bg); }
-.pb2-insp-body .pb2-navlist-meta label input[type="checkbox"] { accent-color: var(--pb2-accent); }
+.pb2-insp-body .pb2-navlist-meta label input[type="checkbox"] { accent-color: var(--pb2-on); }
 .pb2-insp-body .pb2-navlist-meta label input[type="checkbox"]:checked + span { color: var(--pb2-accent); }
 .pb2-insp-body .pb2-navlist-remove {
   background: transparent;
@@ -1324,7 +1304,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
   cursor: pointer;
 }
 .pb2-insp-body .pb2-plan-featured:hover { background: var(--pb2-bg); }
-.pb2-insp-body .pb2-plan-featured input[type="checkbox"] { accent-color: var(--pb2-accent); }
+.pb2-insp-body .pb2-plan-featured input[type="checkbox"] { accent-color: var(--pb2-on); }
 .pb2-insp-body .pb2-plan-featured input[type="checkbox"]:checked + span { color: var(--pb2-accent); }
 
 .pb2-insp-body .pb2-plan-fields {
@@ -1429,7 +1409,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
   display: flex; align-items: center; gap: 6px; margin-left: auto;
   font-size: 10.5px; color: var(--pb2-text-dim, rgba(255,255,255,.6));
 }
-.pb2-insp-body .pb2-logo-scale input[type=range] { width: 76px; accent-color: var(--pb2-accent, #BEF264); }
+.pb2-insp-body .pb2-logo-scale input[type=range] { width: 76px; accent-color: var(--pb2-on); }
 .pb2-insp-body .pb2-logo-acts { flex-wrap: wrap; align-items: center; }
 .pb2-insp-body .pb2-logo-thumb {
   width: 46px; height: 32px; border-radius: 4px;
@@ -1474,7 +1454,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
   cursor: pointer;
 }
 .pb2-insp-body .pb2-faqrow-open:hover { background: var(--pb2-bg); }
-.pb2-insp-body .pb2-faqrow-open input[type="checkbox"] { accent-color: var(--pb2-accent); }
+.pb2-insp-body .pb2-faqrow-open input[type="checkbox"] { accent-color: var(--pb2-on); }
 .pb2-insp-body .pb2-faqrow-open input[type="checkbox"]:checked + span { color: var(--pb2-accent); }
 .pb2-insp-body .pb2-faqrow-fields {
   display: flex;
@@ -1533,7 +1513,7 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
 .sn-tgt{font-size:11.5px;color:var(--pb2-text-dim);flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sn-tgt code{font-family:var(--pb2-mono,monospace);font-size:11px;color:var(--pb2-text)}
 .sn-chip{font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--pb2-surface-3);color:var(--pb2-text);margin-right:4px}
-.sn-warn{font-size:10px;color:#F0C46A;border:.5px solid rgba(240,196,106,.5);border-radius:99px;padding:0 6px;margin-left:4px}
+.sn-warn{font-size:10px;color:var(--ia-warn);border:.5px solid color-mix(in srgb, var(--ia-warn) 50%, transparent);border-radius:99px;padding:0 6px;margin-left:4px}
 .sn-seg{display:inline-flex;background:var(--pb2-bg);border-radius:6px;padding:2px;gap:1px}
 .sn-seg button{border:0;background:none;color:var(--pb2-text-dim);font:inherit;font-size:11px;padding:3px 6px;border-radius:4px;cursor:pointer}
 .sn-seg button.on{background:var(--pb2-surface-3);color:var(--pb2-text)}
@@ -1565,7 +1545,6 @@ body.ia-theme-b .pb2-guides-btn[aria-pressed="true"] { color: #3F6212; box-shado
 /* MARKER-SHOP-LOCATIONS: Locations group card, chips and the where-it-comes-from note */
 .pb2-insp-body .mg-adds{display:flex;gap:6px;flex-wrap:wrap}
 .pb2-insp-body .mg-kind,.pb2-insp-body .sn-chip.is-loc{font-size:10.5px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--pb2-accent) 14%,transparent);color:var(--pb2-accent);white-space:nowrap}
-body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.is-loc{color:var(--pb2-text)}
 .pb2-insp-body .mg-sub{font-size:10.5px;color:var(--pb2-text-faint);margin:9px 0 4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .pb2-insp-body .mg-chips{display:flex;flex-wrap:wrap;gap:4px}
 .pb2-insp-body .mg-chip{display:inline-flex;cursor:pointer;user-select:none}
@@ -1619,7 +1598,18 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
      slide-in panel; three left an empty 240px column under 1200px. */
   .pb2-layout { grid-template-columns: 1fr 320px; }
 }
+.pb2-phone-note { display: none; }
+@media (max-width: 1023px) {
+  /* between the phone header and the bottom tab bar; the shell used to run
+     under both, which hid its own top bar (Preview, Save) */
+  body.ia-theme-c .pb2-shell { top: 52px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+}
 @media (max-width: 900px) {
+  .pb2-phone-note {
+    display: block; padding: 8px 14px; font-size: 12px; line-height: 1.4;
+    color: var(--pb2-text-dim); background: var(--pb2-surface);
+    border-bottom: 1px solid var(--pb2-border);
+  }
   .pb2-topbar { grid-template-columns: 1fr; height: auto; }
   .pb2-topbar-left, .pb2-topbar-center { display: none; }
   .pb2-layout { grid-template-columns: 1fr; }
@@ -1631,7 +1621,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
    mockup reskin. Cascade-layer overrides on the
    existing pb2-* vocabulary; no selector renamed, no partial touched.
    ===================================================================== */
-:root {
+:root:not(:has(body.ia-theme-c)) {
   --pb2-surface:   #1c1c1c;
   --pb2-surface-2: #222222;
   --pb2-surface-3: #262626;
@@ -1654,7 +1644,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 .pb2-sections-btn { display: inline-flex; align-items: center; gap: 7px; margin-right: 10px; }
 .pb2-sections-count {
   font-size: 10px; font-weight: 700; font-family: ui-monospace, monospace;
-  background: var(--pb2-accent); color: #0a0a0a;
+  background: var(--pb2-accent); color: var(--ia-accent-text);
   border-radius: 999px; padding: 1px 7px;
 }
 
@@ -1703,8 +1693,8 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 }
 
 /* --- sliders + checkboxes: lime ------------------------------------ */
-.pb2-insp-body input[type="range"] { accent-color: var(--pb2-accent); }
-.pb2-insp-body input[type="checkbox"] { accent-color: var(--pb2-accent); }
+.pb2-insp-body input[type="range"] { accent-color: var(--pb2-on); }
+.pb2-insp-body input[type="checkbox"] { accent-color: var(--pb2-on); }
 /* checkbox rows render as mockup toggle switches. */
 .pb2-insp-body .pb2-checkbox-row input[type="checkbox"] {
   appearance: none;
@@ -1724,17 +1714,17 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
   position: absolute;
   width: 12px; height: 12px;
   border-radius: 50%;
-  background: #8a8a8a;
+  background: var(--ia-border-strong);
   top: 2px; left: 2px;
   transition: all .15s;
 }
 .pb2-insp-body .pb2-checkbox-row input[type="checkbox"]:checked {
-  background: var(--pb2-accent);
+  background: var(--pb2-on);
   border-color: transparent;
 }
 .pb2-insp-body .pb2-checkbox-row input[type="checkbox"]:checked::after {
   left: 17px;
-  background: #0a0a0a;
+  background: #fff;
 }
 .pb2-insp-body .pb2-checkbox-row { display: flex; align-items: center; gap: 9px; justify-content: space-between; flex-direction: row-reverse; cursor: pointer; }
 .pb2-insp-body .pb2-slider-value {
@@ -1747,8 +1737,8 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 .pb2-section-list .pb2-section-item { border-radius: 7px; }
 .pb2-section-list .pb2-section-item:hover { background: rgba(255,255,255,.06); }
 .pb2-section-list .pb2-section-item.selected {
-  background: rgba(190,242,100,.09);
-  outline: .5px solid rgba(190,242,100,.3);
+  background: color-mix(in srgb, var(--ia-tint) 9%, transparent);
+  outline: .5px solid color-mix(in srgb, var(--ia-tint) 30%, transparent);
 }
 
 /* --- 9-point anchor picker ----------------------- */
@@ -1787,7 +1777,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 }
 
 /* --- preview: framed canvas ----------------------------------------- */
-.pb2-preview-frame-wrap { padding: 14px; background: #0d0d0d; }
+.pb2-preview-frame-wrap { padding: 14px; background: var(--ia-surface); }
 .pb2-preview-frame {
   border-radius: 12px;
   border: .5px solid var(--pb2-border-2);
@@ -1807,7 +1797,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 .pb2-media-close { background:none; border:none; color:var(--pb2-text-dim,rgba(255,255,255,.55)); font-size:22px; line-height:1; cursor:pointer; }
 .pb2-media-body { padding:16px 18px; overflow-y:auto; }
 .pb2-media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; }
-.pb2-media-cell { aspect-ratio:1; padding:0; border:.5px solid var(--pb2-border,rgba(255,255,255,.13)); border-radius:9px; overflow:hidden; cursor:pointer; background:#111; }
+.pb2-media-cell { aspect-ratio:1; padding:0; border:.5px solid var(--pb2-border,rgba(255,255,255,.13)); border-radius:9px; overflow:hidden; cursor:pointer; background:var(--ia-surface); }
 .pb2-media-cell:hover { border-color:var(--pb2-accent,#BEF264); }
 .pb2-media-cell img { width:100%; height:100%; object-fit:cover; display:block; }
 .pb2-media-empty { color:var(--pb2-text-dim,rgba(255,255,255,.5)); font-size:13px; text-align:center; padding:30px; }
@@ -1874,31 +1864,31 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 @unless($isMarketing ?? false)
   {{-- Brand Kit floating reference card (copy-from palette) --}}
   <style>
-  #pb2-bk-card{position:fixed;top:64px;right:336px;width:300px;z-index:1200;background:#151515;border:0.5px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 26px 64px -22px rgba(0,0,0,.85);color:#f1f1f1;font-size:13px}
+  #pb2-bk-card{position:fixed;top:64px;right:336px;width:300px;z-index:1200;background:var(--ia-surface);border:0.5px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 26px 64px -22px rgba(0,0,0,.85);color:var(--ia-text);font-size:13px}
   #pb2-bk-card[hidden]{display:none}
-  #pb2-bk-card .bkh{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:0.5px solid rgba(255,255,255,.09);background:#1d1d1d;border-radius:12px 12px 0 0}
+  #pb2-bk-card .bkh{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:0.5px solid rgba(255,255,255,.09);background:var(--ia-surface-2);border-radius:12px 12px 0 0}
   #pb2-bk-card .bkh b{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
-  #pb2-bk-card .bkh b em{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ia-accent,#3FD16B);background:rgba(63,209,107,.13);padding:2px 6px;border-radius:4px;font-weight:600}
+  #pb2-bk-card .bkh b em{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ia-link);background:color-mix(in srgb, var(--ia-good) 13%, transparent);padding:2px 6px;border-radius:4px;font-weight:600}
   #pb2-bk-card .bkx{background:0;border:0;color:rgba(255,255,255,.4);font-size:18px;line-height:1;cursor:pointer}
-  #pb2-bk-card .bkx:hover{color:#fff}
-  #pb2-bk-card .bknote{padding:10px 13px;font-size:11px;color:rgba(255,255,255,.62);line-height:1.5;border-bottom:0.5px solid rgba(255,255,255,.09);background:rgba(63,209,107,.10)}
+  #pb2-bk-card .bkx:hover{color:var(--ia-text)}
+  #pb2-bk-card .bknote{padding:10px 13px;font-size:11px;color:rgba(255,255,255,.62);line-height:1.5;border-bottom:0.5px solid rgba(255,255,255,.09);background:color-mix(in srgb, var(--ia-good) 10%, transparent)}
   #pb2-bk-rows{padding:10px 13px;display:flex;flex-direction:column;gap:7px;max-height:48vh;overflow-y:auto}
   #pb2-bk-card .bkrow{display:flex;align-items:center;gap:8px}
   #pb2-bk-card .bksw{width:30px;height:30px;border-radius:7px;border:0.5px solid rgba(255,255,255,.16);flex:0 0 auto;cursor:pointer;position:relative;overflow:hidden}
   #pb2-bk-card .bksw input{position:absolute;inset:-4px;opacity:0;cursor:pointer;border:0;padding:0;width:140%;height:140%}
-  #pb2-bk-card .bkname{flex:1;min-width:0;background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.16);border-radius:6px;color:#f1f1f1;font-size:12px;padding:6px 8px;font-family:inherit}
+  #pb2-bk-card .bkname{flex:1;min-width:0;background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.16);border-radius:6px;color:var(--ia-text);font-size:12px;padding:6px 8px;font-family:inherit}
   #pb2-bk-card .bkname:focus{outline:0;border-color:var(--ia-accent,#3FD16B)}
   #pb2-bk-card .bkhex{font-family:ui-monospace,monospace;font-size:11px;color:rgba(255,255,255,.55);flex:0 0 auto;min-width:62px;text-align:right}
-  #pb2-bk-card .bkcopy{font-family:ui-monospace,monospace;font-size:10px;color:rgba(255,255,255,.62);background:#242424;border:0.5px solid rgba(255,255,255,.16);padding:5px 9px;border-radius:6px;cursor:pointer;flex:0 0 auto}
-  #pb2-bk-card .bkcopy:hover{border-color:var(--ia-accent,#3FD16B);color:var(--ia-accent,#3FD16B)}
-  #pb2-bk-card .bkcopy.done{color:var(--ia-accent,#3FD16B);border-color:var(--ia-accent,#3FD16B);background:rgba(63,209,107,.13)}
+  #pb2-bk-card .bkcopy{font-family:ui-monospace,monospace;font-size:10px;color:rgba(255,255,255,.62);background:var(--ia-surface-2);border:0.5px solid rgba(255,255,255,.16);padding:5px 9px;border-radius:6px;cursor:pointer;flex:0 0 auto}
+  #pb2-bk-card .bkcopy:hover{border-color:var(--ia-accent,#3FD16B);color:var(--ia-link)}
+  #pb2-bk-card .bkcopy.done{color:var(--ia-link);border-color:var(--ia-accent,#3FD16B);background:color-mix(in srgb, var(--ia-good) 13%, transparent)}
   #pb2-bk-card .bkdel{background:0;border:0;color:rgba(255,255,255,.4);font-size:16px;line-height:1;cursor:pointer;flex:0 0 auto;padding:0 2px}
-  #pb2-bk-card .bkdel:hover{color:#EF4444}
+  #pb2-bk-card .bkdel:hover{color:var(--ia-bad)}
   #pb2-bk-card .bkfoot{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-top:0.5px solid rgba(255,255,255,.09)}
   #pb2-bk-card .bkadd{background:0;border:0.5px dashed rgba(255,255,255,.16);color:rgba(255,255,255,.62);font-size:11.5px;padding:7px 11px;border-radius:6px;cursor:pointer}
-  #pb2-bk-card .bkadd:hover{border-color:var(--ia-accent,#3FD16B);color:var(--ia-accent,#3FD16B)}
+  #pb2-bk-card .bkadd:hover{border-color:var(--ia-accent,#3FD16B);color:var(--ia-link)}
   #pb2-bk-card .bkstatus{font-family:ui-monospace,monospace;font-size:10px;color:rgba(255,255,255,.4)}
-  #pb2-bk-toggle.on{background:rgba(63,209,107,.13);color:var(--ia-accent,#3FD16B);border-color:var(--ia-accent,#3FD16B)}
+  #pb2-bk-toggle.on{background:color-mix(in srgb, var(--ia-good) 13%, transparent);color:var(--ia-link);border-color:var(--ia-accent,#3FD16B)}
   @media(max-width:1100px){#pb2-bk-card{right:14px;top:60px}}
   </style>
   <div id="pb2-bk-card" data-save-url="{{ route('tenant.pages.brand-kit.save') }}" hidden>
@@ -1967,6 +1957,9 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
   @endunless
 
   {{-- ============ MAIN LAYOUT ============ --}}
+  {{-- On a phone the builder shows the preview only: the section list and
+       fields need the width. Say so, instead of leaving a page with no controls. --}}
+  <div class="pb2-phone-note">Preview only on a phone. Open this page on a computer to edit it.</div>
   <div class="pb2-layout">
 
     {{-- LEFT: section list — now a slide-in panel
@@ -2078,7 +2071,6 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
     .pb2-ss-title { font-size: 12px; font-weight: 600; }
     .pb2-ss-state { font-size: 10.5px; color: var(--pb2-text-faint); margin-left: auto; }
     .pb2-ss-state.is-custom { color: var(--pb2-accent); }
-    body.ia-theme-b .pb2-ss-state.is-custom { color: #3F6212; }
     .pb2-ss-chev { color: var(--pb2-text-faint); transition: transform .15s; flex: none; }
     .pb2-ss-head[aria-expanded="true"] .pb2-ss-chev { transform: rotate(180deg); }
     .pb2-ss-body { padding: 0 18px 14px; }
@@ -2087,10 +2079,9 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
     .pb2-ss-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px;
       font-weight: 500; color: var(--pb2-text-dim); margin-bottom: 5px; }
     .pb2-ss-count, .pb2-ss-hint { font-family: var(--pb2-mono); font-size: 10px; color: var(--pb2-text-faint); }
-    .pb2-ss-count.is-over { color: #F0C46A; }
+    .pb2-ss-count.is-over { color: var(--ia-warn); }
     .pb2-ss-input { width: 100%; box-sizing: border-box; background: rgba(255,255,255,.07); border: .5px solid var(--pb2-border);
       border-radius: 8px; color: var(--pb2-text); padding: 7px 10px; font-family: inherit; font-size: 12px; line-height: 1.45; }
-    body.ia-theme-b .pb2-ss-input { background: rgba(15,20,25,.04); }
     .pb2-ss-input:focus { border-color: var(--pb2-accent); outline: none; }
     .pb2-ss-input::placeholder { color: var(--pb2-text-faint); }
     textarea.pb2-ss-input { resize: vertical; min-height: 58px; }
@@ -2101,7 +2092,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
     .pb2-ss-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pb2-ss-thumb.is-default img { opacity: .45; }
     .pb2-ss-tag { position: absolute; left: 4px; bottom: 4px; font-size: 9px; padding: 1px 5px; border-radius: 4px;
-      background: rgba(0,0,0,.6); color: #fff; }
+      background: rgba(0,0,0,.6); color: var(--ia-text); }
     .pb2-ss-imgacts { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .pb2-ss-imgacts .pb2-status-btn { padding: 5px 10px; font-size: 11.5px; }
     .pb2-ss-preview { margin-top: 12px; padding: 10px 11px; border-radius: 8px; background: rgba(127,127,127,.07); }
@@ -2396,9 +2387,9 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
         g.id = 'pb2-guides';
         g.innerHTML = '<style>'
           + '#pb2-guides{position:fixed;inset:0;pointer-events:none;z-index:2147483000}'
-          + '#pb2-guides .o{position:absolute;top:0;bottom:0;left:50%;width:min(100%,' + root.dataset.guideMax + ');transform:translateX(-50%);border-left:1px dashed rgba(190,242,100,.75);border-right:1px dashed rgba(190,242,100,.75)}'
-          + '#pb2-guides .i{position:absolute;top:0;bottom:0;left:' + root.dataset.guideGutter + ';right:' + root.dataset.guideGutter + ';border-left:1px dotted rgba(190,242,100,.35);border-right:1px dotted rgba(190,242,100,.35)}'
-          + '#pb2-guides .t{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:600 10px/1 ui-monospace,Menlo,monospace;color:#0a0a0a;background:rgba(190,242,100,.9);padding:3px 6px;border-radius:4px}'
+          + '#pb2-guides .o{position:absolute;top:0;bottom:0;left:50%;width:min(100%,' + root.dataset.guideMax + ');transform:translateX(-50%);border-left:1px dashed color-mix(in srgb, var(--ia-tint) 75%, transparent);border-right:1px dashed color-mix(in srgb, var(--ia-tint) 75%, transparent)}'
+          + '#pb2-guides .i{position:absolute;top:0;bottom:0;left:' + root.dataset.guideGutter + ';right:' + root.dataset.guideGutter + ';border-left:1px dotted color-mix(in srgb, var(--ia-tint) 35%, transparent);border-right:1px dotted color-mix(in srgb, var(--ia-tint) 35%, transparent)}'
+          + '#pb2-guides .t{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:600 10px/1 ui-monospace,Menlo,monospace;color:var(--ia-accent-text);background:color-mix(in srgb, var(--ia-tint) 90%, transparent);padding:3px 6px;border-radius:4px}'
           + '</style><div class="o"><div class="i"></div><span class="t"></span></div>';
         doc.body.appendChild(g);
         var t = g.querySelector('.t');
@@ -2449,9 +2440,9 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
     .pb2-sc-lnk { background: none; border: 0; padding: 0; font: inherit; font-size: 11px; color: var(--pb2-text-dim); cursor: pointer; text-decoration: underline; }
     .pb2-sc-lnk:hover { color: var(--pb2-text); }
     .pb2-sc-sw { width: 28px; height: 16px; border-radius: 99px; border: 0; padding: 0; position: relative; background: var(--pb2-surface-3); cursor: pointer; flex: none; }
-    .pb2-sc-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #8a8a8a; transition: left .12s; }
+    .pb2-sc-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ia-border-strong); transition: left .12s; }
     .pb2-sc-sw.is-on { background: var(--pb2-accent); }
-    .pb2-sc-sw.is-on::after { left: 14px; background: #0a0a0a; }
+    .pb2-sc-sw.is-on::after { left: 14px; background: var(--ia-surface); }
     .pb2-sc-sw:disabled { cursor: default; opacity: .6; }
     .pb2-sc-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--pb2-text-dim); margin: 10px 0 0; }
     .pb2-sc-ga { display: flex; gap: 6px; }
@@ -2510,7 +2501,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
         <div class="pb2-sc-foot">
           <span class="pb2-ss-msg" id="pb2-sc-dlg-msg"></span>
           <button type="button" class="pb2-status-btn" id="pb2-sc-cancel">Cancel</button>
-          <button type="button" class="pb2-status-btn" id="pb2-sc-save" style="background:var(--pb2-accent);color:#0a0a0a;border-color:var(--pb2-accent)">Save script</button>
+          <button type="button" class="pb2-status-btn" id="pb2-sc-save" style="background:var(--pb2-accent);color:var(--ia-accent-text);border-color:var(--pb2-accent)">Save script</button>
         </div>
       </div>
     </div>
@@ -2721,7 +2712,7 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
                       </span>
                       <span class="pb2-gallery-card-text">
                         <span class="pb2-gallery-card-name">{{ $typeLabels[$t] ?? $t }}</span>
-                        <span class="pb2-gallery-card-desc">{{ $typeDescriptions[$t] ?? '' }}@if($pbOff)<br><span style="color:#EF9F27">Needs the online store add-on</span>@endif</span>
+                        <span class="pb2-gallery-card-desc">{{ $typeDescriptions[$t] ?? '' }}@if($pbOff)<br><span style="color:var(--ia-warn)">Needs the online store add-on</span>@endif</span>
                       </span>
                     </button>
                   @endforeach
@@ -2834,15 +2825,15 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 
 {{-- history drawer --}}
 <style>
-#pb2-hist{position:fixed;top:0;right:0;bottom:0;width:352px;z-index:1300;background:#151515;
+#pb2-hist{position:fixed;top:0;right:0;bottom:0;width:352px;z-index:1300;background:var(--ia-surface);
   border-left:.5px solid rgba(255,255,255,.16);box-shadow:-26px 0 64px -22px rgba(0,0,0,.85);
-  color:#f1f1f1;font-size:13px;display:flex;flex-direction:column}
+  color:var(--ia-text);font-size:13px;display:flex;flex-direction:column}
 #pb2-hist[hidden]{display:none}
 #pb2-hist .hh{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;
-  border-bottom:.5px solid rgba(255,255,255,.09);background:#1d1d1d}
+  border-bottom:.5px solid rgba(255,255,255,.09);background:var(--ia-surface-2)}
 #pb2-hist .hh b{font-size:13px;font-weight:600}
 #pb2-hist .hx{background:0;border:0;color:rgba(255,255,255,.4);font-size:19px;line-height:1;cursor:pointer}
-#pb2-hist .hx:hover{color:#fff}
+#pb2-hist .hx:hover{color:var(--ia-text)}
 #pb2-hist .hnote{padding:10px 15px;font-size:11px;color:rgba(255,255,255,.55);line-height:1.5;
   border-bottom:.5px solid rgba(255,255,255,.09)}
 #pb2-hist-rows{flex:1;overflow-y:auto;padding:8px}
@@ -2851,9 +2842,9 @@ body.ia-theme-b .pb2-insp-body .mg-kind,body.ia-theme-b .pb2-insp-body .sn-chip.
 #pb2-hist .hrow .hmain{flex:1;min-width:0}
 #pb2-hist .hlbl{font-weight:600;font-size:12.5px}
 #pb2-hist .hmeta{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}
-#pb2-hist .hbtn{background:#242424;border:.5px solid rgba(255,255,255,.16);color:#f1f1f1;
+#pb2-hist .hbtn{background:var(--ia-surface-2);border:.5px solid rgba(255,255,255,.16);color:var(--ia-text);
   font:inherit;font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;flex:0 0 auto}
-#pb2-hist .hbtn:hover{border-color:var(--ia-accent,#3FD16B);color:var(--ia-accent,#3FD16B)}
+#pb2-hist .hbtn:hover{border-color:var(--ia-accent,#3FD16B);color:var(--ia-link)}
 #pb2-hist .hempty{padding:26px 15px;text-align:center;color:rgba(255,255,255,.35);font-size:12.5px}
 </style>
 
