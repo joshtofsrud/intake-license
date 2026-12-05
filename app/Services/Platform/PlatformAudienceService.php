@@ -241,7 +241,8 @@ class PlatformAudienceService
         $q = DB::table('sales_prospects')->whereNotNull('sales_prospects.email')->where('sales_prospects.email', '!=', '');
 
         $byName = function (string $table, $value) {
-            return DB::table($table)->whereRaw('LOWER(name) = ?', [mb_strtolower(trim((string) $value))])->pluck('id');
+            $names = array_values(array_filter(array_map(fn ($v) => mb_strtolower(trim($v)), explode(',', (string) $value)), fn ($v) => $v !== ''));
+            return $names ? DB::table($table)->whereIn(DB::raw('LOWER(name)'), $names)->pluck('id') : collect();
         };
 
         foreach ($rules as $rule) {
@@ -250,15 +251,22 @@ class PlatformAudienceService
             $value = trim((string) ($rule['value'] ?? ''));
             if ($value === '') continue;
 
+            // MARKER-AUDIENCE-MULTI: State, Stage, Priority, Industry, Territory and Rep take
+            // several values (stored comma-separated) and match any of them.
+            $many = array_values(array_filter(array_map('trim', explode(',', $value)), fn ($v) => $v !== ''));
             $column = match ($field) {
-                'stage', 'status' => ['stage', mb_strtolower(str_replace(' ', '_', $value))],
-                'state'           => ['state', mb_strtoupper($value)],
-                'priority'        => ['priority', mb_strtoupper($value)],
-                'verified'        => ['verified', in_array(mb_strtolower($value), ['1', 'yes', 'true', 'y'], true) ? 1 : 0],
+                'stage', 'status' => ['stage', array_map(fn ($v) => mb_strtolower(str_replace(' ', '_', $v)), $many)],
+                'state'           => ['state', array_map('mb_strtoupper', $many)],
+                'priority'        => ['priority', array_map('mb_strtoupper', $many)],
+                'verified'        => ['verified', [in_array(mb_strtolower($value), ['1', 'yes', 'true', 'y'], true) ? 1 : 0]],
                 default           => null,
             };
             if ($column) {
-                $q->where($column[0], $not ? '!=' : '=', $column[1]);
+                if ($not) {
+                    $q->where(fn ($w) => $w->whereNull($column[0])->orWhereNotIn($column[0], $column[1]));
+                } else {
+                    $q->whereIn($column[0], $column[1]);
+                }
                 continue;
             }
 
@@ -337,6 +345,9 @@ class PlatformAudienceService
 
         return $q;
     }
+
+    /** MARKER-AUDIENCE-MULTI: prospect fields where one rule can hold several values. */
+    public const MULTI = ['prospects' => ['state', 'stage', 'priority', 'industry', 'territory', 'rep']];
 
     /** Opted-out (or bounced) addresses never receive; matched on the lowered address. */
     protected function withoutOptouts($q)

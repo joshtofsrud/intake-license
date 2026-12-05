@@ -553,6 +553,24 @@ class PlatformCommunication extends Page
         $this->aRules[$i]['value'] = (string) (array_key_first($opts) ?? '');
     }
 
+    /** MARKER-AUDIENCE-MULTI: add or drop one value on a rule that takes several. */
+    public function addRuleValue(int $i, string $v): void
+    {
+        if (! isset($this->aRules[$i]) || trim($v) === '') return;
+        $vals = array_values(array_filter(array_map('trim', explode(',', (string) ($this->aRules[$i]['value'] ?? ''))), fn ($x) => $x !== ''));
+        if (! in_array($v, $vals, true)) $vals[] = $v;
+        $this->aRules[$i]['value'] = implode(',', $vals);
+        $this->aPage = 1;
+    }
+
+    public function removeRuleValue(int $i, string $v): void
+    {
+        if (! isset($this->aRules[$i])) return;
+        $vals = array_values(array_filter(array_map('trim', explode(',', (string) ($this->aRules[$i]['value'] ?? ''))), fn ($x) => $x !== '' && $x !== $v));
+        $this->aRules[$i]['value'] = implode(',', $vals);
+        $this->aPage = 1;
+    }
+
     public function audiencePage(int $page): void
     {
         $this->aPage = max(1, $page);

@@ -808,7 +808,7 @@
                       <div><label class="pl-l">Alt text</label><input type="text" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.alt" placeholder="Event logo"></div>
                     </div>
                     <div class="pl-row">
-                      <div><label class="pl-l">Width (px)</label><input type="number" min="60" max="560" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.width"></div>
+                      <div><label class="pl-l">Width (px)</label><input type="text" inputmode="numeric" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.width" placeholder="300"></div>
                       <div><label class="pl-l">Band color</label><input type="text" wire:model.live.debounce.700ms="cBlocks.{{ $i }}.data.bg" placeholder="#1a1a12"></div>
                     </div>
                     @break
@@ -995,6 +995,7 @@
         .ab-src button.on{border-color:var(--pc-accent);background:rgba(139,124,246,.12);opacity:1;font-weight:600}
         .ab-rule{display:grid;grid-template-columns:44px minmax(0,1fr) 110px minmax(0,1.3fr) 28px;gap:8px;align-items:center;margin-bottom:8px}
         .ab-rule .j{font-size:12px;opacity:.5;text-align:right}
+        /* MARKER-AUDIENCE-MULTI */ .ab-multi{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}.ab-multi .pc-rule{margin:0}.ab-multi select{width:auto!important;min-width:84px}
         .ab-rule select,.ab-rule input{width:100%;background:transparent;border:1px solid var(--pc-line);border-radius:8px;color:inherit;font:inherit;font-size:13.5px;padding:7px 9px}
         .ab-rule select option{color:#111}
         .ab-x{background:none;border:0;color:inherit;opacity:.5;cursor:pointer;font-size:17px}
@@ -1066,8 +1067,15 @@
                       <select wire:model.live="aRules.{{ $i }}.field">
                         @foreach($abF as $fk => $fl)<option value="{{ $fk }}">{{ $fl }}</option>@endforeach
                       </select>
+                      @php
+                        // MARKER-AUDIENCE-MULTI
+                        $isMulti = in_array($rf, \App\Services\Platform\PlatformAudienceService::MULTI[$aSource] ?? [], true);
+                        $picked  = $isMulti ? array_values(array_filter(array_map('trim', explode(',', (string) ($r['value'] ?? ''))), fn ($x) => $x !== '')) : [];
+                      @endphp
                       <select wire:model.live="aRules.{{ $i }}.op">
-                        @if($rf === 'addon')
+                        @if($isMulti)
+                          <option value="is">is any of</option><option value="is_not">is none of</option>
+                        @elseif($rf === 'addon')
                           <option value="has">has</option><option value="has_not">doesn't have</option>
                         @elseif($rf === 'is_active')
                           <option value="is">is</option>
@@ -1075,7 +1083,19 @@
                           <option value="is">is</option><option value="is_not">is not</option>
                         @endif
                       </select>
-                      @if(! empty($abO[$rf]))
+                      @if($isMulti && ! empty($abO[$rf]))
+                        <span class="ab-multi">
+                          @foreach($picked as $pv)
+                            <span class="pc-rule">{{ $abO[$rf][$pv] ?? $pv }}<button type="button" wire:click="removeRuleValue({{ $i }}, @js($pv))" title="Remove">&times;</button></span>
+                          @endforeach
+                          <select x-on:change="if ($event.target.value) { $wire.addRuleValue({{ $i }}, $event.target.value); $event.target.value = '' }">
+                            <option value="">+ add</option>
+                            @foreach($abO[$rf] as $ov => $ol)
+                              @unless(in_array((string) $ov, $picked, true))<option value="{{ $ov }}">{{ $ol }}</option>@endunless
+                            @endforeach
+                          </select>
+                        </span>
+                      @elseif(! empty($abO[$rf]))
                         <select wire:model.live="aRules.{{ $i }}.value">
                           @foreach($abO[$rf] as $ov => $ol)<option value="{{ $ov }}">{{ $ol }}</option>@endforeach
                         </select>
