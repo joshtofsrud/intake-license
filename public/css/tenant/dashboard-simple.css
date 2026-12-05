@@ -161,7 +161,7 @@
 .ia-tile:focus-visible { outline-color: var(--ia-text); }
 .ia-tile svg { color: var(--tc); opacity: 1; }
 .ia-tile .mt { color: var(--ia-text-muted); opacity: 1; }
-.ia-tile .ct { margin-top: auto; font: 700 26px/1 var(--ia-font-mono); letter-spacing: -1px; color: var(--tc); }
+.ia-tile .ct { margin-top: auto; font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--tc); }
 .ia-tile .badge { background: var(--ia-surface-2); color: var(--ia-text-muted); }
 .ia-tile .badge.alert { background: color-mix(in srgb, var(--ia-bad) 18%, transparent); color: var(--ia-bad); }
 #ia-needsyou-grid .badge { display: none; } /* the count is already the tile's big number */
@@ -178,6 +178,6 @@
 .ia-needsyou-bar, .ia-needsyou-bar--red, .ia-needsyou-bar--amber { color: var(--ia-text);
   background: color-mix(in srgb, var(--ia-surface) 72%, transparent); box-shadow: inset 0 0 0 1px var(--ia-border); }
 .ia-needsyou-bar--red .ia-needsyou-count { color: var(--ia-bad); } .ia-needsyou-bar--amber .ia-needsyou-count { color: var(--ia-warn); }
-.ia-needsyou-count { font-family: var(--ia-font-mono); font-weight: 700; }
+.ia-needsyou-count { font-weight: 700; font-variant-numeric: tabular-nums; }
 .ia-viewseg { background: rgba(255, 255, 255, .03); border-color: var(--ia-border-strong); }
 .ia-viewseg button.on { background: rgba(255, 255, 255, .1); }

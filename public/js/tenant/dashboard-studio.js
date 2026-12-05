@@ -14,7 +14,9 @@
   'use strict';
   var root = document.getElementById('sd');
   if (!root) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The dashboard draws whole, at once: nothing waits for a scroll to appear. The
+  // rental desk (same file) keeps its reveal, unless the device asks for less motion.
+  var reduce = root.classList.contains('sd-dash') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!reduce) document.documentElement.classList.add('sd-motion');
 
   function $(s, el) { return (el || document).querySelector(s); }
@@ -144,6 +146,7 @@
   function endCap() {
     var end = $('.sd-end'), lst = $('#sdList');
     if (!end || end.hidden || end.classList.contains('in')) return;
+    if (reduce) { end.classList.add('in'); return; }
     var r = end.getBoundingClientRect(), lb = lst ? lst.getBoundingClientRect().bottom : innerHeight;
     if (r.top < Math.min(innerHeight, lb) - 4 && r.bottom > 0) end.classList.add('in');
   }

@@ -509,7 +509,7 @@ body.ia-theme-c .sd-stack .p3, body.ia-theme-c .sd-key .p3 { color: var(--ia-acc
   .sd-dash .sd-tile-h { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ia-text-dim); }
   .sd-dash .sd-tile-h i { display: none; }
   .sd-dash .sd-big { gap: 6px; }
-  .sd-dash .sd-big b { font-size: 28px; font-weight: 700; letter-spacing: -1px; line-height: 1.1; font-family: var(--ia-font-mono); }
+  .sd-dash .sd-big b { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .sd-dash .sd-big small { font-size: 12px; color: var(--ia-text-muted); opacity: 1; }
   .sd-dash .sd-bars { height: 26px; gap: 3px; margin-top: 4px; }
   .sd-dash .sd-bars span { border-radius: 2px; }
@@ -534,7 +534,7 @@ body.ia-theme-c .sd-stack .p3, body.ia-theme-c .sd-key .p3 { color: var(--ia-acc
   .sd-dash .sd-chip { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto 14px; gap: 14px; align-items: center; width: 100%; height: auto; padding: 12px 14px; border: 0; border-radius: 0; background: none; white-space: normal; font-size: 13.5px; text-align: left; }
   .sd-dash .sd-chip + .sd-chip { border-top: 1px solid rgba(255, 255, 255, .045); }
   .sd-dash .sd-chip:hover, .sd-dash .sd-chip:focus-visible, .sd-dash .sd-chip.red:hover, .sd-dash .sd-chip.red:focus-visible { background: rgba(255, 255, 255, .035); border-color: rgba(255, 255, 255, .045); }
-  .sd-dash .sd-chip .n, body.ia-theme-c .sd-dash .sd-chip .n, body.ia-theme-c .sd-dash .sd-chip.red .n { min-width: 0; height: auto; padding: 0; background: none; color: var(--ia-text); font: 700 18px var(--ia-font-mono); letter-spacing: -.5px; text-align: center; display: block; }
+  .sd-dash .sd-chip .n, body.ia-theme-c .sd-dash .sd-chip .n, body.ia-theme-c .sd-dash .sd-chip.red .n { min-width: 0; height: auto; padding: 0; background: none; color: var(--ia-text); font-size: 18px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-align: center; display: block; }
   .sd-dash .sd-chip .tx { display: block; min-width: 0; }
   .sd-dash .sd-chip .t { display: block; font-weight: 500; }
   .sd-dash .sd-chip .m { display: block; font-size: 12px; color: var(--ia-text-muted); }
@@ -590,7 +590,7 @@ body.ia-theme-c .sd-stack .p3, body.ia-theme-c .sd-key .p3 { color: var(--ia-acc
   .sd-dash .sd-next small { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ia-text-dim); }
   .sd-dash .sd-next span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sd-dash .sd-next b { font-weight: 600; }
-  .sd-dash .sd-next time { font: 500 12px var(--ia-font-mono); color: var(--ia-text-muted); }
+  .sd-dash .sd-next time { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--ia-text-muted); }
   .sd-dash .sd-tl-h { margin: 28px 0 10px; padding-top: 0; border-top: 0; align-items: baseline; }
   .sd-dash .sd-tl-h b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
   .sd-dash .sd-tl-r b em { display: none; }

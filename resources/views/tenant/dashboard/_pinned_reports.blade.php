@@ -39,7 +39,7 @@
   .rbp-rail .rbp--number{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
   .rbp-rail .rbp--number .rbp-top{margin:0;display:block;min-width:0}
   .rbp-rail .rbp--number .rbp-top .rg{display:block;margin:2px 0 0}
-  .rbp-rail .rbp--number .num{font-size:15px;font-weight:600;letter-spacing:0;font-family:var(--ia-font-mono);grid-column:2;grid-row:1}
+  .rbp-rail .rbp--number .num{font-size:15px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;grid-column:2;grid-row:1}
   .rbp-rail .rbp--number .lb{display:none}
   .rbp-rail a.rbp-none{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;color:var(--ia-text-muted);font-size:13px;text-decoration:none}
   .rbp-rail a.rbp-none:hover{background:var(--ia-hover);color:var(--ia-text)}
