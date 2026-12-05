@@ -41,7 +41,7 @@
   .rw-tg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
   .rw-tg i{position:absolute;inset:0;border-radius:99px;background:color-mix(in srgb,var(--ia-text) 20%,transparent);transition:background .15s;pointer-events:none}
   .rw-tg i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
-  .rw-tg input:checked+i{background:var(--ia-accent)}
+  .rw-tg input:checked+i{background:var(--ia-switch-on, #5a9a2e)}
   .rw-tg input:checked+i::after{transform:translateX(18px)}
   .rw-refuse{padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.5;background:color-mix(in srgb,#f09595 12%,var(--ia-surface));border:.5px solid color-mix(in srgb,#f09595 45%,transparent)}
   .rw-refuse b{display:block;margin-bottom:6px}

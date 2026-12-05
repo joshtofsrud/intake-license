@@ -21,7 +21,7 @@
                     ⚠ Draft mode · {{ $dirty }} unpublished {{ $dirty === 1 ? 'change' : 'changes' }}
                 </div>
                 <div style="font-size: 12.5px; opacity: .7; margin-top: 2px;">
-                    Tenants still see published values until you click Publish.
+                    Shops still see the published colors until you click Publish.
                 </div>
             @else
                 <div style="font-size: 13px; font-weight: 500;">
@@ -68,22 +68,11 @@
             <div style="font-size: 11px; text-transform: uppercase; letter-spacing: .14em;
                         font-weight: 600; opacity: .6; margin-bottom: 10px;
                         display: flex; justify-content: space-between;">
-                <span>Live preview · Light theme</span>
+                <span>Live preview</span>
                 @if($dirty > 0)<span style="color: #B45309;">Showing draft</span>@endif
             </div>
 
-            {{-- Light theme preview --}}
-            @include('filament.pages._theme-preview', ['theme' => 'b', 'tokens' => $this->data['b'] ?? []])
-
-            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: .14em;
-                        font-weight: 600; opacity: .6; margin: 18px 0 10px;
-                        display: flex; justify-content: space-between;">
-                <span>Live preview · Dark theme</span>
-                @if($dirty > 0)<span style="color: #B45309;">Showing draft</span>@endif
-            </div>
-
-            {{-- Dark theme preview --}}
-            @include('filament.pages._theme-preview', ['theme' => 'c', 'tokens' => $this->data['c'] ?? []])
+            @include('filament.pages._theme-preview', ['tokens' => $this->data['c'] ?? []])
         </div>
     </div>
 
@@ -103,7 +92,6 @@
                             {{ $audit->created_at->diffForHumans() }}
                         </div>
                         <div>
-                            Theme {{ strtoupper($audit->theme) }} ·
                             <code style="font-size: 11px; padding: 1px 5px; background: rgba(0,0,0,.05); border-radius: 3px;">--{{ $audit->token_key }}</code>
                             @if($audit->old_value !== null)
                                 <span style="opacity: .6;">from</span>

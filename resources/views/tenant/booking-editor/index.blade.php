@@ -23,7 +23,7 @@
 
 @push('styles')
 <style>
-.bke-editor { display: grid; grid-template-columns: 280px 1fr 280px; gap: 0; height: calc(100vh - 130px); margin: -24px -24px 0; }
+.bke-editor { display: grid; grid-template-columns: 280px 1fr 280px; gap: 0; height: calc(100vh - 130px - var(--ia-top-h, 0px)); margin: -24px -24px 0; }
 .bke-col { overflow-y: auto; border-right: 0.5px solid var(--ia-border); padding: 20px; }
 .bke-col:last-child { border-right: none; }
 .bke-col-label { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; opacity: .35; margin-bottom: 14px; }

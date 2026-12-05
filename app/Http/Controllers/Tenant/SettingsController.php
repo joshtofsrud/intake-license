@@ -47,7 +47,6 @@ class SettingsController extends Controller
             'branding'      => $this->updateBranding($request, $tenant),
             'communication' => $this->updateCommunication($request, $tenant),
             'account'       => $this->updateAccount($request, $tenant),
-            'appearance'    => $this->updateAppearance($request, $tenant),
             'payments'      => $this->updatePayments($request, $tenant),
             'tags'          => $this->updateTags($request, $tenant),
             'ordering'      => $this->updateOrdering($request, $tenant),
@@ -325,20 +324,6 @@ class SettingsController extends Controller
             // $tenant->update(['custom_domain' => $request->input('custom_domain') ?: null]);
         }
         return back()->with('success', 'Account settings saved.');
-    }
-
-    // -------------------------------------------------------------------
-    // Appearance: admin theme
-    // -------------------------------------------------------------------
-    private function updateAppearance(Request $request, $tenant)
-    {
-        $request->validate([
-            'admin_theme' => ['required', 'in:b,c'],
-        ]);
-        $settings = $tenant->settings ?? [];
-        $settings['admin_theme'] = $request->input('admin_theme');
-        $tenant->update(['settings' => $settings]);
-        return back()->with('success', 'Appearance saved.');
     }
 
     // -------------------------------------------------------------------

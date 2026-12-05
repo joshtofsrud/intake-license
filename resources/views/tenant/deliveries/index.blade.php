@@ -454,7 +454,7 @@
 
     /* sticky day header: Dow . date . stop count, inline */
     .del-week-head {
-      position: sticky; top: 0; z-index: 3;
+      position: sticky; top: var(--ia-top-h, 0px); z-index: 3;
       display: flex; align-items: baseline; gap: 8px;
       padding: 13px 16px 9px;
       background: var(--ia-bg, #0b0b0b);

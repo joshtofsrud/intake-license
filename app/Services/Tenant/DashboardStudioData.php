@@ -80,7 +80,68 @@ class DashboardStudioData
             'rail'   => $schedule ? $this->rail($todayAppts) : null,
             'queue'  => $queue,
             'summary'=> $this->summary($todayAppts, $queue),
+            'date'   => $this->now->format('l, F j'),
+            // MARKER-UNIFIED-ADMIN: the Special orders block
+            'special'=> $this->see->can('special_orders') ? $this->specialOrders() : null,
         ];
+    }
+
+    // --------------------------------------------------------- special orders
+
+    /**
+     * Open special orders, the ones that need someone first: late from the
+     * vendor, then on the bench waiting to be handed over, then still to be
+     * ordered, then on their way (soonest first). Five rows; `open` is how
+     * many are open in all, for the link to the full list.
+     */
+    private function specialOrders(): array
+    {
+        $today = $this->now->toDateString();
+        $q = \App\Models\Tenant\TenantSpecialOrder::where('tenant_id', $this->tenant->id)
+            ->whereIn('status', \App\Models\Tenant\TenantSpecialOrder::STATUSES_OPEN);
+        if ($this->loc) {
+            $q->where(fn ($w) => $w->where('location_id', $this->loc)->orWhereNull('location_id'));
+        }
+        $open = (clone $q)->count();
+
+        $rows = $q->with(['customer', 'appointment:id,ra_number'])
+            ->orderByRaw("CASE
+                WHEN status = 'ordered' AND expected_arrival_date IS NOT NULL AND expected_arrival_date < ? THEN 0
+                WHEN status = 'arrived' THEN 1
+                WHEN status = 'needed' THEN 2
+                ELSE 3 END", [$today])
+            ->orderByRaw('expected_arrival_date IS NULL')
+            ->orderBy('expected_arrival_date')
+            ->orderBy('created_at')
+            ->limit(5)
+            ->get()
+            ->map(function ($so) use ($today) {
+                $due = $so->expected_arrival_date;
+                if ($so->status === 'arrived') {
+                    [$label, $tone] = ['Arrived', 'good'];
+                } elseif ($so->status === 'needed') {
+                    [$label, $tone] = ['To order', 'warn'];
+                } elseif ($due && $due->toDateString() < $today) {
+                    $days = max(1, (int) $due->copy()->startOfDay()->diffInDays(Carbon::parse($today, $due->getTimezone())->startOfDay()));
+                    [$label, $tone] = ['Overdue ' . $days . ' ' . ($days === 1 ? 'day' : 'days'), 'bad'];
+                } elseif ($due) {
+                    [$label, $tone] = ['Due ' . $due->format('M j'), 'info'];
+                } else {
+                    [$label, $tone] = ['On order', 'info'];
+                }
+                $who = $so->customer ? $so->customer->fullName() : '';
+                $ref = $so->appointment?->ra_number ?: $so->so_number;
+
+                return [
+                    'name'  => ($so->quantity > 1 ? $so->quantity . ' × ' : '') . $so->item_name_snapshot,
+                    'sub'   => trim($who . ($who && $ref ? ' · ' : '') . ($ref ?: '')) ?: 'Shop stock',
+                    'label' => $label,
+                    'tone'  => $tone,
+                    'url'   => route('tenant.special-orders.show', $so->id),
+                ];
+            })->all();
+
+        return ['open' => $open, 'rows' => $rows];
     }
 
     // ------------------------------------------------------------------ tiles
@@ -402,7 +463,7 @@ class DashboardStudioData
             }
         }
 
-        return $this->now->format('l, F j') . ($bits ? ' · ' . implode(', ', $bits) . '.' : '');
+        return implode(', ', $bits) . ($bits ? '.' : '');
     }
 
     // ---------------------------------------------------------------- helpers

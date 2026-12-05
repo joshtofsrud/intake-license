@@ -138,14 +138,14 @@
   opacity: .55;
   line-height: 1.45;
 }
-.ia-dash-attention-card--amber { border-left-color: #E0A84E; }
-.ia-dash-attention-card--amber .ia-dash-attention-count { color: #E0A84E; }
-.ia-dash-attention-card--red   { border-left-color: #E24B4A; }
-.ia-dash-attention-card--red   .ia-dash-attention-count { color: #E24B4A; }
+.ia-dash-attention-card--amber { border-left-color: var(--ia-warn, #fbbf24); }
+.ia-dash-attention-card--amber .ia-dash-attention-count { color: var(--ia-warn, #fbbf24); }
+.ia-dash-attention-card--red   { border-left-color: var(--ia-bad, #f87171); }
+.ia-dash-attention-card--red   .ia-dash-attention-count { color: var(--ia-bad, #f87171); }
 .ia-dash-attention-card--green { border-left-color: var(--ia-accent); }
 .ia-dash-attention-card--green .ia-dash-attention-count { color: var(--ia-accent); }
-.ia-dash-attention-card--blue  { border-left-color: #4A8BE2; }
-.ia-dash-attention-card--blue  .ia-dash-attention-count { color: #4A8BE2; }
+.ia-dash-attention-card--blue  { border-left-color: var(--ia-info, #8fb4f5); }
+.ia-dash-attention-card--blue  .ia-dash-attention-count { color: var(--ia-info, #8fb4f5); }
 
 .ia-dash-growth-grid {
   display: grid;
@@ -174,8 +174,8 @@
   font-size: 12px;
   font-weight: 500;
 }
-.ia-dash-growth-delta.up   { color: #3B6D11; }
-.ia-dash-growth-delta.down { color: #A32D2D; }
+.ia-dash-growth-delta.up   { color: var(--ia-good, #4ade80); }
+.ia-dash-growth-delta.down { color: var(--ia-bad, #f87171); }
 .ia-dash-growth-value {
   font-size: 28px;
   font-weight: 500;
@@ -219,9 +219,9 @@
   border-radius: 50%;
   flex-shrink: 0;
 }
-.ia-dash-health-dot--ok   { background: #3B6D11; box-shadow: 0 0 0 3px rgba(59, 109, 17, .15); }
-.ia-dash-health-dot--warn { background: #E0A84E; box-shadow: 0 0 0 3px rgba(224, 168, 78, .15); }
-.ia-dash-health-dot--err  { background: #E24B4A; box-shadow: 0 0 0 3px rgba(226, 75, 74, .15); }
+.ia-dash-health-dot--ok   { background: var(--ia-good, #4ade80); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ia-good, #4ade80) 15%, transparent); }
+.ia-dash-health-dot--warn { background: var(--ia-warn, #fbbf24); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ia-warn, #fbbf24) 15%, transparent); }
+.ia-dash-health-dot--err  { background: var(--ia-bad, #f87171); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ia-bad, #f87171) 15%, transparent); }
 .ia-dash-health-label { opacity: .85; }
 
 @media (max-width: 900px) {

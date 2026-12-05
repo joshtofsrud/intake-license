@@ -65,7 +65,7 @@
      flex item refuses to shrink below its content and the overflow escapes
      upward instead of scrolling. Scoped to this page by the pushed styles. */
   @media (min-width: 981px) {
-    .ia-shell   { height:100dvh; min-height:0; }
+    .ia-shell   { height:calc(100dvh - var(--ia-top-h, 0px)); min-height:0; }
     .ia-main    { min-height:0; }
     .ia-content { min-height:0; display:flex; flex-direction:column; overflow:hidden; }
     /* Everything above the inbox keeps its natural height; only the inbox

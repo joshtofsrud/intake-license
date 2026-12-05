@@ -3,7 +3,7 @@
 /* --mb-ink: the accent as text. Pulled toward the text colour so a light
    accent (lime, yellow) stays readable on a light theme; on dark themes it
    barely moves. */
-.mb { --mb-late: #E5533F; --mb-today: #D98A06; --mb-ink: color-mix(in srgb, var(--ia-accent) 62%, var(--ia-text));
+.mb { --mb-late: var(--ia-bad, #f87171); --mb-today: var(--ia-warn, #fbbf24); --mb-ink: color-mix(in srgb, var(--ia-accent) 62%, var(--ia-text));
        --mb-dim: color-mix(in srgb, var(--ia-text-dim) 72%, var(--ia-text)); }
 .mb-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mb-ink); }
 .mb-h1 { font-size: 46px; line-height: 1.05; font-weight: 700; letter-spacing: -.035em; margin: 10px 0 0; }

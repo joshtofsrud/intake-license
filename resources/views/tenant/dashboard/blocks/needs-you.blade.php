@@ -28,7 +28,7 @@
       @php $tileTone = match ($card['tone'] ?? null) { 'red' => 'red', 'amber' => 'rust', 'violet' => 'plum', 'blue' => 'blue', default => 'rust' }; @endphp
       <a class="ia-tile ia-tile--{{ $tileTone }} ia-tile--wide" href="{{ $card['link'] ?? '#' }}">
         <span class="badge alert">{{ $card['count'] }}</span>
-        <div style="font-size:26px;font-weight:300;margin-top:auto;line-height:1">{{ $card['count'] }}</div>
+        <div class="ct">{{ $card['count'] }}</div>
         <div class="nm" style="margin-top:8px">{{ $card['title'] ?? '' }}</div>
         <div class="mt">{{ $card['desc'] ?? '' }}</div>
       </a>

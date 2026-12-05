@@ -722,16 +722,8 @@ body.ia-theme-c .ia-schedule-pill.is-active {
 }
 
 
-/* === Sidebar identity block (Patch 105) === */
-.ia-sidebar-identity {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px 10px 12px;
-  margin: 0 6px 8px;
-  border-bottom: 1px solid var(--ia-border, rgba(255,255,255,.08));
-}
-
+/* === Account menu (details/summary). MARKER-UNIFIED-ADMIN: it lives in the
+   top bar now; the sidebar identity block and its location row are gone. === */
 /* User row (details/summary) */
 .ia-sb-user-details {
   position: relative;
@@ -768,37 +760,6 @@ body.ia-theme-c .ia-schedule-pill.is-active {
   letter-spacing: .02em;
   flex-shrink: 0;
 }
-.ia-sb-user-text {
-  flex: 1;
-  min-width: 0;
-}
-.ia-sb-user-name {
-  font-size: 13px;
-  font-weight: 600;
-  /* sidebar is always dark, lock text colour */
-  color: #f0f0f0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.2;
-}
-.ia-sb-user-role {
-  font-size: 11px;
-  /* sidebar is always dark, lock text colour */
-  color: rgba(255, 255, 255, .55);
-  margin-top: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ia-sb-user-caret {
-  opacity: .5;
-  flex-shrink: 0;
-  transition: transform .15s ease;
-}
-.ia-sb-user-details[open] .ia-sb-user-caret {
-  transform: rotate(180deg);
-}
 .ia-sb-user-menu {
   position: absolute;
   top: calc(100% + 4px);
@@ -833,69 +794,6 @@ body.ia-theme-c .ia-schedule-pill.is-active {
   background: rgba(255, 255, 255, .08);
 }
 
-/* Location row INSIDE the identity block — override the floating pill
-   styles from Patch 103 so it renders as a sidebar row, not absolute. */
-.ia-sb-location-wrap .ia-loc-switcher {
-  position: static;
-  top: auto;
-  right: auto;
-}
-.ia-sb-location-wrap .ia-loc-switcher-details > summary {
-  width: 100%;
-  border-radius: 8px;
-  padding: 8px 10px;
-  background: transparent;
-  border: 0;
-  font-size: 12.5px;
-  justify-content: flex-start;
-}
-.ia-sb-location-wrap .ia-loc-switcher-details > summary:hover {
-  background: var(--ia-surface-3, rgba(255,255,255,.06));
-}
-.ia-sb-location-wrap .ia-loc-switcher-details[open] > summary {
-  background: var(--ia-surface-3, rgba(255,255,255,.08));
-  border-color: transparent;
-}
-.ia-sb-location-wrap .ia-loc-switcher-label {
-  flex: 1;
-  font-weight: 500;
-  opacity: .85;
-}
-.ia-sb-location-wrap .ia-loc-switcher-menu {
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  width: auto;
-  min-width: 0;
-}
-
-/* lock location-switcher colours when inside the dark sidebar */
-.ia-sb-location-wrap .ia-loc-switcher-details > summary {
-  color: #f0f0f0;
-}
-.ia-sb-location-wrap .ia-loc-switcher-details > summary:hover,
-.ia-sb-location-wrap .ia-loc-switcher-details[open] > summary {
-  background: rgba(255, 255, 255, .07);
-  border-color: transparent;
-}
-.ia-sb-location-wrap .ia-loc-switcher-menu {
-  background: #1a1a1a;
-  border-color: rgba(255, 255, 255, .12);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
-}
-.ia-sb-location-wrap .ia-loc-switcher-menu-label {
-  color: rgba(255, 255, 255, .55);
-}
-.ia-sb-location-wrap .ia-loc-switcher-item {
-  color: #f0f0f0;
-}
-.ia-sb-location-wrap .ia-loc-switcher-item:hover {
-  background: rgba(255, 255, 255, .08);
-}
-.ia-sb-location-wrap .ia-loc-switcher-item.is-current {
-  color: #BEF264;
-}
-
 /* Make sure the sidebar pushes the brand footer to the bottom. */
 .ia-sidebar {
   display: flex;
@@ -917,7 +815,6 @@ body.ia-theme-c .ia-schedule-pill.is-active {
   text-underline-offset: 2px;
 }
 
-/* sidebar is always dark, theme-b overrides removed */
 
 
 /* === Idle lock overlay (chunk 6) === */
@@ -1339,7 +1236,6 @@ body.ia-theme-c .ia-schedule-pill.is-active {
    Always visible now, with a border so it reads as a control rather than a
    decoration, and a target a finger can actually hit. */
 .ia-sb-collapse-btn {
-  position: absolute; top: 13px; right: 8px; z-index: 3;
   display: flex; align-items: center; justify-content: center;
   width: 28px; height: 28px; padding: 0;
   background: var(--ia-surface-2, rgba(255,255,255,.05));
@@ -1349,7 +1245,6 @@ body.ia-theme-c .ia-schedule-pill.is-active {
   color: var(--ia-text-dim, rgba(255,255,255,.5));
   opacity: 1; transition: background .13s, color .13s, border-color .13s;
 }
-.ia-sidebar:hover .ia-sb-collapse-btn,
 .ia-sb-collapse-btn:focus-visible {
   color: var(--ia-text, #f0f0f0);
   border-color: var(--ia-border-strong, rgba(255,255,255,.22));
@@ -1358,43 +1253,28 @@ body.ia-theme-c .ia-schedule-pill.is-active {
   background: rgba(127,127,127,.14);
   color: var(--ia-text, #f0f0f0);
 }
-.ia-sidebar { position: relative; }
 
-html.ia-sb-collapsed .ia-shell { grid-template-columns: 60px 1fr; }
-html.ia-sb-collapsed .ia-sb-collapse-btn { opacity: 1; right: 50%; transform: translateX(50%); }
-html.ia-sb-collapsed .ia-sb-collapse-btn svg { transform: rotate(180deg); }
+/* the shell's first column reads --ia-sidebar-w (below), so the rail,
+   the panel sidebar and the page builder all agree on one width. */
 
 /* Labels are clipped rather than removed, so assistive tech still reads them. */
 html.ia-sb-collapsed .ia-nav-label,
-html.ia-sb-collapsed .ia-sidebar-logo-name,
-html.ia-sb-collapsed .ia-sb-user-text,
 html.ia-sb-collapsed .ia-nav-section,
-html.ia-sb-collapsed .ia-sidebar-bottom,
-html.ia-sb-collapsed .ia-sb-imp-badge {
+html.ia-sb-collapsed .ia-sidebar-bottom {
   position: absolute !important;
   width: 1px; height: 1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-html.ia-sb-collapsed .ia-sidebar-logo { justify-content: center; padding-top: 44px; }
-html.ia-sb-collapsed .ia-sidebar-logo img { max-width: 34px; }
 html.ia-sb-collapsed .ia-nav-item {
   justify-content: center;
   padding-left: 0; padding-right: 0;
 }
 html.ia-sb-collapsed .ia-nav-item svg { opacity: .8; }
-html.ia-sb-collapsed .ia-sidebar-identity { padding-left: 0; padding-right: 0; }
-html.ia-sb-collapsed .ia-sb-user-row { justify-content: center; padding-left: 0; padding-right: 0; }
 
-/* The account menu is absolutely positioned; float it clear of the rail. */
-html.ia-sb-collapsed .ia-sb-user-menu { left: 62px; right: auto; min-width: 210px; }
-
-/* Below 900px the sidebar is already a horizontal strip — nothing to collapse. */
-@media (max-width: 900px) {
+/* Below 1024px the sidebar is not drawn: nothing to collapse. */
+@media (max-width: 1023px) {
   .ia-sb-collapse-btn { display: none; }
-  html.ia-sb-collapsed .ia-shell { grid-template-columns: 1fr; }
   html.ia-sb-collapsed .ia-nav-label,
-  html.ia-sb-collapsed .ia-sidebar-logo-name,
-  html.ia-sb-collapsed .ia-sb-user-text,
   html.ia-sb-collapsed .ia-nav-section,
   html.ia-sb-collapsed .ia-sidebar-bottom {
     position: static !important;
@@ -1403,61 +1283,14 @@ html.ia-sb-collapsed .ia-sb-user-menu { left: 62px; right: auto; min-width: 210p
 }
 
 
-/* -----------------------------------------
-   The first pass clipped the obvious labels but left the rail cluttered:
-   full-size logo mark, the account caret, the offline-sync row's text and
-   chevron, the location switcher, the attention row. All of it is either
-   hidden or shrunk here so 60px reads as a deliberate rail. */
-
-html.ia-sb-collapsed .ia-sb-user-caret,
+/* The rail keeps the sync indicator as a dot: it's status, not a label. */
 html.ia-sb-collapsed .io-srow span:not(.io-dot),
-html.ia-sb-collapsed .io-chev,
-html.ia-sb-collapsed .ia-sb-location-wrap {
-  display: none !important;
-}
-
-/* The attention row is search + inbox + alerts — worth keeping, but it's a
-   horizontal strip. Stack it. */
-html.ia-sb-collapsed .ar-row {
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding-left: 0; padding-right: 0;
-}
-
-/* Keep the sync indicator as a dot — it's status, not a label. */
+html.ia-sb-collapsed .io-chev { display: none !important; }
 html.ia-sb-collapsed .io-status.io-srow {
   justify-content: center;
   padding-left: 0; padding-right: 0;
   gap: 0;
 }
-
-/* The letter-mark is sized for a 220px column. */
-html.ia-sb-collapsed .ia-sidebar-logo-mark {
-  width: 30px; height: 30px;
-  font-size: 13px;
-}
-html.ia-sb-collapsed .ia-sb-user-avatar {
-  width: 30px; height: 30px;
-  font-size: 11px;
-}
-
-/* Impersonation at 60px: an amber edge down the whole rail plus a ring on
-   the avatar. A tinted row with clipped text just looked like a smear. */
-html.ia-sb-collapsed .ia-sidebar {
-  position: relative;
-}
-html.ia-sb-collapsed .ia-sb-user-row.is-impersonating {
-  background: none;
-  box-shadow: none;
-}
-html.ia-sb-collapsed .ia-sb-user-row.is-impersonating .ia-sb-user-avatar {
-  box-shadow: 0 0 0 2px #FBBF24;
-}
-
-
-/* The toggle sat over the logo once centred; give the logo room. */
-html.ia-sb-collapsed .ia-sidebar-logo { padding-top: 40px; padding-bottom: 4px; }
 
 
 /* one source of truth for the sidebar's width.
@@ -1488,33 +1321,11 @@ html.ia-sb-collapsed .ia-sidebar-logo { padding-top: 40px; padding-bottom: 4px; 
 
 :root { --ia-sidebar-w: 220px; }
 html.ia-sb-collapsed { --ia-sidebar-w: 60px; }
-@media (max-width: 900px) {
-  :root, html.ia-sb-collapsed { --ia-sidebar-w: 0px; }
+/* 1023px is where the sidebar gives way to the phone's bottom bar */
+@media (max-width: 1023px) {
+  :root, html.ia-sb-collapsed, html.ia-float, html.ia-float.ia-sb-collapsed { --ia-sidebar-w: 0px; }
 }
 
-
-/* ----------------------------------------------
-   The impersonation stripe was position:fixed, so it left the sidebar and
-   painted down the whole viewport. An inset shadow on the rail itself stays
-   where it belongs and still reads at a glance. */
-.ia-sidebar.is-impersonating {
-  box-shadow: inset 3px 0 0 #FBBF24;
-}
-
-/* The logo's height is set INLINE from $adminLogoHeight, and an inline style
-   beats a stylesheet rule — which is why the earlier max-width did nothing.
-   Override height directly for the rail. */
-html.ia-sb-collapsed .ia-sidebar-logo img {
-  height: 28px !important;
-  width: auto !important;
-  max-width: 40px !important;
-  object-fit: contain;
-}
-html.ia-sb-collapsed .ia-sidebar-logo {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-}
 
 /* past-due notice above page content */
 .ia-standing{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:11px 13px;
@@ -1544,20 +1355,20 @@ html.ia-sb-collapsed .ia-sidebar-logo {
 
 
 /* ==========================================================================
-   MARKER-FLOAT-SIDEBAR — floating sidebar (a per-person choice, in the
-   account menu). The same sidebar, inset from the window as a rounded panel.
-   Desktop only: phones keep their bottom bar.
+   MARKER-FLOAT-SIDEBAR — the sidebar as a panel (a per-person choice, in the
+   account menu). The same menu, drawn on a rounded glass panel under the
+   top bar instead of straight on the backdrop. Desktop only: phones keep
+   their bottom bar.
    ========================================================================== */
 @media (min-width: 1024px) {
-  html.ia-float .ia-shell { grid-template-columns: 244px 1fr; }
-  html.ia-float.ia-sb-collapsed .ia-shell { grid-template-columns: 84px 1fr; }
+  html.ia-float { --ia-sidebar-w: 244px; }
+  html.ia-float.ia-sb-collapsed { --ia-sidebar-w: 84px; }
   html.ia-float .ia-sidebar {
-    margin: 12px 0 12px 12px; top: 12px; height: calc(100vh - 24px);
-    border-radius: 20px; border-right: 0 !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .18), 0 0 0 1px var(--ia-side-border, rgba(255, 255, 255, .07));
+    margin: 0 0 12px 12px;
+    height: calc(100vh - var(--ia-top-h) - 12px);
+    border-radius: 14px;
+    background: var(--ia-glass, var(--ia-side-bg));
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 0 0 0.5px var(--ia-border-strong, rgba(255, 255, 255, .14));
   }
-  html.ia-float body.ia-theme-c .ia-sidebar { background: #151515; box-shadow: 0 10px 40px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06); }
-  /* the active row's edge marker sits on the panel's rounded edge; the highlight is enough */
-  html.ia-float .ia-nav-item.active::before { display: none; }
-  html.ia-float.ia-sb-collapsed .ia-sb-user-menu { left: 74px; }
 }

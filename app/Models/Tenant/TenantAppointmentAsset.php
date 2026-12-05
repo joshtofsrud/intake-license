@@ -29,6 +29,7 @@ class TenantAppointmentAsset extends Model
         'identifier_snapshot',
         'sort_order',
         'subtotal_cents',
+        'note', // what to know about this item on this job (staff only)
     ];
 
     protected $casts = [

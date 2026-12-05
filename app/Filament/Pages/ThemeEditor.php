@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Models\ThemeSetting;
 use App\Models\ThemeSettingsAudit;
 use App\Services\ThemeSettingsService;
+use App\Support\AdminLook;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Tabs;
@@ -19,7 +20,10 @@ use Illuminate\Support\Facades\Schema;
 /**
  * ThemeEditor — master admin UI for editing platform theme tokens.
  *
- * Form data lives in $this->data, keyed as ['b' => [..tokens..], 'c' => [...]].
+ * MARKER-UNIFIED-ADMIN: there is one admin look, so one set of colours. The
+ * list of colours, their labels and shipped values live in App\Support\AdminLook.
+ *
+ * Form data lives in $this->data, keyed as ['c' => [..tokens..], 'size' => [...]].
  * Changes are tracked against the published values in DB. "Publish" writes
  * to draft_value then immediately publishes (we collapse the draft/publish
  * lifecycle to a single explicit action here for simplicity; the underlying
@@ -47,44 +51,10 @@ class ThemeEditor extends Page implements HasForms
 
     public ?array $data = [];
 
-    /** Token groups for both themes — single source of truth. */
-    public const GROUPS = [
-        'Surfaces' => [
-            'ia-bg'           => 'Page background',
-            'ia-surface'      => 'Card surface',
-            'ia-surface-2'    => 'Surface (hover / fill)',
-        ],
-        'Borders' => [
-            'ia-border'        => 'Default border',
-            'ia-border-strong' => 'Strong border',
-        ],
-        'Text' => [
-            'ia-text'        => 'Primary text',
-            'ia-text-muted'  => 'Muted text',
-            'ia-text-dim'    => 'Dim text (labels)',
-        ],
-        'Interactive' => [
-            'ia-hover'    => 'Hover overlay',
-            'ia-input-bg' => 'Input background',
-        ],
-        'Sidebar' => [
-            'ia-side-bg'          => 'Sidebar background',
-            'ia-side-text'        => 'Sidebar text',
-            'ia-side-hover'       => 'Sidebar hover',
-            'ia-side-active-bg'   => 'Active item background',
-            'ia-side-active-text' => 'Active item text',
-            'ia-side-border'      => 'Sidebar border',
-            'ia-side-section'     => 'Section label',
-        ],
-    ];
-
     /**
-     *
-     * SIZE_TOKENS: text sizing, deliberately NOT split per theme. The
-     * storage schema is (theme, token_key), so these are written to both
-     * 'b' and 'c' with the same value on publish — one field, two rows.
-     * Values are px strings; each CSS rule keeps its original number as
-     * the var() fallback, so an unset token changes nothing.
+     * SIZE_TOKENS: text sizing. Stored in theme_settings beside the colours
+     * (theme 'c'). Values are px strings; each CSS rule keeps its original
+     * number as the var() fallback, so an unset token changes nothing.
      */
     public const SIZE_TOKENS = [
         'Status tiles' => [
@@ -113,25 +83,10 @@ class ThemeEditor extends Page implements HasForms
         return $out;
     }
 
-    /**
-     * HEX_TOKENS: which token keys use #xxxxxx values (vs rgba()).
-     * These get a ColorPicker for visual editing. Others stay as TextInput
-     * because Filament's ColorPicker doesn't handle rgba alpha well.
-     */
-    public const HEX_TOKENS = [
-        'ia-bg',
-        'ia-surface',
-        'ia-surface-2',
-        'ia-text',
-        'ia-input-bg',
-        'ia-side-bg',
-        'ia-side-active-text',
-    ];
-
     public function mount(): void
     {
         if (!Schema::hasTable('theme_settings')) {
-            $this->data = ['b' => [], 'c' => [], 'size' => self::sizeDefaults()];
+            $this->data = ['c' => AdminLook::defaults(), 'size' => self::sizeDefaults()];
             return;
         }
 
@@ -141,16 +96,19 @@ class ThemeEditor extends Page implements HasForms
             // Prefer draft_value if it exists, otherwise published.
             $byTheme[$r->theme][$r->token_key] = $r->draft_value ?? $r->published_value;
         }
-        // sizes live under both themes but are
-        // edited once; read 'b' as the source of truth, fall back to the
-        // hardcoded CSS value so the field is never blank.
+        // a colour with no row yet shows the value the look ships with, so
+        // no field is ever blank.
+        $colours = [];
+        foreach (AdminLook::defaults() as $key => $default) {
+            $colours[$key] = $byTheme['c'][$key] ?? $default;
+        }
+        // sizes: older installs wrote them under the light theme too; read
+        // the admin look's row first, then that, then the CSS value.
         $sizes = [];
         foreach (self::sizeDefaults() as $key => $default) {
-            $sizes[$key] = $byTheme['b'][$key] ?? $default;
+            $sizes[$key] = $byTheme['c'][$key] ?? $byTheme['b'][$key] ?? $default;
         }
-        $byTheme['size'] = $sizes;
-
-        $this->data = $byTheme;
+        $this->data = ['c' => $colours, 'size' => $sizes];
         $this->form->fill($this->data);
     }
 
@@ -160,15 +118,10 @@ class ThemeEditor extends Page implements HasForms
             ->schema([
                 Tabs::make('Theme')
                     ->tabs([
-                        Tabs\Tab::make('Light theme (b)')
-                            ->icon('heroicon-o-sun')
-                            ->schema($this->themeFields('b')),
-
-                        Tabs\Tab::make('Dark theme (c)')
-                            ->icon('heroicon-o-moon')
+                        Tabs\Tab::make('Colors')
+                            ->icon('heroicon-o-swatch')
                             ->schema($this->themeFields('c')),
 
-                        // applies to both themes.
                         Tabs\Tab::make('Text sizes')
                             ->icon('heroicon-o-language')
                             ->schema($this->sizeFields()),
@@ -181,14 +134,14 @@ class ThemeEditor extends Page implements HasForms
     private function themeFields(string $theme): array
     {
         $sections = [];
-        foreach (self::GROUPS as $groupName => $tokens) {
+        foreach (AdminLook::GROUPS as $groupName => $tokens) {
             $fields = [];
-            foreach ($tokens as $key => $label) {
-                if (in_array($key, self::HEX_TOKENS, true)) {
+            foreach ($tokens as $key => [$label, $default]) {
+                if (AdminLook::isHex($key)) {
                     // Hex token: visual color picker.
                     $fields[] = ColorPicker::make("{$theme}.{$key}")
                         ->label($label)
-                        ->helperText("--{$key}")
+                        ->helperText("--{$key} · ships as {$default}")
                         ->required()
                         ->live(debounce: 250);
                 } else {
@@ -196,8 +149,8 @@ class ThemeEditor extends Page implements HasForms
                     // (Filament's ColorPicker doesn't round-trip alpha cleanly.)
                     $fields[] = TextInput::make("{$theme}.{$key}")
                         ->label($label)
-                        ->helperText("--{$key} · rgba alpha-overlay")
-                        ->placeholder('rgba(0,0,0,.10)')
+                        ->helperText("--{$key} · ships as {$default}")
+                        ->placeholder($default)
                         ->required()
                         ->maxLength(255)
                         ->live(debounce: 250);
@@ -212,8 +165,7 @@ class ThemeEditor extends Page implements HasForms
     }
 
     /**
-     * one set of size fields, applied to both
-     * themes. Values must be a plain px length; anything else is rejected
+     * one set of size fields. Values must be a plain px length; anything else is rejected
      * before it can reach the emitted <style> block.
      */
     private function sizeFields(): array
@@ -256,21 +208,16 @@ class ThemeEditor extends Page implements HasForms
 
         // what the banner is showing right
         // now, read before the fan-out below rewrites $this->data. This is
-        // a count of FIELDS the user edited; $service->publish() returns a
-        // count of ROWS, and a size field is two rows. Reporting the row
-        // count made the toast contradict the banner.
+        // a count of FIELDS the user edited.
         $reported = $this->getDirtyCountProperty();
 
-        // copy the single size tab into both
-        // themes before the normal write loop picks the data up. Doing it
-        // here (rather than a separate loop) means dirty-count, audit rows
-        // and publish all treat sizes exactly like any other token.
+        // the size tab is written under the same theme as the colours, so
+        // dirty-count, audit rows and publish treat a size like any token.
         foreach (($this->data['size'] ?? []) as $key => $value) {
-            $this->data['b'][$key] = $value;
             $this->data['c'][$key] = $value;
         }
 
-        foreach (['b', 'c'] as $theme) {
+        foreach (['c'] as $theme) {
             $values = $this->data[$theme] ?? [];
             foreach ($values as $key => $value) {
                 $value = (string) $value;
@@ -322,21 +269,19 @@ class ThemeEditor extends Page implements HasForms
         foreach ($rows as $r) {
             $published[$r->theme][$r->token_key] = $r->published_value;
         }
-        // size tokens are counted below,
-        // once each. Skipping them here matters after a publish, which
-        // copies them into both themes and would otherwise double-count.
+        // size tokens are counted below, once each. Skipping them here
+        // matters after a publish, which copies them in beside the colours.
         $sizeDefaults = self::sizeDefaults();
 
-        foreach (['b', 'c'] as $theme) {
-            $values = $this->data[$theme] ?? [];
-            foreach ($values as $key => $value) {
-                if (array_key_exists($key, $sizeDefaults)) {
-                    continue;
-                }
-                $pub = $published[$theme][$key] ?? null;
-                if ($pub !== null && (string) $pub !== (string) $value) {
-                    $count++;
-                }
+        $colourDefaults = AdminLook::defaults();
+        foreach (($this->data['c'] ?? []) as $key => $value) {
+            if (array_key_exists($key, $sizeDefaults)) {
+                continue;
+            }
+            // no row yet: the shipped value is what is being changed away from
+            $pub = $published['c'][$key] ?? ($colourDefaults[$key] ?? null);
+            if ($pub !== null && (string) $pub !== (string) $value) {
+                $count++;
             }
         }
 
@@ -349,7 +294,7 @@ class ThemeEditor extends Page implements HasForms
             if ($value === null) {
                 continue;
             }
-            $pub = $published['b'][$key] ?? $default;
+            $pub = $published['c'][$key] ?? $published['b'][$key] ?? $default;
             if ((string) $pub !== (string) $value) {
                 $count++;
             }

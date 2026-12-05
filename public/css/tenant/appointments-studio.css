@@ -213,3 +213,141 @@ body:not(.ia-theme-c) .ap-ma .ma-layout { --ia-border: rgba(0,0,0,.1); }
 .ap .ap-fine { font-size: 11.5px; color: var(--ia-text-dim); line-height: 1.5; margin: 6px 0 0; }
 .ap .ma-payment-badge { font-family: var(--ia-font) !important; font-size: 11px !important; letter-spacing: 0 !important; text-transform: none !important; padding: 2px 9px !important; border-radius: 99px !important; }
 .ap .appt-promised-lbl { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--ia-text-muted); }
+
+
+/* ============================================================================
+   MARKER-UNIFIED-ADMIN — the work order in the unified admin look.
+   Space instead of rules between sections and lines; status as one segmented
+   pill with the few facts beside it; small quiet section labels; one tab per
+   item on a job with several; and Work order details as a panel that opens
+   with its arrow. Loaded last, so it wins over the Studio layer above.
+   ========================================================================== */
+
+/* ---------- header ---------- */
+.ap .ap-back { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ia-text-muted); text-decoration: none; margin-bottom: 10px; }
+.ap .ap-back:hover { color: var(--ia-text); }
+.ap .sd-head, .ap-ma .ma-page-head.sd-head { align-items: end; margin-bottom: 16px; }
+.ap .sd-eyebrow .rf-mono { letter-spacing: 0; text-transform: none; font-size: 11.5px; color: var(--ia-text-muted); margin-left: 4px; }
+.ap .sd-head-r { gap: 8px; }
+
+/* ---------- status: one segmented pill, facts beside it ---------- */
+.ap .ap-facts { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 13px; color: var(--ia-text-muted); }
+.ap .ap-facts b { color: var(--ia-text); font-weight: 500; }
+@media (min-width: 901px) {
+  .ap .ap-track-wrap { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin: 0 0 28px; }
+  .ap .ap-track-wrap .appt-progress-bar { display: inline-flex; width: auto; gap: 0; padding: 3px; border: 1px solid var(--ia-border-strong); border-radius: 99px; background: rgba(255, 255, 255, .03); }
+  .ap .ap-track-wrap .appt-progress-bar::before, .ap .ap-track-wrap .appt-progress-bar::after { display: none; }
+  .ap .ap-track-wrap .appt-progress-step, .ap .ap-track-wrap .appt-progress-step:last-child { flex: none; gap: 0; padding: 5px 13px; border-radius: 99px; transition: background .12s; }
+  .ap .ap-track-wrap .appt-progress-dot { display: none; }
+  .ap .ap-track-wrap .appt-progress-label { font-size: 12.5px; font-weight: 500; color: var(--ia-text-muted); background: none; padding: 0; }
+  .ap .ap-track-wrap .appt-progress-step.is-done .appt-progress-label { color: var(--ia-text); }
+  .ap .ap-track-wrap .appt-progress-step:not(:disabled):not(.is-current):hover { background: var(--ia-hover); }
+  .ap .ap-track-wrap .appt-progress-step.is-current { background: var(--ia-accent); }
+  .ap .ap-track-wrap .appt-progress-step.is-current .appt-progress-label { color: var(--ia-accent-text); font-weight: 600; }
+  .ap .ap-track-wrap .appt-progress-step.is-saving { opacity: .5; }
+}
+@media (min-width: 641px) {
+  .ap-ma .ma-top-row.ap-track-row { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 28px; }
+  .ap-ma .ma-progress-bar { display: inline-flex; width: auto; gap: 0; padding: 3px !important; border: 1px solid var(--ia-border-strong); border-radius: 99px; background: rgba(255, 255, 255, .03); }
+  .ap-ma .ma-progress-bar::before, .ap-ma .ma-progress-bar::after { display: none !important; }
+  .ap-ma .ma-progress-step, .ap-ma .ma-progress-step:last-child { flex: none !important; gap: 0; padding: 5px 13px; border-radius: 99px; transition: background .12s; }
+  .ap-ma .ma-progress-dot { display: none !important; }
+  .ap-ma .ma-progress-label { font-size: 12.5px !important; font-weight: 500 !important; color: var(--ia-text-muted); background: none; padding: 0; }
+  .ap-ma .ma-progress-step.is-done .ma-progress-label { color: var(--ia-text); }
+  .ap-ma .ma-progress-step:not(:disabled):not(.is-current):hover { background: var(--ia-hover); }
+  .ap-ma .ma-progress-step.is-current { background: var(--ia-accent); }
+  .ap-ma .ma-progress-step.is-current .ma-progress-label { color: var(--ia-accent-text); font-weight: 600 !important; }
+}
+@media (max-width: 900px) { .ap:not(.ap-ma) .ap-facts { display: none; } }
+@media (max-width: 640px) { .ap-ma .ap-facts { display: none; } }
+
+/* ---------- sections: space, not rules ---------- */
+.ap .appt-b-main > .ia-card { border-top: 0; padding-top: 0; margin-bottom: 34px; }
+.ap .appt-b-main .appt-section-label { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ia-text-dim); margin-bottom: 8px; }
+.ap .appt-b-main div[style*="border-top:0.5px solid"], .ap .appt-b-main div[style*="border-bottom:0.5px solid"] { border-color: transparent !important; }
+.ap .appt-line-items { width: calc(100% + 24px); margin: 0 -12px; }
+.ap .appt-line-items th { border-bottom: 0; padding: 2px 0 4px; font-size: 11px; }
+.ap .appt-line-items th:first-child, .ap .appt-line-items td:first-child { padding-left: 12px; }
+.ap .appt-line-items th:last-child, .ap .appt-line-items td:last-child { padding-right: 8px; }
+.ap .appt-line-items td, .ap .appt-line-items tr:last-child td { border-bottom: 0; padding-top: 8px; padding-bottom: 8px; transition: background .12s; }
+.ap .appt-line-items td:first-child { border-radius: 10px 0 0 10px; } .ap .appt-line-items td:last-child { border-radius: 0 10px 10px 0; }
+.ap .appt-line-items tbody tr:hover td { background: rgba(255, 255, 255, .035); }
+.ap .appt-total-row { border-top: 1px solid var(--ia-border); padding: 12px 0 0; margin-top: 10px !important; }
+.ap .appt-charge-row { border-bottom: 0; padding: 8px 12px; margin: 0 -12px; border-radius: 10px; }
+.ap .appt-charge-row:hover { background: rgba(255, 255, 255, .035); }
+.ap .add-charge-form { border-top: 0; }
+.ap .appt-b-main .ia-btn--ghost.ia-btn--sm { border: 0; color: var(--ia-link); padding-left: 0; padding-right: 0; background: none; }
+.ap .appt-b-main .ia-btn--ghost.ia-btn--sm:hover { color: var(--ia-text); background: none; }
+.ap .appt-b-main .line-remove.ia-btn--ghost { color: var(--ia-text-dim); padding: 4px 8px; }
+
+/* ---------- rail ---------- */
+.ap .appt-b-rail > .ia-card, .ap .appt-b-rail > .ap-group, .ap .appt-b-rail > .ap-more-h { border-top: 0; padding-top: 0; margin: 0 0 30px; }
+.ap .appt-b-rail .appt-section-label, .ap .appt-b-rail .ia-card > div[style*="uppercase"], .ap .ap-rh b, .ap .ap-more-h {
+  font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: .1em !important; text-transform: uppercase !important; color: var(--ia-text-dim) !important; opacity: 1 !important; }
+.ap .appt-b-rail .sidebar-stat { border-bottom: 0; padding: 5px 0; }
+.ap .appt-b-rail .ia-btn--primary { box-shadow: none; }
+
+/* ---------- Work order details ---------- */
+.ap .appt-b-shell .ia-card.ap-det, .ap-ma .ma-asset-wo { border: 1px solid var(--ia-border); border-radius: var(--ia-r-lg, 12px); background: color-mix(in srgb, var(--ia-surface) 60%, transparent); padding: 0; margin-left: 0; }
+.ap .ap-det-h { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 14px 16px; text-align: left; font: inherit; font-size: 14px; font-weight: 600; color: var(--ia-text); cursor: pointer; }
+.ap .ap-det-h svg, .ap-ma .ma-asset-wo-chev { flex: none; color: var(--ia-text-muted); transition: transform .18s; }
+.ap .ap-det.is-open .ap-det-h svg, .ap-ma .ma-asset-wo[open] .ma-asset-wo-chev { transform: rotate(180deg); }
+.ap .ap-det-hint, .ap-ma .ma-asset-wo-hint { font-weight: 400; font-size: 12.5px; color: var(--ia-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ap .ap-det-hint:not(:empty)::before, .ap-ma .ma-asset-wo-hint:not(:empty)::before { content: '· '; }
+.ap .ap-det-b { padding: 2px 16px 16px; }
+.ap .ap-det-f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.ap .ap-det-f .full { grid-column: 1 / -1; }
+.ap .ap-det-f .ia-form-label { display: block; font-size: 11.5px; color: var(--ia-text-muted); margin-bottom: 5px; }
+.ap .ap-det-f textarea.ia-input { min-height: 70px; resize: vertical; }
+.ap .ap-det-id { font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 99px; background: var(--ia-accent-soft); color: var(--ia-link); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+.ap .ap-det-help { font-size: 11px; color: var(--ia-text-dim); margin-top: 4px; }
+.ap .ap-det-acts { display: flex; gap: 8px; align-items: center; margin-top: 16px; }
+.ap .ap-det-msg { font-size: 12px; color: var(--ia-good); } .ap .ap-det-msg.bad { color: var(--ia-bad); }
+.ap-ma .ma-asset-wo { margin-top: 22px; }
+.ap-ma .ma-asset-wo > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; }
+.ap-ma .ma-asset-wo > summary::-webkit-details-marker { display: none; }
+.ap-ma .ma-asset-wo .ma-asset-parts-title { font-size: 14px; font-weight: 600; color: var(--ia-text); }
+.ap-ma .ma-asset-wo-body { padding: 2px 16px 16px; }
+@media (max-width: 900px) {
+  /* phone: the page's own accordion row is the expander */
+  .ap:not(.ap-ma) .ap-det-h { display: none; }
+  .ap:not(.ap-ma) .ap-det-b { display: block !important; padding: 0; }
+  .ap:not(.ap-ma) .appt-b-shell .ia-card.ap-det { border: 0; background: none; border-radius: 0; }
+}
+@media (max-width: 560px) { .ap .ap-det-f { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- a job with several items: one tab each ---------- */
+.ap .ap-tabs { display: flex; gap: 4px; margin: 0 0 20px; box-shadow: inset 0 -1px 0 var(--ia-border); overflow-x: auto; scrollbar-width: none; }
+.ap .ap-tabs::-webkit-scrollbar { display: none; }
+.ap .ap-tab { flex: none; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 9px 14px 11px; font: inherit; font-size: 13.5px; color: var(--ia-text-muted); white-space: nowrap; cursor: pointer; }
+.ap .ap-tab:hover { color: var(--ia-text); }
+.ap .ap-tab.on { color: var(--ia-text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ia-accent); }
+.ap .ap-tab .rf-mono { font-size: 11.5px; font-weight: 500; color: var(--ia-text-dim); }
+.ap .ap-tab.add { color: var(--ia-link); }
+.ap-ma .ma-asset[hidden] { display: none !important; }
+.ap-ma .ma-asset { border-top: 0; margin: 0 0 26px; }
+.ap-ma .ma-asset-num { display: none; }
+.ap-ma .ma-asset-head { padding: 0 0 10px; }
+.ap-ma .ma-asset-services, .ap-ma .ma-asset-parts { padding-left: 0; margin-left: 0; }
+.ap-ma .ma-asset-parts { border-top: 0; margin-top: 18px; }
+.ap-ma .ma-service-row { border-bottom: 0; border-radius: 10px; padding: 9px 12px; margin: 0 -12px; transition: background .12s; }
+.ap-ma .ma-service-row:hover { background: rgba(255, 255, 255, .035); }
+.ap-ma .ma-asset-parts-head { padding: 10px 0; }
+.ap-ma .ma-asset-parts-title, .ap-ma .ma-section-title, .ap-ma .ma-rail-card-title { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ia-text-dim); }
+.ap-ma .ma-asset-parts-body { padding: 0 0 12px; }
+.ap-ma .ma-add-svc-btn, .ap-ma .ma-add-asset-btn, .ap-ma .ma-parts-blank { border-color: var(--ia-border-strong); color: var(--ia-link); }
+.ap-ma .ma-charges-card, .ap-ma .ma-so-card, .ap-ma .ma-notes-card { border-top: 0; padding-top: 0; margin: 34px 0 8px; }
+.ap-ma .ma-charge-row, .ap-ma .ma-part-row td, .ap-ma .ma-so-table td, .ap-ma .ma-parts-table th { border-bottom-color: transparent; }
+.ap-ma .ma-rail-card { border-top: 0; padding-top: 0; margin-bottom: 30px; }
+.ap-ma .ma-rail-row, .ap-ma .ma-schedule-row { border-color: transparent !important; }
+.ap-ma .ap-cust-row .ma-top-tile { padding-bottom: 26px; }
+.ap-ma .ma-pill--persistent { border-color: var(--ia-border-strong); color: var(--ia-text-muted); background: none; }
+
+/* fixes that have to follow the rules above */
+.ap-ma .ma-asset-head { grid-template-columns: minmax(0, 1fr) auto auto; border-bottom: 0; }
+.ap-ma .ma-asset-wo .ma-asset-parts-title { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ap-ma .ap-track-row .ma-top-tile { flex: none; width: auto; }
+.ap .ap-track-wrap .appt-progress-card { flex: none; width: auto; }
+.ap-ma .ma-top-tile-label, .ap .ap-sublbl { font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: .1em !important; text-transform: uppercase !important; color: var(--ia-text-dim) !important; }
+.ap .ia-note-add-footer { gap: 10px; }
+@media (min-width: 1024px) { .ap-ma#ma-appt { padding: 0 0 60px !important; } } /* line up with every other page */

@@ -52,7 +52,7 @@
       <strong>{{ $greeting['date_long'] }}</strong>
       @php $attentionCount = $attention['total_items'] ?? 0; @endphp
       @if($attentionCount > 0)
-        · <span style="color:#F59E0B;font-weight:600">{{ $attentionCount }} {{ Str::plural('thing', $attentionCount) }} {{ $attentionCount === 1 ? 'needs' : 'need' }} you today</span>
+        · <span style="color:var(--ia-warn,#fbbf24);font-weight:600">{{ $attentionCount }} {{ Str::plural('thing', $attentionCount) }} {{ $attentionCount === 1 ? 'needs' : 'need' }} you today</span>
       @else
         · <span style="color:var(--ia-accent);font-weight:600">all caught up · enjoy the calm</span>
       @endif
@@ -60,7 +60,7 @@
   </div>
   <div class="ia-page-actions ia-tiles-actions">
     @if ($see->can('register'))
-    <a href="{{ route('tenant.register.index') }}" class="ia-btn ia-btn--primary">
+    <a href="{{ route('tenant.register.index') }}" class="ia-btn ia-btn--secondary">
       + New sale
     </a>
     @endif

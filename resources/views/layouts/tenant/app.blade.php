@@ -43,14 +43,10 @@
   {{-- Master-admin theme overrides (theme_settings table) --}}
   {!! \App\Support\ThemeOverrideHelper::styleTag() !!}
 
-  {{-- Tenant accent color injected at runtime --}}
-  <style>
-    body {
-      --ia-accent: {{ $currentTenant->accent_color ?? '#3B5A78' }};
-      --ia-accent-text: {{ \App\Support\ColorHelper::accentTextColor($currentTenant->accent_color ?? '#3B5A78') }};
-      --ia-accent-soft: {{ \App\Support\ColorHelper::accentSoft($currentTenant->accent_color ?? '#3B5A78') }};
-    }
-  </style>
+  {{-- MARKER-UNIFIED-ADMIN: no shop colour is injected here any more. The
+       admin's colours are the look's own (theme-c.css, or master admin's
+       values just above). A shop's brand colour is for its website, booking
+       form and customer emails. --}}
 
   @stack('styles')
 </head>
@@ -93,12 +89,12 @@
   } catch (e) {}
 </script>
 
+{{-- MARKER-UNIFIED-ADMIN: the top bar sits above the shell and stays in view --}}
+@include('layouts.tenant._topbar')
+
 <div class="ia-shell">
 
-  {{-- ================================================================
-       Sidebar — rendered on both themes (B = Light Premium, C = Dark Premium).
-       Both share the same sidebar layout; theme CSS handles the palette.
-       ================================================================ --}}
+  {{-- Sidebar: the menu --}}
   @include('layouts.tenant._sidebar')
 
   {{-- ================================================================
@@ -137,6 +133,8 @@
           $tcOpen = \App\Models\Tenant\TenantTimePunch::openFor($currentTenant->id, $authUser->id);
         @endphp
         @if(!$tcOpen)
+          {{-- MARKER-UNIFIED-ADMIN: phones only. On desktop the top bar's
+               Clock in button does this job without a banner on every page. --}}
           <div class="ia-flash" id="tc-clockin-nudge"
                style="display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--ia-accent) 10%,transparent);border:0.5px solid var(--ia-accent);color:var(--ia-text)">
             <span style="flex:1">You're not clocked in.</span>

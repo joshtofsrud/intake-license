@@ -29,15 +29,22 @@
   @endif
   <div class="sd-cal">
     <div class="sd-cal-h"><b>{{ $rail['month'] }}</b><a href="{{ route('tenant.calendar.index') }}" class="sd-link">Open calendar →</a></div>
+    <div class="sd-cal-b">
     <div class="sd-cal-g">
       @foreach (['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] as $w)<div class="w">{{ $w }}</div>@endforeach
       @for ($i = 0; $i < $rail['lead']; $i++)<span></span>@endfor
       @foreach ($rail['days'] as $d)
-        <a href="{{ $d['url'] }}" class="{{ $d['today'] ? 't' : '' }}{{ $d['closed'] ? ' x' : '' }}" style="--f:{{ $d['fill'] }}"
+        <a href="{{ $d['url'] }}" class="{{ $d['today'] ? 't' : '' }}{{ $d['closed'] ? ' x' : '' }}{{ $d['fill'] > .55 ? ' hot' : '' }}" style="--f:{{ $d['fill'] }}"
            title="{{ \Illuminate\Support\Carbon::parse($d['date'])->format('l, M j') }}: {{ $d['closed'] ? 'closed' : $d['n'] . ' ' . \Illuminate\Support\Str::plural('booking', $d['n']) }}">{{ $d['d'] }}</a>
       @endforeach
     </div>
     <div class="sd-cal-key"><span><i style="--f:.25"></i>Quiet</span><span><i style="--f:.6"></i>Busy</span><span><i style="--f:1"></i>{{ $sdMode === 'capacity' ? 'Full' : 'Busiest' }}</span></div>
+    {{-- MARKER-UNIFIED-ADMIN: the next job, one click from the calendar --}}
+    @php $sdNext = collect($sdMode === 'slots' ? ($rail['timeline']['rows'] ?? []) : ($rail['dropoffs']['rows'] ?? []))->firstWhere('state', 'next'); @endphp
+    @if ($sdNext)
+      <a class="sd-next" href="{{ $sdNext['url'] }}"><small>Next up</small><span><b>{{ $sdNext['who'] }}</b> · {{ $sdNext['title'] }}</span>@if (! empty($sdNext['time']))<time>{{ $sdNext['time'] }}</time>@endif</a>
+    @endif
+    </div>
   </div>
 
   @if ($sdMode === 'slots')

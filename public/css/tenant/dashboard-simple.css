@@ -12,7 +12,7 @@
 }
 .ia-tiles-greet { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
 .ia-tiles-sub   { font-size: 13px; color: var(--ia-text-dim); margin-top: 3px; }
-.ia-tiles-sub b { color: #FBBF24; font-weight: 500; }
+.ia-tiles-sub b { color: var(--ia-warn, #fbbf24); font-weight: 500; }
 .ia-tiles-actions { display: flex; align-items: center; gap: 8px; }
 
 /* Overview / Tiles switch */
@@ -148,3 +148,36 @@
     font-variant-numeric: tabular-nums; }
   .ia-tiles-stats span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; opacity: .5; margin-top: 3px; }
 }
+
+
+/* ============================================================================
+   MARKER-UNIFIED-ADMIN: the quiet tile. Every tile is one surface; its tone
+   moves to its icon (and to the count on a Needs you tile). The tone classes
+   stay in the markup, so nothing else changes.
+   ========================================================================== */
+.ia-tile { --tc: var(--ia-text-muted); border-radius: var(--ia-r-lg, 12px); color: var(--ia-text);
+  background: color-mix(in srgb, var(--ia-surface) 72%, transparent); box-shadow: inset 0 0 0 1px var(--ia-border); }
+.ia-tile:hover { filter: none; background: color-mix(in srgb, var(--ia-surface-2) 85%, transparent); box-shadow: inset 0 0 0 1px var(--ia-border-strong); }
+.ia-tile:focus-visible { outline-color: var(--ia-text); }
+.ia-tile svg { color: var(--tc); opacity: 1; }
+.ia-tile .mt { color: var(--ia-text-muted); opacity: 1; }
+.ia-tile .ct { margin-top: auto; font: 700 26px/1 var(--ia-font-mono); letter-spacing: -1px; color: var(--tc); }
+.ia-tile .badge { background: var(--ia-surface-2); color: var(--ia-text-muted); }
+.ia-tile .badge.alert { background: color-mix(in srgb, var(--ia-bad) 18%, transparent); color: var(--ia-bad); }
+#ia-needsyou-grid .badge { display: none; } /* the count is already the tile's big number */
+.ia-tile--green, .ia-tile--teal, .ia-tile--blue, .ia-tile--indigo, .ia-tile--plum, .ia-tile--red, .ia-tile--rust, .ia-tile--amber, .ia-tile--slate, .ia-tile--moss, .ia-tile--ink {
+  background: color-mix(in srgb, var(--ia-surface) 72%, transparent); box-shadow: inset 0 0 0 1px var(--ia-border); }
+.ia-tile--green { --tc: var(--ia-good); } .ia-tile--teal { --tc: #5eead4; } .ia-tile--blue { --tc: var(--ia-info); }
+.ia-tile--indigo { --tc: #a5b4fc; } .ia-tile--plum { --tc: #d8b4fe; } .ia-tile--red { --tc: var(--ia-bad); }
+.ia-tile--rust { --tc: var(--ia-warn); } .ia-tile--amber { --tc: var(--ia-warn); } .ia-tile--slate { --tc: #94a3b8; }
+.ia-tile--moss { --tc: var(--ia-tint); } .ia-tile--ink { --tc: var(--ia-text-muted); }
+.ia-tray-chip .dot { background: var(--tc, var(--ia-text-muted)); box-shadow: none; }
+.ia-tile.drag-over { outline-color: var(--ia-border-strong); }
+.ia-tile-hide { background: var(--ia-surface-2); color: var(--ia-text); }
+.ia-tile-hide:hover { background: var(--ia-bad); color: #0a0a0a; }
+.ia-needsyou-bar, .ia-needsyou-bar--red, .ia-needsyou-bar--amber { color: var(--ia-text);
+  background: color-mix(in srgb, var(--ia-surface) 72%, transparent); box-shadow: inset 0 0 0 1px var(--ia-border); }
+.ia-needsyou-bar--red .ia-needsyou-count { color: var(--ia-bad); } .ia-needsyou-bar--amber .ia-needsyou-count { color: var(--ia-warn); }
+.ia-needsyou-count { font-family: var(--ia-font-mono); font-weight: 700; }
+.ia-viewseg { background: rgba(255, 255, 255, .03); border-color: var(--ia-border-strong); }
+.ia-viewseg button.on { background: rgba(255, 255, 255, .1); }

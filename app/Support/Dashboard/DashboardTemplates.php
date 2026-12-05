@@ -69,8 +69,10 @@ class DashboardTemplates
             ['key' => 'studio', 'name' => 'Studio', 'frame' => 'studio', 'switch_label' => 'Studio', 'beta_badge' => true,
              'icon' => 'studio', 'is_default' => false, 'sort' => 40, 'state' => 'live', 'rearrange' => 'none',
              'layout' => [
+                 // MARKER-UNIFIED-ADMIN: numbers across the top, Needs you, then the queue beside the calendar
+                 ['split' => [12], 'cols' => [[$p('studio_tiles')]]],
                  ['split' => [12], 'cols' => [[$p('studio_needs')]]],
-                 ['split' => [8, 4], 'cols' => [[$p('studio_tiles'), $p('studio_queue')], [$p('studio_rail')]]],
+                 ['split' => [8, 4], 'cols' => [[$p('studio_queue')], [$p('studio_rail'), $p('studio_special_orders'), $p('pinned_reports')]]],
              ]],
         ];
     }

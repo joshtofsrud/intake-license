@@ -2,8 +2,9 @@
 
 @section('body')
 @php
-  $accent     = $tenant->accent_color ?? '#BEF264';
-  $accentText = \App\Support\ColorHelper::accentTextColor($accent);
+  // MARKER-UNIFIED-ADMIN: staff emails use Intake's own button colours
+  // (master admin › Themes › Staff emails), not the shop's brand colour.
+  [$accent, $accentText] = \App\Support\AdminLook::emailAccent();
 @endphp
 
 <p style="font-size:18px;font-weight:700;margin:0 0 16px;letter-spacing:-.01em">

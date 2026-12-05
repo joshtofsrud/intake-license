@@ -41,10 +41,8 @@ class DashboardPreviewController extends Controller
             $template = self::template($request, $tenant);
             $rows = Layout::personal($template['rows'], $see->blocked(), [], 'none');
 
-            $theme = (array) ($tenant->settings ?? []);
-            $theme = in_array($theme['admin_theme'] ?? 'c', ['b', 'c'], true) ? ($theme['admin_theme'] ?? 'c') : 'c';
             View::share('currentTenant', $tenant);
-            View::share('adminTheme', $theme);
+            View::share('adminTheme', 'c'); // MARKER-UNIFIED-ADMIN: one admin look
 
             // a single block has no switch; a template shows the shop's own switch, with it in
             $switch = [];

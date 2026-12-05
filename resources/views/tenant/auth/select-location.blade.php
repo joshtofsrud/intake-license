@@ -13,8 +13,8 @@
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased}
     :root{
-      --accent: {{ $currentTenant->accent_color ?? '#BEF264' }};
-      --accent-text: {{ \App\Support\ColorHelper::accentTextColor($currentTenant->accent_color ?? '#BEF264') }};
+      --accent: {{ \App\Support\AdminLook::value('ia-accent') }};
+      --accent-text: {{ \App\Support\AdminLook::value('ia-accent-text') }};
       --bg:     #0f0f0f;
       --bg2:    #1a1a1a;
       --text:   #f0f0f0;
@@ -50,6 +50,7 @@
     .footer-link a{color:var(--muted);transition:color .12s}
     .footer-link a:hover{color:var(--text)}
   </style>
+  @include('tenant.auth._look')
 </head>
 <body>
 <div class="card">

@@ -1375,38 +1375,7 @@ input.ma-asset-name-edit:focus {
 <div class="ia-page sd rf ap ap-ma" id="ma-appt" style="padding: 24px 28px 60px;">
 
   {{-- MARKER-APPT-STUDIO: Studio header (desktop). The phone keeps its hero below. --}}
-  @php
-    $hdStatus  = (string) $appointment->status;
-    $hdIdx     = array_search($hdStatus, $pipelineSteps, true);
-    $hdNext    = ($hdIdx !== false && isset($pipelineSteps[$hdIdx + 1])) ? $pipelineSteps[$hdIdx + 1] : null;
-    $hdAllowed = \App\Support\AppointmentStatus::TRANSITIONS[$hdStatus] ?? [];
-    if ($hdNext && ! in_array($hdNext, $hdAllowed, true)) { $hdNext = null; }
-    $hdVerb    = ['confirmed' => 'Confirm', 'in_progress' => 'Start work', 'completed' => 'Mark completed'];
-    $hdTone    = match (\App\Support\AppointmentStatus::role($hdStatus)) {
-      'awaiting' => 'due', 'scheduled' => 'res', 'active' => 'going', 'done' => 'done', 'cancelled' => 'late', default => 'off',
-    };
-    $hdAssetWord = \Illuminate\Support\Str::plural(strtolower(tenant()->asset_label_singular ?: 'asset'), $appointmentAssets->count());
-  @endphp
-  <header class="sd-head ma-page-head ap-head">
-    <div class="sd-head-l">
-      <div class="rf-crumb"><a href="{{ route('tenant.appointments.index') }}">Appointments</a> / <span class="rf-mono">{{ $appointment->ra_number }}</span></div>
-      <h1 class="sd-hi">{{ $appointment->customer ? $appointment->customer->fullName() : $appointment->customerName() }}<span class="rf-hpill"><span class="rf-st {{ $hdTone }}">{{ $statusLabels[$hdStatus] ?? $hdStatus }}</span></span></h1>
-      <p class="sd-sub"><span class="rf-mono">{{ $appointment->ra_number }}</span> · {{ $appointment->appointment_date->format('D, M j') }}@if($appointment->appointment_time) · {{ \Carbon\Carbon::parse($appointment->appointment_time)->format('g:i A') }}@endif @if($appointment->resource) · {{ $appointment->resource->name }}@endif · {{ $appointmentAssets->count() }} {{ $hdAssetWord }} · {{ $serviceCount + $addonCount }} {{ \Illuminate\Support\Str::plural('service', $serviceCount + $addonCount) }}</p>
-    </div>
-    <div class="sd-head-r">
-      @if(data_get(tenant()->settings, 'work_order_tag.enabled', true))
-        <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm" onclick="window.openPrintComposer ? openPrintComposer('appointment', '{{ $appointment->id }}', {type:'tag', number:'{{ $appointment->ra_number }}'}) : openTagModal()">Print &amp; send</button>
-      @endif
-      @unless($isTerminal)
-        <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm" data-am-proxy=".appt-b-reschedule-btn">Reschedule</button>
-        @if($hdNext)
-          <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" data-am-proxy='.ma-progress-step[data-status="{{ $hdNext }}"]'>{{ $hdVerb[$hdNext] ?? 'Mark ' . ($statusLabels[$hdNext] ?? $hdNext) }} →</button>
-        @endif
-      @else
-        <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm" data-am-proxy="#ma-reopen-btn">Reopen</button>
-      @endunless
-    </div>
-  </header>
+  @include('tenant.appointments._studio_head', ['apStepSel' => '.ma-progress-step', 'apReopenSel' => '#ma-reopen-btn', 'apHeadClass' => 'ma-page-head'])
   <script>
     // header buttons drive the page's own controls, so every flow (confirms,
     // delivery offer, reschedule modal) is the one the page already runs.
@@ -1668,19 +1637,12 @@ input.ma-asset-name-edit:focus {
         </div>
       </div>
     @endif
+      @include('tenant.appointments._studio_facts')
 
       </div>
 
       {{-- assets group wrapper (mobile Items tab target) --}}
       <div class="ma-assets-group">
-
-      <div class="ma-section-head">
-        <div class="ma-section-title">
-          Assets being serviced
-          <span class="count">{{ $appointmentAssets->count() }}</span>
-        </div>
-      </div>
-      <p class="ma-section-sub">Each asset has its own services and add-ons. Subtotals roll up to the total on the right.</p>
 
       {{-- empty state when no assets attached yet --}}
       @if($appointmentAssets->isEmpty())
@@ -1698,6 +1660,26 @@ input.ma-asset-name-edit:focus {
         </div>
       @endif
 
+      {{-- MARKER-UNIFIED-ADMIN: one tab per item, each with its own total. The
+           picked tab is remembered for this job while the browser tab is open,
+           so a save that reloads the page comes back to the same item. --}}
+      @if($appointmentAssets->isNotEmpty())
+        @php $apItemWord = strtolower(tenant()->asset_label_singular ?: 'item'); @endphp
+        <div class="ap-tabs" id="ap-tabs" role="tablist" aria-label="Items on this job" data-key="ap-tab-{{ $appointment->id }}">
+          @foreach($appointmentAssets as $idx => $aa)
+            @php
+              $apTabCents = (int) $aa->items->sum(fn ($i) => (int) $i->effectivePriceCents())
+                          + (int) $aa->addons->sum(fn ($a) => (int) $a->effectivePriceCents())
+                          + (int) $aa->parts->sum(fn ($p) => (int) $p->lineTotalCents());
+            @endphp
+            <button type="button" class="ap-tab{{ $idx === 0 ? ' on' : '' }}" role="tab" aria-selected="{{ $idx === 0 ? 'true' : 'false' }}" data-ap-tab="{{ $aa->id }}">
+              <span class="nm">{{ $aa->asset_name_snapshot }}</span><span class="rf-mono">${{ number_format($apTabCents / 100, 2) }}</span>
+            </button>
+          @endforeach
+          <button type="button" class="ap-tab add" onclick="maOpenAttachAssetModal()">+ Add {{ $apItemWord }}</button>
+        </div>
+      @endif
+
       {{-- Render each asset card --}}
       @foreach($appointmentAssets as $idx => $aa)
         @php
@@ -1712,7 +1694,7 @@ input.ma-asset-name-edit:focus {
                            + (int) $aa->addons->sum(fn ($a) => (int) $a->effectivePriceCents())
                            + (int) $aa->parts->sum(fn ($p) => (int) $p->lineTotalCents());
         @endphp
-        <article class="ma-asset">
+        <article class="ma-asset" role="tabpanel" data-ap-panel="{{ $aa->id }}" @if($idx > 0) hidden @endif>
           <header class="ma-asset-head">
             <span class="ma-asset-num">{{ $idx + 1 }}</span>
             <div>
@@ -1940,72 +1922,47 @@ input.ma-asset-name-edit:focus {
             </div>
           </details>
 
-          {{-- Work order details section per asset (collapsible).
-               Renders only when the tenant has work-order fields configured.
-               Responses are keyed by (appointment_id, field_id, appointment_asset_id). --}}
-          @if($appointment->workOrderFields && $appointment->workOrderFields->isNotEmpty())
-            @php
-              $aaResponses        = $aa->workOrderResponses->keyBy('field_id');
-              $aaIdentifierField  = $appointment->workOrderFields->firstWhere('is_identifier', true);
-              $aaIdentifierValue  = $aaIdentifierField ? ($aaResponses[$aaIdentifierField->id]->response_value ?? null) : null;
-              $aaNonIdentifier    = $appointment->workOrderFields->filter(fn($f) => !$f->is_identifier);
-              $aaFilledCount      = $appointment->workOrderFields->filter(fn($f) => !empty($aaResponses[$f->id]->response_value ?? null))->count();
-              // prose instead of "0/4"
-              $aaWoTotal          = $appointment->workOrderFields->count();
-              $aaWoLabel          = $aaFilledCount === 0
-                                      ? $aaWoTotal . ($aaWoTotal === 1 ? ' field, none filled' : ' fields, none filled')
-                                      : $aaFilledCount . ' of ' . $aaWoTotal . ' filled';
-            @endphp
-            <details class="ma-asset-wo" data-aa-id="{{ $aa->id }}" @if($aaFilledCount > 0) open @endif>
-              <summary class="ma-asset-parts-head">
-                <span class="ma-asset-parts-title">Work order details</span>
-                <span class="ma-asset-parts-count">{{ $aaWoLabel }}</span>
-                <span class="ma-asset-parts-chev">▾</span>
-              </summary>
-              <div class="ma-asset-wo-body">
-
-                {{-- Display mode --}}
-                <div class="ma-asset-wo-display" data-aa-id="{{ $aa->id }}">
-                  @if($aaIdentifierField && $aaIdentifierValue)
-                    <div class="ma-asset-wo-id-block">
-                      <div class="ma-asset-wo-id-label">{{ $aaIdentifierField->label }}</div>
-                      <div class="ma-asset-wo-id-value">{{ $aaIdentifierValue }}</div>
-                    </div>
-                  @endif
-
-                  @php $aaFilledNonId = $aaNonIdentifier->filter(fn($f) => !empty($aaResponses[$f->id]->response_value ?? null)); @endphp
-                  @if($aaFilledNonId->isEmpty() && (!$aaIdentifierField || !$aaIdentifierValue))
-                    <p class="ma-asset-wo-empty">No details yet — click <strong>Edit</strong> to add.</p>
-                  @elseif($aaFilledNonId->isNotEmpty())
-                    <div class="ma-asset-wo-grid">
-                      @foreach($aaFilledNonId as $field)
-                        <div>
-                          <div class="ma-asset-wo-id-label">{{ $field->label }}</div>
-                          <div class="ma-asset-wo-field-value">{{ $aaResponses[$field->id]->response_value }}</div>
-                        </div>
-                      @endforeach
-                    </div>
-                  @endif
-
-                  <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm ma-asset-wo-edit-toggle" data-aa-id="{{ $aa->id }}" style="margin-top: 10px;">
-                    Edit
-                  </button>
-                </div>
-
-                {{-- Edit mode --}}
-                <form class="ma-asset-wo-edit-form" data-aa-id="{{ $aa->id }}" data-update-url="{{ $updateUrl }}" hidden>
-                  <input type="hidden" name="appointment_asset_id" value="{{ $aa->id }}">
-
-                  @foreach($appointment->workOrderFields as $field)
+          {{-- MARKER-UNIFIED-ADMIN: Work order details for this item. Opened with
+               the arrow: a note for this item, then the shop's work order fields,
+               editable in place and saved with the button. Answers are keyed by
+               (appointment_id, field_id, appointment_asset_id). --}}
+          @php
+            $aaWoFields  = $appointment->workOrderFields ?? collect();
+            $aaResponses = $aa->workOrderResponses->keyBy('field_id');
+            $aaIdField   = $aaWoFields->firstWhere('is_identifier', true);
+            $aaIdValue   = $aaIdField ? ($aaResponses[$aaIdField->id]->response_value ?? null) : null;
+            $aaFilled    = $aaWoFields->filter(fn ($f) => ! empty($aaResponses[$f->id]->response_value ?? null))->count();
+            $aaNote      = trim((string) $aa->note);
+            $aaWoLabel   = collect([
+                $aaIdValue,
+                $aaWoFields->isNotEmpty() ? ($aaFilled ? $aaFilled . ' of ' . $aaWoFields->count() . ' filled' : 'nothing filled in yet') : null,
+                $aaNote !== '' ? '1 note' : null,
+            ])->filter()->implode(' · ');
+          @endphp
+          <details class="ma-asset-wo" data-aa-id="{{ $aa->id }}" @if($aaFilled > 0 || $aaNote !== '') open @endif>
+            <summary class="ma-asset-parts-head">
+              <svg class="ma-asset-wo-chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2.5 4.5 6 8 9.5 4.5" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="ma-asset-parts-title">Work order details</span>
+              <span class="ma-asset-wo-hint">{{ $aaWoLabel }}</span>
+            </summary>
+            <div class="ma-asset-wo-body">
+              <form class="ma-asset-wo-edit-form" data-aa-id="{{ $aa->id }}" data-update-url="{{ $updateUrl }}" novalidate>
+                <input type="hidden" name="appointment_asset_id" value="{{ $aa->id }}">
+                <div class="ap-det-f">
+                  <div class="full">
+                    <label class="ia-form-label">Note for <span data-ap-name="{{ $aa->id }}">{{ $aa->asset_name_snapshot }}</span></label>
+                    <textarea name="item_note" class="ia-input" rows="3" maxlength="1000" placeholder="What to know about this one before starting. Staff only.">{{ $aa->note }}</textarea>
+                  </div>
+                  @foreach($aaWoFields as $field)
                     @php $currentValue = $aaResponses[$field->id]->response_value ?? ''; @endphp
-                    <div class="ma-form-row">
-                      <label class="ma-form-label">
+                    <div class="{{ $field->field_type === 'textarea' ? 'full' : '' }}">
+                      <label class="ia-form-label">
                         {{ $field->label }}
                         @if($field->is_identifier)
-                          <span class="ma-wo-id-pill">ID</span>
+                          <span class="ap-det-id" title="Jobs can be found by this">ID</span>
                         @endif
                         @if($field->is_required)
-                          <span style="color: #f87171;">*</span>
+                          <span class="ia-required">*</span>
                         @endif
                       </label>
                       @if($field->field_type === 'textarea')
@@ -2020,23 +1977,22 @@ input.ma-asset-name-edit:focus {
                           @endforeach
                         </select>
                       @else
-                        <input type="text" name="values[{{ $field->id }}]" value="{{ $currentValue }}" class="ia-input" @if($field->is_required) required @endif>
+                        <input type="text" name="values[{{ $field->id }}]" value="{{ $currentValue }}" class="ia-input{{ $field->is_identifier ? ' ia-mono' : '' }}" @if($field->is_required) required @endif>
                       @endif
                       @if($field->help_text)
-                        <div style="font-size: 11px; color: var(--ia-text-dim); margin-top: 4px;">{{ $field->help_text }}</div>
+                        <div class="ap-det-help">{{ $field->help_text }}</div>
                       @endif
                     </div>
                   @endforeach
-
-                  <div style="display: flex; gap: 8px; margin-top: 14px;">
-                    <button type="submit" class="ia-btn ia-btn--primary ia-btn--sm">Save</button>
-                    <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm ma-asset-wo-edit-cancel" data-aa-id="{{ $aa->id }}">Cancel</button>
-                  </div>
-                </form>
-
-              </div>
-            </details>
-          @endif
+                </div>
+                <div class="ap-det-acts">
+                  <button type="submit" class="ia-btn ia-btn--primary ia-btn--sm">Save details</button>
+                  <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm ma-asset-wo-edit-cancel">Cancel</button>
+                  <span class="ap-det-msg" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+          </details>
         </article>
       @endforeach
 
@@ -2110,16 +2066,11 @@ input.ma-asset-name-edit:focus {
       @endif
 
       {{-- service-first add (primary path, always available) --}}
-      <button type="button" class="ma-add-asset-btn" onclick="maOpenAddServiceFirst()" style="border-color:var(--ia-accent,#BEF264);color:var(--ia-accent,#BEF264);margin-bottom:8px;">
+      <button type="button" class="ma-add-asset-btn" onclick="maOpenAddServiceFirst()">
         + Add a service
       </button>
 
-      {{-- real Attach asset button (only when assets already exist; empty state has its own) --}}
-      @if($appointmentAssets->isNotEmpty())
-        <button type="button" class="ma-add-asset-btn" onclick="maOpenAttachAssetModal()">
-          + Attach asset to this appointment
-        </button>
-      @endif
+      {{-- attaching another item is the last tab above; the empty state has its own button --}}
 
       {{-- Additional charges card --}}
       <div class="ma-charges-card">
@@ -3711,65 +3662,101 @@ input.ma-asset-name-edit:focus {
   // toggle and save submission are scoped to that asset via data-aa-id. The
   // form posts to save_work_order with appointment_asset_id, so the response
   // rows get pinned to that asset.
+  // MARKER-UNIFIED-ADMIN: the details open with the arrow and save in place
+  // (note and fields together, per item). Cancel puts back what was saved.
   (function() {
-    document.querySelectorAll('.ma-asset-wo-edit-toggle').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const aaId = btn.dataset.aaId;
-        const display = document.querySelector('.ma-asset-wo-display[data-aa-id="' + aaId + '"]');
-        const form    = document.querySelector('.ma-asset-wo-edit-form[data-aa-id="' + aaId + '"]');
-        if (!display || !form) return;
-        display.hidden = true;
-        form.hidden = false;
-      });
-    });
-
-    document.querySelectorAll('.ma-asset-wo-edit-cancel').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const aaId = btn.dataset.aaId;
-        const display = document.querySelector('.ma-asset-wo-display[data-aa-id="' + aaId + '"]');
-        const form    = document.querySelector('.ma-asset-wo-edit-form[data-aa-id="' + aaId + '"]');
-        if (!display || !form) return;
-        form.hidden = true;
-        display.hidden = false;
-      });
-    });
-
     document.querySelectorAll('.ma-asset-wo-edit-form').forEach(function(form) {
+      const box   = form.closest('.ma-asset-wo');
+      const msg   = form.querySelector('.ap-det-msg');
+      const save  = form.querySelector('button[type="submit"]');
+      const hint  = box ? box.querySelector('.ma-asset-wo-hint') : null;
+      const fields = form.querySelectorAll('[name^="values["]');
+      function snapshot() {
+        const o = {};
+        form.querySelectorAll('textarea, input:not([type=hidden]), select').forEach(function(el) { o[el.name] = el.value; });
+        return o;
+      }
+      let saved = snapshot();
+      function say(text, bad) { if (msg) { msg.textContent = text; msg.classList.toggle('bad', !!bad); } }
+      function refreshHint() {
+        if (!hint) return;
+        const bits = []; let filled = 0;
+        const id = form.querySelector('.ia-mono[name^="values["]');
+        if (id && id.value.trim()) bits.push(id.value.trim());
+        fields.forEach(function(el) { if (el.value.trim()) filled++; });
+        if (fields.length) bits.push(filled ? filled + ' of ' + fields.length + ' filled' : 'nothing filled in yet');
+        const note = form.querySelector('[name="item_note"]');
+        if (note && note.value.trim()) bits.push('1 note');
+        hint.textContent = bits.join(' · ');
+      }
+      form.addEventListener('input', function() { say(''); });
+      const cancel = form.querySelector('.ma-asset-wo-edit-cancel');
+      if (cancel) cancel.addEventListener('click', function() {
+        Object.keys(saved).forEach(function(k) { const el = form.elements[k]; if (el) el.value = saved[k]; });
+        say('');
+        if (box) box.open = false;
+      });
       form.addEventListener('submit', async function(e) {
         e.preventDefault();
-        const aaId = form.dataset.aaId;
-        const url  = form.dataset.updateUrl;
-
+        if (!form.reportValidity()) return;
         const fd = new FormData(form);
         fd.append('_token', {!! json_encode(csrf_token()) !!});
         fd.append('_method', 'PATCH');
         fd.append('op', 'save_work_order');
         // appointment_asset_id is already included via the hidden input in the form
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        if (submitBtn) submitBtn.disabled = true;
-
+        if (save) save.disabled = true;
+        say('Saving…');
         try {
-          const r = await fetch(url, {
+          const r = await fetch(form.dataset.updateUrl, {
             method: 'POST',
             body: fd,
             headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
           });
           let data = null;
           try { data = await r.json(); } catch(e) {}
-          if (!r.ok || !data || !data.ok) {
-            if (window.IntakeToast) IntakeToast.error((data && data.message) || 'Could not save.');
-            else alert((data && data.message) || 'Could not save.');
-            if (submitBtn) submitBtn.disabled = false;
-            return;
-          }
-          if (window.IntakeToast) IntakeToast.success('Work order saved');
-          setTimeout(function() { location.reload(); }, 500);
+          if (save) save.disabled = false;
+          if (!r.ok || !data || !data.ok) { say((data && data.message) || 'That didn\'t save. Try again.', true); return; }
+          saved = snapshot(); refreshHint(); say('Saved');
         } catch (err) {
-          if (window.IntakeToast) IntakeToast.error('Network error. Try again.');
-          else alert('Network error. Try again.');
-          if (submitBtn) submitBtn.disabled = false;
+          if (save) save.disabled = false;
+          say('That didn\'t save. Check your connection and try again.', true);
         }
+      });
+    });
+  })();
+
+  // MARKER-UNIFIED-ADMIN: one tab per item
+  (function() {
+    const bar = document.getElementById('ap-tabs');
+    if (!bar) return;
+    const key = bar.dataset.key;
+    function show(id) {
+      let found = false;
+      bar.querySelectorAll('[data-ap-tab]').forEach(function(t) {
+        const on = t.dataset.apTab === id;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) found = true;
+      });
+      if (!found) return false;
+      document.querySelectorAll('[data-ap-panel]').forEach(function(p) { p.hidden = p.dataset.apPanel !== id; });
+      try { sessionStorage.setItem(key, id); } catch (e) {}
+      return true;
+    }
+    bar.addEventListener('click', function(e) {
+      const t = e.target.closest('[data-ap-tab]');
+      if (t) show(t.dataset.apTab);
+    });
+    let last = null;
+    try { last = sessionStorage.getItem(key); } catch (e) {}
+    if (last) show(last);
+    // renaming an item renames its tab and its note label as you type
+    document.querySelectorAll('.ma-asset-name-edit').forEach(function(inp) {
+      inp.addEventListener('input', function() {
+        const id = inp.dataset.aaId, tab = bar.querySelector('[data-ap-tab="' + id + '"] .nm');
+        if (tab) tab.textContent = inp.value;
+        const lab = document.querySelector('[data-ap-name="' + id + '"]');
+        if (lab) lab.textContent = inp.value;
       });
     });
   })();

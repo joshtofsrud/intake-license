@@ -60,7 +60,7 @@
 .tg input{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:pointer;z-index:2}
 .tg i{position:absolute;inset:0;border-radius:99px;background:var(--ia-border-strong);transition:.14s}
 .tg i:before{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.14s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.tg input:checked + i{background:#7aa82a}
+.tg input:checked + i{background:var(--ia-switch-on, #5a9a2e)}
 .tg input:checked + i:before{transform:translateX(14px)}
 .tg input:disabled + i{opacity:.5}
 .sr-thumb{width:84px;height:52px;object-fit:cover;border-radius:6px;display:block;background:var(--ia-surface-2)}

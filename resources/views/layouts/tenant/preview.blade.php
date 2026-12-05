@@ -47,14 +47,9 @@
   {{-- Master-admin theme overrides (theme_settings table) --}}
   {!! \App\Support\ThemeOverrideHelper::styleTag() !!}
 
-  {{-- Tenant accent color injected at runtime --}}
-  <style>
-    body {
-      --ia-accent: {{ $currentTenant->accent_color ?? '#3B5A78' }};
-      --ia-accent-text: {{ \App\Support\ColorHelper::accentTextColor($currentTenant->accent_color ?? '#3B5A78') }};
-      --ia-accent-soft: {{ \App\Support\ColorHelper::accentSoft($currentTenant->accent_color ?? '#3B5A78') }};
-    }
-  </style>
+  {{-- MARKER-UNIFIED-ADMIN: the preview draws in the admin look, with no shop
+       colour, and with no top bar to make room for. --}}
+  <style>body.ia-theme-c { --ia-top-h: 0px; }</style>
 
   @stack('styles')
 </head>

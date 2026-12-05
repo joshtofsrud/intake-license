@@ -68,7 +68,7 @@ class BriefView
         $steps = [
             'services' => ['Add your services', route('tenant.services.index')],
             'hours'    => ['Set your hours', route('tenant.capacity.index')],
-            'branding' => ['Add your logo and colours', route('tenant.settings.index')],
+            'branding' => ['Add your logo and colors', route('tenant.settings.index')],
         ];
 
         return [

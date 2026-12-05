@@ -10,7 +10,7 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Inter',-apple-system,sans-serif;background:#0f0f0f;color:#f0f0f0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased}
-    :root{--accent:{{ $currentTenant->accent_color ?? '#BEF264' }};--accent-text:{{ \App\Support\ColorHelper::accentTextColor($currentTenant->accent_color ?? '#BEF264') }};--bg2:#1a1a1a;--border:rgba(255,255,255,.1);--muted:rgba(255,255,255,.4)}
+    :root{--accent: {{ \App\Support\AdminLook::value('ia-accent') }};--accent-text: {{ \App\Support\AdminLook::value('ia-accent-text') }};--bg2:#1a1a1a;--border:rgba(255,255,255,.1);--muted:rgba(255,255,255,.4)}
     .card{background:var(--bg2);border:0.5px solid var(--border);border-radius:16px;padding:36px;width:100%;max-width:400px}
     h1{font-size:20px;font-weight:600;margin-bottom:8px}
     p{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.55}
@@ -22,6 +22,7 @@
     .back{display:block;text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
     .back:hover{color:#f0f0f0}
   </style>
+  @include('tenant.auth._look')
 </head>
 <body>
 <div class="card">

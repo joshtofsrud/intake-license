@@ -11,41 +11,22 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * ApplyTenantTheme
  *
- * Reads the tenant's chosen admin theme from settings and shares
- * $adminTheme with all views. Applied to all tenant admin routes.
+ * MARKER-UNIFIED-ADMIN: every shop and every person gets the one Intake admin
+ * look. The shop-level and per-person light/dark choices are gone; the stored
+ * values (tenants.settings.admin_theme, tenant_users.admin_theme) are left in
+ * place and simply no longer read.
  *
- * Valid values: 'b' (top nav airy), 'c' (dark premium)
- * Default: 'c' — dark premium is the house style.
- *
- * Note: 'a' (sidebar + light) was removed because it rendered
- * poorly on mobile/tablet. Any tenant with 'a' stored will see
- * 'c' at runtime and can re-pick on the branding page.
+ * The body class stays `ia-theme-c` because a great deal of CSS is written
+ * against it. Colours come from public/css/tenant/theme-c.css and can be
+ * changed in master admin (Theme editor).
  */
 class ApplyTenantTheme
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $tenant = app('tenant');
-
-        $theme = 'c'; // default — dark premium
-
-        if ($tenant) {
-            $settings = $tenant->settings ?? [];
-            $stored   = $settings['admin_theme'] ?? 'c';
-            $theme    = in_array($stored, ['b', 'c']) ? $stored : 'c';
-        }
-
-        // the signed-in person's own choice wins.
-        // Null means they have never picked, so they inherit the shop value
-        // resolved above. This middleware also runs on the staff-switcher
-        // group where nobody is authenticated yet; there the shop value is
-        // all we have, which is correct for a locked screen.
         $user = Auth::guard('tenant')->user();
-        if ($user && in_array($user->admin_theme, ['b', 'c'], true)) {
-            $theme = $user->admin_theme;
-        }
 
-        View::share('adminTheme', $theme);
+        View::share('adminTheme', 'c');
         // MARKER-FLOAT-SIDEBAR: the person's sidebar style; locked unless they picked floating
         View::share('adminSidebar', $user && $user->admin_sidebar === 'float' ? 'float' : 'locked');
 

@@ -2,8 +2,11 @@
 @php
   $rbPins = \App\Services\Tenant\ReportBuilder\PinnedReports::for(tenant(), \Illuminate\Support\Facades\Auth::guard('tenant')->user());
   $rbFmt = fn ($v, $t) => \App\Services\Tenant\ReportBuilder\ReportEngine::format($v, $t);
+  // MARKER-UNIFIED-ADMIN: $rbRail draws the same pins as one panel in a dashboard column (the Pinned reports block)
+  $rbRail = $rbRail ?? false;
+  $rbCanReports = \App\Support\Dashboard\BlockAccess::for(\Illuminate\Support\Facades\Auth::guard('tenant')->user())->can('reports');
 @endphp
-@if(count($rbPins))
+@if(count($rbPins) || ($rbRail && $rbCanReports))
 <style>
   .rbp-wrap{margin-top:28px}
   .rbp-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
@@ -25,16 +28,35 @@
   .rbp .lb{font-size:12px;color:var(--ia-text-dim,#888);margin-top:4px}
   .rbp .bars div{display:grid;grid-template-columns:minmax(0,38%) 1fr auto;gap:8px;align-items:center;font-size:12px;padding:3px 0}
   .rbp .bars span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .rbp .bars i{display:block;height:7px;border-radius:4px;background:var(--ia-accent,#BEF264);opacity:.85}
+  .rbp .bars i{display:block;height:7px;border-radius:4px;background:var(--ia-tint,#96c878);opacity:.85}
   .rbp .more{font-size:11.5px;color:var(--ia-text-dim,#888);margin-top:6px}
   .rbp .more a{color:inherit}
+  .rbp-rail{margin-top:28px}
+  .rbp-rail .rbp-grid{display:block;border:1px solid var(--ia-border);border-radius:var(--ia-r-lg,12px);background:color-mix(in srgb,var(--ia-surface) 72%,transparent);overflow:hidden}
+  .rbp-rail .rbp{border-top:1px solid rgba(255,255,255,.045);padding:12px 14px}
+  .rbp-rail .rbp:first-child{border-top:0}
+  .rbp-rail .rbp-top a.nm{font-size:13.5px;font-weight:500}
+  .rbp-rail .rbp--number{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
+  .rbp-rail .rbp--number .rbp-top{margin:0;display:block;min-width:0}
+  .rbp-rail .rbp--number .rbp-top .rg{display:block;margin:2px 0 0}
+  .rbp-rail .rbp--number .num{font-size:15px;font-weight:600;letter-spacing:0;font-family:var(--ia-font-mono);grid-column:2;grid-row:1}
+  .rbp-rail .rbp--number .lb{display:none}
+  .rbp-rail a.rbp-none{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;color:var(--ia-text-muted);font-size:13px;text-decoration:none}
+  .rbp-rail a.rbp-none:hover{background:var(--ia-hover);color:var(--ia-text)}
 </style>
-<div class="rbp-wrap">
+<div class="rbp-wrap{{ $rbRail ? ' rbp-rail' : '' }}">
+  @if ($rbRail)
+    <div class="sd-sec-h"><div><h2>Pinned reports</h2><span title="Refreshed every 15 minutes. Pin or unpin under Reports › Custom › Share.">yours only</span></div>@if ($rbCanReports)<a class="sd-link" href="{{ route('tenant.reports.custom') }}">Reports →</a>@endif</div>
+  @else
   <div class="rbp-h"><h2>Pinned reports</h2><span>yours only · refreshed every 15 minutes · pin or unpin under Reports › Custom › Share</span></div>
+  @endif
   <div class="rbp-grid">
+    @if (! count($rbPins))
+      <a class="rbp-none" href="{{ route('tenant.reports.custom') }}"><span>Pin a report to see it here</span><span aria-hidden="true">→</span></a>
+    @endif
     @foreach($rbPins as $pin)
       @php $link = route('tenant.reports.custom', ['open' => $pin['id']]); $tb = $pin['table']; @endphp
-      <div class="rbp">
+      <div class="rbp rbp--{{ ! empty($pin['locked']) || $pin['error'] || ! $tb || $tb['count'] === 0 ? 'note' : $pin['as'] }}">
         <div class="rbp-top"><a class="nm" href="{{ $link }}">{{ $pin['name'] }}</a><span class="rg">{{ $pin['range'] ?? '' }}</span></div>
         @if(!empty($pin['locked']))
           <div class="lb"><span style="display:inline-flex;vertical-align:-2px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Part of extended reports. It shows again when the shop has them. <a href="{{ $link }}">What's included</a></div>

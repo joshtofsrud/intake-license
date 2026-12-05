@@ -209,7 +209,7 @@
           <input type="color" id="ob-color" class="color-swatch" value="{{ $tenant->accent_color ?: '#D4FF3F' }}">
           <code class="color-hex" id="ob-color-hex">{{ $tenant->accent_color ?: '#D4FF3F' }}</code>
         </div>
-        <div class="helper">Used for buttons and accents on your booking page.</div>
+        <div class="helper">Buttons and links on your website, booking page and customer emails.</div>
       </div>
     </div>
 

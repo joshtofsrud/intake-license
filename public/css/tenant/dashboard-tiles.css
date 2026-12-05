@@ -53,9 +53,9 @@
   border-color: var(--ia-border-strong, #2a2a2a);
   transform: translateY(-1px);
 }
-.ia-dash-tile--tone-red    { border-left: 3px solid #F87171; }
-.ia-dash-tile--tone-amber  { border-left: 3px solid #F59E0B; }
-.ia-dash-tile--tone-blue   { border-left: 3px solid #5fa8dc; }
+.ia-dash-tile--tone-red    { border-left: 3px solid var(--ia-bad, #f87171); }
+.ia-dash-tile--tone-amber  { border-left: 3px solid var(--ia-warn, #fbbf24); }
+.ia-dash-tile--tone-blue   { border-left: 3px solid var(--ia-info, #8fb4f5); }
 .ia-dash-tile--tone-violet { border-left: 3px solid #A78BFA; }
 
 .ia-dash-tile-head {
@@ -77,9 +77,9 @@
   margin-bottom: 6px;
   font-feature-settings: 'tnum';
 }
-.ia-dash-tile-count--red    { color: #F87171; }
-.ia-dash-tile-count--amber  { color: #F59E0B; }
-.ia-dash-tile-count--blue   { color: #5fa8dc; }
+.ia-dash-tile-count--red    { color: var(--ia-bad, #f87171); }
+.ia-dash-tile-count--amber  { color: var(--ia-warn, #fbbf24); }
+.ia-dash-tile-count--blue   { color: var(--ia-info, #8fb4f5); }
 .ia-dash-tile-count--violet { color: #A78BFA; }
 
 .ia-dash-tile-desc {
@@ -210,8 +210,8 @@
   background: rgba(255,255,255,0.05);
 }
 .ia-dash-today-tile .schedule-row.now {
-  background: rgba(190,242,100,0.06);
-  border: 1px solid rgba(190,242,100,0.18);
+  background: color-mix(in srgb, var(--ia-tint, #96c878) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ia-tint, #96c878) 22%, transparent);
   padding: 8px 11px;
 }
 .ia-dash-today-tile .schedule-row .time {
@@ -238,9 +238,9 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.ia-dash-today-tile .status--confirmed   { background: rgba(95,168,220,0.15); color: #5fa8dc; }
-.ia-dash-today-tile .status--pending     { background: rgba(245,158,11,0.15); color: #F59E0B; }
-.ia-dash-today-tile .status--in-progress { background: rgba(190,242,100,0.15); color: var(--ia-accent); }
+.ia-dash-today-tile .status--confirmed   { background: color-mix(in srgb, var(--ia-info, #8fb4f5) 15%, transparent); color: var(--ia-info, #8fb4f5); }
+.ia-dash-today-tile .status--pending     { background: color-mix(in srgb, var(--ia-warn, #fbbf24) 15%, transparent); color: var(--ia-warn, #fbbf24); }
+.ia-dash-today-tile .status--in-progress { background: color-mix(in srgb, var(--ia-info, #8fb4f5) 15%, transparent); color: var(--ia-info, #8fb4f5); }
 
 /* ─────────────────────────────────────────────── */
 /*   GROWTH TILES                                  */
@@ -293,8 +293,8 @@
   font-weight: 700;
   margin-bottom: 12px;
 }
-.ia-dash-growth-tile .delta.up   { color: #4ade80; }
-.ia-dash-growth-tile .delta.down { color: #F87171; }
+.ia-dash-growth-tile .delta.up   { color: var(--ia-good, #4ade80); }
+.ia-dash-growth-tile .delta.down { color: var(--ia-bad, #f87171); }
 .ia-dash-growth-tile .delta.flat { color: var(--ia-text-muted); }
 .ia-dash-growth-tile .delta .vs {
   color: var(--ia-text-muted);
@@ -334,8 +334,8 @@
   border-radius: 50%;
   flex-shrink: 0;
 }
-.ia-dash-growth-tile--health .dot--ok   { background: #4ade80; }
-.ia-dash-growth-tile--health .dot--warn { background: #F59E0B; }
+.ia-dash-growth-tile--health .dot--ok   { background: var(--ia-good, #4ade80); }
+.ia-dash-growth-tile--health .dot--warn { background: var(--ia-warn, #fbbf24); }
 .ia-dash-growth-tile--health .dot--err  { background: var(--ia-text-muted); }
 .ia-dash-growth-tile--health .health-label {
   color: var(--ia-text);
@@ -420,9 +420,9 @@
   background: var(--ia-accent);
   color: #0a0a0a;
 }
-.ia-dash-launcher-tile .nudge--amber { background: #F59E0B; color: #0a0a0a; }
-.ia-dash-launcher-tile .nudge--blue  { background: #5fa8dc; color: #0a0a0a; }
-.ia-dash-launcher-tile .nudge--rose  { background: #F87171; color: #fff; }
+.ia-dash-launcher-tile .nudge--amber { background: var(--ia-warn, #fbbf24); color: #0a0a0a; }
+.ia-dash-launcher-tile .nudge--blue  { background: var(--ia-info, #8fb4f5); color: #0a0a0a; }
+.ia-dash-launcher-tile .nudge--rose  { background: var(--ia-bad, #f87171); color: #0a0a0a; }
 
 /* ─────────────────────────────────────────────── */
 /*   mobile home polish         */

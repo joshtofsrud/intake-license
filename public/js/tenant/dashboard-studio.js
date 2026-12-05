@@ -2,7 +2,8 @@
  *
  * Motion runs once on load: blocks fade up as they reach the view, tile
  * colours spread and charts draw, numbers count up, queue rows below the fold
- * come in soft and sharpen, and the header frosts once the page scrolls.
+ * come in soft and sharpen, and the rental desk's header frosts once the page
+ * scrolls (the dashboard's header no longer sticks; the top bar does).
  * Nothing moves for people whose device asks for less motion.
  *
  * The queue filters, the picked job's details, the multi-asset list, and a
@@ -47,7 +48,8 @@
     });
     endCap();
     var head = $('#sdHead');
-    if (head) head.classList.toggle('frost', window.scrollY > 24 && innerWidth > 1023);
+    // the dashboard's header no longer sticks (the top bar does); the rental desk's still frosts
+    if (head) head.classList.toggle('frost', !root.classList.contains('sd-dash') && window.scrollY > 24 && innerWidth > 1023);
   }
   function count(tile) {
     $$('[data-count]', tile).forEach(function (el) {
@@ -136,7 +138,7 @@
     }
     if (typeof capAll === 'function') { capOpen.queue = false; capAll(); }
     var selRow = $('.sd-row[data-i="' + sel + '"]', list);
-    if (!selRow || selRow.hidden) { if (firstShown !== null) pick(firstShown); else detail(-1); }
+    if (!selRow || selRow.hidden) { if (inline()) unpick(); else if (firstShown !== null) pick(firstShown); else detail(-1); }
   }
   // "End of …" draws itself in once it comes into view, putting a full stop on the list
   function endCap() {
@@ -145,7 +147,11 @@
     var r = end.getBoundingClientRect(), lb = lst ? lst.getBoundingClientRect().bottom : innerHeight;
     if (r.top < Math.min(innerHeight, lb) - 4 && r.bottom > 0) end.classList.add('in');
   }
+  // MARKER-UNIFIED-ADMIN: on a desktop the dashboard opens a job's details under its row, and a second click closes them
+  function inline() { return root.classList.contains('sd-dash') && innerWidth >= 1024; }
+  function unpick() { sel = -1; $$('.sd-row.sel').forEach(function (r) { r.classList.remove('sel'); }); detail(-1); }
   function pick(i, byHand) {
+    if (byHand && inline() && i === sel) { unpick(); return; }
     sel = i;
     $$('.sd-row').forEach(function (r) { r.classList.toggle('sel', +r.dataset.i === i); });
     detail(i);
@@ -162,7 +168,7 @@
   function placeDetail() {
     var box = $('#sdDetail'); if (!box || !isDash) return;
     var home = box.closest('.sd-queue') || $('.sd-queue'), row = $('.sd-row.sel');
-    if (isTablet() && row && !row.hidden) { if (row.nextElementSibling !== box) row.after(box); }
+    if ((isTablet() || inline()) && row && !row.hidden) { if (row.nextElementSibling !== box) row.after(box); }
     else if (home && box.parentElement !== home) { home.appendChild(box); }
   }
   function sheetDress() {
@@ -289,6 +295,16 @@
     chips.forEach(function (c) { c.hidden = false; });
     more.hidden = true; less.hidden = true;
     if (innerWidth < 1024) return;
+    if (isDash) {
+      // a list on a desktop: the first five, then one row for the rest
+      var top = 5;
+      if (chips.length <= top) return;
+      if (ny.classList.contains('open')) { less.hidden = false; return; }
+      for (var k = top; k < chips.length; k++) chips[k].hidden = true;
+      $('.n', more).textContent = '+' + (chips.length - top);
+      more.hidden = false;
+      return;
+    }
     if (ny.classList.contains('open')) { less.hidden = false; return; }
     var w = rail.clientWidth, gap = 8, used = 0, cut = -1;
     more.hidden = false; var mw = more.offsetWidth + gap; more.hidden = true;
@@ -309,7 +325,7 @@
     else if (e.target.closest('[data-ny-less]')) { ny.classList.remove('open'); nyFit(); var m = $('[data-ny-more]', ny); if (m && !m.hidden) m.focus(); }
   });
   function nyPop(chip) {
-    if (!pop || !chip.dataset.desc) return;
+    if (!pop || !chip.dataset.desc || inline()) return; // the list already says it
     pop.innerHTML = '<p>' + esc(chip.dataset.desc) + '</p><small>Opens ' + esc(chip.dataset.opens) + '</small>';
     pop.classList.add('ny');
     pop.hidden = false;
@@ -351,7 +367,7 @@
         readData();
         var keep = filter;
         $$('.sd-seg button').forEach(function (x) { x.classList.toggle('on', x.dataset.f === keep); });
-        if (!data[sel]) sel = 0;
+        if (!data[sel]) sel = inline() ? -1 : 0;
         applyFilter();
         $$('.sd-row').forEach(function (r) { r.classList.toggle('sel', +r.dataset.i === sel); });
         detail(sel);
@@ -369,7 +385,7 @@
 
   // ------------------------------------------------------------------ start
   readData();
-  if (data.length) { pick(0); applyFilter(); }
+  if (data.length) { if (inline()) unpick(); else pick(0); applyFilter(); }
   var listEl = $('#sdList');
   if (listEl) listEl.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; check(); hidePop(); }); }, { passive: true });
   markBelow();

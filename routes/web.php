@@ -495,7 +495,6 @@ Route::post('webhooks/twilio/inbound', [\App\Http\Controllers\Webhooks\TwilioInb
 
             // per-person light/dark. Sits above the
             // location gate so the toggle works before a location is picked.
-            Route::post('/theme',            [TenantControllers\ThemeController::class, 'set'])->name('theme.set');
             Route::post('/sidebar-style',    [TenantControllers\ThemeController::class, 'sidebar'])->name('sidebar.set');
             Route::post('/nav-pins',         [TenantControllers\ThemeController::class, 'navPins'])->name('nav.pins'); // MARKER-NAV-PINS
 

@@ -73,6 +73,11 @@ class BlockRegistry
                 'reads' => 'Appointments, opening hours, pickups and drop-offs', 'desc' => "The month shaded by how busy each day is, then today's timeline with Next up (time-slot shops) or how full today is with the drop-offs (drop-off shops).", 'access' => ['any' => ['schedule']], 'title' => 'Today', 'needs' => ['studio']],
             'studio_queue' => ['name' => 'Queue and details', 'origin' => 'studio', 'view' => 'tenant.dashboard.blocks.studio-queue',
                 'reads' => 'Appointments', 'desc' => 'Open appointments by status, oldest first, with the picked one\'s details and actions beside them (under it on a tablet, in a sheet on a phone).', 'access' => ['any' => ['schedule']], 'title' => 'Queue', 'needs' => ['studio']],
+            // MARKER-UNIFIED-ADMIN
+            'studio_special_orders' => ['name' => 'Special orders', 'origin' => 'studio', 'view' => 'tenant.dashboard.blocks.studio-special-orders',
+                'reads' => 'Special orders', 'desc' => 'The five open special orders that need someone first: late from the vendor, arrived and waiting, still to order, then on their way. Each row opens its order.', 'access' => ['any' => ['special_orders']], 'title' => 'Special orders', 'needs' => ['studio']],
+            'pinned_reports' => ['name' => 'Pinned reports', 'origin' => 'studio', 'view' => 'tenant.dashboard.blocks.pinned-reports',
+                'reads' => 'The reports each person pinned', 'desc' => "A person's own pinned reports as one panel: a single figure is one line, a chart or table sits under its name. Without this block the pins show under the page.", 'access' => [], 'needs' => []],
         ];
     }
 

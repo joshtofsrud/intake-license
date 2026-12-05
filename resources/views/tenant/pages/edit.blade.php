@@ -246,7 +246,8 @@ body.ia-theme-b .pb2-preview-frame-wrap {
    right edge. position:fixed sidesteps the layout padding entirely. */
 .pb2-shell {
   position: fixed;
-  top: 0;
+  /* MARKER-UNIFIED-ADMIN: starts under the top bar (0 on phones) */
+  top: var(--ia-top-h, 0px);
   /* was a hardcoded 220px, which meant collapsing
      the sidebar left the builder exactly where it was. */
   left: var(--ia-sidebar-w, 220px);

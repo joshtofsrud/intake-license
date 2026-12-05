@@ -83,7 +83,7 @@
 /* ============================================================
    Add-registration — DESKTOP sticky form
    ============================================================ */
-.cl-add-reg-form{padding:14px 16px;border-bottom:0.5px solid var(--ia-border);background:var(--ia-surface-2);position:sticky;top:0;z-index:5}
+.cl-add-reg-form{padding:14px 16px;border-bottom:0.5px solid var(--ia-border);background:var(--ia-surface-2);position:sticky;top:var(--ia-top-h,0px);z-index:5}
 .cl-add-reg-grid{display:grid;grid-template-columns:1fr 160px auto;gap:8px;align-items:end}
 .cl-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-muted);font-weight:500;margin-bottom:5px}
 .cl-input,.cl-select{padding:8px 11px;background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);color:var(--ia-text);font-size:13px;outline:none;transition:border var(--ia-t);width:100%;font-family:inherit}

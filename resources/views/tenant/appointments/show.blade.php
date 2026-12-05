@@ -545,40 +545,7 @@
 {{-- MARKER-APPT-STUDIO: Studio header. Status, the next step and the
      print / reschedule actions live here on desktop; the phone keeps its own
      summary and three-button bar below. --}}
-@php
-  $hdStatus  = (string) $appointment->status;
-  $hdSteps   = \App\Support\AppointmentStatus::pipeline();
-  $hdIdx     = array_search($hdStatus, $hdSteps, true);
-  $hdNext    = ($hdIdx !== false && isset($hdSteps[$hdIdx + 1])) ? $hdSteps[$hdIdx + 1] : null;
-  $hdAllowed = \App\Support\AppointmentStatus::TRANSITIONS[$hdStatus] ?? [];
-  if ($hdNext && ! in_array($hdNext, $hdAllowed, true)) { $hdNext = null; }
-  $hdVerb    = ['confirmed' => 'Confirm', 'in_progress' => 'Start work', 'completed' => 'Mark completed'];
-  $hdTone    = match (\App\Support\AppointmentStatus::role($hdStatus)) {
-    'awaiting' => 'due', 'scheduled' => 'res', 'active' => 'going', 'done' => 'done', 'cancelled' => 'late', default => 'off',
-  };
-  $hdRes     = ($availableResources ?? collect())->firstWhere('id', $appointment->resource_id);
-  $hdTime    = $appointment->appointment_time ? \Carbon\Carbon::parse($appointment->appointment_time)->format('g:i A') : null;
-@endphp
-<header class="sd-head appt-head ap-head">
-  <div class="sd-head-l">
-    <div class="rf-crumb"><a href="{{ route('tenant.appointments.index') }}">Appointments</a> / <span class="rf-mono">{{ $appointment->ra_number }}</span></div>
-    <h1 class="sd-hi">{{ $appointment->customerName() }}<span class="rf-hpill"><span class="rf-st {{ $hdTone }}">{{ $statusLabels[$hdStatus] ?? ucfirst(str_replace('_', ' ', $hdStatus)) }}</span></span></h1>
-    <p class="sd-sub"><span class="rf-mono">{{ $appointment->ra_number }}</span> · {{ $appointment->appointment_date->format('D, M j') }}@if($hdTime) · {{ $hdTime }}@endif · {{ $apptIsTimeSlots ? 'Appointment' : 'Work order' }}@if($hdRes) · {{ $hdRes->name }}@endif</p>
-  </div>
-  <div class="sd-head-r">
-    @if(data_get(tenant()->settings, 'work_order_tag.enabled', true) || $apptIsTimeSlots)
-      <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm" onclick="window.openPrintComposer ? openPrintComposer('appointment', '{{ $appointment->id }}', {type:'tag', number:'{{ $appointment->ra_number }}'}) : (window.openTagModal && openTagModal())">Print &amp; send</button>
-    @endif
-    @unless(\App\Support\AppointmentStatus::isTerminal($hdStatus))
-      <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm" data-am-proxy=".appt-b-reschedule-btn">Reschedule</button>
-      @if($hdNext)
-        <button type="button" class="ia-btn ia-btn--primary ia-btn--sm" data-am-proxy='.appt-progress-step[data-status="{{ $hdNext }}"]'>{{ $hdVerb[$hdNext] ?? 'Mark ' . ($statusLabels[$hdNext] ?? $hdNext) }} →</button>
-      @endif
-    @else
-      <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm" data-am-proxy=".appt-reopen-btn">Reopen</button>
-    @endunless
-  </div>
-</header>
+@include('tenant.appointments._studio_head', ['apStepSel' => '.appt-progress-step', 'apReopenSel' => '.appt-reopen-btn', 'apHeadClass' => 'appt-head'])
 
 {{-- a bent rule says so on the record it produced. --}}
 @if($appointment->isOverride())
@@ -974,7 +941,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var rows = [
     ['services', 'Services',  function () { return 'Edit'; }],
     ['resource', 'Resource',  function (c) { var w = c.querySelector('.sidebar-stat-value'); return w ? w.textContent.trim() : ''; }],
-    ['details',  document.documentElement.dataset.apptTimeslots === '1' ? 'Details' : 'Work order', function () { return ''; }],
+    ['details',  document.documentElement.dataset.apptTimeslots === '1' ? 'Details' : 'Work order details', function () { return ''; }],
     ['products', 'Products',  function (c) { return none(count('tr.part-row', c)); }],
     ['so',       'Special orders', function (c) { return none(count('tbody tr', c)); }],
     ['charges',  'Extra charges',  function (c) { return none(count('.appt-charge-row', c)); }],
@@ -1091,7 +1058,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </a>
         @if($appointment->responses->isNotEmpty())
           <button type="button"
-                  class="ia-btn ia-btn--primary ia-btn--sm appt-b-cust-details-btn"
+                  class="ia-btn ia-btn--secondary ia-btn--sm appt-b-cust-details-btn"
                   style="width:100%;justify-content:center;margin-top:6px">
             View booking notes →
           </button>
@@ -1457,6 +1424,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
     @endif
+    @include('tenant.appointments._studio_facts')
 
     </div>
 
@@ -1819,94 +1787,79 @@ document.addEventListener('DOMContentLoaded', function () {
 
     {{-- work order card has its own condition: it used to wrap the special
          orders block too, which hid special orders from shops with no work-order fields. --}}
-    @if($appointment->workOrderFields && $appointment->workOrderFields->isNotEmpty())
+    {{-- MARKER-UNIFIED-ADMIN: Work order details. Opened with the arrow, not an
+         Edit button: the note for this job and the shop's work order fields,
+         editable in place, saved with the button. Always here on a work order
+         (the note needs no fields); time-slot shops see it once they have fields. --}}
     @php
+      $woFields    = $appointment->workOrderFields ?? collect();
       $responsesByFieldId = $appointment->workOrderResponses->keyBy('field_id');
-      $identifierField = $appointment->workOrderFields->firstWhere('is_identifier', true);
-      $identifierValue = $identifierField ? ($responsesByFieldId[$identifierField->id]->response_value ?? null) : null;
-      $nonIdentifierFields = $appointment->workOrderFields->filter(fn($f) => !$f->is_identifier);
+      $woIdField   = $woFields->firstWhere('is_identifier', true);
+      $woIdValue   = $woIdField ? ($responsesByFieldId[$woIdField->id]->response_value ?? null) : null;
+      $woFilled    = $woFields->filter(fn ($f) => ! empty($responsesByFieldId[$f->id]->response_value ?? null))->count();
+      $woNote      = trim((string) $appointment->staff_notes);
+      $woHint      = collect([
+          $woIdValue,
+          $woFields->isNotEmpty() ? ($woFilled ? $woFilled . ' of ' . $woFields->count() . ' filled' : 'nothing filled in yet') : null,
+          $woNote !== '' ? '1 note' : null,
+      ])->filter()->implode(' · ');
+      $woOpen      = $woFilled > 0 || $woNote !== '';
     @endphp
-        <div class="ia-card" id="work-order-card" style="order:50">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:0.5px solid var(--ia-border)">
-        <div class="appt-section-label" style="margin-bottom:0">{{ $apptIsTimeSlots ? 'Details' : 'Work order' }}</div>
-        <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" id="wo-edit-toggle">Edit</button>
-      </div>
-
-      {{-- Display mode --}}
-      <div id="wo-display">
-        @if($identifierField && $identifierValue)
-          <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:0.5px solid var(--ia-border)">
-            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-muted);font-weight:500;margin-bottom:6px">
-              {{ $identifierField->label }}
+    @if(! $apptIsTimeSlots || $woFields->isNotEmpty())
+    <div class="ia-card ap-det{{ $woOpen ? ' is-open' : '' }}" id="work-order-card" style="order:50">
+      <button type="button" class="ap-det-h" id="wo-det-toggle" aria-expanded="{{ $woOpen ? 'true' : 'false' }}" aria-controls="wo-det-body">
+        <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2.5 4.5 6 8 9.5 4.5" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{{ $apptIsTimeSlots ? 'Details' : 'Work order details' }}</span>
+        <span class="ap-det-hint" id="wo-det-hint">{{ $woHint }}</span>
+      </button>
+      <div class="ap-det-b" id="wo-det-body" @if(! $woOpen) hidden @endif>
+        <form id="wo-edit-form" method="POST" action="{{ $updateUrl }}" data-update-url="{{ $updateUrl }}" novalidate>
+          @csrf @method('PATCH')
+          <input type="hidden" name="op" value="save_work_order">
+          <div class="ap-det-f">
+            <div class="full">
+              <label class="ia-form-label" for="wo-item-note">Note for this {{ $apptIsTimeSlots ? 'appointment' : 'work order' }}</label>
+              <textarea name="item_note" id="wo-item-note" class="ia-input" rows="3" maxlength="1000" placeholder="What to know before starting. Staff only; it prints on the tag.">{{ $appointment->staff_notes }}</textarea>
             </div>
-            <div class="ia-mono" style="font-size:18px;font-weight:500;letter-spacing:.02em">
-              {{ $identifierValue }}
-            </div>
-          </div>
-        @endif
-
-        @php
-          $filledNonIdentifier = $nonIdentifierFields->filter(fn($f) => !empty($responsesByFieldId[$f->id]->response_value ?? null));
-        @endphp
-
-        @if($filledNonIdentifier->isEmpty() && (!$identifierField || !$identifierValue))
-          <p style="font-size:13px;opacity:.4">No work order details recorded yet.</p>
-        @elseif($filledNonIdentifier->isNotEmpty())
-          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px">
-            @foreach($filledNonIdentifier as $field)
-              <div>
-                <div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-muted);font-weight:500;margin-bottom:3px">
+            @foreach($woFields as $field)
+              @php $currentValue = $responsesByFieldId[$field->id]->response_value ?? ''; @endphp
+              <div class="{{ $field->field_type === 'textarea' ? 'full' : '' }}">
+                <label class="ia-form-label">
                   {{ $field->label }}
-                </div>
-                <div style="font-size:14px">{{ $responsesByFieldId[$field->id]->response_value }}</div>
+                  @if($field->is_identifier)
+                    <span class="ap-det-id" title="Jobs can be found by this">ID</span>
+                  @endif
+                  @if($field->is_required)
+                    <span class="ia-required">*</span>
+                  @endif
+                </label>
+                @if($field->field_type === 'textarea')
+                  <textarea name="values[{{ $field->id }}]" class="ia-input" rows="3" @if($field->is_required) required @endif>{{ $currentValue }}</textarea>
+                @elseif($field->field_type === 'number')
+                  <input type="number" name="values[{{ $field->id }}]" value="{{ $currentValue }}" class="ia-input" @if($field->is_required) required @endif>
+                @elseif($field->field_type === 'select')
+                  <select name="values[{{ $field->id }}]" class="ia-input" @if($field->is_required) required @endif>
+                    <option value="">—</option>
+                    @foreach(($field->options ?? []) as $opt)
+                      <option value="{{ $opt }}" @selected($currentValue === $opt)>{{ $opt }}</option>
+                    @endforeach
+                  </select>
+                @else
+                  <input type="text" name="values[{{ $field->id }}]" value="{{ $currentValue }}" class="ia-input{{ $field->is_identifier ? ' ia-mono' : '' }}" @if($field->is_required) required @endif>
+                @endif
+                @if($field->help_text)
+                  <div class="ap-det-help">{{ $field->help_text }}</div>
+                @endif
               </div>
             @endforeach
           </div>
-        @endif
-      </div>
-
-      {{-- Edit mode --}}
-      <form id="wo-edit-form" style="display:none" method="POST" action="{{ $updateUrl }}">
-        @csrf @method('PATCH')
-        <input type="hidden" name="op" value="save_work_order">
-
-        @foreach($appointment->workOrderFields as $field)
-          @php $currentValue = $responsesByFieldId[$field->id]->response_value ?? ''; @endphp
-          <div class="ia-form-group" style="margin-bottom:14px">
-            <label class="ia-form-label">
-              {{ $field->label }}
-              @if($field->is_identifier)
-                <span style="background:var(--ia-accent);color:var(--ia-accent-text);font-size:9px;font-weight:500;padding:1px 6px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:6px">ID</span>
-              @endif
-              @if($field->is_required)
-                <span class="ia-required">*</span>
-              @endif
-            </label>
-            @if($field->field_type === 'textarea')
-              <textarea name="values[{{ $field->id }}]" class="ia-input" rows="3" @if($field->is_required) required @endif>{{ $currentValue }}</textarea>
-            @elseif($field->field_type === 'number')
-              <input type="number" name="values[{{ $field->id }}]" value="{{ $currentValue }}" class="ia-input" @if($field->is_required) required @endif>
-            @elseif($field->field_type === 'select')
-              <select name="values[{{ $field->id }}]" class="ia-input" @if($field->is_required) required @endif>
-                <option value="">—</option>
-                @foreach(($field->options ?? []) as $opt)
-                  <option value="{{ $opt }}" @selected($currentValue === $opt)>{{ $opt }}</option>
-                @endforeach
-              </select>
-            @else
-              <input type="text" name="values[{{ $field->id }}]" value="{{ $currentValue }}" class="ia-input" @if($field->is_required) required @endif>
-            @endif
-            @if($field->help_text)
-              <div style="font-size:11px;opacity:.5;margin-top:3px">{{ $field->help_text }}</div>
-            @endif
+          <div class="ap-det-acts">
+            <button type="submit" class="ia-btn ia-btn--primary ia-btn--sm" id="wo-det-save">Save details</button>
+            <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm" id="wo-edit-cancel">Cancel</button>
+            <span class="ap-det-msg" id="wo-det-msg" role="status" aria-live="polite"></span>
           </div>
-        @endforeach
-
-        <div style="display:flex;gap:8px;margin-top:16px">
-          <button type="submit" class="ia-btn ia-btn--primary ia-btn--sm">Save</button>
-          <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" id="wo-edit-cancel">Cancel</button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
     @endif
 
@@ -2622,25 +2575,61 @@ document.addEventListener('keydown', function (e) {
     });
   }
 
-  // Work order edit mode toggle — wo-edit-toggle-bound
-  var woDisplay = document.getElementById('wo-display');
-  var woForm = document.getElementById('wo-edit-form');
-  var woToggle = document.getElementById('wo-edit-toggle');
-  var woCancel = document.getElementById('wo-edit-cancel');
-  if (woToggle && woForm && woDisplay) {
-    woToggle.addEventListener('click', function() {
-      woDisplay.style.display = 'none';
-      woForm.style.display = 'block';
-      woToggle.style.display = 'none';
+  // MARKER-UNIFIED-ADMIN: Work order details — opened with the arrow, saved in place.
+  // (The form used to post straight to the server and leave the browser on its reply.)
+  (function () {
+    var card = document.getElementById('work-order-card');
+    var form = document.getElementById('wo-edit-form');
+    if (!card || !form) return;
+    var head = document.getElementById('wo-det-toggle');
+    var body = document.getElementById('wo-det-body');
+    var msg  = document.getElementById('wo-det-msg');
+    var save = document.getElementById('wo-det-save');
+    var hint = document.getElementById('wo-det-hint');
+    var fields = form.querySelectorAll('[name^="values["]');
+    function snapshot() {
+      var o = {};
+      form.querySelectorAll('textarea, input:not([type=hidden]), select').forEach(function (el) { o[el.name] = el.value; });
+      return o;
+    }
+    var saved = snapshot();
+    function setOpen(on) {
+      card.classList.toggle('is-open', on);
+      body.hidden = !on;
+      head.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    function say(text, bad) { msg.textContent = text; msg.classList.toggle('bad', !!bad); }
+    function refreshHint() {
+      var bits = [], filled = 0, id = form.querySelector('.ia-mono[name^="values["]');
+      if (id && id.value.trim()) bits.push(id.value.trim());
+      fields.forEach(function (el) { if (el.value.trim()) filled++; });
+      if (fields.length) bits.push(filled ? filled + ' of ' + fields.length + ' filled' : 'nothing filled in yet');
+      var note = form.querySelector('[name="item_note"]');
+      if (note && note.value.trim()) bits.push('1 note');
+      hint.textContent = bits.join(' · ');
+    }
+    head.addEventListener('click', function () { setOpen(body.hidden); });
+    form.addEventListener('input', function () { say(''); });
+    document.getElementById('wo-edit-cancel').addEventListener('click', function () {
+      Object.keys(saved).forEach(function (k) { var el = form.elements[k]; if (el) el.value = saved[k]; });
+      say('');
+      setOpen(false);
     });
-  }
-  if (woCancel && woForm && woDisplay) {
-    woCancel.addEventListener('click', function() {
-      woForm.style.display = 'none';
-      woDisplay.style.display = 'block';
-      if (woToggle) woToggle.style.display = '';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      save.disabled = true; say('Saving…');
+      var fd = new FormData(form);
+      fetch(form.dataset.updateUrl, { method: 'POST', credentials: 'same-origin', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: fd })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
+        .then(function (res) {
+          save.disabled = false;
+          if (!res.ok) { say((res.d && res.d.message) || 'That didn\'t save. Try again.', true); return; }
+          saved = snapshot(); refreshHint(); say('Saved');
+        })
+        .catch(function () { save.disabled = false; say('That didn\'t save. Check your connection and try again.', true); });
     });
-  }
+  })();
 
   /* ===================================================================
      Products & Add-ons — picker, add, remove, quantity edit, custom item

@@ -27,6 +27,8 @@ class TenantAppointment extends Model
         'status','payment_status','payment_method',
         'stripe_payment_intent_id','paypal_order_id',
         'subtotal_cents','tax_cents','total_cents','paid_cents','staff_notes',
+        // the work order's identifier field (serial, tag…), copied here so lists and search can find the job by it
+        'identifier','identifier_label',
         'discount_cents','discount_code','discount_redemption_id',
         'invoice_note','invoice_terms',
         'needs_time_review',

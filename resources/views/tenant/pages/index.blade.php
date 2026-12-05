@@ -429,7 +429,7 @@
   .sp-switch input{position:absolute;opacity:0;width:0;height:0}
   .sp-track{position:absolute;inset:0;border-radius:99px;background:rgba(127,127,127,.3);transition:background .16s}
   .sp-track::after{content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .16s}
-  .sp-switch input:checked + .sp-track{background:var(--ia-accent)}
+  .sp-switch input:checked + .sp-track{background:var(--ia-switch-on, #5a9a2e)}
   .sp-switch input:checked + .sp-track::after{transform:translateX(19px)}
   .sp-switch input:focus-visible + .sp-track{outline:2px solid var(--ia-accent);outline-offset:2px}
 

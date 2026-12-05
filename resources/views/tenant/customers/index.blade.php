@@ -784,7 +784,7 @@ body.ia-theme-b .cust-sort-row:active { background: rgba(0,0,0,.04); }
     content:''; position:absolute; top:2px; left:2px; width:15px; height:15px;
     border-radius:50%; background:#fff; transition:transform .12s;
   }
-  .cm-toggle input:checked + span { background: var(--ia-accent); }
+  .cm-toggle input:checked + span { background: var(--ia-switch-on, #5a9a2e); }
   .cm-toggle input:checked + span::after { transform: translateX(15px); }
   .cm-toggle input:disabled + span { opacity:.3; cursor:not-allowed; }
 </style>

@@ -232,7 +232,7 @@
           </div>
 
           <div class="ob-field">
-            <label class="ob-label">Accent color</label>
+            <label class="ob-label">Brand color</label>
             <div class="ob-color-row">
               <input type="color" id="ob-color"
                      value="{{ $currentTenant->accent_color ?: '#BEF264' }}">
@@ -240,7 +240,7 @@
                      value="{{ $currentTenant->accent_color ?: '#BEF264' }}"
                      style="flex:1; font-family: ui-monospace, monospace;">
             </div>
-            <div class="ob-hint">Used for buttons, highlights, and brand accents.</div>
+            <div class="ob-hint">Buttons and links on your website, booking page and customer emails.</div>
           </div>
         </section>
 

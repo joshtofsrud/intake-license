@@ -12,10 +12,6 @@
   $currencies = ['USD'=>'$','CAD'=>'CA$','GBP'=>'£','EUR'=>'€','AUD'=>'A$','NZD'=>'NZ$'];
   $fonts      = ['Inter','Poppins','DM Sans','Nunito','Lato','Raleway','Montserrat','Playfair Display','Merriweather'];
 
-  // Admin theme stored in settings JSON. Default to 'c' (dark).
-  $adminTheme = $s['admin_theme'] ?? 'c';
-  if ($adminTheme === 'a') $adminTheme = 'c';
-
   // Notification toggles default to ON via Tenant::notificationEnabled().
   $notifyBookingEmail = $currentTenant->notificationEnabled('booking_confirmation_email');
   $notifyBookingSms   = $currentTenant->notificationEnabled('booking_confirmation_sms');
@@ -117,10 +113,12 @@
 
 /* Save bar — sticky at top of pane, dims when no changes */
 .set-savebar {
-  position:sticky; top:0; z-index:5;
-  background:var(--ia-bg);
-  margin:-6px -6px 16px;
-  padding:10px 6px;
+  position:sticky; top:var(--ia-top-h, 0px); z-index:5;
+  background:var(--ia-glass, var(--ia-bg));
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-radius:12px;
+  margin:-6px -12px 16px;
+  padding:10px 12px;
   border-bottom:0.5px solid transparent;
   display:flex; align-items:center; justify-content:space-between;
   gap:12px; flex-wrap:wrap;
@@ -201,7 +199,7 @@
   cursor:pointer; border:none; outline:none;
   transition:background .12s; flex-shrink:0;
 }
-.prov-toggle-btn.on { background:var(--ia-accent); }
+.prov-toggle-btn.on { background:var(--ia-switch-on, #5a9a2e); }
 .prov-toggle-btn::after {
   content:''; position:absolute; top:3px; left:3px;
   width:16px; height:16px; border-radius:50%;
@@ -243,31 +241,6 @@
   margin-bottom:8px; display:inline-block;
 }
 .logo-preview-dark img { height:32px; }
-
-/* Theme picker (appearance tab) */
-.theme-grid {
-  display:grid; grid-template-columns:repeat(2,1fr);
-  gap:12px; margin-top:8px; max-width:420px;
-}
-.theme-card {
-  border:0.5px solid var(--ia-border);
-  border-radius:var(--ia-r-lg);
-  padding:14px; cursor:pointer; transition:all .12s;
-  position:relative;
-}
-.theme-card:hover { border-color:var(--ia-accent); }
-.theme-card.selected { border-color:var(--ia-accent); background:var(--ia-accent-soft); }
-.theme-card input { position:absolute; opacity:0; width:0; height:0; }
-.theme-preview {
-  height:60px; border-radius:var(--ia-r-md);
-  overflow:hidden; margin-bottom:8px; display:flex;
-}
-.theme-label { font-size:12px; font-weight:500; text-align:center; }
-.preview-b-wrap { flex:1; display:flex; flex-direction:column; }
-.preview-b-top  { height:12px; background:#ffffff; border-bottom:0.5px solid #e8e8e4; }
-.preview-b-main { flex:1; background:#ffffff; }
-.preview-c-side { width:35%; background:#0c0c0c; }
-.preview-c-main { flex:1; background:#111111; }
 
 /* SMS test status flash */
 .sms-test-status {
@@ -899,7 +872,7 @@
         </div>
       @endif
       @foreach([
-        ['accent_color', 'Accent color', $currentTenant->accent_color ?? '#BEF264', 'Used for buttons, links, and active states'],
+        ['accent_color', 'Brand color', $currentTenant->accent_color ?? '#BEF264', 'Buttons and links on your website, booking form and customer emails. Intake admin keeps its own colors.'],
         ['text_color',   'Text color',   $currentTenant->text_color   ?? '#111111', 'Main body text on your booking form'],
         ['bg_color',     'Background',   $currentTenant->bg_color     ?? '#ffffff', 'Page background on your booking form'],
       ] as [$name, $label, $value, $hint])

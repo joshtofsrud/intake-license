@@ -1795,6 +1795,22 @@ class AppointmentController extends Controller
                 }
             }
 
+            // MARKER-UNIFIED-ADMIN: the note that sits with the details. One per item
+            // when the job has several; otherwise it is the job's own staff note
+            // (the one that prints on the tag).
+            if ($request->has('item_note')) {
+                $note = trim((string) $request->input('item_note'));
+                if (mb_strlen($note) > 1000) {
+                    return response()->json(['ok' => false, 'message' => 'Keep the note under 1,000 characters.'], 422);
+                }
+                if ($assetId) {
+                    \App\Models\Tenant\TenantAppointmentAsset::where('appointment_id', $appointment->id)
+                        ->where('id', $assetId)->update(['note' => $note !== '' ? $note : null]);
+                } else {
+                    $appointment->update(['staff_notes' => $note !== '' ? $note : null]);
+                }
+            }
+
             // Load fields once so we can snapshot labels and detect the identifier
             $fields = \App\Models\Tenant\TenantWorkOrderField::where('tenant_id', $tenant->id)
                 ->whereIn('id', array_keys($values))

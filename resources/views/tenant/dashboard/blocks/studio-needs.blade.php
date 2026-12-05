@@ -19,13 +19,16 @@
   };
 @endphp
 <section class="sd-ny{{ $nyCards->isEmpty() ? ' clear' : '' }}" id="sdNy" aria-label="Needs you" data-sd-live="needs">
+  {{-- MARKER-UNIFIED-ADMIN: on a desktop this is a list (count, what it is, how soon), most urgent first; phones keep the row of chips --}}
+  @php $nyWhen = ['red' => 'Urgent', 'amber' => 'Today', 'violet' => 'When you can', 'blue' => 'Heads up']; @endphp
+  <div class="sd-sec-h sd-ny-sec"><div><h2>Needs you</h2><span>most urgent first</span></div></div>
   @if ($nyCards->isNotEmpty())
     <div class="sd-ny-h"><b>{{ $nyCards->count() }}</b>{{ $nyCards->count() === 1 ? 'needs you' : 'need you' }}</div>
     <div class="sd-ny-rail" id="sdNyRail">
       @foreach ($nyCards as $i => $c)
         <a class="sd-chip {{ in_array($c['tone'] ?? '', ['red', 'amber', 'violet', 'blue'], true) ? $c['tone'] : 'amber' }}" href="{{ $c['link'] ?? '#' }}" style="--i:{{ $i }}"
            data-desc="{{ $c['desc'] ?? '' }}" data-opens="{{ $nyOpens($c['link'] ?? null) }}"
-           aria-label="{{ $c['count'] }} {{ $c['title'] ?? '' }}: {{ $c['desc'] ?? '' }}"><span class="n">{{ $c['count'] }}</span>{{ $c['title'] ?? '' }}<span class="ar" aria-hidden="true">→</span></a>
+           aria-label="{{ $c['count'] }} {{ $c['title'] ?? '' }}: {{ $c['desc'] ?? '' }}"><span class="n">{{ $c['count'] }}</span><span class="tx"><span class="t">{{ $c['title'] ?? '' }}</span><span class="m">{{ $c['desc'] ?? '' }}</span></span><span class="when">{{ $nyWhen[$c['tone'] ?? ''] ?? 'Today' }}</span><span class="ar" aria-hidden="true">→</span></a>
       @endforeach
       <button type="button" class="sd-chip more" data-ny-more hidden><span class="n">+0</span>more</button>
       <button type="button" class="sd-chip more less" data-ny-less hidden>Show less</button>

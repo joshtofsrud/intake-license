@@ -8,9 +8,9 @@ use App\Services\ThemeSettingsService;
  * ThemeOverrideHelper — emits a <style> block for the active theme.
  *
  * Reads published values from ThemeSettingsService and writes them as
- * CSS variables under the appropriate `html.ia-theme-X` selector. Higher
- * specificity than the `body.ia-theme-X` rules in the static CSS files,
- * so DB values win when present. Empty array = empty output = no override.
+ * CSS variables under `body.ia-theme-c`. Same specificity as the rules in
+ * theme-c.css but later in the page, so DB values win when present.
+ * Empty array = empty output = no override.
  *
  * Output is plain text containing escaped values; not user input, but we
  * still strip quotes/newlines defensively.
@@ -28,7 +28,9 @@ class ThemeOverrideHelper
 
         $css = '';
         foreach ($all as $theme => $tokens) {
-            if (empty($tokens)) {
+            // MARKER-UNIFIED-ADMIN: one admin look. Rows left over from the
+            // retired light theme are not written out.
+            if ($theme !== AdminLook::THEME || empty($tokens)) {
                 continue;
             }
             $css .= "body.ia-theme-{$theme} {\n";

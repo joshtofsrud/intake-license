@@ -25,6 +25,7 @@
     </div>
   @else
     <div class="sd-list" id="sdList">
+      <div class="sd-list-h" aria-hidden="true"><span></span><span>Customer</span><span>Work</span><span>Status</span><span>Open</span></div>
       @foreach ($q['rows'] as $i => $r)
         <div class="sd-row sd-g-{{ $r['group'] }}{{ $i === 0 ? ' sel' : '' }}" data-group="{{ $r['group'] }}" data-i="{{ $i }}" tabindex="0" role="button" aria-label="{{ $r['who'] }}, {{ $r['title'] }}, {{ $r['groupLabel'] }}">
           <div class="sd-av">{{ $r['initials'] }}</div>

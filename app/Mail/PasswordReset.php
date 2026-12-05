@@ -50,8 +50,8 @@ class PasswordReset extends Mailable
                     'name'         => $this->user->name,
                     'reset_url'    => $this->resetUrl,
                     'shop_name'    => $this->tenant->name,
-                    'accent'       => $this->tenant->accent_color ?? '#BEF264',
-                    'accent_text'  => \App\Support\ColorHelper::accentTextColor($this->tenant->accent_color ?? '#BEF264'),
+                    'accent'       => \App\Support\AdminLook::emailAccent()[0], // MARKER-UNIFIED-ADMIN: staff email, Intake's colours
+                    'accent_text'  => \App\Support\AdminLook::emailAccent()[1],
                 ],
             ]
         );

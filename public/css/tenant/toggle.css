@@ -25,7 +25,9 @@
   flex-shrink: 0;
   padding: 0;
 }
-.ia-toggle.on, .ia-toggle.is-on { background: var(--ia-accent); }
+/* MARKER-UNIFIED-ADMIN: on is green on every switch; the control colour is
+   near-white now and a white knob would vanish on it. */
+.ia-toggle.on, .ia-toggle.is-on { background: var(--ia-switch-on, #5a9a2e); }
 .ia-toggle::after {
   content: '';
   position: absolute;
