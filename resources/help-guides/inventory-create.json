@@ -1,0 +1,155 @@
+{
+ "article_id": "a35ad7f5-6ee3-49bd-aa1b-7d49d5ee2a56",
+ "help_key": "inventory-create",
+ "title": "Add an item",
+ "category": "Inventory",
+ "intro": "Add a product to your inventory, from a distributor catalog or by hand.",
+ "screens": [
+  {
+   "u": "/help-guides/inventory-create/1.webp?v=72e3a47d",
+   "w": 2880,
+   "h": 1800,
+   "l": "Item details"
+  },
+  {
+   "u": "/help-guides/inventory-create/2.webp?v=881a9a71",
+   "w": 2880,
+   "h": 1800,
+   "l": "Price and stock"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Start from a catalog",
+   "d": "Scan a barcode or type a product name to pull the details from a distributor you are connected to. Or skip it and fill the form in by hand.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2507,
+    0.8111,
+    0.104
+   ]
+  },
+  {
+   "t": "Name and SKU",
+   "d": "The SKU is your own code and must be unique in your shop. Generate makes one for you.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.3591,
+    0.8111,
+    0.1218
+   ]
+  },
+  {
+   "t": "Barcode and maker code",
+   "d": "Scan the barcode so it scans at the Register. Add the EAN or the maker's part number if you have them.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.4675,
+    0.8111,
+    0.2959
+   ]
+  },
+  {
+   "t": "Category",
+   "d": "Pick where it belongs, or press + New category.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.7679,
+    0.8111,
+    0.0813
+   ]
+  },
+  {
+   "t": "Color, size, description",
+   "d": "Optional details that help you tell similar items apart.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.8536,
+    0.8111,
+    0.1464
+   ]
+  },
+  {
+   "t": "Cost and price",
+   "d": "What you pay and what you sell it for. A Was price above the sell price shows it as on sale online.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.0656,
+    0.8111,
+    0.1626
+   ]
+  },
+  {
+   "t": "Reordering",
+   "d": "Set the stock level that counts as low, and how many to order when it gets there.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.2327,
+    0.8111,
+    0.1218
+   ]
+  },
+  {
+   "t": "Bin and case",
+   "d": "Where it lives in the shop, and how many come in a case.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.3411,
+    0.8111,
+    0.1218
+   ]
+  },
+  {
+   "t": "Selling at zero",
+   "d": "Left on, a sale still goes through when the count says none are left.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.4495,
+    0.8111,
+    0.0606
+   ]
+  },
+  {
+   "t": "Starting stock",
+   "d": "How many you have on hand right now. You can adjust it later.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.5457,
+    0.8111,
+    0.1962
+   ]
+  },
+  {
+   "t": "Where you buy it",
+   "d": "Add a row for each vendor who carries it.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.7508,
+    0.8111,
+    0.1611
+   ]
+  },
+  {
+   "t": "Create it",
+   "d": "Press Create item. Cancel throws the form away.",
+   "s": 1,
+   "r": [
+    0.8997,
+    0.9186,
+    0.0822,
+    0.052
+   ]
+  }
+ ]
+}

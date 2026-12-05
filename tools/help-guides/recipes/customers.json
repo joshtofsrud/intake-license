@@ -1,0 +1,139 @@
+{
+  "article_id": "a35acdb7-e3dc-4fd5-9e53-2e2e11976a14",
+  "help_key": "customers",
+  "title": "Customers",
+  "category": "Customers",
+  "intro": "Find a customer, add a new one, and see everything about them in one place.",
+  "screens": [
+    {
+      "label": "The list",
+      "path": "/admin/customers"
+    },
+    {
+      "label": "New customer",
+      "before": [
+        {
+          "click": ".ia-page-actions .ia-btn--primary"
+        },
+        {
+          "waitFor": "#new-customer-card input[name=first_name]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "label": "A customer",
+      "path": "/admin/customers/bffb6069-8d5e-442d-9329-d2d61ee26375"
+    },
+    {
+      "label": "Activity",
+      "path": "/admin/customers/bffb6069-8d5e-442d-9329-d2d61ee26375",
+      "before": [
+        {
+          "scroll": 800
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Find a customer",
+      "d": "Search by name, email or phone, and choose how the list is sorted.",
+      "el": "#cust-desktop-form"
+    },
+    {
+      "s": 0,
+      "t": "Read the list",
+      "d": "Contact details, last service, total spend and when they were added. Click a customer to open them. Drag between headings to resize a column.",
+      "el": ".ia-table-wrap.cust-desktop-only"
+    },
+    {
+      "s": 0,
+      "t": "Marketing",
+      "d": "Each customer shows On or Off. Click it to switch marketing off at any time.",
+      "el": ".ia-table-wrap.cust-desktop-only tbody tr:first-child td:last-child"
+    },
+    {
+      "s": 0,
+      "t": "Add a customer",
+      "d": "Press + New customer.",
+      "el": ".ia-page-actions .ia-btn--primary"
+    },
+    {
+      "s": 1,
+      "t": "Person or business",
+      "d": "Pick Individual or Business.",
+      "el": "#new-customer-card label:has(input[name=customer_type])",
+      "all": true
+    },
+    {
+      "s": 1,
+      "t": "Their details",
+      "d": "Name and email are needed. Phone is optional.",
+      "el": [
+        "#new-customer-card input[name=first_name]",
+        "#new-customer-card input[name=phone]"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Save",
+      "d": "Press Save customer. Cancel closes the form.",
+      "el": [
+        "#new-customer-card button[type=submit]",
+        "#new-customer-card .ia-card-action"
+      ]
+    },
+    {
+      "s": 2,
+      "t": "Who they are",
+      "d": "Contact details, whether they have an online account and whether they allow marketing. Add tags, or send them an invite to set up their account.",
+      "el": ".ia-page-head-left"
+    },
+    {
+      "s": 2,
+      "t": "Quick actions",
+      "d": "Message them through your inbox, mark them as a VIP or book them an appointment.",
+      "el": ".ia-page-actions"
+    },
+    {
+      "s": 2,
+      "t": "Edit their info",
+      "d": "Press Edit to change name, email, phone or address.",
+      "el": "#edit-toggle"
+    },
+    {
+      "s": 2,
+      "t": "Their items",
+      "d": "Items that belong to this customer. You can pick these when booking an appointment. Add, edit or archive them here.",
+      "el": "#cust-assets-card"
+    },
+    {
+      "s": 2,
+      "t": "At a glance",
+      "d": "Total spend, appointments, last service and how long they have been a customer.",
+      "el": ".ia-card--tight >> nth=0"
+    },
+    {
+      "s": 2,
+      "t": "Notes",
+      "d": "Leave a short note for your team.",
+      "el": ".ia-card--tight >> nth=1"
+    },
+    {
+      "s": 3,
+      "t": "Special orders",
+      "d": "Parts ordered in for this customer. Start a new one from here.",
+      "el": ".cust-layout .ia-card:has-text('Special orders') >> nth=0"
+    },
+    {
+      "s": 3,
+      "t": "Everything they have done",
+      "d": "Appointments and sales, newest first, with a total for each month. Use the filter to show one kind.",
+      "el": ".cust-layout .ia-card:has-text('events') >> nth=-1"
+    }
+  ]
+}

@@ -156,7 +156,7 @@
     </div>
   </div>
 
-  <div class="ia-card" style="margin-bottom:20px;border-left:4px solid var(--ia-tint)">
+  <div class="ia-card" style="margin-bottom:20px">
     <div class="ia-card-head">
       <span class="ia-card-title">Your settings</span>
       <span style="font-size:12px;color:var(--ia-text-muted);margin-left:8px">Never overwritten by distributor sync</span>

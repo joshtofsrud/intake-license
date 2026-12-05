@@ -1,0 +1,104 @@
+{
+  "article_id": "a35ad7f5-6ee3-49bd-aa1b-7d49d5ee2a56",
+  "help_key": "inventory-create",
+  "title": "Add an item",
+  "category": "Inventory",
+  "intro": "Add a product to your inventory, from a distributor catalog or by hand.",
+  "screens": [
+    {
+      "label": "Item details",
+      "path": "/admin/inventory/create"
+    },
+    {
+      "label": "Price and stock",
+      "before": [
+        {
+          "scroll": 985
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Start from a catalog",
+      "d": "Scan a barcode or type a product name to pull the details from a distributor you are connected to. Or skip it and fill the form in by hand.",
+      "el": "#cat-lookup-wrap"
+    },
+    {
+      "s": 0,
+      "t": "Name and SKU",
+      "d": "The SKU is your own code and must be unique in your shop. Generate makes one for you.",
+      "el": ".ia-card >> nth=0 >> .ia-input-grid-2 >> nth=0"
+    },
+    {
+      "s": 0,
+      "t": "Barcode and maker code",
+      "d": "Scan the barcode so it scans at the Register. Add the EAN or the maker's part number if you have them.",
+      "el": [
+        ".ia-form-group:has-text('Barcode (UPC)') >> nth=0",
+        ".ia-form-group:has-text('Manufacturer part number') >> nth=0"
+      ]
+    },
+    {
+      "s": 0,
+      "t": "Category",
+      "d": "Pick where it belongs, or press + New category.",
+      "el": ".ia-form-group:has-text('Category') >> nth=0"
+    },
+    {
+      "s": 0,
+      "t": "Color, size, description",
+      "d": "Optional details that help you tell similar items apart.",
+      "el": [
+        ".ia-form-group:has-text('Color') >> nth=0",
+        ".ia-form-group:has-text('Description') >> nth=0"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Cost and price",
+      "d": "What you pay and what you sell it for. A Was price above the sell price shows it as on sale online.",
+      "el": [
+        ".ia-form-group:has-text('Your cost') >> nth=0",
+        ".ia-form-group:has-text('Online, a was price') >> nth=0"
+      ]
+    },
+    {
+      "s": 1,
+      "t": "Reordering",
+      "d": "Set the stock level that counts as low, and how many to order when it gets there.",
+      "el": ".ia-input-grid-2:has-text('Reorder when stock hits')"
+    },
+    {
+      "s": 1,
+      "t": "Bin and case",
+      "d": "Where it lives in the shop, and how many come in a case.",
+      "el": ".ia-input-grid-2:has-text('Bin location')"
+    },
+    {
+      "s": 1,
+      "t": "Selling at zero",
+      "d": "Left on, a sale still goes through when the count says none are left.",
+      "el": ".ia-form-group:has-text('Allow selling below zero') >> nth=-1"
+    },
+    {
+      "s": 1,
+      "t": "Starting stock",
+      "d": "How many you have on hand right now. You can adjust it later.",
+      "el": ".ia-card:has-text('Starting stock') >> nth=-1"
+    },
+    {
+      "s": 1,
+      "t": "Where you buy it",
+      "d": "Add a row for each vendor who carries it.",
+      "el": "#item-sources"
+    },
+    {
+      "s": 1,
+      "t": "Create it",
+      "d": "Press Create item. Cancel throws the form away.",
+      "el": "main button[type=submit]:has-text('Create item')"
+    }
+  ]
+}

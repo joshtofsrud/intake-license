@@ -1,0 +1,200 @@
+{
+ "article_id": "a35acdb7-e3dc-4fd5-9e53-2e2e11976a14",
+ "help_key": "customers",
+ "title": "Customers",
+ "category": "Customers",
+ "intro": "Find a customer, add a new one, and see everything about them in one place.",
+ "screens": [
+  {
+   "u": "/help-guides/customers/1.webp?v=aae282e2",
+   "w": 2880,
+   "h": 1800,
+   "l": "The list"
+  },
+  {
+   "u": "/help-guides/customers/2.webp?v=8a93c62a",
+   "w": 2880,
+   "h": 1800,
+   "l": "New customer"
+  },
+  {
+   "u": "/help-guides/customers/3.webp?v=50c30b72",
+   "w": 2880,
+   "h": 1800,
+   "l": "A customer"
+  },
+  {
+   "u": "/help-guides/customers/4.webp?v=fd5188e5",
+   "w": 2880,
+   "h": 1800,
+   "l": "Activity"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Find a customer",
+   "d": "Search by name, email or phone, and choose how the list is sorted.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.1851,
+    0.8111,
+    0.0556
+   ]
+  },
+  {
+   "t": "Read the list",
+   "d": "Contact details, last service, total spend and when they were added. Click a customer to open them. Drag between headings to resize a column.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.2722,
+    0.8111,
+    0.7278
+   ]
+  },
+  {
+   "t": "Marketing",
+   "d": "Each customer shows On or Off. Click it to switch marketing off at any time.",
+   "s": 0,
+   "r": [
+    0.886,
+    0.3105,
+    0.0953,
+    0.0656
+   ]
+  },
+  {
+   "t": "Add a customer",
+   "d": "Press + New customer.",
+   "s": 0,
+   "r": [
+    0.8783,
+    0.1,
+    0.1036,
+    0.0511
+   ]
+  },
+  {
+   "t": "Person or business",
+   "d": "Pick Individual or Business.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.2786,
+    0.8111,
+    0.064
+   ]
+  },
+  {
+   "t": "Their details",
+   "d": "Name and email are needed. Phone is optional.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.3751,
+    0.8111,
+    0.1347
+   ]
+  },
+  {
+   "t": "Save",
+   "d": "Press Save customer. Cancel closes the form.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.2107,
+    0.8111,
+    0.3591
+   ]
+  },
+  {
+   "t": "Who they are",
+   "d": "Contact details, whether they have an online account and whether they allow marketing. Add tags, or send them an invite to set up their account.",
+   "s": 2,
+   "r": [
+    0.1708,
+    0.1,
+    0.3192,
+    0.1331
+   ]
+  },
+  {
+   "t": "Quick actions",
+   "d": "Message them through your inbox, mark them as a VIP or book them an appointment.",
+   "s": 2,
+   "r": [
+    0.6688,
+    0.1,
+    0.3132,
+    0.0564
+   ]
+  },
+  {
+   "t": "Edit their info",
+   "d": "Press Edit to change name, email, phone or address.",
+   "s": 2,
+   "r": [
+    0.7318,
+    0.2698,
+    0.0418,
+    0.0433
+   ]
+  },
+  {
+   "t": "Their items",
+   "d": "Items that belong to this customer. You can pick these when booking an appointment. Add, edit or archive them here.",
+   "s": 2,
+   "r": [
+    0.1708,
+    0.454,
+    0.6028,
+    0.2482
+   ]
+  },
+  {
+   "t": "At a glance",
+   "d": "Total spend, appointments, last service and how long they have been a customer.",
+   "s": 2,
+   "r": [
+    0.7792,
+    0.2464,
+    0.2028,
+    0.2235
+   ]
+  },
+  {
+   "t": "Notes",
+   "d": "Leave a short note for your team.",
+   "s": 2,
+   "r": [
+    0.7792,
+    0.4744,
+    0.2028,
+    0.2364
+   ]
+  },
+  {
+   "t": "Special orders",
+   "d": "Parts ordered in for this customer. Start a new one from here.",
+   "s": 3,
+   "r": [
+    0.1708,
+    0.1735,
+    0.6028,
+    0.132
+   ]
+  },
+  {
+   "t": "Everything they have done",
+   "d": "Appointments and sales, newest first, with a total for each month. Use the filter to show one kind.",
+   "s": 3,
+   "r": [
+    0.1708,
+    0.341,
+    0.6028,
+    0.6128
+   ]
+  }
+ ]
+}

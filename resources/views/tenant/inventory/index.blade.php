@@ -57,8 +57,9 @@
 .inv-price-m{font-size:11.5px;color:var(--ia-text-muted);font-variant-numeric:tabular-nums;margin-top:4px}
 
 /* Page-head: stack on mobile, icon-button row right */
-.inv-head-m{display:none}
 .inv-actions-m{display:flex;gap:6px;align-items:center}
+/* after .inv-actions-m, or its display:flex put the phone icons on desktop too */
+.inv-head-m{display:none}
 .inv-icon-btn-m{width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--ia-surface);border:0.5px solid var(--ia-border);color:var(--ia-text-muted);text-decoration:none;font-family:inherit;font-size:16px;cursor:pointer}
 .inv-icon-btn-m.primary{background:var(--ia-accent);color:var(--ia-accent-text);border-color:var(--ia-accent);font-weight:600}
 

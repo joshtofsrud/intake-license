@@ -57,7 +57,7 @@
     $fromIl = $tr->inventoryItem?->locations?->firstWhere('location_id', $tr->from_location_id);
     $fromStock = $fromIl ? (int) $fromIl->computed_stock_count : 0;
   @endphp
-  <div id="send-form" class="ia-card" style="display:none;margin-bottom:20px;border-left:4px solid var(--ia-tint)">
+  <div id="send-form" class="ia-card" style="display:none;margin-bottom:20px">
     <div class="ia-card-head">
       <span class="ia-card-title">Send transfer</span>
     </div>

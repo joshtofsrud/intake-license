@@ -1,0 +1,141 @@
+{
+  "article_id": "a35ad7c9-f17b-4975-a0b4-0c31500cb483",
+  "help_key": "inventory",
+  "title": "Your items",
+  "category": "Inventory",
+  "intro": "Find any item, see what you have, and correct a stock count.",
+  "screens": [
+    {
+      "label": "Items",
+      "path": "/admin/inventory"
+    },
+    {
+      "label": "An item",
+      "path": "/admin/inventory/0ca86e97-ede2-4c30-ac64-d3d25bc9aefa"
+    },
+    {
+      "label": "Adjust stock",
+      "before": [
+        {
+          "click": ".ia-show-side .ia-btn--primary"
+        },
+        {
+          "waitFor": "input[name=new_count]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "s": 0,
+      "t": "Inventory tabs",
+      "d": "Items is your list. The other tabs sort, receive and report on stock.",
+      "el": ".ia-tabs-bar"
+    },
+    {
+      "s": 0,
+      "t": "Stock at a glance",
+      "d": "How many items you carry, and how many are in stock, running low or out. Click a number to show just those.",
+      "el": [
+        ".ivp-t >> nth=0",
+        ".ivp-t >> nth=3"
+      ]
+    },
+    {
+      "s": 0,
+      "t": "Biggest categories",
+      "d": "Where most of your items sit. Click a bar to see that category.",
+      "el": ".ivp-chart"
+    },
+    {
+      "s": 0,
+      "t": "Search and filter",
+      "d": "Search by name, brand, SKU or barcode. Narrow by category and stock level. The list opens on what you have on hand; press show everything to see it all.",
+      "el": "#inv-toolbar-form"
+    },
+    {
+      "s": 0,
+      "t": "Browse by category",
+      "d": "Click a category to see only its items.",
+      "el": ".inv-cattree"
+    },
+    {
+      "s": 0,
+      "t": "The list",
+      "d": "Stock, price and cost for each item. Click an item to open it, or tick several to change them together.",
+      "el": "table:has(.inv-row)"
+    },
+    {
+      "s": 0,
+      "t": "Add an item",
+      "d": "Press + New item. See \"Add an item\" for the steps.",
+      "el": ".ia-page-actions .ia-btn--primary"
+    },
+    {
+      "s": 1,
+      "t": "Item actions",
+      "d": "Archive it, print labels, edit it or adjust its stock.",
+      "el": ".ia-page-actions"
+    },
+    {
+      "s": 1,
+      "t": "Photos",
+      "d": "The first photo is the one shown everywhere else. Add your own, and drag to reorder them.",
+      "el": ".ia-show-main .ia-card >> nth=0"
+    },
+    {
+      "s": 1,
+      "t": "Price and margin",
+      "d": "What you sell it for, what it costs you and the margin between them.",
+      "el": ".ia-show-side .ia-card >> nth=0"
+    },
+    {
+      "s": 1,
+      "t": "Stock",
+      "d": "How many are here, and how many are on special order.",
+      "el": ".ia-show-side .ia-card >> nth=1"
+    },
+    {
+      "s": 1,
+      "t": "What it is",
+      "d": "Category, your SKU, barcode and the other details that identify it.",
+      "el": ".ia-show-side .ia-card >> nth=2"
+    },
+    {
+      "s": 1,
+      "t": "Your prices vs the catalog",
+      "d": "Your own settings override the catalog. Effective is what the Register uses.",
+      "el": "table.ia-cmp"
+    },
+    {
+      "s": 2,
+      "t": "Count what is there",
+      "d": "Enter the real count on hand. The difference is worked out for you.",
+      "el": "#adjust-stock-card .ia-form-group:has(input[name=new_count])"
+    },
+    {
+      "s": 2,
+      "t": "Cost per unit",
+      "d": "Only used when the count goes up. Leave it blank to keep the cost as it is.",
+      "el": "#adjust-stock-card .ia-form-group:has(input[name=unit_cost])"
+    },
+    {
+      "s": 2,
+      "t": "Say why",
+      "d": "Pick a reason and add a note if it helps.",
+      "el": [
+        "#adjust-stock-card select[name=reason_code]",
+        "#adjust-stock-card textarea[name=notes]"
+      ]
+    },
+    {
+      "s": 2,
+      "t": "Save",
+      "d": "Press Save adjustment. Cancel leaves the stock alone.",
+      "el": "#adjust-stock-card button[type=submit]"
+    }
+  ]
+}

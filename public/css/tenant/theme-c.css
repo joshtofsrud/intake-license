@@ -609,3 +609,14 @@ button.ia-viewpick-item:hover { background: var(--ia-hover); color: var(--ia-tex
 .ia-viewpick-beta { font-size: 10px; font-weight: 600; color: var(--ia-text-dim); }
 .ia-viewpick-tick { margin-left: auto; color: var(--ia-tint); flex: none; }
 .ia-viewpick.is-flat .ia-viewpick-h { padding-top: 2px; }
+
+/* card header actions (Cancel, Edit...) rendered as <button> picked up the browser's gray button look */
+body.ia-theme-c button.ia-card-action { background: none; border: 0; padding: 0; color: var(--ia-text-muted); font: inherit; font-size: 12.5px; opacity: 1; }
+body.ia-theme-c button.ia-card-action:hover { color: var(--ia-text); }
+
+/* form hints had no style at all and rendered as full-size body text */
+body.ia-theme-c .ia-form-hint { font-size: 12px; line-height: 1.45; color: var(--ia-text-muted); margin-top: 5px; }
+
+/* a bare .ia-btn (no variant) kept base.css's gray fill; it reads as secondary everywhere else */
+body.ia-theme-c .ia-btn:not([class*="ia-btn--"]) { background: rgba(255,255,255,.03); border: 1px solid var(--ia-border-strong); color: var(--ia-text); }
+body.ia-theme-c .ia-btn:not([class*="ia-btn--"]):hover { background: rgba(255,255,255,.07); }

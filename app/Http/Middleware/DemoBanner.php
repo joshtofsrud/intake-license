@@ -68,6 +68,8 @@ class DemoBanner
         return <<<HTML
 <style>
   /* desktop: bottom, where nothing else sits. */
+  /* sticky footers (the how-to guide's Back / Next) clear the bar with this */
+  :root{--ia-demo-bar-h:46px}
   .demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#111;color:#f0f0f0;
     border-top:2px solid #BEF264;font:13px/1.4 Inter,system-ui,sans-serif;padding:9px 14px;
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 -6px 24px rgba(0,0,0,.35)}

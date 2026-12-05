@@ -1,0 +1,216 @@
+{
+ "article_id": "a35ad7c9-f17b-4975-a0b4-0c31500cb483",
+ "help_key": "inventory",
+ "title": "Your items",
+ "category": "Inventory",
+ "intro": "Find any item, see what you have, and correct a stock count.",
+ "screens": [
+  {
+   "u": "/help-guides/inventory/1.webp?v=c8d54e5b",
+   "w": 2880,
+   "h": 1800,
+   "l": "Items"
+  },
+  {
+   "u": "/help-guides/inventory/2.webp?v=7aa178da",
+   "w": 2880,
+   "h": 1800,
+   "l": "An item"
+  },
+  {
+   "u": "/help-guides/inventory/3.webp?v=9c838827",
+   "w": 2880,
+   "h": 1800,
+   "l": "Adjust stock"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Inventory tabs",
+   "d": "Items is your list. The other tabs sort, receive and report on stock.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.1851,
+    0.8111,
+    0.0598
+   ]
+  },
+  {
+   "t": "Stock at a glance",
+   "d": "How many items you carry, and how many are in stock, running low or out. Click a number to show just those.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.256,
+    0.5817,
+    0.1634
+   ]
+  },
+  {
+   "t": "Biggest categories",
+   "d": "Where most of your items sit. Click a bar to see that category.",
+   "s": 0,
+   "r": [
+    0.7442,
+    0.256,
+    0.2377,
+    0.1634
+   ]
+  },
+  {
+   "t": "Search and filter",
+   "d": "Search by name, brand, SKU or barcode. Narrow by category and stock level. The list opens on what you have on hand; press show everything to see it all.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.454,
+    0.8111,
+    0.1031
+   ]
+  },
+  {
+   "t": "Browse by category",
+   "d": "Click a category to see only its items.",
+   "s": 0,
+   "r": [
+    0.1708,
+    0.5615,
+    0.1681,
+    0.4155
+   ]
+  },
+  {
+   "t": "The list",
+   "d": "Stock, price and cost for each item. Click an item to open it, or tick several to change them together.",
+   "s": 0,
+   "r": [
+    0.3424,
+    0.6469,
+    0.6389,
+    0.3531
+   ]
+  },
+  {
+   "t": "Add an item",
+   "d": "Press + New item. See \"Add an item\" for the steps.",
+   "s": 0,
+   "r": [
+    0.9008,
+    0.1,
+    0.0811,
+    0.0564
+   ]
+  },
+  {
+   "t": "Item actions",
+   "d": "Archive it, print labels, edit it or adjust its stock.",
+   "s": 1,
+   "r": [
+    0.7176,
+    0.1,
+    0.2643,
+    0.0564
+   ]
+  },
+  {
+   "t": "Photos",
+   "d": "The first photo is the one shown everywhere else. Add your own, and drag to reorder them.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.1873,
+    0.5611,
+    0.1811
+   ]
+  },
+  {
+   "t": "Price and margin",
+   "d": "What you sell it for, what it costs you and the margin between them.",
+   "s": 1,
+   "r": [
+    0.7375,
+    0.1873,
+    0.2444,
+    0.2247
+   ]
+  },
+  {
+   "t": "Stock",
+   "d": "How many are here, and how many are on special order.",
+   "s": 1,
+   "r": [
+    0.7375,
+    0.4164,
+    0.2444,
+    0.1742
+   ]
+  },
+  {
+   "t": "What it is",
+   "d": "Category, your SKU, barcode and the other details that identify it.",
+   "s": 1,
+   "r": [
+    0.7375,
+    0.5951,
+    0.2444,
+    0.2069
+   ]
+  },
+  {
+   "t": "Your prices vs the catalog",
+   "d": "Your own settings override the catalog. Effective is what the Register uses.",
+   "s": 1,
+   "r": [
+    0.1708,
+    0.4429,
+    0.5611,
+    0.2298
+   ]
+  },
+  {
+   "t": "Count what is there",
+   "d": "Enter the real count on hand. The difference is worked out for you.",
+   "s": 2,
+   "r": [
+    0.1708,
+    0.2529,
+    0.4056,
+    0.104
+   ]
+  },
+  {
+   "t": "Cost per unit",
+   "d": "Only used when the count goes up. Leave it blank to keep the cost as it is.",
+   "s": 2,
+   "r": [
+    0.5764,
+    0.2529,
+    0.4056,
+    0.104
+   ]
+  },
+  {
+   "t": "Say why",
+   "d": "Pick a reason and add a note if it helps.",
+   "s": 2,
+   "r": [
+    0.1708,
+    0.4026,
+    0.8111,
+    0.1524
+   ]
+  },
+  {
+   "t": "Save",
+   "d": "Press Save adjustment. Cancel leaves the stock alone.",
+   "s": 2,
+   "r": [
+    0.8662,
+    0.5799,
+    0.1046,
+    0.0511
+   ]
+  }
+ ]
+}

@@ -912,6 +912,11 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
 @section('mobile-back', 'Customers|' . route('tenant.customers.index'))
 
 @section('content')
+@php
+  // the shop's own word for the things customers bring in
+  $aOne = tenant()->asset_label_singular ?: 'item';
+  $aMany = tenant()->asset_label_plural ?: 'items';
+@endphp
 
 <x-tenant.sale-detail-modal />
 
@@ -1506,12 +1511,12 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
       </form>
     </div>
 
-    {{-- Assets (multi-asset-enabled tenants only) --}}
+    {{-- Assets (multi-asset-enabled tenants only). Worded with the shop's own item label --}}
     @if($currentTenant->multi_asset_enabled)
       <div class="ia-card" style="margin-bottom:24px" id="cust-assets-card">
         <div class="ia-card-head">
-          <span class="ia-card-title">Assets <span style="font-size:11px;font-weight:500;padding:2px 7px;background:var(--ia-surface-3, rgba(255,255,255,0.04));border-radius:4px;color:var(--ia-text-dim);margin-left:6px">{{ $customerActiveAssets->count() }}</span></span>
-          <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" onclick="openAssetModal()">+ Add asset</button>
+          <span class="ia-card-title">{{ \Illuminate\Support\Str::ucfirst($aMany) }} <span style="font-size:11px;font-weight:500;padding:2px 7px;background:var(--ia-surface-3, rgba(255,255,255,0.04));border-radius:4px;color:var(--ia-text-dim);margin-left:6px">{{ $customerActiveAssets->count() }}</span></span>
+          <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" onclick="openAssetModal()">+ Add {{ $aOne }}</button>
         </div>
         <div style="font-size:12px;color:var(--ia-text-dim);margin-bottom:14px;line-height:1.55">
           {{ ucfirst(tenant()->asset_label_plural ?: 'items') }} that belong to this customer. Pickable when scheduling an appointment.
@@ -1519,7 +1524,7 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
 
         @if($customerActiveAssets->isEmpty())
           <div class="asset-empty">
-            No assets yet. Click <strong>+ Add asset</strong> to add the customer's first {{ tenant()->asset_label_singular ?: 'item' }}.
+            No {{ $aMany }} yet. Click <strong>+ Add {{ $aOne }}</strong> to add the customer's first {{ $aOne }}.
           </div>
         @else
           <div class="asset-grid">
@@ -1589,7 +1594,7 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
             @csrf
             <input type="hidden" name="_method" id="asset-form-method" value="POST">
             <div class="asset-modal-head">
-              <div class="asset-modal-title" id="asset-modal-title">Add asset</div>
+              <div class="asset-modal-title" id="asset-modal-title">Add {{ $aOne }}</div>
               <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" onclick="closeAssetModal()">✕</button>
             </div>
             <div class="asset-modal-body">
@@ -1610,7 +1615,7 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
             </div>
             <div class="asset-modal-foot">
               <button type="button" class="ia-btn ia-btn--ghost" onclick="closeAssetModal()">Cancel</button>
-              <button type="submit" class="ia-btn ia-btn--primary" id="asset-form-submit">Save asset</button>
+              <button type="submit" class="ia-btn ia-btn--primary" id="asset-form-submit">Save {{ $aOne }}</button>
             </div>
           </form>
         </div>
@@ -1627,7 +1632,7 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
             // Edit mode
             form.action = '{{ route('tenant.customers.assets.update', ['customerId' => $customer->id, 'id' => '__ID__']) }}'.replace('__ID__', id);
             meth.value  = 'PATCH';
-            title.textContent  = 'Edit asset';
+            title.textContent  = @json('Edit ' . $aOne);
             submit.textContent = 'Save changes';
             document.getElementById('asset-form-name').value = name || '';
             document.getElementById('asset-form-identifier').value = identifier || '';
@@ -1636,8 +1641,8 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
             // Create mode
             form.action = '{{ route('tenant.customers.assets.store', ['customerId' => $customer->id]) }}';
             meth.value  = 'POST';
-            title.textContent  = 'Add asset';
-            submit.textContent = 'Save asset';
+            title.textContent  = @json('Add ' . $aOne);
+            submit.textContent = @json('Save ' . $aOne);
             form.reset();
           }
           document.getElementById('asset-modal-backdrop').classList.add('is-open');

@@ -226,7 +226,7 @@
 @endif
 
 {{-- Adjust stock form (hidden until button clicked) --}}
-<div id="adjust-stock-card" class="ia-card" style="display:{{ $errors->has('reason_code') || $errors->has('reason_text') || $errors->has('new_count') ? 'block' : 'none' }};margin-bottom:20px;border-left:4px solid var(--ia-tint)">
+<div id="adjust-stock-card" class="ia-card" style="display:{{ $errors->has('reason_code') || $errors->has('reason_text') || $errors->has('new_count') ? 'block' : 'none' }};margin-bottom:20px">
   <div class="ia-card-head">
     <span class="ia-card-title">Adjust stock</span>
     <button type="button" class="ia-card-action" onclick="iaHideAdjust()">Cancel</button>

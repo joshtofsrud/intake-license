@@ -37,7 +37,11 @@
   .sg-step.on .sg-n{background:var(--sg-acc);border-color:var(--sg-acc);color:#0a0a0a}
   .sg-step.on .sg-sd{max-height:200px;opacity:1}
   .sg-step.done .sg-n{border-color:var(--sg-mut)}
-  .sg-nav{display:flex;gap:8px;align-items:center;margin-top:12px;padding:0 10px}
+  /* Back / Next stay in reach: on long guides they sat below the whole step list */
+  .sg-nav{display:flex;gap:8px;align-items:center;margin-top:12px;padding:12px 10px calc(14px + var(--ia-demo-bar-h, 0px));
+    position:sticky;bottom:0;z-index:2;background:var(--ia-bg, #0b0f0c);
+    box-shadow:0 -14px 14px -2px var(--ia-bg, #0b0f0c)}
+  @media(max-width:1000px){.sg-nav{position:sticky;bottom:0}}
   .sg-btn{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:8px;border:1px solid var(--sg-line);background:transparent;color:var(--sg-txt);cursor:pointer}
   .sg-btn--go{background:var(--sg-acc);border-color:var(--sg-acc);color:#0a0a0a;font-weight:600}
   .sg-btn[disabled]{opacity:.35;cursor:default}
