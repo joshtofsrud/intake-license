@@ -148,7 +148,7 @@ class InboxController extends Controller
             'customer_id' => ['required', 'string', 'uuid'],
             'body'        => ['required', 'string', 'max:1200'],
             'channel'     => ['nullable', 'in:sms,email'],
-            'about_type'  => ['nullable', 'in:sale'],
+            'about_type'  => ['nullable', 'in:sale,appointment'],
             'about_id'    => ['nullable', 'string', 'uuid'],
         ]);
 
@@ -167,6 +167,16 @@ class InboxController extends Controller
             }
         }
 
+        // MARKER-MESSAGE-COMPOSER: a work order can be the "about" record too
+        if ($request->input('about_type') === 'appointment' && $request->input('about_id')) {
+            $aboutAppt = \App\Models\Tenant\TenantAppointment::where('tenant_id', $tenant->id)
+                ->where('customer_id', $customer->id)
+                ->find($request->input('about_id'), ['id', 'ra_number']);
+            if ($aboutAppt) {
+                $about = ['type' => 'appointment', 'id' => $aboutAppt->id, 'label' => 'Work order ' . $aboutAppt->ra_number];
+            }
+        }
+
         // channel comes from the compose panel; it seeds the
         // thread when new and is passed explicitly so postOutbound can't infer.
         $channel = $request->input('channel', 'sms');
@@ -176,7 +186,15 @@ class InboxController extends Controller
         try {
             $this->inbox->postOutbound($tenant, $thread, $request->input('body'), auth('tenant')->id(), $channel, $about);
         } catch (\RuntimeException $e) {
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'message' => $e->getMessage()], 422);
+            }
             return back()->withErrors(['body' => $e->getMessage()])->withInput();
+        }
+
+        // the in-page composer (work order, dashboard) stays where it is
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'url' => route('tenant.inbox.index', ['thread' => $thread->id])]);
         }
 
         if ($about && $request->boolean('stay')) {

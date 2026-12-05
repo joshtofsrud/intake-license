@@ -100,7 +100,9 @@
       if (r.total > 0) h += '<dt>Total</dt><dd>' + money(r.total) + (r.due > 0 && r.due < r.total ? ' · ' + money(r.due) + ' still due' : '') + '</dd>';
       if (r.phone) h += '<dt>Contact</dt><dd>' + esc(r.phone) + '</dd>';
       h += '</dl><div class="sd-act"><a class="ia-btn ia-btn--sm ia-btn--primary" href="' + esc(r.url) + '">Open appointment</a>';
-      if (r.phone) h += '<a class="ia-btn ia-btn--sm" href="sms:' + esc(String(r.phone).replace(/[^\d+]/g, '')) + '">Text ' + esc(r.who.split(' ')[0]) + '</a>';
+      // MARKER-MESSAGE-COMPOSER: through the inbox when the shop has it; the phone's app otherwise
+      if (r.msg && window.iaMessageOn) h += '<button type="button" class="ia-btn ia-btn--sm" data-ia-message="' + esc(JSON.stringify(r.msg)).replace(/"/g, '&quot;') + '">Message ' + esc(r.who.split(' ')[0]) + '</button>';
+      else if (r.phone) h += '<a class="ia-btn ia-btn--sm" href="sms:' + esc(String(r.phone).replace(/[^\d+]/g, '')) + '">Text ' + esc(r.who.split(' ')[0]) + '</a>';
       if (r.customerUrl) h += '<a class="ia-btn ia-btn--sm" href="' + esc(r.customerUrl) + '">Customer</a>';
       if (r.group === 'ready' && box.dataset.canRegister === '1') h += '<a class="ia-btn ia-btn--sm" href="' + esc(box.dataset.registerUrl) + '">Ring up</a>';
       h += '</div>';

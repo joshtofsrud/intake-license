@@ -441,6 +441,8 @@ class DashboardStudioData
                 'url' => route('tenant.appointments.show', $a->id),
                 'customerUrl' => $a->customer_id && $this->see->can('customers') ? route('tenant.customers.show', $a->customer_id) : null,
                 'phone' => $a->customer_phone ?: ($a->customer->phone ?? null),
+                // MARKER-MESSAGE-COMPOSER: Text opens the inbox composer when the shop has it
+                'msg' => \App\Support\MessageTarget::forCustomer($a->customer, ['aboutType' => 'appointment', 'aboutId' => $a->id, 'aboutLabel' => 'work order ' . ($a->ra_number ?: '')]),
             ];
         }
 

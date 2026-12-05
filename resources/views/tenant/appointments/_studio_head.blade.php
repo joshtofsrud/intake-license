@@ -36,7 +36,10 @@
     <h1 class="sd-hi">{{ $hdName }}@if($hdTerminal)<span class="rf-hpill"><span class="rf-st {{ $hdTone }}">{{ $statusLabels[$hdStatus] ?? ucfirst(str_replace('_', ' ', $hdStatus)) }}</span></span>@endif</h1>
   </div>
   <div class="sd-head-r">
-    @if($hdPhone || $hdEmail)
+    @if($hdMsg = \App\Support\MessageTarget::forAppointment($appointment))
+      {{-- MARKER-MESSAGE-COMPOSER: text or email through the inbox, tagged with this work order --}}
+      <button type="button" class="ia-btn ia-btn--secondary" data-ia-message="{{ \App\Support\MessageTarget::attr($hdMsg) }}">Message</button>
+    @elseif($hdPhone || $hdEmail)
       <a class="ia-btn ia-btn--secondary" href="{{ $hdPhone ? 'sms:' . $hdPhone : 'mailto:' . $hdEmail }}" title="{{ $hdPhone ? 'Text ' . $appointment->customer_phone : 'Email ' . $hdEmail }}">Message</a>
     @endif
     @if(data_get(tenant()->settings, 'work_order_tag.enabled', true) || $hdIsSlots)

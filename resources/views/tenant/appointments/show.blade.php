@@ -701,6 +701,16 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       <span>Call</span>
     </a>
+    @if($amMsg = \App\Support\MessageTarget::forAppointment($appointment))
+    <button type="button" class="appt-m-tile {{ ($amMsg['phone'] ?? null) && ($amMsg['sms'] ?? false) ? '' : 'is-disabled' }}" data-ia-message="{{ \App\Support\MessageTarget::attr($amMsg, 'sms') }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Text</span>
+    </button>
+    <button type="button" class="appt-m-tile {{ ($amMsg['email'] ?? null) ? '' : 'is-disabled' }}" data-ia-message="{{ \App\Support\MessageTarget::attr($amMsg, 'email') }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Email</span>
+    </button>
+    @else
     <a href="{{ $amPhone ? 'sms:' . $amPhone : '#' }}" class="appt-m-tile {{ $amPhone ? '' : 'is-disabled' }}">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span>Text</span>
@@ -709,6 +719,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       <span>Email</span>
     </a>
+    @endif
   </div>
 
   @if($appointment->items->isNotEmpty() || $appointment->addons->isNotEmpty())
@@ -1044,8 +1055,14 @@ document.addEventListener('DOMContentLoaded', function () {
       @endphp
       <div class="ap-contact">
         <a href="{{ $apPhone ? 'tel:' . $apPhone : '#' }}" class="ia-btn ia-btn--secondary ia-btn--sm {{ $apPhone ? '' : 'is-off' }}">Call</a>
+        {{-- MARKER-MESSAGE-COMPOSER: Text and Email go through the inbox when the shop has it --}}
+        @if($apMsg = \App\Support\MessageTarget::forAppointment($appointment))
+          <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm {{ ($apMsg['phone'] ?? null) && ($apMsg['sms'] ?? false) ? '' : 'is-off' }}" data-ia-message="{{ \App\Support\MessageTarget::attr($apMsg, 'sms') }}">Text</button>
+          <button type="button" class="ia-btn ia-btn--secondary ia-btn--sm {{ ($apMsg['email'] ?? null) ? '' : 'is-off' }}" data-ia-message="{{ \App\Support\MessageTarget::attr($apMsg, 'email') }}">Email</button>
+        @else
         <a href="{{ $apPhone ? 'sms:' . $apPhone : '#' }}" class="ia-btn ia-btn--secondary ia-btn--sm {{ $apPhone ? '' : 'is-off' }}">Text</a>
         <a href="{{ $apEmail ? 'mailto:' . $apEmail : '#' }}" class="ia-btn ia-btn--secondary ia-btn--sm {{ $apEmail ? '' : 'is-off' }}">Email</a>
+        @endif
       </div>
       @if($appointment->customer_id)
         <div class="ap-visits">{{ $apVisits > 0 ? $apVisits . ' ' . Str::plural('visit', $apVisits) . ' before this' : 'First visit' }}</div>

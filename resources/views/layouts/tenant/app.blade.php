@@ -242,6 +242,10 @@ window.IntakeOfflineConfig = {
 
 @include('layouts.tenant._so-choices') {{-- MARKER-SO-HANDOVER --}}
 
+{{-- MARKER-MESSAGE-COMPOSER: text or email a customer through the inbox from any page --}}
+@if(($currentTenant->unified_inbox_enabled ?? false) && (! auth('tenant')->user() || auth('tenant')->user()->canAccessSection('inbox')))
+  @include('tenant._message_composer')
+@endif
 @stack('scripts')
 
 @include('tenant._onboarding_modal')

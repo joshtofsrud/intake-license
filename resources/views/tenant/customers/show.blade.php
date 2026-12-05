@@ -932,8 +932,9 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
 {{-- Header — VIP-DESKTOP-INTEGRATION v1 --}}
 <div class="ia-page-head">
   <div class="ia-page-head-left">
-    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.4;margin-bottom:4px">Customer</div>
-    <h1 class="ia-page-title">
+    {{-- phones draw the name, VIP and New appointment in their own hero below; only the chips stay up here --}}
+    <div class="cust-desktop-only" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.4;margin-bottom:4px">Customer</div>
+    <h1 class="ia-page-title cust-desktop-only">
       {{ $customer->fullName() }}
       <span class="cust-vip-badge" data-vip-badge style="display:{{ $customer->is_vip ? 'inline-flex' : 'none' }}">
         <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" width="12" height="12" aria-hidden="true">
@@ -942,7 +943,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
         VIP
       </span>
     </h1>
-    <p class="ia-page-subtitle">
+    <p class="ia-page-subtitle cust-desktop-only">
       {{ $customer->email }}
       @if($customer->phone) · {{ $customer->phone }} @endif
       · Added {{ tlocal($customer->created_at, 'M j, Y') }}
@@ -1032,8 +1033,12 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
       </form>
     </div>
   </div>
-  <div class="ia-page-actions">
-    <a href="{{ route('tenant.customers.index') }}" class="ia-btn ia-btn--ghost cust-desktop-only">← Back</a>
+  <div class="ia-page-actions cust-desktop-only">
+    <a href="{{ route('tenant.customers.index') }}" class="ia-btn ia-btn--ghost">← Back</a>
+    @if($cmdMsgD = \App\Support\MessageTarget::forCustomer($customer))
+      {{-- MARKER-MESSAGE-COMPOSER: text or email through the inbox --}}
+      <button type="button" class="ia-btn ia-btn--secondary" data-ia-message="{{ \App\Support\MessageTarget::attr($cmdMsgD) }}">Message</button>
+    @endif
     <button type="button" class="ia-btn ia-btn--ghost cust-vip-toggle-desktop {{ $customer->is_vip ? 'is-on' : '' }}"
             data-vip-toggle data-url="{{ $updateUrl }}" data-csrf="{{ csrf_token() }}">
       <svg viewBox="0 0 24 24" fill="{{ $customer->is_vip ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
@@ -1135,6 +1140,22 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
         </svg>
         <span class="cmd-tile-label">Call</span>
       </a>
+      @if($cmdMsg = \App\Support\MessageTarget::forCustomer($customer))
+      {{-- MARKER-MESSAGE-COMPOSER: Text and Email go through the inbox --}}
+      <button type="button" class="cmd-tile {{ ($cmdMsg['phone'] ?? null) && ($cmdMsg['sms'] ?? false) ? '' : 'is-disabled' }}" data-ia-message="{{ \App\Support\MessageTarget::attr($cmdMsg, 'sms') }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span class="cmd-tile-label">Text</span>
+      </button>
+      <button type="button" class="cmd-tile {{ ($cmdMsg['email'] ?? null) ? '' : 'is-disabled' }}" data-ia-message="{{ \App\Support\MessageTarget::attr($cmdMsg, 'email') }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <span class="cmd-tile-label">Email</span>
+      </button>
+      @else
       <a href="{{ $customer->phone ? 'sms:' . preg_replace('/[^0-9+]/', '', $customer->phone) : '#' }}"
          class="cmd-tile {{ $customer->phone ? '' : 'is-disabled' }}"
          {{ $customer->phone ? '' : 'aria-disabled=true' }}>
@@ -1152,6 +1173,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
         </svg>
         <span class="cmd-tile-label">Email</span>
       </a>
+      @endif
     </div>
 
     {{-- Primary CTA --}}

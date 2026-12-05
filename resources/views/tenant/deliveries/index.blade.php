@@ -1176,6 +1176,8 @@
       // contact tiles in the delivery drawer
       'customer_phone'       => $d->customer?->phone ?? '',
       'customer_email'       => $d->customer?->email ?? '',
+      // MARKER-MESSAGE-COMPOSER: Text and Email go through the inbox when the shop has it
+      'msg'                  => \App\Support\MessageTarget::forCustomer($d->customer),
       'delivery_resource_id' => $d->delivery_resource_id,
       'notes'                => $d->notes,
       'assets_ids'           => collect($d->assets ?? [])->pluck('id')->values()->all(),
@@ -1278,7 +1280,7 @@
     var wEl  = document.getElementById('del-window'); if (wEl)  wEl.value  = String(d.window_minutes || 30);
     // populate search box with customer name
     delSetCustomer(d.customer_id, d.customer_name || '');
-    delSetContactTiles(d.customer_phone || '', d.customer_email || '');
+    delSetContactTiles(d.customer_phone || '', d.customer_email || '', d.msg || null);
     var adEl = document.getElementById('del-address'); if (adEl) adEl.value = d.address || '';
     var rEl  = document.getElementById('del-resource'); if (rEl) rEl.value = d.delivery_resource_id || '';
     var ntEl = document.getElementById('del-notes');   if (ntEl) ntEl.value = d.notes || '';
@@ -1292,7 +1294,7 @@
   }
 
   // set the call/text/email tiles from the customer's phone/email
-  function delSetContactTiles(phone, email) {
+  function delSetContactTiles(phone, email, msg) {
     var row = document.getElementById('del-contact-tiles');
     if (!row) return;
     var p = (phone || '').replace(/[^0-9+]/g, '');
@@ -1308,6 +1310,16 @@
       if (email) { mail.href = 'mailto:' + email; mail.classList.remove('is-disabled'); }
       else       { mail.href = '#'; mail.classList.add('is-disabled'); }
     }
+    // MARKER-MESSAGE-COMPOSER: with the inbox, Text and Email open Intake's composer instead of the device's app
+    [[text, 'sms'], [mail, 'email']].forEach(function (pair) {
+      var el = pair[0]; if (!el) return;
+      if (msg && window.iaMessageOn) {
+        var d = Object.assign({}, msg, { channel: pair[1] });
+        el.setAttribute('data-ia-message', JSON.stringify(d));
+      } else {
+        el.removeAttribute('data-ia-message');
+      }
+    });
     row.style.display = (p || email) ? '' : 'none';
   }
 

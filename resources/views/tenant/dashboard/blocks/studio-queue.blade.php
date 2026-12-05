@@ -41,7 +41,7 @@
     @if ($q['more'])
       <a class="sd-link sd-more" href="{{ route('tenant.appointments.index') }}">{{ $q['more'] }} more in Appointments →</a>
     @endif
-    @php $sdJson = array_map(fn ($r) => \Illuminate\Support\Arr::only($r, ['who', 'number', 'title', 'groupLabel', 'group', 'age', 'late', 'assets', 'notes', 'total', 'due', 'pay', 'url', 'customerUrl', 'phone']), $q['rows']); @endphp
+    @php $sdJson = array_map(fn ($r) => \Illuminate\Support\Arr::only($r, ['who', 'number', 'title', 'groupLabel', 'group', 'age', 'late', 'assets', 'notes', 'total', 'due', 'pay', 'url', 'customerUrl', 'phone', 'msg']), $q['rows']); @endphp
     <script type="application/json" id="sdQueue">@json($sdJson)</script>
     <section class="sd-detail" id="sdDetail" aria-live="polite"
       data-can-register="{{ $see->can('register') ? 1 : 0 }}" data-register-url="{{ $see->can('register') ? route('tenant.register.index') : '' }}" data-asset-p="{{ $assetP }}"></section>
