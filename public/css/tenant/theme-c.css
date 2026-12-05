@@ -572,3 +572,35 @@ body.ia-theme-c select[size="1"]:not([multiple]) {
   background-size: 10px 6px !important;
   padding-right: 32px !important;
 }
+
+/* Dashboard layout switch: one small icon button (the current layout's icon)
+   that opens a short menu. Switching layouts is a rare, personal choice, so it
+   shouldn't read as one of the page's main actions. */
+.ia-viewpick { position: relative; flex: none; }
+.ia-viewpick > summary {
+  list-style: none; cursor: pointer; display: grid; place-content: center;
+  width: 36px; height: 36px; border-radius: var(--ia-r-md);
+  border: 1px solid var(--ia-border); background: transparent; color: var(--ia-text-muted);
+  transition: color var(--ia-t), border-color var(--ia-t), background var(--ia-t);
+}
+.ia-viewpick > summary::-webkit-details-marker { display: none; }
+.ia-viewpick > summary:hover, .ia-viewpick[open] > summary { color: var(--ia-text); border-color: var(--ia-border-strong); background: var(--ia-hover); }
+.ia-viewpick > summary:focus-visible { outline: 2px solid var(--ia-tint); outline-offset: 2px; }
+.ia-viewpick .vs-ic { display: block; }
+.ia-viewpick:not(.is-flat) > .ia-viewpick-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 196px; padding: 6px;
+  border-radius: var(--ia-r-lg); border: 1px solid var(--ia-border-strong);
+  background: var(--ia-surface); box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+}
+.ia-viewpick-h { padding: 6px 10px 6px; font-size: 11px; font-weight: 600; color: var(--ia-text-dim); }
+.ia-viewpick-menu form { margin: 0; }
+.ia-viewpick-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: none; color: var(--ia-text-muted); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer;
+}
+button.ia-viewpick-item:hover { background: var(--ia-hover); color: var(--ia-text); }
+.ia-viewpick-item.on { color: var(--ia-text); cursor: default; }
+.ia-viewpick-item .vs-ic { flex: none; opacity: .8; }
+.ia-viewpick-beta { font-size: 10px; font-weight: 600; color: var(--ia-text-dim); }
+.ia-viewpick-tick { margin-left: auto; color: var(--ia-tint); flex: none; }
+.ia-viewpick.is-flat .ia-viewpick-h { padding-top: 2px; }

@@ -11,17 +11,12 @@
      buttons give way to the round + button (which offers both). A shop
      without the + (retail off) keeps its buttons. --}}
 <style>
-  .ia-dash-head .vs-ic { display: none; }
   @media (max-width: 1023px) {
     .ia-dash-head { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
       align-items: flex-start; justify-content: space-between; gap: 10px; }
     .ia-dash-head .ia-page-head-left { flex: 1; min-width: 0; }
     .ia-dash-head .ia-page-actions { flex: none; width: auto !important; margin: 0 !important; }
     .ia-dash-head.has-fab .ia-page-actions > a.ia-btn { display: none !important; }
-    .ia-dash-head .ia-viewseg { padding: 2px !important; }
-    .ia-dash-head .ia-viewseg button { padding: 5px 8px !important; line-height: 0; }
-    .ia-dash-head .ia-viewseg .vs-lb { display: none; }
-    .ia-dash-head .ia-viewseg .vs-ic { display: inline-block; }
   }
 </style>
 @endpush
@@ -138,7 +133,7 @@
     </a>
     @endif
     {{-- toggle lives in the page head on both views --}}
-    @include('tenant.dashboard._switch', ['inline' => true])
+    @include('tenant.dashboard._switch')
     @include('tenant.dashboard._customize_button')
   </div>
 </div>

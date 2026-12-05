@@ -7,11 +7,7 @@
   <link rel="stylesheet" href="{{ asset('css/tenant/dashboard-simple.css') }}?v={{ filemtime(public_path('css/tenant/dashboard-simple.css')) }}">
   <link rel="stylesheet" href="{{ asset('css/tenant/dashboard-brief.css') }}?v={{ filemtime(public_path('css/tenant/dashboard-brief.css')) }}">
   <style>
-    .mb-head .vs-ic { display: none; }
     @media (max-width: 1023px) {
-      .mb-head .ia-viewseg button { padding: 5px 8px !important; line-height: 0; }
-      .mb-head .ia-viewseg .vs-lb { display: none; }
-      .mb-head .ia-viewseg .vs-ic { display: inline-block; }
       .mb-head.has-fab .mb-acts > a.ia-btn { display: none !important; }
     }
   </style>

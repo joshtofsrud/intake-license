@@ -45,6 +45,7 @@
       <button type="button" class="sd-viewbtn" data-sd-view aria-expanded="false" aria-controls="sdHeadBar" aria-label="Dashboard layout and Customize">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><path d="M3 15h10M3 19h10"/><rect x="16" y="14" width="5" height="7" rx="1.5"/></svg>
       </button>
+      <div class="sd-sw-top">@include('tenant.dashboard._switch')</div>
       @if ($see->can('register'))
         <a href="{{ route('tenant.register.index') }}" class="ia-btn ia-btn--secondary sd-hide-m">New sale</a>
       @endif
@@ -53,7 +54,7 @@
       @endif
     </div>
     <div class="sd-head-bar" id="sdHeadBar">
-      @include('tenant.dashboard._switch')
+      @include('tenant.dashboard._switch', ['flat' => true])
       @if ($sdLoc)
         <span class="sd-loc" title="Jobs with no location show at every location">Showing {{ $sdLoc }} · jobs with no location show everywhere</span>
       @endif

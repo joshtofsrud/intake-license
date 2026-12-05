@@ -15,18 +15,6 @@
 .ia-tiles-sub b { color: var(--ia-warn, #fbbf24); font-weight: 500; }
 .ia-tiles-actions { display: flex; align-items: center; gap: 8px; }
 
-/* Overview / Tiles switch */
-.ia-viewseg {
-  display: inline-flex; background: var(--ia-surface);
-  border: 1px solid var(--ia-border); border-radius: 9px; padding: 3px;
-}
-.ia-viewseg button {
-  padding: 6px 13px; font-size: 12px; font-weight: 600; border-radius: 6px;
-  background: none; border: none; cursor: pointer; font-family: inherit;
-  color: var(--ia-text-dim);
-}
-.ia-viewseg button.on { background: var(--ia-surface-2); color: var(--ia-text); }
-.ia-viewseg form { margin: 0; display: inline; }
 
 .ia-tiles-zone {
   font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em;
@@ -179,5 +167,3 @@
   background: color-mix(in srgb, var(--ia-surface) 72%, transparent); box-shadow: inset 0 0 0 1px var(--ia-border); }
 .ia-needsyou-bar--red .ia-needsyou-count { color: var(--ia-bad); } .ia-needsyou-bar--amber .ia-needsyou-count { color: var(--ia-warn); }
 .ia-needsyou-count { font-weight: 700; font-variant-numeric: tabular-nums; }
-.ia-viewseg { background: rgba(255, 255, 255, .03); border-color: var(--ia-border-strong); }
-.ia-viewseg button.on { background: rgba(255, 255, 255, .1); }

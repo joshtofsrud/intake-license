@@ -18,7 +18,6 @@ body.ia-theme-c { --sd-t1: var(--ia-warn, #fbbf24); --sd-t2: var(--ia-info, #8fb
 .sd-sub { font-size: 13px; color: var(--ia-text-muted); margin: 6px 0 0; transition: opacity .2s; }
 .sd-head.frost .sd-sub, .sd-head.frost .sd-head-bar { display: none; }
 .sd-head-r { display: flex; gap: 8px; align-items: center; }
-.sd-head-bar .vs-ic { display: none; }
 .sd-head-bar { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sd-loc { font-size: 11.5px; color: var(--ia-text-muted); }
 .sd-search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; min-width: 250px; border: 1px solid var(--ia-border); border-radius: 8px;
@@ -240,9 +239,6 @@ html.sd-motion .sd-tile:not(.is-in) .sd-ring circle.v { stroke-dasharray: 0 100;
   .sd-head { position: static; margin: 0 0 8px; padding: 6px 0 12px; grid-template-columns: minmax(0, 1fr); }
   .sd-head-r { flex-wrap: wrap; }
   .sd-hide-m { display: none; }
-  .sd-head-bar .ia-viewseg button { padding: 5px 8px; line-height: 0; }
-  .sd-head-bar .ia-viewseg .vs-lb { display: none; }
-  .sd-head-bar .ia-viewseg .vs-ic { display: inline-block; }
   .sd-search { min-width: 0; flex: 1; }
   .sd-search kbd { display: none; }
   /* phone order: tiles, then today, then the queue */
@@ -378,10 +374,6 @@ html.sd-motion .sd-ny:not(.on) .sd-chip { opacity: 0; transform: translateY(8px)
   .sd-dash .sd-viewbtn[aria-expanded="true"] { color: var(--ia-text); border-color: var(--ia-border-strong); }
   .sd-dash .sd-head-bar { display: none; }
   .sd-dash .sd-head-bar.open { display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: absolute; right: 0; top: 100%; z-index: 40; min-width: 200px; padding: 10px; border-radius: 12px; background: var(--ia-surface); border: 1px solid var(--ia-border-strong); box-shadow: 0 12px 32px rgba(0, 0, 0, .35); }
-  .sd-dash .sd-head-bar.open .ia-viewseg { display: flex; flex-direction: column; align-items: stretch; background: none; border: 0; padding: 0; gap: 2px; }
-  .sd-dash .sd-head-bar.open .ia-viewseg form { display: block; margin: 0; }
-  .sd-dash .sd-head-bar.open .ia-viewseg button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; line-height: 1.2; border-radius: 8px; font-size: 14px; text-align: left; }
-  .sd-dash .sd-head-bar.open .ia-viewseg .vs-lb { display: inline; }
   .sd-dash .sd-head-bar.open .sd-loc { white-space: normal; font-size: 11.5px; }
   /* tiles */
   .sd-dash .sd-tiles { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; scroll-padding: 0 12px; } /* bleeds to the edge like the Needs you row above it */
@@ -493,9 +485,6 @@ body.ia-theme-c .sd-stack .p3, body.ia-theme-c .sd-key .p3 { color: var(--ia-acc
   .sd-dash .sd-search, .sd-dash .sd-sub-date { display: none; }
   .sd-dash .sd-sub { font-size: 13.5px; margin-top: 2px; }
   .sd-dash .sd-head-bar { flex-wrap: nowrap; }
-  .sd-dash .ia-viewseg { background: rgba(255, 255, 255, .03); border-color: var(--ia-border-strong); padding: 2px; }
-  .sd-dash .ia-viewseg button { padding: 4px 11px; font-weight: 500; color: var(--ia-text-muted); }
-  .sd-dash .ia-viewseg button.on { background: rgba(255, 255, 255, .1); color: var(--ia-text); font-weight: 600; }
   .sd .dash-row { row-gap: 0; }
 
   /* numbers: one ruled strip, each still a link to its page; the charts stay, small and quiet */
@@ -595,4 +584,12 @@ body.ia-theme-c .sd-stack .p3, body.ia-theme-c .sd-key .p3 { color: var(--ia-acc
   .sd-dash .sd-tl-h b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
   .sd-dash .sd-tl-r b em { display: none; }
   .sd-dash .sd-legend { margin-top: 26px; }
+}
+
+/* layout switch: the icon sits with the actions; on a phone it lives in the
+   existing layout button's menu instead (drawn flat there) */
+.sd-head-bar .ia-viewpick.is-flat { display: none; }
+@media (max-width: 640px) {
+  .sd-dash .sd-sw-top { display: none; }
+  .sd-dash .sd-head-bar.open .ia-viewpick.is-flat { display: block; }
 }
