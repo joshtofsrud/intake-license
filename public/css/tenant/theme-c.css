@@ -557,3 +557,18 @@ body.ia-theme-c input[type="range"] { accent-color: var(--ia-switch-on); }
 /* Sections that set their own padding inline were written as boxes; as flat
    sections their content lines up with everything else on the page. */
 .ia-card:not(.ia-card--box)[style*="padding"] { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* Dropdown arrows: one drawn chevron on every single-choice dropdown, set in
+   from the edge with room for it. The shared input style strips the browser's
+   arrow (so some dropdowns had none), and the rest drew it hard against the
+   edge. A page's own background shorthand would wipe it, hence !important. */
+body.ia-theme-c select:not([multiple]):not([size]),
+body.ia-theme-c select[size="1"]:not([multiple]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 10px 6px !important;
+  padding-right: 32px !important;
+}

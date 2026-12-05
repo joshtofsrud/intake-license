@@ -67,7 +67,10 @@
 .ssel-btn:focus-visible,.ssel-search input:focus{outline:none;border-color:var(--ia-accent)}
 .ssel-cur{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ssel-cur.is-any{color:var(--ia-text-dim)}
-.ssel-chev{flex:0 0 auto;font-size:10px;opacity:.5}
+.ssel-btn{padding-right:12px}
+/* the same chevron as a plain dropdown, set in from the edge */
+.ssel-chev{flex:0 0 auto;width:10px;height:6px;font-size:0;margin-right:1px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/10px 6px}
 .ssel-panel{position:absolute;z-index:80;top:calc(100% + 6px);left:0;right:0;
   background:var(--ia-surface);border:1px solid var(--ia-border-strong);border-radius:var(--ia-r-md);
   box-shadow:0 16px 40px rgba(0,0,0,.45);overflow:hidden}
