@@ -14,9 +14,9 @@
 .mc-ppl{margin-top:8px;display:grid;gap:4px}
 .mc-p{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;align-items:center}
 .mc-f{font-size:11px;padding:2px 7px;border-radius:5px}
-.mc-f.red{background:rgba(239,68,68,.14);color:#F87171}
-.mc-f.amber{background:rgba(245,158,11,.14);color:#FBBF24}
-.mc-f.green{background:rgba(132,204,22,.14);color:#A3E635}
+.mc-f.red{background:color-mix(in srgb, var(--ia-bad) 14%, transparent);color:var(--ia-bad)}
+.mc-f.amber{background:color-mix(in srgb, var(--ia-warn) 14%, transparent);color:var(--ia-warn)}
+.mc-f.green{background:color-mix(in srgb, var(--ia-tint) 14%, transparent);color:var(--ia-link)}
 .mc-legend{font-size:12px;color:var(--ia-text-muted);line-height:1.5;margin-top:18px}
 </style>
 @endpush

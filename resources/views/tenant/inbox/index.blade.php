@@ -22,7 +22,7 @@
   .ib-search-clear:hover { opacity:.9; }
   .ib-search-note { padding:10px 14px; font-size:11.5px; opacity:.55;
                     border-bottom:.5px solid var(--ia-border); }
-  .ib-hit { color:var(--ia-accent); }
+  .ib-hit { color:var(--ia-link); }
   .ib-pill { font-size:11.5px; padding:4px 10px; border-radius:999px; box-shadow:inset 0 0 0 .5px var(--ia-border);
              text-decoration:none; color:inherit; opacity:.7; }
   .ib-pill.is-active { background:var(--ia-text); color:var(--ia-bg, #fff); opacity:1; }
@@ -32,7 +32,7 @@
   .ib-thread-name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .ib-thread-time { font-size:10.5px; opacity:.45; white-space:nowrap; }
   .ib-snippet { font-size:12px; opacity:.55; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .ib-dot { width:8px; height:8px; border-radius:50%; background:#B8801A; display:inline-block; margin-right:6px; }
+  .ib-dot { width:8px; height:8px; border-radius:50%; background:var(--ia-warn); display:inline-block; margin-right:6px; }
   .ib-conv { display:flex; flex-direction:column; min-width:0; }
   .ib-conv-head { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-bottom:.5px solid var(--ia-border); }
   .ib-msgs { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
@@ -42,8 +42,8 @@
             font-size:13px; line-height:1.45; word-break:break-word; }
   .ib-msg-body { white-space:pre-wrap; }
   .ib-msg.in  { align-self:flex-start; background:rgba(127,127,127,.10); border-bottom-left-radius:4px; }
-  .ib-msg.out { align-self:flex-end; background:rgba(190,242,100,.13); color:var(--ia-text);
-                box-shadow:inset 0 0 0 .5px rgba(190,242,100,.26); border-bottom-right-radius:4px; }
+  .ib-msg.out { align-self:flex-end; background:color-mix(in srgb, var(--ia-tint) 13%, transparent); color:var(--ia-text);
+                box-shadow:inset 0 0 0 .5px color-mix(in srgb, var(--ia-tint) 26%, transparent); border-bottom-right-radius:4px; }
   /* Delete stays out of the way until you go looking for it. */
   .ib-msg-del { position:absolute; top:5px; right:6px; opacity:0; transition:opacity .12s; }
   .ib-msg:hover .ib-msg-del { opacity:.4; }
@@ -56,7 +56,7 @@
   .ib-chan { display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:.08em;
              padding:1px 5px; border-radius:4px; margin-right:6px;
              background:rgba(127,127,127,.22); vertical-align:1px; }
-  .ib-msg.note { align-self:stretch; max-width:none; background:#FAEEDA; color:#854F0B; font-size:12.5px; }
+  .ib-msg.note { align-self:stretch; max-width:none; background:var(--ia-warn); color:var(--ia-warn); font-size:12.5px; }
   .ib-msg.sys  { align-self:center; max-width:none; background:transparent; box-shadow:inset 0 0 0 .5px var(--ia-border); font-size:11.5px; opacity:.7; }
   .ib-msg-time { font-size:10px; opacity:.45; margin-top:5px; }
   /* give the shell a ceiling so the inner scrollers
@@ -114,7 +114,7 @@
     .ib-thread-time { font-size:12px; }
     .ib-snippet { font-size:14px; margin-top:4px; }
     .ib-dot { width:9px; height:9px; background:var(--ia-accent); margin-right:8px; }
-    .ib-nr { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.04em; color:#B8801A; border:1px solid rgba(184,128,26,.45); border-radius:6px; padding:1px 6px; margin-left:8px; vertical-align:middle; }
+    .ib-nr { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.04em; color:var(--ia-warn); border:1px solid color-mix(in srgb, var(--ia-warn) 45%, transparent); border-radius:6px; padding:1px 6px; margin-left:8px; vertical-align:middle; }
     /* conversation — bigger text, green outbound bubbles */
     .ib-conv-name { font-size:17px; }
     .ib-msgs { padding:14px 16px; }
@@ -122,7 +122,7 @@
     /* --ia-surface-2 does not exist in Intake's themes,
        so this resolved to nothing and inbound bubbles were transparent. */
     .ib-msg.in  { background:rgba(127,127,127,.14); border-bottom-left-radius:5px; }
-    .ib-msg.out { background:#2a4a2a; color:#eafce0; box-shadow:none; border-bottom-right-radius:5px; }
+    .ib-msg.out { background:color-mix(in srgb, var(--ia-good) 22%, var(--ia-surface)); color:var(--ia-link); box-shadow:none; border-bottom-right-radius:5px; }
     /* Touch has no hover — keep delete permanently visible but quiet. */
     .ib-msg-del { opacity:.32; }
     /* composer — pill field + round send */
@@ -192,10 +192,10 @@
     .ib-av {
       display:flex; align-items:center; justify-content:center; position:relative;
       flex:0 0 42px; width:42px; height:42px; border-radius:50%;
-      font-size:14.5px; font-weight:650; color:#0d0d0d; letter-spacing:.01em;
+      font-size:14.5px; font-weight:650; color:var(--ia-accent-text); letter-spacing:.01em;
     }
-    .ib-av-1{background:#8FB8DE} .ib-av-2{background:#C9A96A} .ib-av-3{background:#9FC49A}
-    .ib-av-4{background:#D3A0A0} .ib-av-5{background:#B0A5CE} .ib-av-6{background:#8FC7C2}
+    .ib-av-1{background:var(--ia-info)} .ib-av-2{background:var(--ia-warn)} .ib-av-3{background:var(--ia-good)}
+    .ib-av-4{background:var(--ia-bad)} .ib-av-5{background:var(--ia-violet)} .ib-av-6{background:var(--ia-st-confirmed)}
     .ib-av-ch {
       position:absolute; right:-2px; bottom:-2px; width:16px; height:16px;
       border-radius:50%; background:var(--ia-bg); border:1px solid var(--ia-border);
@@ -205,7 +205,7 @@
 
     .ib-thread-name { font-size:15px; font-weight:500; }
     .ib-thread.is-unread .ib-thread-name { font-weight:700; }
-    .ib-thread.is-unread .ib-thread-time { color:var(--ia-accent); opacity:1; }
+    .ib-thread.is-unread .ib-thread-time { color:var(--ia-link); opacity:1; }
 
     /* two-line clamp beats a character count: it fills the width it has */
     .ib-snippet {
@@ -241,10 +241,10 @@
     .ib-av {
       display:flex; align-items:center; justify-content:center; position:relative;
       flex:0 0 36px; width:36px; height:36px; border-radius:50%;
-      font-size:12.5px; font-weight:650; color:#0d0d0d; letter-spacing:.01em;
+      font-size:12.5px; font-weight:650; color:var(--ia-accent-text); letter-spacing:.01em;
     }
-    .ib-av-1{background:#8FB8DE} .ib-av-2{background:#C9A96A} .ib-av-3{background:#9FC49A}
-    .ib-av-4{background:#D3A0A0} .ib-av-5{background:#B0A5CE} .ib-av-6{background:#8FC7C2}
+    .ib-av-1{background:var(--ia-info)} .ib-av-2{background:var(--ia-warn)} .ib-av-3{background:var(--ia-good)}
+    .ib-av-4{background:var(--ia-bad)} .ib-av-5{background:var(--ia-violet)} .ib-av-6{background:var(--ia-st-confirmed)}
   }
 </style>
 @endpush
@@ -412,7 +412,7 @@
           <div style="font-size:11.5px;opacity:.55">
             {{ $selected->customer?->phone ?? 'no phone' }}
             @if($selected->customer?->email) · {{ $selected->customer?->email }}@endif
-            @if($selected->customer?->sms_opt_out_at) · <span style="color:#A32D2D;font-weight:600">opted out (STOP)</span>@endif
+            @if($selected->customer?->sms_opt_out_at) · <span style="color:var(--ia-bad);font-weight:600">opted out (STOP)</span>@endif
           </div>
         </div>
         </div>

@@ -66,7 +66,7 @@
     font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
     font-feature-settings: 'tnum';
   }
-  .rep-stat-cell.feat .val { color: var(--ia-accent, #BEF264); }
+  .rep-stat-cell.feat .val { color: var(--ia-link); }
   .rep-stat-cell .delta { font-size: 11px; margin-top: 6px; }
   .rep-stat-cell .delta.up   { color: var(--ia-ok,  #86EFAC); }
   .rep-stat-cell .delta.down { color: var(--ia-bad, #F87171); }
@@ -81,10 +81,10 @@
   /* chart hover */
   .rep-chart-wrap { position: relative; }
   .rep-chart-guide { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.18); opacity: 0; pointer-events: none; transition: opacity .1s; }
-  .rep-chart-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #BEF264; box-shadow: 0 0 0 3px rgba(190,242,100,.2); transform: translate(-50%, -50%); opacity: 0; pointer-events: none; transition: opacity .1s; }
-  .rep-chart-tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: #1B1B1F; border: .5px solid rgba(255,255,255,.14); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .1s; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .rep-chart-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ia-tint) 20%, transparent); transform: translate(-50%, -50%); opacity: 0; pointer-events: none; transition: opacity .1s; }
+  .rep-chart-tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: var(--ia-surface-2); border: .5px solid rgba(255,255,255,.14); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .1s; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
   .rep-chart-tip .tip-d { font-weight: 600; margin-bottom: 2px; }
-  .rep-chart-tip .tip-c { font-family: 'JetBrains Mono', ui-monospace, monospace; color: #BEF264; }
+  .rep-chart-tip .tip-c { font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--ia-link); }
   .rep-chart-tip .tip-p { font-family: 'JetBrains Mono', ui-monospace, monospace; color: rgba(255,255,255,.5); font-size: 11px; }
   .rep-chart-wrap.show .rep-chart-guide,
   .rep-chart-wrap.show .rep-chart-dot,
@@ -141,7 +141,7 @@
   }
   .rep-funnel-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--ia-accent, #BEF264), rgba(190,242,100,.55));
+    background: linear-gradient(90deg, var(--ia-accent, #BEF264), color-mix(in srgb, var(--ia-tint) 55%, transparent));
     border-radius: 4px;
     min-width: 4px;
   }
@@ -220,16 +220,16 @@
     padding: 9px 14px;
     font-size: 12.5px;
     font-weight: 600;
-    color: var(--ia-accent, #BEF264);
-    background: rgba(190, 242, 100, 0.08);
-    border: 1px solid rgba(190, 242, 100, 0.2);
+    color: var(--ia-link);
+    background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ia-tint) 20%, transparent);
     border-radius: 8px;
     text-decoration: none;
     transition: background .12s ease, border-color .12s ease;
   }
   .rep-link-out-btn:hover {
-    background: rgba(190, 242, 100, 0.14);
-    border-color: rgba(190, 242, 100, 0.35);
+    background: color-mix(in srgb, var(--ia-tint) 14%, transparent);
+    border-color: color-mix(in srgb, var(--ia-tint) 35%, transparent);
   }
   .rep-link-out-btn--ghost {
     color: var(--ia-text-2, rgba(255, 255, 255, 0.78));
@@ -426,7 +426,7 @@
       })();
       </script>
       <div class="rep-chart-legend">
-        <span><i style="background: #BEF264;"></i> {{ $isHourly ? 'Today' : 'Last ' . $window }} · peak {{ number_format(max($cur ?: [0])) }}{{ $isHourly ? '/hr' : '/day' }}</span>
+        <span><i style="background: var(--ia-accent);"></i> {{ $isHourly ? 'Today' : 'Last ' . $window }} · peak {{ number_format(max($cur ?: [0])) }}{{ $isHourly ? '/hr' : '/day' }}</span>
         <span><i style="background: rgba(255,255,255,.32);"></i> {{ $isHourly ? 'Yesterday' : 'Prior ' . $window }} · peak {{ number_format(max($prior ?: [0])) }}{{ $isHourly ? '/hr' : '/day' }}</span>
       </div>
     </div>
@@ -443,7 +443,7 @@
       </div>
       <div style="text-align: right;">
         <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ia-text-dim, rgba(255,255,255,.42)); font-weight: 700;">Overall conversion</div>
-        <div style="font-size: 22px; font-weight: 700; color: var(--ia-accent, #BEF264);">{{ $funnel['overall_pct'] }}%</div>
+        <div style="font-size: 22px; font-weight: 700; color: var(--ia-link);">{{ $funnel['overall_pct'] }}%</div>
       </div>
     </div>
 
@@ -484,18 +484,18 @@
     .rse-time{width:82px;flex:none;font-size:12.5px;font-weight:700}
     .rse-time span{display:block;font-size:10.5px;font-weight:400;color:var(--ia-text-dim,rgba(255,255,255,.42))}
     .rse-entry{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:100px;padding:4px 9px;flex:none}
-    .rse-entry.choice{background:rgba(190,242,100,.09);color:var(--ia-lime,#BEF264);border:.5px solid rgba(190,242,100,.3)}
-    .rse-entry.direct{background:rgba(245,197,107,.09);color:#F5C56B;border:.5px solid rgba(245,197,107,.32)}
+    .rse-entry.choice{background:color-mix(in srgb, var(--ia-tint) 9%, transparent);color:var(--ia-lime,#BEF264);border:.5px solid color-mix(in srgb, var(--ia-tint) 30%, transparent)}
+    .rse-entry.direct{background:color-mix(in srgb, var(--ia-warn) 9%, transparent);color:var(--ia-warn);border:.5px solid color-mix(in srgb, var(--ia-warn) 32%, transparent)}
     .rse-prog{display:flex;gap:4px;align-items:center;flex:1;min-width:170px}
     .rse-p{width:20px;height:5px;border-radius:100px;background:rgba(255,255,255,.08)}
     .rse-p.done{background:var(--ia-lime,#BEF264)}
-    .rse-p.drop{background:#F09595}
+    .rse-p.drop{background:var(--ia-bad)}
     .rse-lbl{font-size:11px;color:var(--ia-text-dim,rgba(255,255,255,.5));margin-left:7px;white-space:nowrap}
     .rse-dev{color:var(--ia-text-dim,rgba(255,255,255,.42));font-size:11px;flex:none;width:52px;text-align:right}
     .rse-status{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:100px;padding:4px 10px}
-    .rse-status.booked{background:rgba(127,217,143,.11);color:#7FD98F;border:.5px solid rgba(127,217,143,.32)}
-    .rse-status.dropped{background:rgba(240,149,149,.09);color:#F09595;border:.5px solid rgba(240,149,149,.28)}
-    .rse-status.active{background:rgba(190,242,100,.09);color:var(--ia-lime,#BEF264);border:.5px solid rgba(190,242,100,.32)}
+    .rse-status.booked{background:color-mix(in srgb, var(--ia-good) 11%, transparent);color:var(--ia-good);border:.5px solid color-mix(in srgb, var(--ia-good) 32%, transparent)}
+    .rse-status.dropped{background:color-mix(in srgb, var(--ia-bad) 9%, transparent);color:var(--ia-bad);border:.5px solid color-mix(in srgb, var(--ia-bad) 28%, transparent)}
+    .rse-status.active{background:color-mix(in srgb, var(--ia-tint) 9%, transparent);color:var(--ia-lime,#BEF264);border:.5px solid color-mix(in srgb, var(--ia-tint) 32%, transparent)}
     .rse-detail{display:none;flex-basis:100%;background:rgba(0,0,0,.25);border:.5px solid var(--ia-border);border-radius:10px;margin-top:9px;padding:12px 15px}
     .rse-row.open .rse-detail{display:block}
     .rse-dmeta{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--ia-text-dim,rgba(255,255,255,.42));margin-bottom:9px;border-bottom:.5px solid rgba(255,255,255,.06);padding-bottom:9px}
@@ -504,7 +504,7 @@
     .rse-ev .w{color:var(--ia-text-2,rgba(255,255,255,.72))}
     .rse-filters{display:flex;gap:7px;margin:12px 0}
     .rse-chip{font-size:11.5px;font-weight:600;border:.5px solid var(--ia-border);border-radius:100px;padding:5px 12px;color:var(--ia-text-2,rgba(255,255,255,.6));cursor:pointer}
-    .rse-chip.on{background:var(--ia-lime,#BEF264);color:#0B0B0B;border-color:var(--ia-lime,#BEF264);font-weight:700}
+    .rse-chip.on{background:var(--ia-lime,#BEF264);color:var(--ia-accent-text);border-color:var(--ia-lime,#BEF264);font-weight:700}
   </style>
   <div class="rep-zone">
     <div class="rep-zone-head">
@@ -579,19 +579,19 @@
    .rep-seg-k{font-size:12px;color:var(--ia-text-2,rgba(255,255,255,.78))}
    .rep-seg-bar{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
    .rep-seg-bar i{display:block;height:100%;background:rgba(255,255,255,.4);border-radius:3px}
-   .rep-seg-bar.hot i{background:#E0A23B}
+   .rep-seg-bar.hot i{background:var(--ia-warn)}
    .rep-seg-v{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:var(--ia-text-dim,rgba(255,255,255,.42));text-align:right}
    .rep-diag-sum{font-size:14px;margin-bottom:14px}
-   .rep-diag-sum b{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--ia-accent,#BEF264);font-weight:600}
+   .rep-diag-sum b{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--ia-link);font-weight:600}
    .rep-diag-sum b.s{color:var(--ia-text)}
-   .rep-ins{display:flex;gap:9px;align-items:flex-start;background:rgba(224,162,59,.12);border:.5px solid rgba(224,162,59,.4);border-radius:10px;padding:10px 13px;margin-top:14px;font-size:12.5px;line-height:1.45;color:var(--ia-text-2,rgba(255,255,255,.82))}
-   .rep-ins svg{flex:none;margin-top:1px;color:#E0A23B;width:15px;height:15px}
+   .rep-ins{display:flex;gap:9px;align-items:flex-start;background:color-mix(in srgb, var(--ia-warn) 12%, transparent);border:.5px solid color-mix(in srgb, var(--ia-warn) 40%, transparent);border-radius:10px;padding:10px 13px;margin-top:14px;font-size:12.5px;line-height:1.45;color:var(--ia-text-2,rgba(255,255,255,.82))}
+   .rep-ins svg{flex:none;margin-top:1px;color:var(--ia-warn);width:15px;height:15px}
    .rep-diag-foot{margin-top:14px}
-   .rep-diag-foot a{color:var(--ia-accent,#BEF264);font-size:12.5px;text-decoration:none}
+   .rep-diag-foot a{color:var(--ia-link);font-size:12.5px;text-decoration:none}
    .rep-diag-foot a:hover{text-decoration:underline}
    .rep-fn-click{cursor:pointer}
    .rep-fn-click:hover{background:rgba(255,255,255,.03)}
-   .rep-fn-click.on{background:rgba(190,242,100,.07)}
+   .rep-fn-click.on{background:color-mix(in srgb, var(--ia-tint) 7%, transparent)}
   </style>
 
   <div class="rep-zone">
@@ -779,8 +779,8 @@
         $ratio = $newVsReturning['new']['conv_pct'] > 0 ? round($newVsReturning['returning']['conv_pct'] / $newVsReturning['new']['conv_pct'], 1) : 0;
       @endphp
       @if($ratio >= 1.5)
-        <div style="margin-top: 16px; padding: 12px 14px; background: rgba(190,242,100,.06); border-radius: 8px; font-size: 12.5px; line-height: 1.6; color: var(--ia-text-2, rgba(255,255,255,.78));">
-          Returning visitors book at <strong style="color: var(--ia-accent, #BEF264);">{{ $newVsReturning['returning']['conv_pct'] }}%</strong> vs new at <strong>{{ $newVsReturning['new']['conv_pct'] }}%</strong> — about <strong>{{ $ratio }}×</strong> higher. Retention (email, follow-up) is paying off.
+        <div style="margin-top: 16px; padding: 12px 14px; background: color-mix(in srgb, var(--ia-tint) 6%, transparent); border-radius: 8px; font-size: 12.5px; line-height: 1.6; color: var(--ia-text-2, rgba(255,255,255,.78));">
+          Returning visitors book at <strong style="color: var(--ia-link);">{{ $newVsReturning['returning']['conv_pct'] }}%</strong> vs new at <strong>{{ $newVsReturning['new']['conv_pct'] }}%</strong> — about <strong>{{ $ratio }}×</strong> higher. Retention (email, follow-up) is paying off.
         </div>
       @endif
     @endif

@@ -34,13 +34,13 @@
   .rs-inp input:focus{outline:none}
   .rs-inp .u{font-size:11.5px;color:var(--ia-text-muted);padding:0 10px 0 6px;border-left:0.5px solid var(--ia-border);align-self:stretch;display:flex;align-items:center}
   .rs-tog{appearance:none;-webkit-appearance:none;width:40px;height:23px;border-radius:99px;background:var(--ia-surface-2);border:0.5px solid var(--ia-border);position:relative;flex:none;cursor:pointer;transition:.15s;margin:0}
-  .rs-tog::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#8a8a88;transition:.15s}
+  .rs-tog::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--ia-border-strong);transition:.15s}
   .rs-tog:checked{background:var(--ia-accent-soft);border-color:var(--ia-accent)}
   .rs-tog:checked::after{left:19px;background:var(--ia-accent)}
   .rs-seg{display:flex;gap:4px;background:var(--ia-bg,rgba(0,0,0,.3));border:0.5px solid var(--ia-border);border-radius:9px;padding:3px;flex:none}
   .rs-seg label{font-size:12px;font-weight:500;color:var(--ia-text-muted);padding:6px 12px;border-radius:6px;cursor:pointer}
   .rs-seg input{display:none}
-  .rs-seg label:has(input:checked){background:var(--ia-accent-soft);color:var(--ia-accent)}
+  .rs-seg label:has(input:checked){background:var(--ia-accent-soft);color:var(--ia-link)}
   .rs-savebar{display:flex;align-items:center;gap:12px;margin-top:22px;max-width:760px}
   .rs-savebar .note{margin-left:auto;font-size:11.5px;color:var(--ia-text-muted)}
 
@@ -73,7 +73,7 @@
     min-width: 52px; gap: 2px;
   }
   .rec-arrow-glyph { font-size: 16px; opacity: .35; line-height: 1; }
-  .rec-arrow-pct { font-size: 12px; font-weight: 600; color: var(--ia-accent); }
+  .rec-arrow-pct { font-size: 12px; font-weight: 600; color: var(--ia-link); }
   .rec-funnel-foot { font-size: 12px; color: var(--ia-text-muted); margin-top: 16px; }
   .rec-funnel-foot strong { color: var(--ia-text); }
 
@@ -110,7 +110,7 @@
     border-radius: var(--ia-r-md); color: var(--ia-text); text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
-  .rec-tile svg { color: var(--ia-accent); }
+  .rec-tile svg { color: var(--ia-link); }
   .rec-tile:active { transform: scale(0.97); }
   .rec-tile-l { font-size: 10px; color: var(--ia-text-muted); }
   .rec-tile.is-disabled { opacity: .3; pointer-events: none; }
@@ -126,7 +126,7 @@
     padding: 8px 12px; cursor: pointer; white-space: nowrap;
   }
   .rec-btn:hover { border-color: var(--ia-accent); }
-  .rec-btn--good { color: var(--ia-accent); }
+  .rec-btn--good { color: var(--ia-link); }
   .rec-btn--ghost { opacity: .6; }
 
   .rec-empty {
@@ -152,7 +152,7 @@
   .rec-step-fill { height: 100%; background: var(--ia-accent); opacity: .55; border-radius: 6px; transition: width .3s; }
   .rec-step-n { font-size: 13px; font-weight: 600; text-align: right; }
   .rec-step-drop { font-size: 11px; text-align: right; color: var(--ia-text-muted); }
-  .rec-step-drop .is-cliff { color: #E0A23B; font-weight: 600; }
+  .rec-step-drop .is-cliff { color: var(--ia-warn); font-weight: 600; }
 
   @media (max-width: 700px) {
     .rec-row { grid-template-columns: 1fr; gap: 12px; }
@@ -189,10 +189,10 @@
           Normally every ~{{ $c['avg_gap_days'] }}d &middot; <b style="color:{{ $flagged ? '#e0a23c' : 'var(--ia-text)' }}">{{ $c['days_since'] }}d</b> since last visit &middot; {{ $c['visit_count'] }} visits{!! ! empty($c['pos_visits']) ? ' &middot; ' . (int) $c['pos_visits'] . ' From Connected POS' : '' !!}
         </div>
         @if($flagged)
-          <div style="font-size:12px;color:#e0a23c;margin-top:6px">&#8618; Likely why: {{ $c['reason'] }}</div>
+          <div style="font-size:12px;color:var(--ia-warn);margin-top:6px">&#8618; Likely why: {{ $c['reason'] }}</div>
         @endif
       </div>
-      @if($c['phone'])<a href="tel:{{ $c['phone'] }}" style="font-size:12px;color:var(--ia-accent);text-decoration:none">{{ $c['phone'] }}</a>@endif
+      @if($c['phone'])<a href="tel:{{ $c['phone'] }}" style="font-size:12px;color:var(--ia-link);text-decoration:none">{{ $c['phone'] }}</a>@endif
       <a href="{{ route('tenant.customers.show', $c['customer_id']) }}" class="ia-btn ia-btn--{{ $flagged ? 'primary' : 'secondary' }} ia-btn--sm">{{ $flagged ? 'Make it right' : 'Reach out' }}</a>
     </div>
   @endforeach
@@ -210,7 +210,7 @@
   {{-- headline replaces the three redundant stage cards --}}
   <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:4px 0 2px">
     <div style="font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1">{{ $funnel['completed'] }}<span style="font-size:18px;color:var(--ia-text-muted);font-weight:500"> / {{ $funnel['viewed'] }}</span></div>
-    <div style="font-size:12.5px;color:var(--ia-text-muted);flex:1;min-width:220px">completed &mdash; <strong style="color:var(--ia-accent)">{{ $funnel['pct_overall'] }}%</strong> of everyone who opened booking. The bars below show where the rest fall away.</div>
+    <div style="font-size:12.5px;color:var(--ia-text-muted);flex:1;min-width:220px">completed &mdash; <strong style="color:var(--ia-link)">{{ $funnel['pct_overall'] }}%</strong> of everyone who opened booking. The bars below show where the rest fall away.</div>
   </div>
   <div class="rec-funnel-foot">
     <strong>{{ $funnel['pct_overall'] }}%</strong> of people who opened booking completed it.
@@ -243,6 +243,14 @@
   <span class="rec-count">{{ $open->count() }} to follow up</span>
 </div>
 
+@php
+  // one lookup for the whole list: match each row to a customer by email
+  $recEmails = $open->pluck('email')->filter()->map(fn ($e) => strtolower($e))->unique()->values();
+  $recByEmail = $recEmails->isEmpty() ? collect() : \App\Models\Tenant\TenantCustomer::where('tenant_id', tenant()->id)
+      ->whereIn(\Illuminate\Support\Facades\DB::raw('LOWER(email)'), $recEmails)->get()->keyBy(fn ($c) => strtolower($c->email));
+  $recKnown = [];
+  foreach ($open as $r) { if ($r->email && ($m = $recByEmail->get(strtolower($r->email)))) { $recKnown[$r->id] = $m; } }
+@endphp
 @if($open->isEmpty())
   <div class="rec-empty">No abandoned bookings to follow up right now.</div>
 @else
@@ -250,6 +258,10 @@
     @foreach($open as $row)
       @php
         $phone = $row->phone ? preg_replace('/[^0-9+]/', '', $row->phone) : '';
+        // MARKER-MESSAGE-COMPOSER: someone who left mid-booking may already be a customer.
+        // When they are, Text and Email go out through Intake's inbox; otherwise the
+        // device's own apps, since the inbox needs a customer to thread against.
+        $recMsg = \App\Support\MessageTarget::forCustomer($recKnown[$row->id] ?? null);
       @endphp
       <div class="rec-row">
         <div class="rec-row-main">
@@ -265,11 +277,11 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span class="rec-tile-l">Call</span>
           </a>
-          <a href="{{ $phone ? 'sms:' . $phone : '#' }}" class="rec-tile {{ $phone ? '' : 'is-disabled' }}">
+          <a href="{{ $phone ? 'sms:' . $phone : '#' }}" class="rec-tile {{ $phone ? '' : 'is-disabled' }}" @if($recMsg && $phone) data-ia-message="{{ \App\Support\MessageTarget::attr($recMsg, 'sms') }}" @endif>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span class="rec-tile-l">Text</span>
           </a>
-          <a href="{{ $row->email ? 'mailto:' . $row->email : '#' }}" class="rec-tile {{ $row->email ? '' : 'is-disabled' }}">
+          <a href="{{ $row->email ? 'mailto:' . $row->email : '#' }}" class="rec-tile {{ $row->email ? '' : 'is-disabled' }}" @if($recMsg && $row->email) data-ia-message="{{ \App\Support\MessageTarget::attr($recMsg, 'email') }}" @endif>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <span class="rec-tile-l">Email</span>
           </a>

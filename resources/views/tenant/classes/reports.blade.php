@@ -13,14 +13,14 @@
 .rp-head-card { background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: var(--ia-r-lg); padding: 18px 20px; position: relative; }
 .rp-head-card::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 2px; border-radius: 1px; }
 .rp-head-card.green::before { background: var(--ia-accent); }
-.rp-head-card.amber::before { background: #FAB46A; }
-.rp-head-card.red::before   { background: #F47373; }
-.rp-head-card.blue::before  { background: #75A8E0; }
+.rp-head-card.amber::before { background: var(--ia-warn); }
+.rp-head-card.red::before   { background: var(--ia-bad); }
+.rp-head-card.blue::before  { background: var(--ia-info); }
 .rp-head-num { font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
-.rp-head-card.green .rp-head-num { color: var(--ia-accent); }
-.rp-head-card.amber .rp-head-num { color: #FAB46A; }
-.rp-head-card.red   .rp-head-num { color: #F47373; }
-.rp-head-card.blue  .rp-head-num { color: #75A8E0; }
+.rp-head-card.green .rp-head-num { color: var(--ia-link); }
+.rp-head-card.amber .rp-head-num { color: var(--ia-warn); }
+.rp-head-card.red   .rp-head-num { color: var(--ia-bad); }
+.rp-head-card.blue  .rp-head-num { color: var(--ia-info); }
 .rp-head-label { font-size: 12.5px; font-weight: 500; margin: 0 0 2px; }
 .rp-head-sub { font-size: 11.5px; color: var(--ia-text-muted); margin: 0; }
 
@@ -32,10 +32,10 @@
 .rp-panel-title-wrap { flex: 1; min-width: 0; }
 .rp-panel-title { font-size: 14px; font-weight: 600; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
 .rp-panel-tag { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; border-radius: 3px; }
-.rp-tag-opportunity { background: rgba(190,242,100,.15); color: var(--ia-accent); }
-.rp-tag-risk { background: rgba(244,115,115,.15); color: #F47373; }
-.rp-tag-amber { background: rgba(250,180,106,.15); color: #FAB46A; }
-.rp-tag-info { background: rgba(117,168,224,.15); color: #75A8E0; }
+.rp-tag-opportunity { background: color-mix(in srgb, var(--ia-tint) 15%, transparent); color: var(--ia-link); }
+.rp-tag-risk { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
+.rp-tag-amber { background: color-mix(in srgb, var(--ia-warn) 15%, transparent); color: var(--ia-warn); }
+.rp-tag-info { background: color-mix(in srgb, var(--ia-info) 15%, transparent); color: var(--ia-info); }
 .rp-panel-sub { font-size: 12px; color: var(--ia-text-muted); margin: 0; }
 .rp-panel-actions { display: flex; gap: 6px; flex-shrink: 0; }
 .rp-export-btn { font-family: inherit; font-size: 11.5px; padding: 5px 10px; border-radius: var(--ia-r-sm); border: 0.5px solid var(--ia-border); background: transparent; color: var(--ia-text-muted); cursor: pointer; transition: all var(--ia-t); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
@@ -47,10 +47,10 @@
 .rp-row:last-child { border-bottom: none; }
 .rp-row:hover { background: var(--ia-hover); }
 .rp-avatar { width: 28px; height: 28px; background: var(--ia-surface-2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--ia-text-muted); border: 0.5px solid var(--ia-border); flex-shrink: 0; }
-.rp-avatar.green { background: rgba(190,242,100,.18); color: var(--ia-accent); }
-.rp-avatar.amber { background: rgba(250,180,106,.18); color: #FAB46A; }
-.rp-avatar.red   { background: rgba(244,115,115,.18); color: #F47373; }
-.rp-avatar.blue  { background: rgba(117,168,224,.18); color: #75A8E0; }
+.rp-avatar.green { background: color-mix(in srgb, var(--ia-tint) 18%, transparent); color: var(--ia-link); }
+.rp-avatar.amber { background: color-mix(in srgb, var(--ia-warn) 18%, transparent); color: var(--ia-warn); }
+.rp-avatar.red   { background: color-mix(in srgb, var(--ia-bad) 18%, transparent); color: var(--ia-bad); }
+.rp-avatar.blue  { background: color-mix(in srgb, var(--ia-info) 18%, transparent); color: var(--ia-info); }
 .rp-row-main { min-width: 0; }
 .rp-row-name { font-size: 13px; font-weight: 500; color: var(--ia-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rp-row-fact { font-size: 11.5px; color: var(--ia-text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -286,7 +286,7 @@
             </div>
         </div>
         @if($topProducts->isEmpty())
-            <div class="rp-empty">No products yet. <a href="{{ route('tenant.classes.memberships') }}" style="color: var(--ia-accent)">Create one →</a></div>
+            <div class="rp-empty">No products yet. <a href="{{ route('tenant.classes.memberships') }}" style="color: var(--ia-link)">Create one →</a></div>
         @else
             <table class="rp-tep-table">
                 <thead>

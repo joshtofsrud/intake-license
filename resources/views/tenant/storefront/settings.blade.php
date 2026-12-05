@@ -581,7 +581,7 @@
       <div class="ec-sec">
         <h3>What goes in the feed</h3>
         <div class="ec-note">
-          <b>In:</b> every item you sell online that has a price and a photo, with its name, description, brand, barcode, part number, size, colour, photos, weight, and whether it is in stock (a supplier that can ship it counts as in stock).
+          <b>In:</b> every item you sell online that has a price and a photo, with its name, description, brand, barcode, part number, size, color, photos, weight, and whether it is in stock (a supplier that can ship it counts as in stock).
           <b>Not in:</b> items that are hidden or inactive, items with no price or photo, and any item you tick "Leave out of the Google feed" on (Edit item &rsaquo; Search &amp; sharing).
           Special-order items with nothing on hand are sent as out of stock.
           <b>Shipping:</b>

@@ -21,12 +21,12 @@
 .tt-c.name .r { font-size:10px; color:var(--ia-text-muted); font-weight:400; margin-left:5px; }
 .tt-c.total { font-weight:700; }
 .tt-flag { font-size:9px; text-transform:uppercase; letter-spacing:.04em; padding:1px 5px; border-radius:4px; margin-left:4px; }
-.tt-flag.open { background:rgba(190,242,100,.14); color:var(--ia-accent); }
-.tt-flag.auto { background:rgba(245,158,11,.14); color:#F59E0B; }
+.tt-flag.open { background:color-mix(in srgb, var(--ia-tint) 14%, transparent); color:var(--ia-link); }
+.tt-flag.auto { background:color-mix(in srgb, var(--ia-warn) 14%, transparent); color:var(--ia-warn); }
 .tt-c .z { color:var(--ia-text-muted); opacity:.4; }
 .tt-c.day.has { cursor:pointer; }
 .tt-c.day.has:hover { background:color-mix(in srgb,var(--ia-accent) 7%,transparent); }
-.tt-cnt { display:inline-block; font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:9px; margin-left:4px; background:color-mix(in srgb,var(--ia-accent) 18%,transparent); color:var(--ia-accent); }
+.tt-cnt { display:inline-block; font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:9px; margin-left:4px; background:color-mix(in srgb,var(--ia-accent) 18%,transparent); color:var(--ia-link); }
 .tt-sess { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:.5px dashed var(--ia-border); font-size:12.5px; }
 .tt-sess:last-child { border-bottom:none; }
 .tt-sess .t { flex:1; font-variant-numeric:tabular-nums; }

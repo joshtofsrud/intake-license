@@ -19,9 +19,9 @@
   .dc-row.head{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim);padding-bottom:8px}
   .dc-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:640;color:var(--ia-text)}
   .dc-pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:100px;padding:2px 8px;border:.5px solid var(--ia-border);color:var(--ia-text-dim)}
-  .dc-pill.on{border-color:var(--ia-accent);color:var(--ia-accent)}
-  .dc-flash{border:.5px solid rgba(120,200,120,.45);border-radius:var(--ia-r-md);padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ia-text-dim)}
-  .dc-flash.bad{border-color:rgba(220,120,120,.5)}
+  .dc-pill.on{border-color:var(--ia-accent);color:var(--ia-link)}
+  .dc-flash{border:.5px solid color-mix(in srgb, var(--ia-good) 45%, transparent);border-radius:var(--ia-r-md);padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ia-text-dim)}
+  .dc-flash.bad{border-color:color-mix(in srgb, var(--ia-bad) 50%, transparent)}
   .dc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
   .dc-tag{font-size:10.5px;border:.5px solid var(--ia-border);border-radius:100px;padding:1px 7px;color:var(--ia-text-dim)}
   .dc-tagform{display:none;grid-column:1/-1;padding:8px 4px 4px}

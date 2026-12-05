@@ -21,8 +21,8 @@
   .cr-sub{color:var(--ia-text-muted);font-size:12.5px;margin-top:3px}
   .cr-pill{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--ia-hover);color:var(--ia-text-muted)}
   .cr-pill.sent{background:var(--ia-accent-soft);color:var(--ia-text)}
-  .cr-pill.sending{background:rgba(96,165,250,.12);color:#93C5FD}
-  .cr-pill.scheduled{background:rgba(251,191,36,.12);color:#FCD34D}
+  .cr-pill.sending{background:color-mix(in srgb, var(--ia-info) 12%, transparent);color:var(--ia-info)}
+  .cr-pill.scheduled{background:color-mix(in srgb, var(--ia-warn) 12%, transparent);color:var(--ia-warn)}
   .cr-prog{margin:16px 0 4px}
   .cr-bar{display:flex;height:7px;border-radius:5px;overflow:hidden;background:var(--ia-hover)}
   .cr-bar i{display:block;height:100%}
@@ -38,7 +38,7 @@
   .cr-k .k{display:block;font-size:11.5px;color:var(--ia-text-muted)}
   .cr-k .v{display:block;font-size:21px;font-weight:700;color:var(--ia-text);letter-spacing:-.02em;line-height:1.25}
   .cr-k .d{display:block;font-size:11.5px;color:var(--ia-text-muted)}
-  .cr-k .bad .v{color:#f08a8a}
+  .cr-k .bad .v{color:var(--ia-bad)}
   .cr-side{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:26px;align-items:start}
   @media(max-width:860px){.cr-side{grid-template-columns:1fr}}
   .cr-h{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ia-text-muted);font-weight:600;margin:0 0 8px}
@@ -61,12 +61,12 @@
   .cr-tbl a{color:var(--ia-text);text-decoration:none}
   .cr-tbl a:hover{text-decoration:underline}
   .cr-ev{display:inline-block;font-size:11px;border-radius:99px;padding:1px 8px;margin:0 4px 3px 0;border:1px solid var(--ia-border);color:var(--ia-text-muted);white-space:nowrap}
-  .cr-ev.good{border-color:rgba(127,217,143,.45);color:#7fd98f}
-  .cr-ev.bad{border-color:rgba(240,138,138,.5);color:#f08a8a}
-  .cr-ev.warn{border-color:rgba(240,196,106,.5);color:#f0c46a}
+  .cr-ev.good{border-color:color-mix(in srgb, var(--ia-good) 45%, transparent);color:var(--ia-good)}
+  .cr-ev.bad{border-color:color-mix(in srgb, var(--ia-bad) 50%, transparent);color:var(--ia-bad)}
+  .cr-ev.warn{border-color:color-mix(in srgb, var(--ia-warn) 50%, transparent);color:var(--ia-warn)}
   .cr-pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:12.5px;color:var(--ia-text-muted);margin-top:10px}
   .cr-legend{font-size:12px;color:var(--ia-text-muted);line-height:1.6;margin-top:16px}
-  .cr-code{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--ia-text-muted);border-left:2px solid var(--ia-accent);padding:4px 0 4px 12px;margin:4px 0 0}
+  .cr-code{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--ia-text-muted);border-left:2px solid var(--ia-tint);padding:4px 0 4px 12px;margin:4px 0 0}
   .cr-code b{color:var(--ia-text);font-size:15px}
 </style>
 @endpush
@@ -95,7 +95,7 @@
     <div class="cr-prog" style="margin-top:10px">
       <div class="cr-bar">
         <i style="width:{{ $S['sent'] / $S['total'] * 100 }}%;background:var(--ia-accent)"></i>
-        <i style="width:{{ $S['bounced'] / $S['total'] * 100 }}%;background:#f08a8a"></i>
+        <i style="width:{{ $S['bounced'] / $S['total'] * 100 }}%;background:var(--ia-bad)"></i>
         <i style="width:{{ ($S['skipped'] + $S['failed']) / $S['total'] * 100 }}%;background:var(--ia-border-strong, #555)"></i>
       </div>
       <div class="l">
@@ -143,7 +143,7 @@
           </svg>
         </div>
         <div class="cr-axis"><span>{{ $tl['labels'][0] }}</span><span>{{ $tl['labels'][intdiv(count($tl['labels']), 2)] }}</span><span>{{ end($tl['labels']) }}</span></div>
-        <div class="cr-key"><span><i style="background:currentColor;opacity:.45"></i>Sent</span><span><i style="background:var(--ia-accent)"></i>Opened</span><span><i style="background:#7fd98f"></i>Clicked</span><span>running totals</span></div>
+        <div class="cr-key"><span><i style="background:currentColor;opacity:.45"></i>Sent</span><span><i style="background:var(--ia-accent)"></i>Opened</span><span><i style="background:var(--ia-good)"></i>Clicked</span><span>running totals</span></div>
       @else
         <div class="cr-legend" style="margin-top:0">The line starts once sending has been going for more than an hour.</div>
       @endif
@@ -209,7 +209,7 @@
     @empty
       <tr><td colspan="3" style="text-align:center;color:var(--ia-text-muted);padding:22px">
         {{ trim($search) !== '' ? 'Nobody matches "' . $search . '".' : 'Nobody here yet.' }}
-        @if($filter !== 'all' || trim($search) !== '') <a href="{{ $u(['f' => 'all', 'q' => '', 'page' => null]) }}" style="color:var(--ia-accent)">Show everyone</a>@endif
+        @if($filter !== 'all' || trim($search) !== '') <a href="{{ $u(['f' => 'all', 'q' => '', 'page' => null]) }}" style="color:var(--ia-link)">Show everyone</a>@endif
       </td></tr>
     @endforelse
     </tbody>

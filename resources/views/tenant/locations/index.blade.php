@@ -59,9 +59,9 @@
   border-color: var(--ia-border-strong, rgba(255,255,255,.18));
 }
 .loc-icon-btn.is-danger:hover {
-  background: rgba(226,75,74,.10);
-  color: #F09595;
-  border-color: rgba(226,75,74,.30);
+  background: color-mix(in srgb, var(--ia-bad) 10%, transparent);
+  color: var(--ia-bad);
+  border-color: color-mix(in srgb, var(--ia-bad) 30%, transparent);
 }
 .loc-icon-svg { width: 15px; height: 15px; }
 

@@ -17,9 +17,9 @@
 .ms-row { display:flex; justify-content:space-between; align-items:center; padding:11px 15px; border-bottom:.5px dashed var(--ia-border); font-size:12.5px; }
 .ms-row:last-child { border:none; }
 .ms-pill { font-size:10px; text-transform:uppercase; letter-spacing:.04em; border-radius:999px; padding:2px 9px; font-weight:700; }
-.ms-pill.g { background:rgba(190,242,100,.12); color:var(--ia-accent); }
-.ms-pill.a { background:rgba(245,158,11,.12); color:#F59E0B; }
-.ms-pill.r { background:rgba(248,113,113,.12); color:#f87171; }
+.ms-pill.g { background:color-mix(in srgb, var(--ia-tint) 12%, transparent); color:var(--ia-link); }
+.ms-pill.a { background:color-mix(in srgb, var(--ia-warn) 12%, transparent); color:var(--ia-warn); }
+.ms-pill.r { background:color-mix(in srgb, var(--ia-bad) 12%, transparent); color:var(--ia-bad); }
 .ms-btn { padding:7px 13px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer; border:.5px solid var(--ia-border-2,rgba(255,255,255,.2)); background:transparent; color:var(--ia-text); }
 .ms-btn.p { background:var(--ia-accent); color:var(--ia-accent-text); border:none; }
 .ms-f label { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--ia-text-muted); margin:0 0 5px; font-weight:600; }
@@ -67,7 +67,7 @@
         ->orderBy('starts_at')->first();
   @endphp
   @if($msNext)
-    <div class="ms-card" style="padding:14px 16px;margin-bottom:14px;border-color:rgba(233,162,59,.45);background:rgba(233,162,59,.08)">
+    <div class="ms-card" style="padding:14px 16px;margin-bottom:14px;border-color:color-mix(in srgb, var(--ia-warn) 45%, transparent);background:color-mix(in srgb, var(--ia-warn) 8%, transparent)">
       <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-muted);font-weight:600">Next shift</div>
       <div style="font-size:17px;font-weight:700;margin-top:4px">{{ tlocal_date($msNext->starts_at, 'l, M j') }} · {{ tlocal($msNext->starts_at) }} – {{ tlocal($msNext->ends_at) }}</div>
       @if($msNext->label)<div style="font-size:12.5px;color:var(--ia-text-muted);margin-top:2px">{{ $msNext->label }}</div>@endif
@@ -90,7 +90,7 @@
           @if($msOnDay->isNotEmpty())
             <b>{{ $msOnDay->map(fn ($sh) => tlocal($sh->starts_at) . ' – ' . tlocal($sh->ends_at))->implode(', ') }}</b>
           @elseif($msAway)
-            <span style="color:#93c5fd">Time off · approved</span>
+            <span style="color:var(--ia-info)">Time off · approved</span>
           @else
             <span style="color:var(--ia-text-muted)">Off</span>
           @endif

@@ -13,7 +13,7 @@
   /* mono reserved for code/data; titles inherit Inter from body. Weight reduced to 600 because Inter is only loaded in 400/500/600 (heavier renders synthetic). */
   .ds-title { font-size:22px; font-weight:600; letter-spacing:-0.01em; }
   .ds-sub { font-size:13px; color:var(--ia-text-3,#888); margin-top:4px; }
-  .ds-sub.error { color:#F87171; }
+  .ds-sub.error { color:var(--ia-bad); }
 
   .ds-banner { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:10px; margin-bottom:16px; font-size:13px; }
   .ds-banner-icon { font-size:18px; flex-shrink:0; }
@@ -21,10 +21,10 @@
   .ds-banner-msg strong { color:var(--ia-text); }
   .ds-banner-small { font-size:11.5px; color:var(--ia-text-3,#888); display:block; margin-top:3px; }
   .ds-banner-actions { display:flex; gap:6px; }
-  .ds-banner.amber   { background:rgba(245,158,11,.10); border:1px solid rgba(245,158,11,.25); }
-  .ds-banner.blue    { background:rgba(95,168,220,.10); border:1px solid rgba(95,168,220,.25); }
-  .ds-banner.success { background:rgba(190,242,100,.10); border:1px solid rgba(190,242,100,.25); }
-  .ds-banner.error   { background:rgba(248,113,113,.10); border:1px solid rgba(248,113,113,.25); }
+  .ds-banner.amber   { background:color-mix(in srgb, var(--ia-warn) 10%, transparent); border:1px solid color-mix(in srgb, var(--ia-warn) 25%, transparent); }
+  .ds-banner.blue    { background:color-mix(in srgb, var(--ia-info) 10%, transparent); border:1px solid color-mix(in srgb, var(--ia-info) 25%, transparent); }
+  .ds-banner.success { background:color-mix(in srgb, var(--ia-tint) 10%, transparent); border:1px solid color-mix(in srgb, var(--ia-tint) 25%, transparent); }
+  .ds-banner.error   { background:color-mix(in srgb, var(--ia-bad) 10%, transparent); border:1px solid color-mix(in srgb, var(--ia-bad) 25%, transparent); }
 
   .ds-dns { width:100%; border:1px solid var(--ia-border); border-radius:10px; overflow:hidden; margin:8px 0; font-size:12px; }
   .ds-dns-row { display:grid; grid-template-columns:80px 1fr 1fr 36px; gap:10px; align-items:center; padding:11px 14px; border-bottom:1px solid var(--ia-border); }
@@ -32,14 +32,14 @@
   .ds-dns-row.head { background:rgba(255,255,255,.02); font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ia-text-3,#888); font-weight:700; }
   .ds-dns-mono { font-family:var(--ia-font-mono,monospace); font-size:12px; color:var(--ia-text); word-break:break-all; }
   .ds-copy-btn { background:rgba(255,255,255,.04); border:none; color:var(--ia-text-3,#888); border-radius:4px; padding:4px 6px; font-size:11px; cursor:pointer; }
-  .ds-copy-btn:hover { color:var(--ia-accent,#BEF264); }
+  .ds-copy-btn:hover { color:var(--ia-link); }
 
   .ds-step-list { display:flex; flex-direction:column; }
   .ds-step { display:grid; grid-template-columns:36px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--ia-border); }
   .ds-step:last-child { border-bottom:none; padding-bottom:0; }
   .ds-step-num { width:30px; height:30px; border-radius:50%; background:var(--ia-surface-2,#1a1a1a); border:1px solid var(--ia-border); color:var(--ia-text-3,#888); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; }
-  .ds-step.done .ds-step-num { background:var(--ia-accent,#BEF264); color:#0a0a0a; border:none; }
-  .ds-step.active .ds-step-num { border-color:var(--ia-accent,#BEF264); color:var(--ia-accent,#BEF264); }
+  .ds-step.done .ds-step-num { background:var(--ia-accent,#BEF264); color:var(--ia-accent-text); border:none; }
+  .ds-step.active .ds-step-num { border-color:var(--ia-accent,#BEF264); color:var(--ia-link); }
   .ds-step-title { font-size:14px; font-weight:700; margin-bottom:4px; }
   .ds-step-desc { font-size:12.5px; color:var(--ia-text-3,#888); line-height:1.55; }
 
@@ -72,7 +72,7 @@
         onsubmit="return confirm('Remove {{ $domain->hostname }}? This will tear down the cert and the tenant will be back on the subdomain.');">
     @csrf
     @method('DELETE')
-    <button type="submit" class="ia-btn ia-btn-secondary" style="color:#F87171;border-color:rgba(248,113,113,.3);font-size:12px;padding:6px 12px">
+    <button type="submit" class="ia-btn ia-btn-secondary" style="color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 30%, transparent);font-size:12px;padding:6px 12px">
       Remove domain
     </button>
   </form>
@@ -192,11 +192,11 @@
     .ds-step-title { font-size:14px; font-weight:500; margin:0 0 4px; color:var(--ia-text); }
     .ds-step-desc  { font-size:12.5px; color:var(--ia-muted,rgba(255,255,255,.55)); line-height:1.6; }
     .ds-step-desc code { font-family:var(--ia-font-mono,monospace); font-size:11.5px; background:rgba(255,255,255,.06); padding:1px 5px; border-radius:3px; color:var(--ia-text); }
-    .ds-rec-note { display:grid; grid-template-columns:80px 1fr 1fr 36px; gap:10px; padding:11px 14px; background:rgba(245,158,11,.06); border-bottom:1px solid var(--ia-border); }
+    .ds-rec-note { display:grid; grid-template-columns:80px 1fr 1fr 36px; gap:10px; padding:11px 14px; background:color-mix(in srgb, var(--ia-warn) 6%, transparent); border-bottom:1px solid var(--ia-border); }
     .ds-rec-note:last-child { border-bottom:none; }
-    .ds-rec-note-pill { font-family:var(--ia-font-mono,monospace); font-size:10.5px; padding:2px 8px; border-radius:4px; background:rgba(245,158,11,.14); color:#F59E0B; display:inline-block; height:fit-content; }
+    .ds-rec-note-pill { font-family:var(--ia-font-mono,monospace); font-size:10.5px; padding:2px 8px; border-radius:4px; background:color-mix(in srgb, var(--ia-warn) 14%, transparent); color:var(--ia-warn); display:inline-block; height:fit-content; }
     .ds-rec-note-name, .ds-rec-note-value { font-family:var(--ia-font-mono,monospace); font-size:11.5px; color:var(--ia-muted,rgba(255,255,255,.55)); word-break:break-all; line-height:1.55; }
-    .ds-rec-note-value em { font-style:normal; color:rgba(245,158,11,.85); }
+    .ds-rec-note-value em { font-style:normal; color:color-mix(in srgb, var(--ia-warn) 85%, transparent); }
   </style>
   @endpush
 
@@ -263,8 +263,8 @@
               </div>
             </div>
             @if($dsIsRoot)
-              <div style="margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);font-size:12.5px;line-height:1.6;color:var(--ia-text-2,rgba(255,255,255,.75))">
-                <strong style="color:#F59E0B">{{ $dsRoot }} has no www, and most registrars can't point that with a CNAME.</strong>
+              <div style="margin-top:12px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb, var(--ia-warn) 7%, transparent);border:1px solid color-mix(in srgb, var(--ia-warn) 25%, transparent);font-size:12.5px;line-height:1.6;color:var(--ia-text-2,rgba(255,255,255,.75))">
+                <strong style="color:var(--ia-warn)">{{ $dsRoot }} has no www, and most registrars can't point that with a CNAME.</strong>
                 GoDaddy, Namecheap and Squarespace, among others, refuse a CNAME named <code>@</code>. If yours does, do this instead:
                 <ol style="margin:8px 0 0 18px;padding:0">
                   <li><strong style="color:var(--ia-text)">Use {{ $dsWww }} as your site address.</strong> @if($dsWwwHas) It's already added; open it from Domains and follow its steps. @else Add it with the button below and follow its steps. @endif</li>
@@ -428,7 +428,7 @@
     </div>
     <p style="font-size:12.5px;color:var(--ia-text-2,#c8c8c8);line-height:1.6">
       Don't panic. Customers can still find you at
-      <code style="font-family:var(--ia-font-mono,monospace);color:var(--ia-accent,#BEF264)">{{ $tenant->subdomain }}.{{ config('intake.domain', 'intake.works') }}</code>.
+      <code style="font-family:var(--ia-font-mono,monospace);color:var(--ia-link)">{{ $tenant->subdomain }}.{{ config('intake.domain', 'intake.works') }}</code>.
       Once you fix the DNS for {{ $domain->hostname }}, visitors will land on your site again automatically.
     </p>
   </div>
@@ -470,7 +470,7 @@
   </summary>
   <div style="padding:14px 0 0;font-size:12px;line-height:1.7">
     <div>Status: <code>{{ $statusKey }}</code></div>
-    <div>Role: <code>{{ $domain->role }}</code> @if($domain->is_primary)<span style="color:var(--ia-accent,#BEF264)">· primary</span>@endif</div>
+    <div>Role: <code>{{ $domain->role }}</code> @if($domain->is_primary)<span style="color:var(--ia-link)">· primary</span>@endif</div>
     @if($domain->alias_mode === 'redirect' && !$domain->is_primary)
       <div>Alias mode: <code>redirect to primary</code></div>
     @endif
@@ -482,7 +482,7 @@
       <div>Last check status: <code>{{ $domain->last_check_status }}</code></div>
     @endif
     @if($domain->last_error_code)
-      <div>Last error code: <code style="color:#F87171">{{ $domain->last_error_code }}</code></div>
+      <div>Last error code: <code style="color:var(--ia-bad)">{{ $domain->last_error_code }}</code></div>
     @endif
   </div>
 </details>

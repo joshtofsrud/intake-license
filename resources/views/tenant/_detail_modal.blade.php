@@ -50,7 +50,7 @@
 .dm-status-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:14px 18px;border-radius:var(--ia-r-lg);background:rgba(255,255,255,.03);border:.5px solid var(--ia-border);}
 .dm-status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:.02em;}
 .dm-status-badge .dm-status-dot{width:8px;height:8px;border-radius:50%;}
-/* MARKER-SCHEDULE-STATUS: one colour per status, as on every Schedule screen */
+/* MARKER-SCHEDULE-STATUS: one color per status, as on every Schedule screen */
 .dm-badge--pending{--st:var(--ia-st-pending)} .dm-badge--confirmed{--st:var(--ia-st-confirmed)} .dm-badge--in-progress{--st:var(--ia-st-progress)}
 .dm-badge--completed,.dm-badge--shipped,.dm-badge--closed{--st:var(--ia-st-completed)} .dm-badge--cancelled,.dm-badge--refunded{--st:var(--ia-st-cancelled)}
 .dm-status-badge .dm-status-dot{background:var(--st,var(--ia-text-muted));}

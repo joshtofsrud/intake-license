@@ -15,7 +15,7 @@
     <div class="pb2-group-title">Heading</div>
     <div class="pb2-field"><label class="pb2-field-label">Eyebrow</label><input type="text" class="pb2-input" data-field="eyebrow" value="{{ $get('eyebrow') }}"></div>
     <div class="pb2-field"><label class="pb2-field-label">Heading</label><input type="text" class="pb2-input" data-field="heading" value="{{ $get('heading') }}"></div>
-    <div class="pb2-field"><label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">part of the heading, in the accent colour</span></label><input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}"></div>
+    <div class="pb2-field"><label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">part of the heading, in the accent color</span></label><input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}"></div>
     <div class="pb2-field"><label class="pb2-field-label">Intro</label><textarea class="pb2-input pb2-textarea" data-field="subheading" rows="2">{{ $get('subheading') }}</textarea></div>
   </div>
   <div class="pb2-group">

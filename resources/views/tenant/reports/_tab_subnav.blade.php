@@ -19,7 +19,7 @@
     ['key' => 'data',       'label' => 'Data quality', 'url' => route('tenant.reports.data_quality')],
     ['key' => 'custom',     'label' => 'Custom',     'url' => route('tenant.reports.custom')],
   ];
-  // MARKER-REPORT-TAB-ICONS. Lucide outline icons (ISC licence), one per report type.
+  // MARKER-REPORT-TAB-ICONS. Lucide outline icons (ISC license), one per report type.
   $repIcons = [
     'traffic' => '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /> <path d="M16 17h4" /> <path d="M4 13h4" />',
     'operations' => '<path d="M20 7h-9" /> <path d="M14 17H5" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" />',

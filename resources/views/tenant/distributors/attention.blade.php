@@ -176,7 +176,7 @@ body.at-bar-open .ia-mobile-nav{display:none}
 
   .at-c-item .at-dim{font-size:10.5px}
 
-  /* the change: full width beneath, labelled, wrapping */
+  /* the change: full width beneath, labeled, wrapping */
   .at-c-chg{
     flex:1 1 100%;
     margin-top:9px;

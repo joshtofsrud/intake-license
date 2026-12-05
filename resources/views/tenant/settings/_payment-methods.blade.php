@@ -8,11 +8,11 @@
 .pmx-ic { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex:none; background:var(--ia-surface-2,#1a1a1a); color:var(--ia-text-muted); }
 .pmx-h .nm { font-weight:700; font-size:13px; }
 .pmx-h .k { font-size:10.5px; color:var(--ia-text-muted); }
-.pmx-tag { font-size:9px; letter-spacing:.05em; text-transform:uppercase; border-radius:999px; padding:2px 7px; font-weight:700; background:rgba(96,165,250,.12); color:#60a5fa; margin-left:6px; }
+.pmx-tag { font-size:9px; letter-spacing:.05em; text-transform:uppercase; border-radius:999px; padding:2px 7px; font-weight:700; background:color-mix(in srgb, var(--ia-info) 12%, transparent); color:var(--ia-info); margin-left:6px; }
 .pmx-tog { position:relative; width:34px; height:19px; flex:none; margin-left:auto; }
 .pmx-tog input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; z-index:2; width:100%; height:100%; }
 .pmx-tog i { position:absolute; inset:0; border-radius:10px; background:var(--ia-surface-2,#1a1a1a); border:1px solid var(--ia-border-2,rgba(255,255,255,.2)); }
-.pmx-tog i::after { content:''; position:absolute; top:1.5px; left:2px; width:14px; height:14px; border-radius:50%; background:#888; transition:left .15s; }
+.pmx-tog i::after { content:''; position:absolute; top:1.5px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--ia-border-strong); transition:left .15s; }
 .pmx-tog input:checked + i { background:var(--ia-accent); border-color:var(--ia-accent); }
 .pmx-tog input:checked + i::after { left:16px; background:var(--ia-accent-text,#0a0a0a); }
 .pmx-b { border-top:.5px solid var(--ia-border); padding:14px 15px; display:none; }
@@ -30,7 +30,7 @@
 .pmx-seg input:checked + span { background:var(--ia-accent); color:var(--ia-accent-text,#0a0a0a); }
 .pmx-save { padding:8px 16px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer; border:none; background:var(--ia-accent); color:var(--ia-accent-text,#0a0a0a); }
 .pmx-del { background:none; border:none; color:var(--ia-text-muted); font-size:11px; cursor:pointer; text-decoration:underline; }
-.pmx-del:hover { color:#f87171; }
+.pmx-del:hover { color:var(--ia-bad); }
 .pmx-add { border:1px dashed var(--ia-border-2,rgba(255,255,255,.2)); border-radius:12px; padding:13px 15px; margin-bottom:10px; }
 .pmx-add summary { color:var(--ia-text-muted); font-size:12.5px; cursor:pointer; list-style:none; }
 .pmx-add summary::-webkit-details-marker { display:none; }

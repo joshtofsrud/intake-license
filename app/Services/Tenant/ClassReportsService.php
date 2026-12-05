@@ -235,7 +235,7 @@ class ClassReportsService
         $members = TenantCustomerMembership::where('tenant_id', $tenantId)
             ->whereIn('status', ['active', 'past_due'])
             ->where('created_at', '<=', $recentFrom)
-            ->with(['customer:id,first_name,last_name,email', 'product:id,name,type,monthly_limit,price_cents'])
+            ->with(['customer:id,first_name,last_name,business_name,customer_type,email', 'product:id,name,type,monthly_limit,price_cents'])
             ->get()->filter(fn ($m) => $m->customer && $m->product)->unique('customer_id');
         if ($members->isEmpty()) {
             return collect();
@@ -290,7 +290,7 @@ class ClassReportsService
         return TenantCustomerPack::where('tenant_id', $tenantId)
             ->where('status', 'exhausted')
             ->where('updated_at', '>=', $since)
-            ->with(['customer:id,first_name,last_name,email', 'product:id,name,credit_count,expiry_days'])
+            ->with(['customer:id,first_name,last_name,business_name,customer_type,email', 'product:id,name,credit_count,expiry_days'])
             ->orderByDesc('updated_at')
             ->limit($limit)
             ->get()
@@ -334,7 +334,7 @@ class ClassReportsService
         return TenantCustomerMembership::where('tenant_id', $tenantId)
             ->where('status', 'cancelled')
             ->where('updated_at', '>=', $since)
-            ->with(['customer:id,first_name,last_name,email', 'product:id,name,type,monthly_limit'])
+            ->with(['customer:id,first_name,last_name,business_name,customer_type,email', 'product:id,name,type,monthly_limit'])
             ->orderByDesc('updated_at')
             ->limit($limit)
             ->get()
@@ -373,7 +373,7 @@ class ClassReportsService
         return TenantCustomerMembership::where('tenant_id', $tenantId)
             ->whereIn('status', ['expired', 'cancelled'])
             ->where('updated_at', '>=', $since)
-            ->with(['customer:id,first_name,last_name,email', 'product:id,name,type,monthly_limit'])
+            ->with(['customer:id,first_name,last_name,business_name,customer_type,email', 'product:id,name,type,monthly_limit'])
             ->orderByDesc('updated_at')
             ->limit($limit)
             ->get()

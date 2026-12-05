@@ -18,12 +18,12 @@
 .cl-capacity-bar-wrap{display:flex;align-items:center;gap:8px;min-width:120px}
 .cl-capacity-bar{flex:1;height:4px;background:var(--ia-border);border-radius:2px;overflow:hidden}
 .cl-capacity-fill{height:100%;background:var(--ia-accent);border-radius:2px;transition:width .3s}
-.cl-capacity-fill.is-full{background:#EF4444}
+.cl-capacity-fill.is-full{background:var(--ia-bad)}
 .cl-capacity-text{font-size:12px;color:var(--ia-text-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cl-status-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
 .cl-status-pill.scheduled{background:var(--ia-surface-2);color:var(--ia-text-muted)}
-.cl-status-pill.confirmed{background:var(--ia-accent-soft);color:var(--ia-accent)}
-.cl-status-pill.cancelled{background:rgba(239,68,68,.1);color:#EF4444}
+.cl-status-pill.confirmed{background:var(--ia-accent-soft);color:var(--ia-link)}
+.cl-status-pill.cancelled{background:color-mix(in srgb, var(--ia-bad) 10%, transparent);color:var(--ia-bad)}
 .cl-status-pill.completed{background:var(--ia-surface-2);color:var(--ia-text-muted)}
 .cl-session-body{border-top:0.5px solid var(--ia-border);padding:16px;display:none;background:var(--ia-surface-2)}
 .cl-session-card.is-open .cl-session-body{display:block}
@@ -33,7 +33,7 @@
 .cl-reg-table td{padding:9px 10px;border-bottom:0.5px solid var(--ia-border);color:var(--ia-text)}
 .cl-reg-table tr:last-child td{border-bottom:none}
 .cl-reg-table tr:hover td{background:var(--ia-hover)}
-.cl-waitlist-label{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:500;background:rgba(239,68,68,.1);color:#EF4444;margin-left:6px}
+.cl-waitlist-label{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:500;background:color-mix(in srgb, var(--ia-bad) 10%, transparent);color:var(--ia-bad);margin-left:6px}
 .cl-add-reg-row{display:grid;grid-template-columns:1fr 160px auto;gap:8px;align-items:end;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--ia-border)}
 .cl-input,.cl-select{padding:8px 11px;background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);color:var(--ia-text);font-size:13px;outline:none;transition:border var(--ia-t);width:100%;font-family:inherit}
 .cl-input:focus,.cl-select:focus{border-color:var(--ia-accent)}
@@ -69,7 +69,7 @@
 /* Recurrence */
 .cl-repeat-tabs{display:flex;gap:4px;margin-bottom:14px}
 .cl-repeat-tab{padding:5px 12px;border-radius:6px;font-size:12px;border:0.5px solid var(--ia-border);background:transparent;color:var(--ia-text-muted);cursor:pointer;transition:all var(--ia-t)}
-.cl-repeat-tab.active{background:var(--ia-accent-soft);color:var(--ia-accent);border-color:var(--ia-accent)}
+.cl-repeat-tab.active{background:var(--ia-accent-soft);color:var(--ia-link);border-color:var(--ia-accent)}
 .cl-dow-btns{display:flex;gap:4px;flex-wrap:wrap}
 .cl-dow-btn{width:34px;height:34px;border-radius:6px;border:0.5px solid var(--ia-border);background:transparent;color:var(--ia-text-muted);font-size:12px;cursor:pointer;transition:all var(--ia-t);font-family:inherit}
 .cl-dow-btn.active{background:var(--ia-accent);color:var(--ia-accent-text);border-color:var(--ia-accent)}
@@ -84,7 +84,7 @@
 .cl-sched-week-nav-m{display:none}
 .cl-sched-day-group{margin-bottom:18px}
 .cl-sched-day-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-muted);font-weight:600;padding:0 4px 6px}
-.cl-sched-day-label.is-today{color:var(--ia-accent)}
+.cl-sched-day-label.is-today{color:var(--ia-link)}
 .cl-sess-card-m{background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:12px;padding:14px;margin-bottom:8px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:background var(--ia-t)}
 .cl-sess-card-m:hover{background:var(--ia-hover)}
 .cl-sess-top-m{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -96,9 +96,9 @@
 .cl-sess-capacity-row-m{display:flex;align-items:center;gap:8px}
 .cl-sess-capacity-bar-m{flex:1;height:5px;background:var(--ia-surface-2);border-radius:3px;overflow:hidden}
 .cl-sess-capacity-fill-m{height:100%;background:var(--ia-accent);border-radius:3px}
-.cl-sess-capacity-fill-m.is-full{background:#EF4444}
+.cl-sess-capacity-fill-m.is-full{background:var(--ia-bad)}
 .cl-sess-capacity-text-m{font-size:12px;color:var(--ia-text-muted);font-variant-numeric:tabular-nums;flex-shrink:0;min-width:44px;text-align:right}
-.cl-sess-waitlist-m{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600;background:rgba(239,68,68,.12);color:#EF4444;flex-shrink:0}
+.cl-sess-waitlist-m{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600;background:color-mix(in srgb, var(--ia-bad) 12%, transparent);color:var(--ia-bad);flex-shrink:0}
 @media(max-width:640px){
   .cl-session-grid{display:none}
   .cl-sched-mobile{display:block}
@@ -125,7 +125,7 @@
 .cg-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:start}
 .cg-day-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12.5px;color:var(--ia-text-muted);padding:0 2px 8px;white-space:nowrap}
 .cg-day-h b{font-weight:500;color:var(--ia-text)}
-.cg-day-h.is-today,.cg-day-h.is-today b{color:var(--ia-accent)}
+.cg-day-h.is-today,.cg-day-h.is-today b{color:var(--ia-link)}
 .cg-col{display:flex;flex-direction:column;gap:8px;min-width:0}
 .cg-empty{font-size:12px;color:var(--ia-text-muted);padding:10px 2px;opacity:.7}
 .cg-tile{display:block;position:relative;background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:10px 10px 9px;text-decoration:none;color:inherit;transition:background var(--ia-t),border-color var(--ia-t)}
@@ -136,20 +136,20 @@
 .cg-tile.is-cancelled .cg-name{text-decoration:line-through}
 .cg-top{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ia-text-muted);font-variant-numeric:tabular-nums}
 .cg-count{font-weight:600}
-.cg-count.ok{color:#22c55e}.cg-count.busy{color:#f59e0b}.cg-count.full{color:#ef4444}
+.cg-count.ok{color:var(--ia-good)}.cg-count.busy{color:var(--ia-warn)}.cg-count.full{color:var(--ia-bad)}
 .cg-name{font-size:13px;font-weight:600;color:var(--ia-text);margin-top:3px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
 .cg-who{font-size:11.5px;color:var(--ia-text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cg-fill{height:4px;background:var(--ia-surface-2);border-radius:2px;overflow:hidden;margin-top:9px}
 .cg-fill i{display:block;height:100%;border-radius:2px}
-.cg-fill i.ok{background:#22c55e}.cg-fill i.busy{background:#f59e0b}.cg-fill i.full{background:#ef4444}
+.cg-fill i.ok{background:var(--ia-good)}.cg-fill i.busy{background:var(--ia-warn)}.cg-fill i.full{background:var(--ia-bad)}
 .cg-wait{font-size:11.5px;color:var(--ia-text-muted);margin-top:6px}
 .cg-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--ia-text-muted)}
 .cg-legend{display:flex;gap:14px;flex-wrap:wrap}
 .cg-legend span{display:inline-flex;align-items:center;gap:6px}
 .cg-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .cg-insight{margin-top:12px;font-size:13px;color:var(--ia-text-muted);line-height:1.5}
-.cg-insight b{color:var(--ia-accent);font-weight:500}
-.cg-insight a{color:var(--ia-accent);text-decoration:none}
+.cg-insight b{color:var(--ia-link);font-weight:500}
+.cg-insight a{color:var(--ia-link);text-decoration:none}
 .cg-insight a:hover{text-decoration:underline}
 .cg-day-list{max-width:640px}
 .cg-day-list .cg-tile{display:grid;grid-template-columns:90px 1fr 70px;gap:4px 14px;align-items:center}
@@ -270,7 +270,7 @@
       @empty
         <div class="cl-empty-week">
           <div class="cl-empty-week-title">No classes this day</div>
-          <div class="cl-empty-week-body"><a href="#" onclick="openAddModal();return false" style="color:var(--ia-accent)">Schedule a class</a></div>
+          <div class="cl-empty-week-body"><a href="#" onclick="openAddModal();return false" style="color:var(--ia-link)">Schedule a class</a></div>
         </div>
       @endforelse
     </div>
@@ -280,9 +280,9 @@
 @if($view !== 'list')
   <div class="cg-foot">
     <div class="cg-legend">
-      <span><i style="background:#22c55e"></i>Room</span>
-      <span><i style="background:#f59e0b"></i>75%+ full</span>
-      <span><i style="background:#ef4444"></i>Full</span>
+      <span><i style="background:var(--ia-good)"></i>Room</span>
+      <span><i style="background:var(--ia-warn)"></i>75%+ full</span>
+      <span><i style="background:var(--ia-bad)"></i>Full</span>
     </div>
     <div>Faded = finished · outlined = starting soon · numbers are booked / capacity</div>
   </div>
@@ -292,7 +292,7 @@
   @if($templates->isEmpty())
     <div class="cl-empty-week" style="margin-top:16px">
       <div class="cl-empty-week-title">Start with a class type</div>
-      <div class="cl-empty-week-body">A class type holds the name, length, capacity and price. <a href="{{ route('tenant.classes.templates', ['add' => 1]) }}" style="color:var(--ia-accent)">Add one</a>, then schedule it here.</div>
+      <div class="cl-empty-week-body">A class type holds the name, length, capacity and price. <a href="{{ route('tenant.classes.templates', ['add' => 1]) }}" style="color:var(--ia-link)">Add one</a>, then schedule it here.</div>
     </div>
   @endif
 @endif
@@ -301,7 +301,7 @@
 @if($sessions->isEmpty())
   <div class="cl-empty-week">
     <div class="cl-empty-week-title">No sessions this week</div>
-    <div class="cl-empty-week-body">Add a session above or <a href="{{ route('tenant.classes.templates') }}" style="color:var(--ia-accent)">create a template</a> first.</div>
+    <div class="cl-empty-week-body">Add a session above or <a href="{{ route('tenant.classes.templates') }}" style="color:var(--ia-link)">create a template</a> first.</div>
   </div>
 @else
   <div class="cl-session-grid">
@@ -339,7 +339,7 @@
         <div class="cl-session-body">
           <div class="cl-session-actions">
             @if(!in_array($session->status, ['cancelled','completed']))
-              <button type="button" class="ia-btn ia-btn--ghost" style="font-size:12px;padding:5px 12px;color:#EF4444" onclick="confirmCancel('{{ $updateUrl }}')">
+              <button type="button" class="ia-btn ia-btn--ghost" style="font-size:12px;padding:5px 12px;color:var(--ia-bad)" onclick="confirmCancel('{{ $updateUrl }}')">
                 Cancel session
               </button>
             @endif
@@ -371,7 +371,7 @@
                       @endif
                       <form method="POST" action="{{ route('tenant.classes.registrations.cancel', ['id' => $reg->id]) }}" style="display:inline" onsubmit="return iaConfirmCancelRegistration(this, event)">
                         @csrf
-                        <button type="submit" class="cl-action-btn" title="Cancel" style="color:#EF4444">✕</button>
+                        <button type="submit" class="cl-action-btn" title="Cancel" style="color:var(--ia-bad)">✕</button>
                       </form>
                     </td>
                   </tr>
@@ -479,7 +479,7 @@
       <input type="hidden" name="status" value="cancelled">
       <div class="cl-modal-footer">
         <button type="button" class="ia-btn ia-btn--ghost" onclick="closeCancelModal()">Keep session</button>
-        <button type="submit" class="ia-btn ia-btn--primary" style="background:#EF4444;border-color:#EF4444">Yes, cancel it</button>
+        <button type="submit" class="ia-btn ia-btn--primary" style="background:var(--ia-bad);border-color:var(--ia-bad)">Yes, cancel it</button>
       </div>
     </form>
   </div>

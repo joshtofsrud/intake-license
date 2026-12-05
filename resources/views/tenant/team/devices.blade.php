@@ -26,7 +26,7 @@
   <div class="ia-page-actions">
     <form method="POST" action="{{ route('tenant.team.devices.revoke-all') }}">
       @csrf
-      <button class="ia-btn ia-btn--ghost ia-btn--sm" style="color:#F87171"
+      <button class="ia-btn ia-btn--ghost ia-btn--sm" style="color:var(--ia-bad)"
               data-confirm="Revoke ALL trusted devices? Every browser will require email + password on next visit.">
         Revoke all
       </button>
@@ -52,7 +52,7 @@
       </div>
       <form method="POST" action="{{ route('tenant.team.devices.revoke', $d->id) }}">
         @csrf
-        <button class="ia-btn ia-btn--ghost ia-btn--sm" style="color:#F87171"
+        <button class="ia-btn ia-btn--ghost ia-btn--sm" style="color:var(--ia-bad)"
                 data-confirm="Revoke this device?">Revoke</button>
       </form>
     </div>

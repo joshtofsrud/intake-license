@@ -20,7 +20,7 @@
   .ec-table td { padding: 9px 12px 9px 0; border-top: .5px solid var(--ia-border); }
   .ec-table td.r, .ec-table th.r { text-align: right; padding-right: 0; }
   .ec-table tr.ec-total td { border-top: .5px solid var(--ia-border-strong); font-weight: 600; }
-  .ec-free td { color: #8ED98F; }
+  .ec-free td { color: var(--ia-good); }
   .ec-sub2 { display: block; font-size: 12px; color: var(--ia-text-dim); margin-top: 2px; }
   .ec-win { margin-left: auto; font-size: 12px; color: var(--ia-text-dim); text-transform: none; letter-spacing: 0; }
   .ec-bar { height: 6px; border-radius: 3px; background: var(--ia-surface-2); overflow: hidden; margin-top: 8px; }
@@ -28,8 +28,8 @@
   .ec-note { font-size: 12px; color: var(--ia-text-dim); line-height: 1.55; margin-top: 12px; }
   .ec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; align-items: stretch; }
   .ec-grid > .ia-card { display: flex; flex-direction: column; }
-  .ec-flash { border: .5px solid rgba(142,217,143,.4); border-radius: var(--ia-r-md); padding: 10px 14px; font-size: 13px; }
-  .ec-warn  { border: .5px solid rgba(240,138,138,.45); border-radius: var(--ia-r-md); padding: 10px 14px; font-size: 13px; line-height: 1.55; }
+  .ec-flash { border: .5px solid color-mix(in srgb, var(--ia-good) 40%, transparent); border-radius: var(--ia-r-md); padding: 10px 14px; font-size: 13px; }
+  .ec-warn  { border: .5px solid color-mix(in srgb, var(--ia-bad) 45%, transparent); border-radius: var(--ia-r-md); padding: 10px 14px; font-size: 13px; line-height: 1.55; }
   @media (max-width: 880px) { .ec-grid { grid-template-columns: 1fr; } }
 </style>
 @endpush
@@ -167,7 +167,7 @@
               : '$' . rtrim(rtrim(number_format($lo, 5), '0'), '.') . '–' . rtrim(rtrim(number_format($hi, 5), '0'), '.');
           @endphp
           <tr>
-            <td><a href="{{ route('tenant.campaigns.results', $campaignId) }}" style="color:var(--ia-accent);text-decoration:none">{{ $sendNames[$campaignId] ?? 'Campaign' }}</a></td>
+            <td><a href="{{ route('tenant.campaigns.results', $campaignId) }}" style="color:var(--ia-link);text-decoration:none">{{ $sendNames[$campaignId] ?? 'Campaign' }}</a></td>
             <td style="color:var(--ia-text-dim)">{{ \Carbon\Carbon::parse($sent->last_at ?? ($voided->last_at ?? now()))->format('M j') }}</td>
             <td class="r">{{ number_format((int) ($sent->n ?? 0)) }}@if($voided)<span class="ec-sub2">{{ number_format((int) $voided->n) }} voided, not charged</span>@endif</td>
             <td class="r">{{ $sent ? $rateLabel : '—' }}</td>
@@ -206,7 +206,7 @@
                 @if($run->status === 'written_off')<span class="ec-sub2">written off — not charged</span>@endif
               </td>
               <td class="r">${{ number_format($run->amount_cents / 100, 2) }}</td>
-              <td class="r"><a href="{{ route('tenant.settings.charge_receipt', $run->id) }}" target="_blank" style="color:var(--ia-accent)">PDF</a></td>
+              <td class="r"><a href="{{ route('tenant.settings.charge_receipt', $run->id) }}" target="_blank" style="color:var(--ia-link)">PDF</a></td>
             </tr>
           @endforeach
         </tbody>

@@ -11,21 +11,21 @@
 .cv-hd .d{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ia-text-muted);font-weight:600}
 .cv-hd .d span{opacity:.6}
 .cv-hd .s{font-size:11px;margin-top:3px;color:var(--ia-text-dim)}
-.cv-hd .s.ok{color:#86efac}.cv-hd .s.gap{color:#f87171}.cv-hd .s.thin{color:#FBBF24}
+.cv-hd .s.ok{color:var(--ia-good)}.cv-hd .s.gap{color:var(--ia-bad)}.cv-hd .s.thin{color:var(--ia-warn)}
 .cv-hours{position:relative}
 .cv-hours div{position:absolute;right:8px;font-size:10px;color:var(--ia-text-dim);transform:translateY(-50%);font-family:var(--ia-font-mono)}
 .cv-day{position:relative;border-left:.5px dashed var(--ia-border)}
 .cv-line{position:absolute;left:0;right:0;border-top:.5px solid var(--ia-border);opacity:.55}
 .cv-closed{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,transparent,transparent 6px,rgba(255,255,255,.025) 6px,rgba(255,255,255,.025) 12px)}
 .cv-rail{position:absolute;left:0;width:5px}
-.cv-rail.n0{background:#f87171}.cv-rail.n1{background:#FBBF24}.cv-rail.n2{background:rgba(134,239,172,.55)}
-.cv-gap{position:absolute;left:8px;right:6px;border:1px dashed rgba(248,113,113,.55);background:rgba(248,113,113,.07);border-radius:6px;color:#f87171;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center;line-height:1.25;overflow:hidden;font-family:inherit;padding:0}
-.cv-gap:hover{background:rgba(248,113,113,.14)}
+.cv-rail.n0{background:var(--ia-bad)}.cv-rail.n1{background:var(--ia-warn)}.cv-rail.n2{background:color-mix(in srgb, var(--ia-good) 55%, transparent)}
+.cv-gap{position:absolute;left:8px;right:6px;border:1px dashed color-mix(in srgb, var(--ia-bad) 55%, transparent);background:color-mix(in srgb, var(--ia-bad) 7%, transparent);border-radius:6px;color:var(--ia-bad);font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center;line-height:1.25;overflow:hidden;font-family:inherit;padding:0}
+.cv-gap:hover{background:color-mix(in srgb, var(--ia-bad) 14%, transparent)}
 .cv-bar{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border-radius:6px;padding:4px 6px;font-size:10.5px;line-height:1.25;overflow:hidden;cursor:pointer;border:1px solid;text-align:left;font-family:inherit;color:var(--ia-text)}
 .cv-bar b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cv-bar i{display:block;font-style:normal;font-size:9.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cv-bar.draft{border-style:dashed;opacity:.85}
-.cv-off{position:absolute;border-radius:6px;border:1px dashed rgba(248,113,113,.35);background:repeating-linear-gradient(45deg,transparent,transparent 5px,rgba(248,113,113,.08) 5px,rgba(248,113,113,.08) 10px);color:#f87171;font-size:9.5px;padding:4px 5px;line-height:1.25;overflow:hidden}
+.cv-off{position:absolute;border-radius:6px;border:1px dashed color-mix(in srgb, var(--ia-bad) 35%, transparent);background:repeating-linear-gradient(45deg,transparent,transparent 5px,color-mix(in srgb, var(--ia-bad) 8%, transparent) 5px,color-mix(in srgb, var(--ia-bad) 8%, transparent) 10px);color:var(--ia-bad);font-size:9.5px;padding:4px 5px;line-height:1.25;overflow:hidden}
 .cv-now{position:absolute;left:0;right:0;border-top:1.5px solid var(--ia-accent);z-index:3;pointer-events:none}
 .cv-now::before{content:'';position:absolute;left:-4px;top:-4.5px;width:7px;height:7px;border-radius:50%;background:var(--ia-accent)}
 .cv-key{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--ia-text-dim);margin:10px 0 0}
@@ -57,13 +57,13 @@
 <div class="cv-days" id="cvDays"></div>
 <div class="cv"><div class="cv-in" id="cvGrid"></div></div>
 <div class="cv-key">
-  <span><em style="background:#f87171"></em>Open, nobody on</span>
-  @if($coverage['min_on'] > 1)<span><em style="background:#FBBF24"></em>Below {{ $coverage['min_on'] }} on</span>@endif
-  <span><em style="background:rgba(134,239,172,.55)"></em>Covered</span>
+  <span><em style="background:var(--ia-bad)"></em>Open, nobody on</span>
+  @if($coverage['min_on'] > 1)<span><em style="background:var(--ia-warn)"></em>Below {{ $coverage['min_on'] }} on</span>@endif
+  <span><em style="background:color-mix(in srgb, var(--ia-good) 55%, transparent)"></em>Covered</span>
   <span class="cv-who" id="cvWho"></span>
 </div>
 <div class="cv-legend">
-  <b>What this shows.</b> The same shifts as the Grid, laid out on the clock so holes stand out. The coloured rail on the left of each day is how many people are on at that time, measured against your business hours
+  <b>What this shows.</b> The same shifts as the Grid, laid out on the clock so holes stand out. The colored rail on the left of each day is how many people are on at that time, measured against your business hours
   (@if(Route::has('tenant.capacity.index'))<a href="{{ route('tenant.capacity.index') }}">Capacity</a>@else Capacity @endif)
   and the <b>minimum on the floor</b> (<a href="{{ route('tenant.scheduling.settings') }}">Scheduling › Settings</a>, {{ $coverage['min_on'] }} now).
   Red boxes are open hours with nobody scheduled; click one to add a shift that fills it. Click a shift to change or remove it. Dashed shifts are drafts staff can't see yet; approved time off shows hatched.

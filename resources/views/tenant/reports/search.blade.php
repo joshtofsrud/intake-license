@@ -12,7 +12,7 @@
 .sr-tabs a{padding:10px 14px;font-size:13px;color:var(--ia-text-muted);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-.5px;display:flex;gap:6px;align-items:center;text-decoration:none}
 .sr-tabs a:hover{color:var(--ia-text)}
 .sr-tabs a.on{color:var(--ia-text);border-bottom-color:var(--ia-accent);font-weight:500}
-.sr-pip{font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;background:#FAEEDA;color:#854F0B}
+.sr-pip{font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;background:var(--ia-warn);color:var(--ia-warn)}
 .sr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .sr-head h3{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ia-text-muted);font-weight:600;margin:0 0 4px}
 .sr-head p{font-size:12.5px;color:var(--ia-text-muted);line-height:1.55;max-width:72ch;margin:0}
@@ -31,11 +31,11 @@
 .sr-t td{padding:10px;border-bottom:.5px solid var(--ia-border);vertical-align:middle}
 .sr-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sr-t th.n{text-align:right}
-.sr-low{color:#c2410c;font-weight:600}
+.sr-low{color:var(--ia-bad);font-weight:600}
 .sr-pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ia-surface-2);color:var(--ia-text-muted);white-space:nowrap}
-.sr-pill.b{background:rgba(59,130,246,.14);color:#2563eb}
-.sr-pill.a{background:rgba(234,179,8,.16);color:#a16207}
-.sr-pill.g{background:rgba(34,197,94,.14);color:#15803d}
+.sr-pill.b{background:color-mix(in srgb, var(--ia-info) 14%, transparent);color:var(--ia-info)}
+.sr-pill.a{background:color-mix(in srgb, var(--ia-warn) 16%, transparent);color:var(--ia-warn)}
+.sr-pill.g{background:color-mix(in srgb, var(--ia-good) 14%, transparent);color:var(--ia-good)}
 .sr-rule{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:.5px solid var(--ia-border)}
 .sr-rule .x{flex:1;min-width:0}
 .sr-rule .t{font-size:13.5px;font-weight:500}
@@ -55,7 +55,7 @@
 .sr-chk label{display:flex;gap:6px;align-items:center;font-size:13px}
 .sr-save{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;padding:12px 0;background:var(--ia-bg);border-top:.5px solid var(--ia-border);margin-top:10px;z-index:3}
 .sr-dirty{font-size:12px;color:var(--ia-text-muted)}
-.sr-dirty.on{color:#d97706;font-weight:500}
+.sr-dirty.on{color:var(--ia-warn);font-weight:500}
 .tg{position:relative;width:34px;height:20px;flex:none;display:inline-block}
 .tg input{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:pointer;z-index:2}
 .tg i{position:absolute;inset:0;border-radius:99px;background:var(--ia-border-strong);transition:.14s}
@@ -78,11 +78,11 @@
 .sr-box label.f{display:block;font-size:12px;color:var(--ia-text-muted);margin:12px 0 5px;font-weight:500}
 .sr-box .ia-input,.sr-box .ia-select{width:100%}
 .sr-box .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.sr-box .err{color:#dc2626;font-size:12px;margin-top:6px}
+.sr-box .err{color:var(--ia-bad);font-size:12px;margin-top:6px}
 .sr-grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .sr-drop{border:1px dashed var(--ia-border-strong);border-radius:10px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:16/10;background:var(--ia-surface-2);display:grid;place-items:center;font-size:12.5px;color:var(--ia-text-muted);text-align:center}
 .sr-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sr-drop.has span{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.sr-drop.has span{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:rgba(0,0,0,.6);color:var(--ia-text);font-size:12px}
 .sr-drop.over{border-color:var(--ia-accent)}
 .sr-kw{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:40px;padding:5px 8px}
 .sr-kw span{display:inline-flex;gap:5px;align-items:center;font-size:12px;background:var(--ia-surface-2);border-radius:99px;padding:3px 9px}
@@ -97,13 +97,13 @@
 .sr-pick img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:6px;flex:none}
 .sr-pick small{color:var(--ia-text-muted)}
 .sr-prev{border:.5px solid var(--ia-border);border-radius:12px;padding:12px;background:var(--ia-surface-2)}
-.sr-prev .ban{position:relative;border-radius:10px;overflow:hidden;min-height:120px;background:#333;color:#fff;margin-top:8px}
+.sr-prev .ban{position:relative;border-radius:10px;overflow:hidden;min-height:120px;background:var(--ia-surface-2);color:var(--ia-text);margin-top:8px}
 .sr-prev .ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sr-prev .ban::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0))}
 .sr-prev .ban div{position:relative;z-index:1;padding:18px}
 .sr-prev .ban b{display:block;font-size:17px}
 .sr-prev .row{display:flex;gap:10px;align-items:center;background:var(--ia-surface);border-radius:10px;padding:7px;margin-top:8px}
-.sr-prev .row img{width:70px;height:44px;object-fit:cover;border-radius:6px;background:#444}
+.sr-prev .row img{width:70px;height:44px;object-fit:cover;border-radius:6px;background:var(--ia-border-strong)}
 @media (max-width:760px){.sr-grid2{grid-template-columns:1fr}.sr-t .hide-sm{display:none}}
 </style>
 @endpush
@@ -350,7 +350,7 @@
   <form method="POST" action="{{ route('tenant.reports.search.display') }}" data-dirty-form id="srDisplay">
     @csrf
     <div class="sr-sec">
-      <div class="sr-head"><div><h3>What shoppers see</h3><p>How search looks in your shop's menu bar and on the results page. It takes the colours and fonts of your website template.</p></div>
+      <div class="sr-head"><div><h3>What shoppers see</h3><p>How search looks in your shop's menu bar and on the results page. It takes the colors and fonts of your website template.</p></div>
         <a class="ia-btn ia-btn--sm" href="{{ url('/shop') }}" target="_blank" rel="noopener">Open your shop ↗</a></div>
       @foreach(\App\Support\ShopSearch\SearchConfig::DISPLAY as $k => [$label, $help])
         <div class="sr-row"><div><div class="t">{{ $label }}</div>@if($help)<div class="d">{{ $help }}</div>@endif</div><label class="tg"><input type="checkbox" name="{{ $k }}" value="1" @checked($display[$k]) @disabled(! $canEdit)><i></i></label></div>

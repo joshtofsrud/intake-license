@@ -37,8 +37,8 @@ body.ia-theme-c .lc{--lc-ok:#97C459;--lc-okbg:rgba(99,153,34,.22);--lc-warn:#EF9
 .lc-d summary::-webkit-details-marker{display:none}
 .lc-act{padding-top:10px}
 .lc-ico{width:20px;height:20px;flex:none;margin-top:1px;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:700}
-.lc-ico.ok{background:var(--lc-okdot);color:#fff}.lc-ico.warn{background:var(--lc-warndot);color:#fff}.lc-ico.todo{border:1.5px solid var(--ia-border-strong)}
-.lc-ico.man{border:1.5px dashed var(--ia-border-strong)}.lc-ico.skip{background:var(--ia-surface-2);color:var(--ia-text-muted)}.lc-ico.bad{background:#E24B4A;color:#fff}
+.lc-ico.ok{background:var(--lc-okdot);color:var(--ia-text)}.lc-ico.warn{background:var(--lc-warndot);color:var(--ia-text)}.lc-ico.todo{border:1.5px solid var(--ia-border-strong)}
+.lc-ico.man{border:1.5px dashed var(--ia-border-strong)}.lc-ico.skip{background:var(--ia-surface-2);color:var(--ia-text-muted)}.lc-ico.bad{background:var(--ia-bad);color:var(--ia-text)}
 .lc-tx{flex:1;min-width:0}
 .lc-tx .t{font-size:13.5px;font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .lc-tx .r{font-size:12px;color:var(--ia-text-muted);margin-top:2px;line-height:1.5}

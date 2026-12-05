@@ -17,8 +17,8 @@
   .pe-seg{display:flex;border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);overflow:hidden}
   .pe-seg label{flex:1;text-align:center;padding:8px;font-size:13px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;color:var(--ia-text-dim)}
   .pe-seg input{display:none}
-  .pe-seg input:checked + span{color:#0a0a0a}
-  .pe-seg label:has(input:checked){background:var(--ia-accent);color:#0a0a0a;font-weight:600}
+  .pe-seg input:checked + span{color:var(--ia-accent-text)}
+  .pe-seg label:has(input:checked){background:var(--ia-accent);color:var(--ia-accent-text);font-weight:600}
   .pe-acts{display:flex;gap:8px;align-items:center;margin-top:6px}
   .pe-hint{font-size:11.5px;color:var(--ia-text-dim);margin-top:5px;line-height:1.5}
   @media (max-width:860px){.pe-wrap{grid-template-columns:1fr}.pe-side{position:static}}
@@ -82,7 +82,7 @@
 <form method="POST" action="{{ route('tenant.posts.destroy', $post->id) }}" style="margin-top:28px"
       data-confirm-title="Delete this post?" data-confirm-msg="It comes off your site straight away. This can't be undone." data-confirm-yes="Delete" data-confirm-danger="1">
   @csrf @method('DELETE')
-  <button type="submit" class="ia-btn ia-btn--sm" style="color:#F08A8A">Delete post</button>
+  <button type="submit" class="ia-btn ia-btn--sm" style="color:var(--ia-bad)">Delete post</button>
 </form>
 
 <script>

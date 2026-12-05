@@ -15,7 +15,7 @@
   @if($twoWay && ($pos['details_missing'] ?? 0) > 0)
     <div class="ec-row" style="margin-bottom:10px">
       <div><div class="t">{{ number_format($pos['details_missing']) }} {{ $pos['details_missing'] === 1 ? 'item' : 'items' }} in your Connected POS without brand, category, supplier and cost <button type="button" class="ia-tip" aria-label="What this does">i</button><span class="ia-tip-text" hidden>Fills in what Intake knows. Sent before these went along, or their last try didn't work.</span></div>
-        @if($pos['details_error'])<div class="d">Last reason: <span style="color:#F26D6D">{{ \Illuminate\Support\Str::limit($pos['details_error'], 160) }}</span></div>@endif</div>
+        @if($pos['details_error'])<div class="d">Last reason: <span style="color:var(--ia-bad)">{{ \Illuminate\Support\Str::limit($pos['details_error'], 160) }}</span></div>@endif</div>
       <div class="ctl"><form method="POST" action="{{ route('tenant.cpos.fill_details') }}">@csrf<button class="ia-btn ia-btn--secondary ia-btn--sm" type="submit">Fill in missing details</button></form></div>
     </div>
   @endif
@@ -44,7 +44,7 @@
     </div>
 
     @if(count($pos['money_failed'] ?? []))
-      <div class="t" style="margin-top:14px;font-size:13px;font-weight:500;color:#F26D6D">Orders and refunds that didn't send</div>
+      <div class="t" style="margin-top:14px;font-size:13px;font-weight:500;color:var(--ia-bad)">Orders and refunds that didn't send</div>
       <table class="cp-tbl">
         @foreach($pos['money_failed'] as $sd)
           <tr>
@@ -73,7 +73,7 @@
             <td class="when">{{ $kindNames[$sd->kind] ?? $sd->kind }}</td>
             <td class="what">{{ \Illuminate\Support\Str::limit($sd->label, 70) }}</td>
             <td><span class="src-badge {{ $cls }}">{{ $badge }}</span></td>
-            <td class="err" @if($sd->status === 'done') style="color:#EF9F27" @endif>{{ \Illuminate\Support\Str::limit($sd->last_error, 90) }}</td>
+            <td class="err" @if($sd->status === 'done') style="color:var(--ia-warn)" @endif>{{ \Illuminate\Support\Str::limit($sd->last_error, 90) }}</td>
             <td class="when">{{ \Illuminate\Support\Carbon::parse($sd->updated_at)->diffForHumans(null, true) }}</td>
             <td>@if($sd->status === 'failed' && $twoWay)<form method="POST" action="{{ route('tenant.cpos.retry', $sd->id) }}">@csrf<button class="ia-btn ia-btn--secondary ia-btn--sm" type="submit">Retry</button></form>@endif</td>
           </tr>

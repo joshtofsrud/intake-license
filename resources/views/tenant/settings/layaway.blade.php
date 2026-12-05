@@ -91,7 +91,7 @@
         </div>
       </div>
 
-      <div style="margin-top:16px;padding:11px 14px;border-radius:8px;background:rgba(245,196,81,.07);border:0.5px solid rgba(245,196,81,.32);font-size:12.5px;line-height:1.5;max-width:820px">
+      <div style="margin-top:16px;padding:11px 14px;border-radius:8px;background:color-mix(in srgb, var(--ia-warn) 7%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-warn) 32%, transparent);font-size:12.5px;line-height:1.5;max-width:820px">
         <strong>Your policy, your responsibility.</strong> What you may keep when a customer cancels is
         governed by state law. Intake fills the agreement from these numbers and does not check them
         against your state. Have your own counsel confirm them.

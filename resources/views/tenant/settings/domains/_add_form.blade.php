@@ -40,7 +40,7 @@
       </div>
       <div>
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ia-text-2,#c8c8c8);margin-top:24px;cursor:pointer">
-          <input type="checkbox" name="is_primary" value="1" style="accent-color:var(--ia-accent,#BEF264)">
+          <input type="checkbox" name="is_primary" value="1" style="accent-color:var(--ia-switch-on)">
           Mark as primary
         </label>
         <div class="dm-form-help" style="margin-left:24px">

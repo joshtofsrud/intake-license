@@ -13,11 +13,11 @@
 .wl-entry-offers b{color:var(--ia-text)}
 .wl-entry-actions{text-align:right}
 .wl-entry-status{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;padding:2px 8px;border-radius:4px;margin-left:8px}
-.wl-entry-status.is-active{background:var(--ia-accent-soft);color:var(--ia-accent)}
-.wl-entry-status.is-fulfilled{background:rgba(96,165,250,.12);color:#60A5FA}
+.wl-entry-status.is-active{background:var(--ia-accent-soft);color:var(--ia-link)}
+.wl-entry-status.is-fulfilled{background:color-mix(in srgb, var(--ia-info) 12%, transparent);color:var(--ia-info)}
 .wl-head{display:grid;grid-template-columns:1fr 200px 150px 150px 80px;gap:16px;padding:10px 16px;background:var(--ia-surface-2);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ia-text-muted);font-weight:500;border-bottom:0.5px solid var(--ia-border)}
 .wl-wrap{background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-lg);overflow:hidden}
-.wl-banner{padding:20px 24px;background:var(--ia-accent-soft);border:0.5px solid rgba(190,242,100,.25);border-radius:var(--ia-r-lg);margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.wl-banner{padding:20px 24px;background:var(--ia-accent-soft);border:0.5px solid color-mix(in srgb, var(--ia-tint) 25%, transparent);border-radius:var(--ia-r-lg);margin-bottom:20px;display:flex;align-items:center;gap:16px}
 .wl-banner-content{flex:1}
 .wl-banner-title{font-size:15px;font-weight:500;margin-bottom:3px}
 .wl-banner-sub{font-size:13px;color:var(--ia-text-muted)}
@@ -96,7 +96,7 @@
           <form method="POST" action="{{ route('tenant.waitlist.cancel', ['id' => $entry->id]) }}" style="display:inline">
             @csrf
             @method('DELETE')
-            <button type="submit" class="ia-btn ia-btn--sm" style="color:#EF4444;border-color:rgba(239,68,68,.3)" onclick="return confirm('Remove this entry?')">Remove</button>
+            <button type="submit" class="ia-btn ia-btn--sm" style="color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 30%, transparent)" onclick="return confirm('Remove this entry?')">Remove</button>
           </form>
         @endif
       </div>

@@ -1,6 +1,6 @@
-{{-- Block: Studio coloured tiles (MARKER-DASH-STUDIO). Each tile is a link to
+{{-- Block: Studio colored tiles (MARKER-DASH-STUDIO). Each tile is a link to
      the page it sums up, and only the tiles this person's role can open are
-     drawn. Charts are inline SVG and CSS; the tile colour comes from its tone. --}}
+     drawn. Charts are inline SVG and CSS; the tile color comes from its tone. --}}
 @php $sdTiles = $studio['tiles'] ?? []; @endphp
 @if ($sdTiles)
 <section class="sd-tiles sd-n{{ count($sdTiles) }}" data-sd-live="tiles">

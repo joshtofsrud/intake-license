@@ -15,10 +15,10 @@
 </div>
 
 @if(session('success'))
-  <div style="border:.5px solid rgba(142,217,143,.4);border-radius:var(--ia-r-md);padding:10px 14px;font-size:13px;margin-bottom:16px">{{ session('success') }}</div>
+  <div style="border:.5px solid color-mix(in srgb, var(--ia-good) 40%, transparent);border-radius:var(--ia-r-md);padding:10px 14px;font-size:13px;margin-bottom:16px">{{ session('success') }}</div>
 @endif
 @if(session('error'))
-  <div style="border:.5px solid rgba(240,138,138,.45);border-radius:var(--ia-r-md);padding:10px 14px;font-size:13px;margin-bottom:16px">{{ session('error') }}</div>
+  <div style="border:.5px solid color-mix(in srgb, var(--ia-bad) 45%, transparent);border-radius:var(--ia-r-md);padding:10px 14px;font-size:13px;margin-bottom:16px">{{ session('error') }}</div>
 @endif
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;align-items:start">
@@ -41,7 +41,7 @@
       </div>
 
       @if($card['expiring'])
-        <p style="font-size:12.5px;color:#F0C46A;line-height:1.55;margin-top:12px">
+        <p style="font-size:12.5px;color:var(--ia-warn);line-height:1.55;margin-top:12px">
           This card expires soon. Replace it before it does, or a charge will fail and campaigns will pause.
         </p>
       @endif
@@ -68,7 +68,7 @@
 
     <div data-card-form hidden style="margin-top:16px">
       <div data-stripe-element style="background:var(--ia-input-bg);border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:12px"></div>
-      <div data-card-error style="font-size:12.5px;color:#F08A8A;margin-top:8px" hidden></div>
+      <div data-card-error style="font-size:12.5px;color:var(--ia-bad);margin-top:8px" hidden></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button type="button" class="ia-btn ia-btn--primary" data-save-card>Save card</button>
         <button type="button" class="ia-btn ia-btn--secondary" data-cancel-card>Cancel</button>

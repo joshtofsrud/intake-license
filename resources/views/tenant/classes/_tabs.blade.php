@@ -14,7 +14,7 @@
 .cl-tab{padding:9px 14px;font-size:13px;color:var(--ia-text-muted);border-bottom:2px solid transparent;margin-bottom:-0.5px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color var(--ia-t),border-color var(--ia-t)}
 .cl-tab:hover{color:var(--ia-text)}
 .cl-tab.is-active{color:var(--ia-text);border-bottom-color:var(--ia-accent);font-weight:500}
-.cl-tab-count{font-size:10.5px;font-weight:600;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--ia-accent-soft);color:var(--ia-accent);display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.cl-tab-count{font-size:10.5px;font-weight:600;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--ia-accent-soft);color:var(--ia-link);display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .cl-tabs-spacer{flex:1}
 </style>
 <nav class="cl-tabs" aria-label="Classes">

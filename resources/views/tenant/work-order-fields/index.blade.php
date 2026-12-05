@@ -8,8 +8,8 @@
 .wof-layout { display: flex; flex-direction: column; gap: 16px; }
 .wof-info-banner {
   background: #E6F1FB;
-  color: #0C447C;
-  border-left: 2px solid #378ADD;
+  color: var(--ia-info);
+  border-left: 2px solid var(--ia-info);
   padding: 10px 14px;
   border-radius: 6px;
   font-size: 12px;
@@ -89,7 +89,7 @@
   text-align: center;
   font-size: 12px;
 }
-.wof-required-yes { color: #3B6D11; font-weight: 500; }
+.wof-required-yes { color: var(--ia-link); font-weight: 500; }
 .wof-required-no  { color: var(--ia-text-dim); }
 .wof-menu {
   color: var(--ia-text-muted);
@@ -246,7 +246,7 @@
 
 .wof-error {
   background: #FCEBEB;
-  color: #A32D2D;
+  color: var(--ia-bad);
   padding: 10px 12px;
   border-radius: var(--ia-r-md);
   font-size: 12px;

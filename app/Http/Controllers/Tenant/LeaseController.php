@@ -57,7 +57,7 @@ class LeaseController extends Controller
         };
 
         $leases = $scope(Lease::where('tenant_id', $tid), $status)
-            ->with('customer:id,first_name,last_name')
+            ->with('customer:id,first_name,last_name,business_name,customer_type')
             ->withCount(['assignments as assignments_count'])
             ->orderByDesc('created_at')
             ->paginate(25)->withQueryString();

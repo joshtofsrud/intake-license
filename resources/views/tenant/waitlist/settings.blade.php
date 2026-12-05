@@ -14,7 +14,7 @@
 .wls-textarea{min-height:80px;resize:vertical;line-height:1.5}
 .wls-check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--ia-border)}
 .wls-check:last-child{border-bottom:none}
-.wls-check input[type=checkbox]{margin-top:2px;width:16px;height:16px;accent-color:var(--ia-accent);flex-shrink:0}
+.wls-check input[type=checkbox]{margin-top:2px;width:16px;height:16px;accent-color:var(--ia-switch-on);flex-shrink:0}
 .wls-check-content{flex:1}
 .wls-check-label{font-size:13.5px;font-weight:500;margin-bottom:2px;cursor:pointer}
 .wls-check-sub{font-size:12px;color:var(--ia-text-muted);line-height:1.5}
@@ -25,8 +25,8 @@
 .wls-similar-row:last-child{border-bottom:none}
 .wls-arrow{color:var(--ia-text-muted);text-align:center}
 .wls-similar-remove{color:var(--ia-text-muted);background:none;border:none;cursor:pointer;padding:4px 8px;border-radius:4px}
-.wls-similar-remove:hover{color:#EF4444;background:var(--ia-hover)}
-.wls-plan-badge{display:inline-block;padding:2px 8px;font-size:11px;border-radius:4px;margin-left:8px;background:rgba(96,165,250,.12);color:#60A5FA;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.wls-similar-remove:hover{color:var(--ia-bad);background:var(--ia-hover)}
+.wls-plan-badge{display:inline-block;padding:2px 8px;font-size:11px;border-radius:4px;margin-left:8px;background:color-mix(in srgb, var(--ia-info) 12%, transparent);color:var(--ia-info);text-transform:uppercase;letter-spacing:.04em;font-weight:500}
 </style>
 @endpush
 
@@ -39,7 +39,7 @@
       @if($tenant->hasWaitlistFeature())
         <span class="wls-plan-badge">Active on your plan</span>
       @else
-        <span style="color:#EF4444">Not on your plan. Upgrade to enable.</span>
+        <span style="color:var(--ia-bad)">Not on your plan. Upgrade to enable.</span>
       @endif
     </p>
   </div>

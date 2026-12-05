@@ -15,13 +15,13 @@
   .cn-sec h2{font-size:14.5px;font-weight:660;margin:0 0 8px;color:var(--ia-text,#f4f4f5)}
   .cn-sec p{font-size:13px;line-height:1.6;color:var(--ia-text-2,#a6a6ac);margin:0 0 10px}
   .cn-word{background:var(--ia-bg,#0f0f11);border:1px solid var(--ia-border,#2a2a2e);border-radius:9px;padding:12px 14px;font-size:12.5px;line-height:1.6;color:var(--ia-text-2,#a6a6ac);margin-bottom:12px}
-  .cn-btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:640;background:var(--ia-accent,#e0a82e);color:#141414;border-radius:9px;padding:10px 18px}
+  .cn-btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:640;background:var(--ia-accent,#e0a82e);color:var(--ia-accent-text);border-radius:9px;padding:10px 18px}
   .cn-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ia-text-2,#a6a6ac);margin-bottom:12px}
   .cn-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
   .cn-tbl th{text-align:left;color:var(--ia-text-3,#74747a);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--ia-border,#2a2a2e)}
   .cn-tbl td{padding:8px;border-bottom:1px solid var(--ia-border,#2a2a2e);color:var(--ia-text-2,#a6a6ac)}
   .cn-note{font-size:12.5px;color:var(--ia-text-3,#74747a)}
-  .cn-flash{border:1px solid rgba(120,200,120,.4);border-radius:11px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--ia-text-2,#a6a6ac)}
+  .cn-flash{border:1px solid color-mix(in srgb, var(--ia-good) 40%, transparent);border-radius:11px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--ia-text-2,#a6a6ac)}
 </style>
 @endpush
 

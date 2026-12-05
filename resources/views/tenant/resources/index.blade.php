@@ -229,7 +229,7 @@
 
           <div class="rs-colorcell">
             @include('tenant.resources._color', ['selected' => $r->color_hex, 'name' => null, 'rid' => $r->id])
-            <span class="rs-dup" @if(! $dup) hidden @endif title="Same colour as another column">!</span>
+            <span class="rs-dup" @if(! $dup) hidden @endif title="Same color as another column">!</span>
           </div>
 
           <input type="number" data-field="max_appointments_per_day" min="0" value="{{ $r->max_appointments_per_day }}" placeholder="No cap" class="ia-input rs-edit rs-cap" title="Max spots per day. Blank = no cap.">
@@ -330,7 +330,7 @@
         });
       });
 
-      // ---- Compact colour control ----
+      // ---- Compact color control ----
       function closePops(except) { document.querySelectorAll('.rs-pop.is-on').forEach(function (p) { if (p !== except) p.classList.remove('is-on'); }); }
       document.addEventListener('click', function () { closePops(null); });
       document.querySelectorAll('.rs-color').forEach(function (wrap) {

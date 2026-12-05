@@ -77,18 +77,18 @@
   .wi-choice:active { transform: scale(.99); }
   .wi-choice:hover { border-color: var(--ia-border-2, rgba(255,255,255,.14)); }
   .wi-choice-primary {
-    background: rgba(190,242,100,.10);
-    border-color: rgba(190,242,100,.28);
+    background: color-mix(in srgb, var(--ia-tint) 10%, transparent);
+    border-color: color-mix(in srgb, var(--ia-tint) 28%, transparent);
   }
   .wi-choice-primary .wi-choice-icon {
-    background: rgba(190,242,100,.18);
-    color: var(--ia-accent, #BEF264);
+    background: color-mix(in srgb, var(--ia-tint) 18%, transparent);
+    color: var(--ia-link);
   }
 
   .wi-choice-icon {
     width: 42px; height: 42px;
-    background: rgba(190,242,100,.10);
-    color: var(--ia-accent, #BEF264);
+    background: color-mix(in srgb, var(--ia-tint) 10%, transparent);
+    color: var(--ia-link);
     border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
@@ -190,7 +190,7 @@
 
   .wi-error {
     padding: 8px 20px 0;
-    color: #f87171;
+    color: var(--ia-bad);
     font-size: 12.5px;
   }
 
@@ -246,7 +246,7 @@
   .wi-svc-row:first-of-type { border-top: 0; }
   .wi-svc-row:active { background: var(--ia-surface-2, #1a1a1a); }
   .wi-svc-row.selected {
-    background: rgba(190,242,100,.08);
+    background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
   }
   .wi-svc-name { font-size: 14.5px; font-weight: 500; }
   .wi-svc-meta {
@@ -269,7 +269,7 @@
   }
   .wi-res-row:first-of-type { border-top: 0; }
   .wi-res-row:active { background: var(--ia-surface-2, #1a1a1a); }
-  .wi-res-row.selected { background: rgba(190,242,100,.08); }
+  .wi-res-row.selected { background: color-mix(in srgb, var(--ia-tint) 8%, transparent); }
   .wi-res-swatch {
     width: 28px; height: 28px;
     border-radius: 8px;
@@ -300,13 +300,13 @@
     display: flex; align-items: flex-start; gap: 8px;
     margin: 0 16px 12px;
     padding: 10px 12px;
-    background: rgba(190,242,100,.08);
-    border: 1px solid rgba(190,242,100,.2);
+    background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ia-tint) 20%, transparent);
     border-radius: 8px;
     font-size: 12.5px;
     line-height: 1.4;
   }
-  .wi-banner-icon { color: var(--ia-accent, #BEF264); flex-shrink: 0; }
+  .wi-banner-icon { color: var(--ia-link); flex-shrink: 0; }
   .wi-banner strong { font-weight: 500; }
 
   /* Recap on time step (multi-resource path) */
@@ -337,7 +337,7 @@
   .wi-time:first-child { border-top: 0; }
   .wi-time:active { background: var(--ia-surface-2, #1a1a1a); }
   .wi-time.selected {
-    background: rgba(190,242,100,.08);
+    background: color-mix(in srgb, var(--ia-tint) 8%, transparent);
   }
   .wi-time-date {
     color: var(--ia-muted, #888);
@@ -639,7 +639,7 @@
     </div>
 
     @if(count($services) === 0)
-      <div class="wi-empty">No active services. Add one in <a href="{{ route('tenant.services.index', []) }}" style="color:var(--ia-accent,#BEF264)">Services</a>.</div>
+      <div class="wi-empty">No active services. Add one in <a href="{{ route('tenant.services.index', []) }}" style="color:var(--ia-link)">Services</a>.</div>
     @else
       @foreach($services as $svc)
         <div class="wi-svc-row" data-svc='@json($svc)'>
@@ -974,7 +974,7 @@
       callback(state.customer);
     } catch (err) {
       console.error('create customer failed', err);
-      alert('Could not save customer. Check connection and try again.');
+      iaSay('Could not save customer. Check connection and try again.');
     }
   }
 
@@ -1219,7 +1219,7 @@
       console.error('book failed', err);
       btn.disabled = false;
       btn.textContent = 'Confirm booking →';
-      alert('Booking failed: ' + (err.message || 'unknown error'));
+      iaSay('Booking failed: ' + (err.message || 'unknown error'));
     }
   });
 

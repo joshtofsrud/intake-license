@@ -78,7 +78,7 @@ class RentalBookingController extends Controller
         $todayEndUtc   = tnow()->endOfDay()->clone()->utc();
 
         $base = TenantRental::where('tenant_id', $tenant->id)
-            ->with(['customer:id,first_name,last_name', 'lines:id,rental_id,name_snapshot,kind']);
+            ->with(['customer:id,first_name,last_name,business_name,customer_type', 'lines:id,rental_id,name_snapshot,kind']);
 
         if ($q !== '') {
             $base->where(function ($w) use ($q) {

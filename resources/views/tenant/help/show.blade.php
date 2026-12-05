@@ -28,7 +28,7 @@
   .hlp-body .p-ti-body{font-size:14.5px !important;line-height:1.6 !important}
   .hlp-body .p-ti-eyebrow{margin-bottom:6px !important}
   @media (max-width:760px){ .hlp-body .p-ti-grid{grid-template-columns:1fr !important} }
-  .hlp-locked-box{border:1px solid rgba(190,242,100,.35);background:rgba(190,242,100,.08);border-radius:14px;padding:20px 22px}
+  .hlp-locked-box{border:1px solid color-mix(in srgb, var(--ia-tint) 35%, transparent);background:color-mix(in srgb, var(--ia-tint) 8%, transparent);border-radius:14px;padding:20px 22px}
   .hlp-locked-box h2{font-size:15px;font-weight:700;margin:0 0 6px}
   .hlp-locked-box p{margin:0 0 4px;font-size:13.5px;color:var(--ia-text-2,#aaa);line-height:1.6}
   .hlp-rel{border-top:1px solid var(--ia-border,#1f1f1f);margin-top:28px;padding-top:16px}
@@ -74,7 +74,7 @@
             'tenant'   => $platform,
           ])
         @elseif(config('app.debug'))
-          <div style="padding:14px;margin:12px 0;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#78350f;font-family:monospace;font-size:12.5px;">
+          <div style="padding:14px;margin:12px 0;background:var(--ia-warn);border:1px solid var(--ia-warn);border-radius:8px;color:var(--ia-warn);font-family:monospace;font-size:12.5px;">
             Section type <code>{{ $type }}</code> is not rendered in guides — doc-safe types only.
           </div>
         @endif

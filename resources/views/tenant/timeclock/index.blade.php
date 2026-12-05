@@ -10,26 +10,28 @@
 .tc-hero { border: 0.5px solid var(--ia-border); border-radius: 14px; background: var(--ia-surface); padding: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
 .tc-hero.on { border-color: var(--ia-accent); background: linear-gradient(135deg, color-mix(in srgb, var(--ia-accent) 6%, transparent), transparent 55%), var(--ia-surface); }
 .tc-state { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--ia-text-muted); margin-bottom: 6px; font-weight: 600; }
-.tc-hero.on .tc-state { color: var(--ia-accent); }
+.tc-hero.on .tc-state { color: var(--ia-link); }
 .tc-big { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .tc-sub { font-size: 12.5px; color: var(--ia-text-muted); margin-top: 5px; }
 .tc-btn { padding: 14px 30px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; }
-.tc-btn--in { background: var(--ia-accent); color: #0a0a0a; }
+.tc-btn--in { background: var(--ia-accent); color: var(--ia-accent-text); }
 .tc-btn--out { background: transparent; border: 1.5px solid var(--ia-border-2, rgba(255,255,255,.2)); color: var(--ia-text); }
 .tc-btn:hover { filter: brightness(1.06); }
 .tc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 760px) { .tc-cols { grid-template-columns: 1fr; } .tc-hero { flex-direction: column; text-align: center; } }
-.tc-card { border: 0.5px solid var(--ia-border); border-radius: 12px; background: var(--ia-surface); }
-.tc-card-h { padding: 13px 16px; border-bottom: 0.5px solid var(--ia-border); font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+/* flat sections, like the rest of the admin: a rule above, no box */
+.tc-card { border-top: 1px solid var(--ia-border); padding-top: 4px; }
+.tc-card-h { padding: 14px 0 8px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
 .tc-card-h .m { font-size: 11px; color: var(--ia-text-muted); font-weight: 500; }
-.tc-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 0.5px dashed var(--ia-border); font-size: 13px; }
+.tc-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--ia-border); font-size: 13px; }
 .tc-row:last-child { border-bottom: none; }
 .tc-row .t { color: var(--ia-text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .tc-row .dur { font-weight: 600; font-variant-numeric: tabular-nums; }
 .tc-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ia-accent); margin-right: 8px; vertical-align: 1px; }
-.tc-empty { padding: 26px 16px; text-align: center; color: var(--ia-text-muted); font-size: 12.5px; }
-.tc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-.tc-stat { border: 0.5px solid var(--ia-border); border-radius: 10px; background: var(--ia-surface); padding: 14px 16px; }
+.tc-empty { padding: 14px 0 22px; text-align: left; color: var(--ia-text-muted); font-size: 12.5px; }
+.tc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-bottom: 20px; }
+.tc-stat { padding: 6px 18px; border-left: 1px solid var(--ia-border); }
+.tc-stat:first-child { padding-left: 0; border-left: 0; }
 .tc-stat .l { font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--ia-text-muted); margin-bottom: 6px; }
 .tc-stat .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tc-mini { padding: 5px 11px; font-size: 11.5px; border: 0.5px solid var(--ia-border-2, rgba(255,255,255,.2)); background: transparent; color: var(--ia-text); border-radius: 6px; cursor: pointer; text-decoration: none; }
@@ -40,7 +42,7 @@
 {{-- edit affordances. Matches the team grid's modal
      shape (.tt-*) with this page's own prefix, so nothing collides. --}}
 <style>
-.tc-edit{display:none;padding:12px 16px;border-bottom:.5px solid var(--ia-border);background:rgba(127,127,127,.05)}
+.tc-edit{display:none;padding:12px 12px;border-bottom:.5px solid var(--ia-border);background:rgba(127,127,127,.05)}
 .tc-edit.on{display:block}
 .tc-edit label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
   color:var(--ia-text-muted);margin:9px 0 4px}
@@ -108,7 +110,7 @@
           <button class="tc-btn tc-btn--in" type="submit">Clock in</button>
         </form>
       @endif
-      <div id="osPunchNote" style="display:none;margin-top:10px;font-size:12.5px;color:#F5C56B"></div>
+      <div id="osPunchNote" style="display:none;margin-top:10px;font-size:12.5px;color:var(--ia-warn)"></div>
     </div>
   </div>
 
@@ -155,7 +157,7 @@
   <div class="tc-card" style="margin-top:16px">
     <div class="tc-card-h">Clock-in prompts</div>
     <form method="POST" action="{{ route('tenant.account.timeclock-exempt') }}"
-          style="padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          style="padding:8px 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       @csrf @method('PATCH')
       <label style="display:flex;align-items:center;gap:9px;font-size:13px;cursor:pointer;flex:1 1 auto">
         <input type="checkbox" name="exempt_from_timeclock" value="1" {{ $authUser->exempt_from_timeclock ? 'checked' : '' }}>
@@ -163,7 +165,7 @@
       </label>
       <button class="tc-mini" type="submit">Save</button>
     </form>
-    <div style="padding:0 16px 12px;font-size:11.5px;color:var(--ia-text-muted)">
+    <div style="padding:0 0 12px;font-size:11.5px;color:var(--ia-text-muted)">
       Hours already recorded are kept, and a shift you're on now can still be clocked out.
       Managers set this for other people on their team member page.
     </div>
@@ -181,7 +183,7 @@
         <button class="tc-mini" type="button" onclick="document.getElementById('tc-email').style.display='flex'">Email timesheet</button>
       </span>
     </div>
-    <form id="tc-email" method="POST" action="{{ route('tenant.timeclock.timesheet.email') }}" style="display:none;gap:8px;padding:12px 16px;border-bottom:.5px solid var(--ia-border);align-items:center;flex-wrap:wrap">
+    <form id="tc-email" method="POST" action="{{ route('tenant.timeclock.timesheet.email') }}" style="display:none;gap:8px;padding:12px 0;border-bottom:.5px solid var(--ia-border);align-items:center;flex-wrap:wrap">
       @csrf
       <input type="email" name="to" required placeholder="send to…" class="tc-inp" value="{{ $authUser->email ?? '' }}">
       <span style="font-size:11px;color:var(--ia-text-muted)">This month · {{ tlocal_date(tnow()->startOfMonth()) }}–{{ tlocal_date(tnow()->endOfMonth()) }}</span>

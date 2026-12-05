@@ -10,8 +10,8 @@
   <div class="ia-page-subtitle">How your public site looks. Pick a template, preview it on your real pages, then change any piece.</div></div></div>
 
 <details class="tp-legend"><summary>What a template changes, and what it doesn't</summary><div class="lg-body">
-  <div><b>Changes:</b> colours, fonts, the menu bar, the top of your pages, cards, shop photos, buttons and the footer, everywhere on your public site: pages, shop, search, booking and customer account pages.</div>
-  <div><b>Doesn't change:</b> your pages, their words and photos, your products, or your logo. A colour or layout you set on one section in the page builder keeps winning over the template.</div>
+  <div><b>Changes:</b> colors, fonts, the menu bar, the top of your pages, cards, shop photos, buttons and the footer, everywhere on your public site: pages, shop, search, booking and customer account pages.</div>
+  <div><b>Doesn't change:</b> your pages, their words and photos, your products, or your logo. A color or layout you set on one section in the page builder keeps winning over the template.</div>
   <div><b>Nothing is live until you press Apply to site.</b> The preview here is only shown to you.</div>
 </div></details>
 
@@ -182,7 +182,7 @@
   function renderMode() {
     document.querySelectorAll('#tpMode button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === draft.mode); });
     $('tpModeNote').textContent = draft.mode === 'dark' ? 'Every visitor sees the dark version.' : draft.mode === 'light' ? 'Every visitor sees the light version.'
-      : 'Visitors whose phone or computer is set to dark see the dark version; everyone else sees the light one. Booking and emails use the dark colours.';
+      : 'Visitors whose phone or computer is set to dark see the dark version; everyone else sees the light one. Booking and emails use the dark colors.';
     $('tpSeeRow').hidden = draft.mode !== 'auto';
     document.querySelectorAll('#tpSee button').forEach(function (b) { b.classList.toggle('on', b.dataset.s === see); });
   }
@@ -200,7 +200,7 @@
   }
   var label = function (g) { var o = PIECES[g][2]; return o ? (o[pc(g)] || pc(g)) : pc(g); };
   var GROUPS = [
-    ['colours', 'Colours', function () { return draft.mode === 'auto' ? 'Dark and light · ' + (see === 'dark' ? 'editing dark' : 'editing light') : modeName(draft.mode); }, []],
+    ['colours', 'Colors', function () { return draft.mode === 'auto' ? 'Dark and light · ' + (see === 'dark' ? 'editing dark' : 'editing light') : modeName(draft.mode); }, []],
     ['fonts', 'Fonts', function () { return pc('fh') + (pc('fh') !== pc('fb') ? ' + ' + pc('fb') : ''); }, ['fh', 'fb', 'hw', 'hc']],
     ['nav', 'Menu bar', function () { return label('nav'); }, ['nav']],
     ['hero', 'Top of the page', function () { return label('hero'); }, ['hero']],
@@ -222,7 +222,7 @@
     if (['nav', 'hero', 'cards', 'footer'].indexOf(g) >= 0) {
       var o = PIECES[g][2];
       return '<div class="tp-tiles">' + Object.keys(o).map(function (v) { return '<button type="button" class="tp-tile ' + (pc(g) === v ? 'on' : '') + '" data-pv="' + g + '|' + v + '">' + thumb(g, v) + o[v] + (cur().pieces[g] === v ? ' <span style="opacity:.6">· template</span>' : '') + '</button>'; }).join('') + '</div>' +
-        (g !== 'cards' ? '<div class="tp-note2">Applies to every ' + (g === 'nav' ? 'menu bar' : g === 'hero' ? 'top section' : 'footer') + ' that follows the template. One you changed in the page builder keeps its own layout.</div>' : '<div class="tp-note2">Cards that have their own colours set in the page builder keep them.</div>');
+        (g !== 'cards' ? '<div class="tp-note2">Applies to every ' + (g === 'nav' ? 'menu bar' : g === 'hero' ? 'top section' : 'footer') + ' that follows the template. One you changed in the page builder keeps its own layout.</div>' : '<div class="tp-note2">Cards that have their own colors set in the page builder keep them.</div>');
     }
     if (g === 'shop') return '<div class="tp-f"><label>Behind product photos' + seg('tiles', [['white', 'White'], ['surface', 'Surface colour']]) + '</label><div class="tp-note2" style="margin-top:-4px">White suits catalog photos shot on white, which most are.</div>' +
       '<label>Photo shape' + seg('ratio', [['1/1', 'Square'], ['4/5', 'Tall']]) + '</label><label>Products in a row' + seg('cols', [[3, '3'], [4, '4'], [5, '5']]) + '</label></div>';

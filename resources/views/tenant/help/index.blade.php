@@ -27,18 +27,18 @@
   .hx-cat h2{font-size:11.5px;font-weight:700;color:var(--ia-text-muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.07em}
   .hx-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:0.5px solid var(--ia-border);color:inherit;text-decoration:none}
   .hx-row:last-child{border-bottom:0}
-  a.hx-row:hover .hx-t{color:var(--ia-accent)}
+  a.hx-row:hover .hx-t{color:var(--ia-link)}
   .hx-t{font-size:14px;font-weight:550;transition:color .12s}
   .hx-m{font-size:12px;color:var(--ia-text-muted);margin-top:1px}
   .hx-main{flex:1;min-width:0}
   .hx-chev{color:var(--ia-text-muted)}
   .hx-locked .hx-t{color:var(--ia-text-muted)}
   .hx-add{font-size:11.5px;padding:4px 10px;border-radius:99px;white-space:nowrap;text-decoration:none;
-    color:var(--ia-accent);border:0.5px solid var(--ia-accent);background:var(--ia-accent-soft)}
+    color:var(--ia-link);border:0.5px solid var(--ia-accent);background:var(--ia-accent-soft)}
   .hx-empty{padding:28px 0;color:var(--ia-text-muted);font-size:13.5px;line-height:1.7}
-  .hx-empty a{color:var(--ia-accent)}
+  .hx-empty a{color:var(--ia-link)}
   .hx-foot{margin-top:34px;padding-top:16px;border-top:0.5px solid var(--ia-border);font-size:13px;color:var(--ia-text-muted)}
-  .hx-foot a{color:var(--ia-accent);text-decoration:none}
+  .hx-foot a{color:var(--ia-link);text-decoration:none}
   .hx-mark{background:var(--ia-accent-soft);color:inherit;border-radius:3px;padding:0 2px}
 </style>
 @endpush

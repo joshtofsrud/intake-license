@@ -215,7 +215,7 @@
   color: var(--ia-text-dim);
   border: 1px solid var(--ia-border);
 }
-/* MARKER-SCHEDULE-STATUS: one colour per status, as everywhere in Schedule */
+/* MARKER-SCHEDULE-STATUS: one color per status, as everywhere in Schedule */
 .ma-status-pill--pending, .ma-status-pill--confirmed, .ma-status-pill--in_progress, .ma-status-pill--completed, .ma-status-pill--closed, .ma-status-pill--shipped, .ma-status-pill--cancelled, .ma-status-pill--refunded {
   color: var(--st); background: color-mix(in srgb, var(--st) 13%, transparent); border-color: color-mix(in srgb, var(--st) 25%, transparent); }
 .ma-status-pill--pending { --st: var(--ia-st-pending); } .ma-status-pill--confirmed { --st: var(--ia-st-confirmed); }

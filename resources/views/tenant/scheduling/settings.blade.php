@@ -17,7 +17,7 @@
 .ss-tog { position:relative; width:34px; height:19px; flex:none; }
 .ss-tog input { position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; z-index:2; }
 .ss-tog i { position:absolute; inset:0; border-radius:10px; background:var(--ia-surface-2,#1a1a1a); border:1px solid var(--ia-border-2,rgba(255,255,255,.2)); transition:background .15s; }
-.ss-tog i::after { content:''; position:absolute; top:1.5px; left:2px; width:14px; height:14px; border-radius:50%; background:#888; transition:left .15s, background .15s; }
+.ss-tog i::after { content:''; position:absolute; top:1.5px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--ia-border-strong); transition:left .15s, background .15s; }
 .ss-tog input:checked + i { background:var(--ia-accent); border-color:var(--ia-accent); }
 .ss-tog input:checked + i::after { left:16px; background:var(--ia-accent-text,#0a0a0a); }
 .ss-num { width:76px; padding:7px 10px; background:var(--ia-surface-2,#1a1a1a); border:1px solid var(--ia-border); border-radius:7px; color:var(--ia-text); font-size:12.5px; }

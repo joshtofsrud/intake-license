@@ -11,15 +11,9 @@ class ReceivingMethodController extends Controller
 {
     public function index()
     {
-        $tenant = tenant();
-        $methods = TenantReceivingMethod::where('tenant_id', $tenant->id)
-            ->orderBy('sort_order')
-            ->orderBy('name')
-            ->get();
-
-        return view('tenant.receiving-methods.index', [
-            'methods' => $methods,
-        ]);
+        // Receiving methods are managed on the Settings page now; the stand-alone
+        // view is gone, and this address used to fail. Send anyone who lands here there.
+        return redirect()->to(route('tenant.settings.index') . '#business');
     }
 
     public function store(Request $request)

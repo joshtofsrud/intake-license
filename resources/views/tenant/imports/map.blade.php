@@ -31,7 +31,7 @@
 @endphp
 <div class="ia-flash ia-flash--info" style="margin-bottom:14px">
   <b>Map a column to {{ $matchLabel }}</b> — it's how an existing
-  {{ $isInventory ? 'item' : 'customer' }} is recognised, so you can't continue without it.
+  {{ $isInventory ? 'item' : 'customer' }} is recognized, so you can't continue without it.
   @if($isInventory)
     A row with a blank SKU can't be identified, so it's reported as an error rather than imported.
   @else
@@ -142,7 +142,7 @@
     /* the separator segment */
     .imp-seg{display:inline-flex;background:var(--ia-surface-2);border:0.5px solid var(--ia-border);border-radius:var(--ia-r-md);padding:2px;gap:2px}
     .imp-seg-btn{padding:4px 10px;border-radius:6px;font-size:12px;color:var(--ia-text-muted);background:none;border:none;cursor:pointer;font-family:inherit;transition:all var(--ia-t)}
-    .imp-seg-btn.on{background:var(--ia-accent-soft);color:var(--ia-accent)}
+    .imp-seg-btn.on{background:var(--ia-accent-soft);color:var(--ia-link)}
     .imp-seg-btn:focus-visible{outline:2px solid var(--ia-accent);outline-offset:1px}
   </style>
   <div class="ia-card" id="imp-combine" style="margin-top:16px">
@@ -448,7 +448,7 @@
               $staleVendorCols = collect((array) ($mapping ?? []))->filter(fn ($m) => (is_array($m) ? ($m['field'] ?? null) : $m) === 'vendor')->count();
             @endphp
             @if($staleVendorCols > 0)
-              <div class="imp-hint" style="margin-top:6px;color:#f0c46a">
+              <div class="imp-hint" style="margin-top:6px;color:var(--ia-warn)">
                 This mapping (or its preset) still points {{ $staleVendorCols }} {{ Str::plural('column', $staleVendorCols) }} at
                 the old "Vendor (by name)" field. Those columns are now ignored — re-map them to Brand if that's what they hold.
               </div>

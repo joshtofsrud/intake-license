@@ -170,7 +170,7 @@
         .then(function (res) {
           btn.disabled = false;
           if (!res.ok || !res.json.ok) {
-            results.innerHTML = '<p style="font-size:12.5px;color:#A32D2D">' + ((res.json && res.json.error) || 'Search failed.') + '</p>';
+            results.innerHTML = '<p style="font-size:12.5px;color:var(--ia-bad)">' + ((res.json && res.json.error) || 'Search failed.') + '</p>';
             return;
           }
           var nums = res.json.numbers || [];
@@ -182,7 +182,7 @@
               '<button type="button" class="ia-btn ia-btn--primary msg-claim" data-number="' + n.number + '">Claim</button></div>';
           }).join('');
         })
-        .catch(function () { btn.disabled = false; results.innerHTML = '<p style="font-size:12.5px;color:#A32D2D">Search failed.</p>'; });
+        .catch(function () { btn.disabled = false; results.innerHTML = '<p style="font-size:12.5px;color:var(--ia-bad)">Search failed.</p>'; });
     });
 
     document.getElementById('msg-results').addEventListener('click', async function (e) {

@@ -151,7 +151,7 @@
     'try_demo'      => 'Send visitors into the live demo shop, signed in, no account',
     'roi'           => 'Results with their sources, plus a rental extension calculator',
     'feature_tiles' => 'Tiles that open a drawer with details and a screenshot',
-    'features_accordion' => 'Coloured panels; one opens at a time with a live mini-screen',
+    'features_accordion' => 'Colored panels; one opens at a time with a live mini-screen',
     'stats_row'     => 'Big-number stats row',
     'custom_html'   => 'Paste raw HTML, rendered as-is',
   ];

@@ -31,7 +31,7 @@
       <div class="ia-label" style="font-size:11px;letter-spacing:.06em">Resource daily caps</div>
       <div style="font-size:13px;color:var(--ia-text-2);margin-top:3px">
         @if(count($jsResources) === 0)
-          No active resources yet. <a href="{{ route('tenant.resources.index') }}" style="color:var(--ia-accent)">Add resources →</a>
+          No active resources yet. <a href="{{ route('tenant.resources.index') }}" style="color:var(--ia-link)">Add resources →</a>
         @elseif($resourceCapSum === 0)
           Resources have no per-day caps set. Bookings will be unbounded by resource quota.
         @else
@@ -374,7 +374,7 @@
   line-height: 1.6;
 }
 .cap-legend-row strong { color: var(--ia-text-2); font-weight: 600; }
-.cap-legend-row a { color: var(--ia-accent); text-decoration: none; }
+.cap-legend-row a { color: var(--ia-link); text-decoration: none; }
 .cap-legend-row a:hover { text-decoration: underline; }
 .cap-legend-advanced { display: none; }
 .ia-card:has(.cap-day-row[data-show-advanced="1"]) .cap-legend-advanced { display: block; }
@@ -399,8 +399,8 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.cap-override-status.closed { background: rgba(217, 122, 122, 0.12); color: #d97a7a; }
-.cap-override-status.cap    { background: rgba(212, 255, 63, 0.10); color: var(--ia-accent); }
+.cap-override-status.closed { background: color-mix(in srgb, var(--ia-bad) 12%, transparent); color: var(--ia-bad); }
+.cap-override-status.cap    { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
 .cap-override-note { font-size: 12px; color: var(--ia-text-3); }
 .cap-override-cap-display { font-size: 13px; text-align: right; font-feature-settings: "tnum"; }
 
@@ -538,11 +538,11 @@
   outline-offset: -1px;
 }
 .ov-cal-cell.is-existing {
-  background: rgba(245,158,11,0.12);
-  color: #F59E0B;
+  background: color-mix(in srgb, var(--ia-warn) 12%, transparent);
+  color: var(--ia-warn);
   font-weight: 600;
 }
-.ov-cal-cell.is-existing:hover { background: rgba(245,158,11,0.22); }
+.ov-cal-cell.is-existing:hover { background: color-mix(in srgb, var(--ia-warn) 22%, transparent); }
 .ov-cal-cell.is-selected {
   background: var(--ia-accent);
   color: var(--ia-accent-text, #0a0a0a);
@@ -558,7 +558,7 @@
   border-top: 0.5px dashed var(--ia-border);
   font-feature-settings: "tnum";
 }
-.ov-cal-count.has-selection { color: var(--ia-accent); font-weight: 600; }
+.ov-cal-count.has-selection { color: var(--ia-link); font-weight: 600; }
 
 
 /* Capacity mobile pass (patch #41) */

@@ -88,7 +88,7 @@
           @foreach(\App\Support\Launch\RentalRules::PAY_MODES as $pm => $pmLabel)
             <label class="st-row" style="cursor:pointer">
               <div><b>{{ $pmLabel }}</b><small>{{ ['online' => 'They pay by card to finish booking.', 'pickup' => 'Nothing is charged online; you take payment at the counter.', 'choice' => 'They pick: pay now by card, or at pickup.'][$pm] }}</small></div>
-              <input type="radio" name="pay_mode" value="{{ $pm }}" @checked($payMode === $pm) style="width:18px;height:18px;accent-color:var(--ia-accent)">
+              <input type="radio" name="pay_mode" value="{{ $pm }}" @checked($payMode === $pm) style="width:18px;height:18px;accent-color:var(--ia-switch-on)">
             </label>
           @endforeach
           @unless($paymentsOn)

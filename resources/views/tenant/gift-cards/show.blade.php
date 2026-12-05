@@ -29,8 +29,8 @@
   .gcd-desc { flex:1; color:var(--ia-text-muted) }
   .gcd-when { font-size:12px; color:var(--ia-text-dim) }
   .gcd-amt { font-variant-numeric:tabular-nums; font-weight:600; min-width:76px; text-align:right }
-  .gcd-amt.credit { color:#9ccf5f }
-  .gcd-amt.debit { color:#F09595 }
+  .gcd-amt.credit { color:var(--ia-link) }
+  .gcd-amt.debit { color:var(--ia-bad) }
   .gcd-bal { font-variant-numeric:tabular-nums; min-width:76px; text-align:right; color:var(--ia-text-dim) }
 </style>
 @endpush
@@ -108,7 +108,7 @@
 <div class="gcd-stats">
   <div class="gcd-stat">
     <div class="ia-label" style="color:var(--ia-text-dim);margin-bottom:8px">Current balance</div>
-    <div style="font-size:24px;font-weight:500;color:var(--ia-accent)">{{ $money($card->balance_cents) }}</div>
+    <div style="font-size:24px;font-weight:500;color:var(--ia-link)">{{ $money($card->balance_cents) }}</div>
   </div>
   <div class="gcd-stat">
     <div class="ia-label" style="color:var(--ia-text-dim);margin-bottom:8px">Original value</div>

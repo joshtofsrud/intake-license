@@ -30,26 +30,26 @@
   .od-tot{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}
   .od-tot.g{font-weight:800;font-size:15px;border-top:0.5px solid var(--ia-border);margin-top:6px;padding-top:11px}
   .od-st{font-size:11px;font-weight:700;border-radius:99px;padding:4px 12px;text-transform:capitalize;display:inline-block}
-  .od-st.paid{background:rgba(219,168,79,.14);color:var(--ia-accent)}
-  .od-st.fulfilling{background:rgba(143,184,216,.14);color:#8FB8D8}
-  .od-st.fulfilled{background:rgba(143,209,79,.14);color:#8FD14F}
+  .od-st.paid{background:color-mix(in srgb, var(--ia-warn) 14%, transparent);color:var(--ia-link)}
+  .od-st.fulfilling{background:color-mix(in srgb, var(--ia-info) 14%, transparent);color:var(--ia-info)}
+  .od-st.fulfilled{background:color-mix(in srgb, var(--ia-tint) 14%, transparent);color:var(--ia-link)}
   .od-st.completed{background:rgba(255,255,255,.06);color:var(--ia-text-muted)}
-  .od-st.cancelled{background:rgba(242,109,109,.12);color:#F26D6D}
+  .od-st.cancelled{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);color:var(--ia-bad)}
   .od-chk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ia-text-muted);padding:8px 0 2px;cursor:pointer}
-  .od-chk input{accent-color:var(--ia-accent)}
+  .od-chk input{accent-color:var(--ia-switch-on)}
   /* MARKER-ORDER-STEPS */
   .os{display:flex;align-items:center;margin:4px 0 18px;flex-wrap:wrap;row-gap:8px}
   .os .s{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ia-text-dim);white-space:nowrap}
   .os .d{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ia-border-strong);display:grid;place-content:center;font-size:11px;flex:none}
   .os .ln{flex:1;height:1.5px;background:var(--ia-border-strong);margin:0 10px;min-width:24px}
-  .os .s.done{color:var(--ia-text-muted)} .os .s.done .d{background:var(--ia-accent);border-color:var(--ia-accent);color:#111}
+  .os .s.done{color:var(--ia-text-muted)} .os .s.done .d{background:var(--ia-accent);border-color:var(--ia-accent);color:var(--ia-accent-text)}
   .os .s.now{color:var(--ia-text);font-weight:600} .os .s.now .d{border-color:var(--ia-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--ia-accent) 22%,transparent)}
   .os .ln.done{background:var(--ia-accent)}
   .os .when{font-size:11px;color:var(--ia-text-dim);font-weight:400;margin-left:2px}
   .od-nx{font-size:12.5px;color:var(--ia-text-muted);margin:8px 0 0;line-height:1.5}
   .od-prog{height:6px;border-radius:99px;background:var(--ia-hover);overflow:hidden;margin:8px 0 6px}
   .od-prog i{display:block;height:100%;background:var(--ia-accent);border-radius:99px}
-  .od-flag{font-size:12px;border:1px solid rgba(239,159,39,.4);background:rgba(239,159,39,.08);color:#EF9F27;border-radius:10px;padding:9px 12px;margin-bottom:10px;line-height:1.5}
+  .od-flag{font-size:12px;border:1px solid color-mix(in srgb, var(--ia-warn) 40%, transparent);background:color-mix(in srgb, var(--ia-warn) 8%, transparent);color:var(--ia-warn);border-radius:10px;padding:9px 12px;margin-bottom:10px;line-height:1.5}
   .od-hist{font-size:12px;color:var(--ia-text-muted);line-height:1.9}
   .od-hist b{color:var(--ia-text);font-weight:500}
   .od-scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:200}
@@ -58,7 +58,7 @@
   .od-dlg h4{font-size:16px;font-weight:600;margin:0 0 4px}
   .od-dlg .sub{font-size:12.5px;color:var(--ia-text-muted);margin-bottom:12px;line-height:1.5}
   .od-rl{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:.5px solid var(--ia-border);font-size:13px}
-  .od-rl input[type=checkbox]{accent-color:var(--ia-accent)} .od-rl .p{margin-left:auto;font-variant-numeric:tabular-nums}
+  .od-rl input[type=checkbox]{accent-color:var(--ia-switch-on)} .od-rl .p{margin-left:auto;font-variant-numeric:tabular-nums}
   .od-rl input[type=number]{width:58px}
   .od-rl.gone{opacity:.45}
   .od-rf{display:flex;justify-content:space-between;font-size:14px;font-weight:700;border-top:.5px solid var(--ia-border);margin-top:8px;padding-top:10px}
@@ -113,7 +113,7 @@
 @endif
 {{-- MARKER-POS-RETURN-FOR: this order was refunded at the shop's Connected POS, not in Intake --}}
 @if(! empty($posRefund))
-  <div class="ia-flash" style="margin-bottom:14px;border:.5px solid rgba(239,159,39,.45);background:rgba(239,159,39,.08);color:var(--ia-text)">
+  <div class="ia-flash" style="margin-bottom:14px;border:.5px solid color-mix(in srgb, var(--ia-warn) 45%, transparent);background:color-mix(in srgb, var(--ia-warn) 8%, transparent);color:var(--ia-text)">
     <b>Refunded in your Connected POS:</b> {{ format_money($posRefund['cents']) }} on {{ \Illuminate\Support\Carbon::parse($posRefund['last'])->format('M j, Y') }}{{ $posRefund['numbers'] ? ' (receipt ' . implode(', ', array_map(fn ($n) => '#' . $n, $posRefund['numbers'])) . ')' : '' }}{{ $posRefund['count'] > 1 ? ', in ' . $posRefund['count'] . ' returns' : '' }}.
     <button type="button" class="ia-tip" aria-label="What this means">i</button><span class="ia-tip-text" hidden>A return for this order was rung up in your Connected POS. Intake has not refunded it: no money went back through Intake and this order's status is unchanged. If the customer still needs their online payment returned, refund here as well, but know that Intake will then send that refund to your Connected POS as a second return.</span>
   </div>
@@ -138,9 +138,9 @@
       {{-- MARKER-DESTINATION-TAX: where this order's tax came from --}}
       @php $ti = (array) (((array) ($order->metadata ?? []))['tax'] ?? []); @endphp
       @if(($ti['source'] ?? 'rate') === 'stripe')
-        <div style="font-size:11.5px;color:var(--ia-text-muted);margin:-2px 0 6px">Tax figured for the shipping address by Stripe Tax{{ ! empty($ti['jurisdictions']) ? ': ' . implode(', ', $ti['jurisdictions']) : '' }}.@if(! empty($ti['record_failed'])) <b style="color:#A32D2D">It could not be recorded in Stripe Tax for filing — check your Stripe dashboard.</b>@endif</div>
+        <div style="font-size:11.5px;color:var(--ia-text-muted);margin:-2px 0 6px">Tax figured for the shipping address by Stripe Tax{{ ! empty($ti['jurisdictions']) ? ': ' . implode(', ', $ti['jurisdictions']) : '' }}.@if(! empty($ti['record_failed'])) <b style="color:var(--ia-bad)">It could not be recorded in Stripe Tax for filing — check your Stripe dashboard.</b>@endif</div>
       @elseif(($ti['source'] ?? 'rate') === 'fallback')
-        <div style="font-size:11.5px;color:#A32D2D;margin:-2px 0 6px">Stripe Tax could not be reached, so this order was taxed at your shop rate, not the destination's. Check what is owed for where it shipped.</div>
+        <div style="font-size:11.5px;color:var(--ia-bad);margin:-2px 0 6px">Stripe Tax could not be reached, so this order was taxed at your shop rate, not the destination's. Check what is owed for where it shipped.</div>
       @endif
       @if($order->shipping_cents > 0)<div class="od-tot"><span>{{ $order->fulfillment_type === 'ship' ? 'Shipping' : 'Delivery fee' }}</span><span>{{ $money($order->shipping_cents) }}</span></div>@endif
       <div class="od-tot g"><span>Total</span><span>{{ $money($order->total_cents) }}</span></div>
@@ -258,7 +258,7 @@
         <div class="od-kv"><span class="k">Notes</span><span>{{ $order->fulfillment_notes }}</span></div>
       @endif
       @if($order->wants_install)
-        <div class="od-kv"><span class="k">Install</span><span style="color:var(--ia-accent);font-weight:600">Customer requested installation — reach out to schedule</span></div>
+        <div class="od-kv"><span class="k">Install</span><span style="color:var(--ia-link);font-weight:600">Customer requested installation — reach out to schedule</span></div>
       @endif
       {{-- MARKER-ORDER-STEPS: who moved it along, and when --}}
       @if($history)
@@ -289,7 +289,7 @@
       <div class="od-card">
         <h3>{{ $awaitingManual ? 'Payment' : ($order->fulfillment_type === 'ship' ? 'Where it stands' : 'Next step') }}</h3>
         @if($awaitingManual)
-          <div style="border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12.5px">
+          <div style="border:1px solid color-mix(in srgb, var(--ia-warn) 40%, transparent);background:color-mix(in srgb, var(--ia-warn) 8%, transparent);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12.5px">
             Awaiting <b>{{ tender_label($order->payment_method) }}</b> — {{ number_format($order->total_cents / 100, 2) }} expected with note "{{ $order->order_number }}".
             {{-- MARKER-PAY-LATER: the hold, and anything that sold in the meantime --}}
             @php
@@ -304,7 +304,7 @@
               @endif
             </div>
             @if($plGone)
-              <div style="margin-top:6px;color:#A32D2D">Sold since this order was placed: {{ collect($plGone)->pluck('name')->implode(', ') }}. Let the customer know before they pay — marking it paid turns the missing units into a special order.</div>
+              <div style="margin-top:6px;color:var(--ia-bad)">Sold since this order was placed: {{ collect($plGone)->pluck('name')->implode(', ') }}. Let the customer know before they pay — marking it paid turns the missing units into a special order.</div>
             @endif
           </div>
           <form method="POST" action="{{ route('tenant.orders.update', $order->id) }}" style="margin-bottom:10px" id="odMarkPaid">
@@ -375,10 +375,10 @@
           <input class="ia-input" name="reason" maxlength="300" placeholder="Reason (optional, kept on the refund)" style="width:100%;margin-top:12px">
           @if(filled($order->contact_email))<label class="od-chk"><input type="checkbox" name="notify" value="1" checked> Email {{ $order->contact_first_name ?: 'the customer' }}</label>@endif
           <label class="od-chk"><input type="checkbox" name="restock" value="1" checked> Put the items back in stock</label>
-          <div class="od-nx">Supplier-shipped lines are never restocked, since they didn't come off your shelf. The refund is sent on to your Connected POS when one is connected.@if(! empty($posRefund)) <b style="color:#EF9F27">This order already has a {{ format_money($posRefund['cents']) }} return in your Connected POS; refunding here adds a second one there.</b>@endif</div>
+          <div class="od-nx">Supplier-shipped lines are never restocked, since they didn't come off your shelf. The refund is sent on to your Connected POS when one is connected.@if(! empty($posRefund)) <b style="color:var(--ia-warn)">This order already has a {{ format_money($posRefund['cents']) }} return in your Connected POS; refunding here adds a second one there.</b>@endif</div>
           <div class="acts">
             <button type="button" class="ia-btn ia-btn--secondary" onclick="document.getElementById('odRefund').classList.remove('on')">{{ $order->status === 'completed' ? 'Close' : 'Keep the order' }}</button>
-            <button type="submit" class="ia-btn ia-btn--primary" id="odRefGo" style="background:#E24B4A;border-color:#E24B4A;color:#fff">Refund</button>
+            <button type="submit" class="ia-btn ia-btn--primary" id="odRefGo" style="background:var(--ia-bad);border-color:var(--ia-bad);color:var(--ia-text)">Refund</button>
           </div>
         </form>
       </div>
@@ -404,7 +404,7 @@
     <div class="od-card">
       <h3>Customer</h3>
       <div class="od-kv"><span class="k">Name</span>
-        <span>@if($order->customer)<a href="{{ route('tenant.customers.show', $order->customer_id) }}" style="color:var(--ia-accent);text-decoration:none">{{ $order->contactName() }}</a>@else{{ $order->contactName() }}@endif</span>
+        <span>@if($order->customer)<a href="{{ route('tenant.customers.show', $order->customer_id) }}" style="color:var(--ia-link);text-decoration:none">{{ $order->contactName() }}</a>@else{{ $order->contactName() }}@endif</span>
       </div>
       <div class="od-kv"><span class="k">Email</span><span>{{ $order->contact_email }}</span></div>
       @if($order->contact_phone)<div class="od-kv"><span class="k">Phone</span><span>{{ $order->contact_phone }}</span></div>@endif
@@ -416,7 +416,7 @@
       @if($order->card_last4)<div class="od-kv"><span class="k">Card</span><span>{{ ucfirst($order->card_brand) }} ····{{ $order->card_last4 }}</span></div>@endif
       @if($order->sale)
         <div class="od-kv"><span class="k">Sale</span>
-          <span><a href="{{ route('tenant.register.sales.page', $order->sale_id) }}" style="color:var(--ia-accent);text-decoration:none">{{ $order->sale->sale_number }}</a>
+          <span><a href="{{ route('tenant.register.sales.page', $order->sale_id) }}" style="color:var(--ia-link);text-decoration:none">{{ $order->sale->sale_number }}</a>
           <span style="color:var(--ia-text-muted);font-size:11.5px"> — refunds happen there</span></span>
         </div>
       @endif

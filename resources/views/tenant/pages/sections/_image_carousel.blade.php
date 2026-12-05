@@ -122,7 +122,7 @@
     </div>
     <label class="pb2-checkbox-row">
       <input type="checkbox" data-field="motion_mono" value="1" {{ $get('motion_mono') ? 'checked' : '' }}>
-      <span>Black &amp; white, colour on hover <span class="pb2-field-hint">Motion</span></span>
+      <span>Black &amp; white, color on hover <span class="pb2-field-hint">Motion</span></span>
     </label>
     {{-- MARKER-CAROUSEL-STYLE-FIX: Motion's own shape; Mixed keeps the varied widths --}}
     <div class="pb2-field">

@@ -21,16 +21,16 @@
   .tm-av { width:44px; height:44px; border-radius:50%; background:var(--ia-accent); color:var(--ia-accent-text); display:grid; place-items:center; font-size:15px; font-weight:600; flex-shrink:0; }
   .tm-name { font-size:20px; font-weight:600; margin:0; line-height:1.2; }
   .tm-sub { font-size:12px; color:var(--ia-text-dim); margin-top:2px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  .tm-dot { width:7px; height:7px; border-radius:50%; background:#4ADE80; display:inline-block; }
+  .tm-dot { width:7px; height:7px; border-radius:50%; background:var(--ia-good); display:inline-block; }
   .tm-dot.is-off { background:var(--ia-text-dim); }
   .tm-ct { margin-left:auto; display:flex; gap:6px; }
-  .tm-ib { width:34px; height:34px; display:grid; place-items:center; border-radius:9px; border:0.5px solid var(--ia-border); background:transparent; color:var(--ia-accent); text-decoration:none; }
+  .tm-ib { width:34px; height:34px; display:grid; place-items:center; border-radius:9px; border:0.5px solid var(--ia-border); background:transparent; color:var(--ia-link); text-decoration:none; }
   .tm-ib:hover { background:var(--ia-surface); }
   .tm-ib:focus-visible { outline:2px solid var(--ia-accent); outline-offset:2px; }
   .tm-ib.is-disabled { opacity:.3; color:var(--ia-text-dim); pointer-events:none; }
 
-  .tm-act { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; padding:10px 14px; border:1px solid rgba(251,191,36,.4); background:rgba(251,191,36,.06); border-radius:10px; font-size:13px; }
-  .tm-act b { color:#FBBF24; font-weight:600; }
+  .tm-act { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; padding:10px 14px; border:1px solid color-mix(in srgb, var(--ia-warn) 40%, transparent); background:color-mix(in srgb, var(--ia-warn) 6%, transparent); border-radius:10px; font-size:13px; }
+  .tm-act b { color:var(--ia-warn); font-weight:600; }
   .tm-act-meta { color:var(--ia-text-dim); font-size:12px; }
   .tm-act-sp { flex:1; }
 
@@ -59,13 +59,13 @@
   .tm-v form { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0; }
   .tm-chips { display:flex; gap:8px; flex-wrap:wrap; }
   .tm-chip { display:inline-flex; align-items:center; gap:8px; font-size:13px; height:36px; box-sizing:border-box; padding:0 12px; border:0.5px solid var(--ia-border); border-radius:99px; cursor:pointer; }
-  .tm-chip input { accent-color:var(--ia-accent); margin:0; }
+  .tm-chip input { accent-color:var(--ia-switch-on); margin:0; }
   .tm-chip small { color:var(--ia-text-dim); font-size:11px; }
   .tm-quiet { display:flex; gap:16px; flex-wrap:wrap; }
   .tm-quiet form { margin:0; }
   .tm-quiet button { background:none; border:0; padding:0; font:inherit; font-size:13px; color:var(--ia-text-dim); cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--ia-border); }
   .tm-quiet button:hover { color:var(--ia-text); }
-  .tm-quiet button.is-danger { color:#F87171; }
+  .tm-quiet button.is-danger { color:var(--ia-bad); }
 
   /* this block MUST stay last: a media query adds no specificity. */
   @media (max-width:820px) {
@@ -138,7 +138,7 @@
     @endif
     <form method="POST" action="{{ route('tenant.team.resend-invite', $member->id) }}" style="margin:0">
       @csrf
-      <button type="submit" class="ia-btn" style="background:#FBBF24;border-color:#FBBF24;color:#0a0a0a;font-weight:600">Send activation email again</button>
+      <button type="submit" class="ia-btn" style="background:var(--ia-warn);border-color:var(--ia-warn);color:var(--ia-accent-text);font-weight:600">Send activation email again</button>
     </form>
   </div>
 @endif

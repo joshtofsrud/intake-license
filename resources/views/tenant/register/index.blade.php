@@ -993,7 +993,7 @@
     </div>
 
       {{-- unchanged behavior: a partial amount here
-           starts a split. Now labelled, and sitting under the tender it
+           starts a split. Now labeled, and sitting under the tender it
            applies to, instead of being an unlabelled box meaning two things. --}}
       <div id="splitAmountRow" style="display:none;gap:8px;margin-bottom:12px">
         <div style="flex:1;position:relative">
@@ -2010,7 +2010,7 @@ function regAfterRender(data) {
 
 // one compact line per product. Variants you have on the
 // shelf show as up to three quick buttons; the rest are chosen in a picker
-// with a dropdown per attribute (size, colour, version) that opens under
+// with a dropdown per attribute (size, color, version) that opens under
 // the line. Single items keep the plain row, with its i button.
 const REG_ATTR_NAME = { size: 'Size', color: 'Color', version: 'Version' };
 let regPickers = {};
@@ -4016,7 +4016,7 @@ document.getElementById('holdSaleBtn')?.addEventListener('click', async function
   const label = window.IntakeConfirm && typeof IntakeConfirm.prompt === 'function'
     ? await IntakeConfirm.prompt({
         title: 'Hold this sale',
-        message: 'Give it a name you will recognise — the customer, the bike, whatever you would say out loud.',
+        message: 'Give it a name you will recognize — the customer, the bike, whatever you would say out loud.',
         value: suggested,
         placeholder: 'Blue Santa Cruz guy',
         confirmText: 'Hold it',

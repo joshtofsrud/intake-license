@@ -631,7 +631,7 @@ td.ia-inline-cell { cursor: default; }
       const field = sel.dataset.field;
       const orig = tr.dataset['orig' + field.charAt(0).toUpperCase() + field.slice(1)];
       sel.classList.toggle('is-dirty', sel.value !== orig);
-      // MARKER-SCHEDULE-STATUS: the status menu wears the colour of what it says
+      // MARKER-SCHEDULE-STATUS: the status menu wears the color of what it says
       if (field === 'status') {
         sel.className = sel.className.replace(/\bst-[a-z_]+/g, '').trim() + ' st-' + sel.value;
       }
@@ -984,7 +984,7 @@ td.ia-inline-cell { cursor: default; }
     flex-shrink: 0;
     background: var(--ia-text-muted);
   }
-  /* MARKER-SCHEDULE-STATUS: the same five colours as every other Schedule screen */
+  /* MARKER-SCHEDULE-STATUS: the same five colors as every other Schedule screen */
   .appt-card-status.is-pending     { background: var(--ia-st-pending); }
   .appt-card-status.is-confirmed   { background: var(--ia-st-confirmed); }
   .appt-card-status.is-in-progress { background: var(--ia-st-progress); }

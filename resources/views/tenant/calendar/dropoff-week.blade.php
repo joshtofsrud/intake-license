@@ -47,7 +47,7 @@
 <div class="ia-cal-legend" id="ia-cal-legend" hidden style="margin-bottom:16px">
   <div class="ia-cal-legend-section">
     <div class="ia-cal-legend-heading">Appointment status</div>
-    {{-- MARKER-SCHEDULE-STATUS: the colours every Schedule screen uses --}}
+    {{-- MARKER-SCHEDULE-STATUS: the colors every Schedule screen uses --}}
     <div class="ia-cal-legend-pills">
       <span class="ia-st st-pending">Pending</span><span class="ia-st st-confirmed">Confirmed</span><span class="ia-st st-in_progress">In progress</span><span class="ia-st st-completed">Completed</span>
     </div>

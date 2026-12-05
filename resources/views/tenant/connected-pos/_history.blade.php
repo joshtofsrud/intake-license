@@ -81,7 +81,7 @@
         <div>Linked items<b data-live="sales.linked_lines">{{ number_format($hs['linked_lines'] ?? 0) }}</b></div>
         <div class="w">Left out <button type="button" class="ia-tip" aria-label="What this does">i</button><span class="ia-tip-text" hidden>{{ number_format($hs['seen'] ?? 0) }} looked at{{ ! $hFull && ! empty($hs['finished_at']) ? ', last checked ' . \Illuminate\Support\Carbon::parse($hs['finished_at'])->diffForHumans() : '' }}. Left out: {{ number_format($hs['ours'] ?? 0) }} Intake sent there · {{ number_format($hs['older'] ?? 0) }} older than your range · {{ number_format($hs['no_customer'] ?? 0) }} with no customer · {{ number_format($hs['voided'] ?? 0) }} voided · {{ number_format($hs['open'] ?? 0) }} not finished.</span><b data-live="sales.left_out">{{ number_format($hLeft) }}</b></div>
       </div>
-      @if(! empty($hs['error']))<div class="d" style="color:#F26D6D;font-size:12.5px;margin-top:6px">{{ $hs['error'] }}</div>@endif
+      @if(! empty($hs['error']))<div class="d" style="color:var(--ia-bad);font-size:12.5px;margin-top:6px">{{ $hs['error'] }}</div>@endif
       <div class="cp-actions">
         @if($hRunning)
           <form method="POST" action="{{ route('tenant.cpos.sales_stop') }}">@csrf<button class="ia-btn ia-btn--secondary ia-btn--sm" type="submit">Stop</button></form>

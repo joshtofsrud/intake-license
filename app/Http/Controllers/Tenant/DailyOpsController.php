@@ -458,7 +458,7 @@ class DailyOpsController extends Controller
             ->whereIn('status', ['completed', 'shipped', 'closed'])
             ->whereColumn('paid_cents', '<', 'total_cents')
             ->where('total_cents', '>', 0)
-            ->with('customer:id,first_name,last_name')
+            ->with('customer:id,first_name,last_name,business_name,customer_type')
             ->orderByDesc('appointment_date')->limit(5)
             ->get(['id', 'customer_id', 'total_cents', 'paid_cents', 'appointment_date', 'status']);
         foreach ($unpaid as $a) {

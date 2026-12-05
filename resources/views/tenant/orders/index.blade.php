@@ -14,15 +14,15 @@
   .od-tbl tr{cursor:pointer}
   .od-tbl tr:hover td{background:rgba(255,255,255,.02)}
   .od-st{font-size:10.5px;font-weight:700;border-radius:99px;padding:3px 10px;text-transform:capitalize}
-  .od-st.paid{background:rgba(219,168,79,.14);color:var(--ia-accent)}
-  .od-st.fulfilling{background:rgba(143,184,216,.14);color:#8FB8D8}
-  .od-st.fulfilled{background:rgba(143,209,79,.14);color:#8FD14F}
+  .od-st.paid{background:color-mix(in srgb, var(--ia-warn) 14%, transparent);color:var(--ia-link)}
+  .od-st.fulfilling{background:color-mix(in srgb, var(--ia-info) 14%, transparent);color:var(--ia-info)}
+  .od-st.fulfilled{background:color-mix(in srgb, var(--ia-tint) 14%, transparent);color:var(--ia-link)}
   .od-st.completed{background:rgba(255,255,255,.06);color:var(--ia-text-muted)}
-  .od-st.cancelled{background:rgba(242,109,109,.12);color:#F26D6D}
+  .od-st.cancelled{background:color-mix(in srgb, var(--ia-bad) 12%, transparent);color:var(--ia-bad)}
   .od-ful{font-size:11px;color:var(--ia-text-muted)}
   .od-empty{text-align:center;padding:60px 20px;color:var(--ia-text-muted);background:var(--ia-surface);border:0.5px solid var(--ia-border);border-radius:12px}
   .od-pickbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:8px 12px;border:.5px solid var(--ia-border);border-radius:var(--ia-r-md);font-size:13px}
-  .od-tbl input[type=checkbox]{accent-color:var(--ia-accent)}
+  .od-tbl input[type=checkbox]{accent-color:var(--ia-switch-on)}
 </style>
 
 <div class="ia-page-head">
@@ -64,7 +64,7 @@
         <td style="text-align:right;font-variant-numeric:tabular-nums">${{ number_format($o->total_cents / 100, 2) }}</td>
         {{-- MARKER-ORDER-STEPS: the step's own name, and pickups left waiting --}}
         @php $oWait = \App\Support\OrderSteps::waitingDays($o); $oRem = $oRem ?? \App\Support\OrderSteps::reminderDays(tenant()); @endphp
-        <td><span class="od-st {{ $o->status }}">{{ \App\Support\OrderSteps::label($o) }}</span>@if(! empty($posRefunds[$o->id]))<span style="display:block;font-size:11px;color:#EF9F27;margin-top:3px" title="A return for this order was rung up in your Connected POS. Intake has not refunded it.">Refunded in Connected POS · {{ format_money($posRefunds[$o->id]['cents']) }}</span>@endif@if($oWait !== null && $oRem > 0 && $oWait >= $oRem)<span style="display:block;font-size:11px;color:#EF9F27;margin-top:3px">Not collected · {{ $oWait }} days</span>@endif</td>
+        <td><span class="od-st {{ $o->status }}">{{ \App\Support\OrderSteps::label($o) }}</span>@if(! empty($posRefunds[$o->id]))<span style="display:block;font-size:11px;color:var(--ia-warn);margin-top:3px" title="A return for this order was rung up in your Connected POS. Intake has not refunded it.">Refunded in Connected POS · {{ format_money($posRefunds[$o->id]['cents']) }}</span>@endif@if($oWait !== null && $oRem > 0 && $oWait >= $oRem)<span style="display:block;font-size:11px;color:var(--ia-warn);margin-top:3px">Not collected · {{ $oWait }} days</span>@endif</td>
         <td style="color:var(--ia-text-muted)">{{ $o->paid_at ? tlocal($o->paid_at, 'M j, g:i a') : tlocal($o->created_at, 'M j, g:i a') }}</td>
       </tr>
     @endforeach

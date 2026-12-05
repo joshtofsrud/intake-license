@@ -15,12 +15,12 @@
     <div class="pb2-group-title">Heading</div>
     <div class="pb2-field"><label class="pb2-field-label">Eyebrow</label><input type="text" class="pb2-input" data-field="eyebrow" value="{{ $get('eyebrow') }}"></div>
     <div class="pb2-field"><label class="pb2-field-label">Heading</label><input type="text" class="pb2-input" data-field="heading" value="{{ $get('heading') }}"></div>
-    <div class="pb2-field"><label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">part of the heading, in the accent colour</span></label><input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}"></div>
+    <div class="pb2-field"><label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">part of the heading, in the accent color</span></label><input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}"></div>
     <div class="pb2-field"><label class="pb2-field-label">Intro</label><textarea class="pb2-input pb2-textarea" data-field="subheading" rows="2">{{ $get('subheading') }}</textarea></div>
   </div>
   <div class="pb2-group">
     <div class="pb2-group-title">Panels <span class="pb2-group-meta" id="pb2-fa-count">{{ count($faPanels) }} / 9</span></div>
-    <div class="pb2-field-hint" style="display:block;text-align:left;margin-bottom:8px">One panel is open at a time; the rest sit as slim coloured strips. On phones they stack and open downward. {{ ($isMarketing ?? false) ? '"Live" visuals are small animated screens with sample data; ' : '' }}Picture shows an image you upload.</div>
+    <div class="pb2-field-hint" style="display:block;text-align:left;margin-bottom:8px">One panel is open at a time; the rest sit as slim colored strips. On phones they stack and open downward. {{ ($isMarketing ?? false) ? '"Live" visuals are small animated screens with sample data; ' : '' }}Picture shows an image you upload.</div>
     <div id="pb2-fa-list">
       @foreach($faPanels as $i => $it)
 <div class="pb2-farow pb2-faqrow">
@@ -41,11 +41,11 @@
       <input type="text" class="pb2-input pb2-input-sm" data-fa-field="link_url" value="{{ $it['link_url'] ?? '' }}" placeholder="/demo">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center">
-      <label style="display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--pb2-text-dim)"><input type="color" data-fa-field="color" value="{{ $it['color'] ?? '#1f3b2b' }}" class="pb2-color-swatch"> Panel colour</label>
+      <label style="display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--pb2-text-dim)"><input type="color" data-fa-field="color" value="{{ $it['color'] ?? '#1f3b2b' }}" class="pb2-color-swatch"> Panel color</label>
       <label style="display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--pb2-text-dim)"><input type="color" data-fa-field="accent" value="{{ $it['accent'] ?? '#BEF264' }}" class="pb2-color-swatch"> Accent</label>
     </div>
     <select class="pb2-input pb2-input-sm" data-fa-field="visual">
-      @foreach((($isMarketing ?? false) ? ['flow'=>'Live: booking flow','wo'=>'Live: work order','pos'=>'Live: register sale','cust'=>'Live: customer record','wb'=>'Live: win-back emails','site'=>'Live: website colours','grow'=>'Live: add-on switches','image'=>'Picture','none'=>'Nothing'] : ['image'=>'Picture','none'=>'Nothing']) as $v => $n)
+      @foreach((($isMarketing ?? false) ? ['flow'=>'Live: booking flow','wo'=>'Live: work order','pos'=>'Live: register sale','cust'=>'Live: customer record','wb'=>'Live: win-back emails','site'=>'Live: website colors','grow'=>'Live: add-on switches','image'=>'Picture','none'=>'Nothing'] : ['image'=>'Picture','none'=>'Nothing']) as $v => $n)
         <option value="{{ $v }}" @selected(($it['visual'] ?? 'none') === $v)>{{ $n }}</option>
       @endforeach
     </select>
@@ -81,11 +81,11 @@
       <input type="text" class="pb2-input pb2-input-sm" data-fa-field="link_url" value="{{ $it['link_url'] ?? '' }}" placeholder="/demo">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center">
-      <label style="display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--pb2-text-dim)"><input type="color" data-fa-field="color" value="{{ $it['color'] ?? '#1f3b2b' }}" class="pb2-color-swatch"> Panel colour</label>
+      <label style="display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--pb2-text-dim)"><input type="color" data-fa-field="color" value="{{ $it['color'] ?? '#1f3b2b' }}" class="pb2-color-swatch"> Panel color</label>
       <label style="display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--pb2-text-dim)"><input type="color" data-fa-field="accent" value="{{ $it['accent'] ?? '#BEF264' }}" class="pb2-color-swatch"> Accent</label>
     </div>
     <select class="pb2-input pb2-input-sm" data-fa-field="visual">
-      @foreach((($isMarketing ?? false) ? ['flow'=>'Live: booking flow','wo'=>'Live: work order','pos'=>'Live: register sale','cust'=>'Live: customer record','wb'=>'Live: win-back emails','site'=>'Live: website colours','grow'=>'Live: add-on switches','image'=>'Picture','none'=>'Nothing'] : ['image'=>'Picture','none'=>'Nothing']) as $v => $n)
+      @foreach((($isMarketing ?? false) ? ['flow'=>'Live: booking flow','wo'=>'Live: work order','pos'=>'Live: register sale','cust'=>'Live: customer record','wb'=>'Live: win-back emails','site'=>'Live: website colors','grow'=>'Live: add-on switches','image'=>'Picture','none'=>'Nothing'] : ['image'=>'Picture','none'=>'Nothing']) as $v => $n)
         <option value="{{ $v }}" @selected(($it['visual'] ?? 'none') === $v)>{{ $n }}</option>
       @endforeach
     </select>

@@ -159,8 +159,8 @@
     font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
     padding: 2px 6px; border-radius: 3px; font-weight: 700;
   }
-  .del-tag.is-pickup  { color: var(--del-pickup);  background: rgba(96,165,250,.12); }
-  .del-tag.is-dropoff { color: var(--del-dropoff); background: rgba(251,146,60,.12); }
+  .del-tag.is-pickup  { color: var(--del-pickup);  background: color-mix(in srgb, var(--ia-info) 12%, transparent); }
+  .del-tag.is-dropoff { color: var(--del-dropoff); background: color-mix(in srgb, var(--ia-warn) 12%, transparent); }
   .del-card .meta {
     font-size: 11.5px; color: var(--ia-text-muted, rgba(255,255,255,.55));
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -187,8 +187,8 @@
     color: var(--ia-text); text-decoration: none;
   }
   .del-slot:hover { filter: brightness(1.15); }
-  .del-slot.is-pickup  { background: rgba(96,165,250,.10); border-left: 3px solid var(--del-pickup); }
-  .del-slot.is-dropoff { background: rgba(251,146,60,.10); border-left: 3px solid var(--del-dropoff); }
+  .del-slot.is-pickup  { background: color-mix(in srgb, var(--ia-info) 10%, transparent); border-left: 3px solid var(--del-pickup); }
+  .del-slot.is-dropoff { background: color-mix(in srgb, var(--ia-warn) 10%, transparent); border-left: 3px solid var(--del-dropoff); }
   .del-slot .name { font-weight: 600; font-size: 12px; }
   .del-slot .sub  { font-size: 10.5px; opacity: .75; margin-top: 1px; }
 
@@ -216,7 +216,7 @@
     font-size: 18px; font-weight: 700; margin-top: 2px;
     color: var(--ia-text);
   }
-  .del-week-head.is-today .date { color: var(--ia-accent, #BEF264); }
+  .del-week-head.is-today .date { color: var(--ia-link); }
   .del-week-head .count {
     font-size: 10.5px; color: var(--ia-text-dim, rgba(255,255,255,.42));
     margin-top: 4px;
@@ -257,7 +257,7 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #3B6D11 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M2 5l2 2 4-4' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / 9px 9px;
+    background: var(--ia-accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M2 5l2 2 4-4' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / 9px 9px;
   }
   .del-week-card .time {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -311,7 +311,7 @@
   /* contact tiles (call / text / email), mirrors the customer page */
   .del-contact-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
   .del-ctile { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: 10px; padding: 12px 6px; color: var(--ia-text); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .del-ctile svg { color: var(--ia-accent); }
+  .del-ctile svg { color: var(--ia-link); }
   .del-ctile:active { transform: scale(0.97); }
   .del-ctile-label { font-size: 11px; color: var(--ia-text-muted, rgba(255,255,255,.55)); font-weight: 500; }
   .del-ctile.is-disabled { opacity: .35; pointer-events: none; }
@@ -340,7 +340,7 @@
   .del-assets { display: flex; flex-direction: column; gap: 6px; }
   .del-asset { display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--ia-text); }
   .del-asset:hover { border-color: var(--ia-border-strong, rgba(255,255,255,.18)); }
-  .del-asset input { accent-color: var(--ia-accent, #BEF264); width: 15px; height: 15px; flex: 0 0 auto; margin: 0; }
+  .del-asset input { accent-color: var(--ia-switch-on); width: 15px; height: 15px; flex: 0 0 auto; margin: 0; }
   .del-asset-name { font-weight: 500; }
   .del-asset-id { color: var(--ia-text-2, rgba(255,255,255,.55)); font-size: 12px; }
   .del-assets-empty { font-size: 12px; color: var(--ia-text-2, rgba(255,255,255,.55)); padding: 4px 2px; }
@@ -348,7 +348,7 @@
   .del-assets { display: flex; flex-direction: column; gap: 6px; }
   .del-asset { display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: var(--ia-surface); border: 0.5px solid var(--ia-border); border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--ia-text); }
   .del-asset:hover { border-color: var(--ia-border-strong, rgba(255,255,255,.18)); }
-  .del-asset input { accent-color: var(--ia-accent, #BEF264); width: 15px; height: 15px; flex: 0 0 auto; margin: 0; }
+  .del-asset input { accent-color: var(--ia-switch-on); width: 15px; height: 15px; flex: 0 0 auto; margin: 0; }
   .del-asset-name { font-weight: 500; }
   .del-asset-id { color: var(--ia-text-2, rgba(255,255,255,.55)); font-size: 12px; }
   .del-assets-empty { font-size: 12px; color: var(--ia-text-2, rgba(255,255,255,.55)); padding: 4px 2px; }
@@ -382,28 +382,28 @@
     cursor: pointer; text-align: center;
     transition: all .12s;
   }
-  .del-type-tile.is-selected.is-pickup  { border-color: var(--del-pickup);  background: rgba(96,165,250,.06); }
-  .del-type-tile.is-selected.is-dropoff { border-color: var(--del-dropoff); background: rgba(251,146,60,.06); }
+  .del-type-tile.is-selected.is-pickup  { border-color: var(--del-pickup);  background: color-mix(in srgb, var(--ia-info) 6%, transparent); }
+  .del-type-tile.is-selected.is-dropoff { border-color: var(--del-dropoff); background: color-mix(in srgb, var(--ia-warn) 6%, transparent); }
   .del-type-tile .icon { font-size: 18px; margin-bottom: 4px; }
   .del-type-tile .label { font-size: 12px; font-weight: 600; }
   .del-type-tile .sub { font-size: 10.5px; color: var(--ia-text-muted, rgba(255,255,255,.55)); margin-top: 2px; }
   .del-help { font-size: 11px; color: var(--ia-text-dim, rgba(255,255,255,.42)); margin-top: 4px; }
   .del-error {
-    font-size: 11.5px; color: #F87171;
-    background: rgba(248,113,113,.06);
-    border-left: 2px solid #F87171;
+    font-size: 11.5px; color: var(--ia-bad);
+    background: color-mix(in srgb, var(--ia-bad) 6%, transparent);
+    border-left: 2px solid var(--ia-bad);
     padding: 6px 9px;
     margin-top: 6px;
   }
   .del-notify {
-    background: rgba(190,242,100,.04);
-    border: 0.5px solid rgba(190,242,100,.15);
+    background: color-mix(in srgb, var(--ia-tint) 4%, transparent);
+    border: 0.5px solid color-mix(in srgb, var(--ia-tint) 15%, transparent);
     padding: 12px 14px;
     border-radius: 4px;
     display: flex; align-items: flex-start; gap: 10px;
     font-size: 12px;
   }
-  .del-notify strong { color: var(--ia-accent, #BEF264); }
+  .del-notify strong { color: var(--ia-link); }
   .del-drawer-foot {
     padding: 16px 24px;
     border-top: 0.5px solid var(--ia-border);
@@ -433,10 +433,10 @@
   }
   .del-btn--ghost:hover { border-color: var(--ia-border-strong, rgba(255,255,255,.14)); color: var(--ia-text); }
   .del-btn--danger {
-    background: transparent; color: #F87171;
-    border: 0.5px solid rgba(248,113,113,.3);
+    background: transparent; color: var(--ia-bad);
+    border: 0.5px solid color-mix(in srgb, var(--ia-bad) 30%, transparent);
   }
-  .del-btn--danger:hover { background: rgba(248,113,113,.08); }
+  .del-btn--danger:hover { background: color-mix(in srgb, var(--ia-bad) 8%, transparent); }
 
   /* ===================== =====================
      Deliveries WEEK -> phone route-list (matrix stays on >=768px). */
@@ -471,7 +471,7 @@
       color: var(--ia-text-muted, rgba(255,255,255,.55));
     }
     .del-week-head.is-today .dow,
-    .del-week-head.is-today .date { color: var(--ia-accent, #BEF264); }
+    .del-week-head.is-today .date { color: var(--ia-link); }
 
     .del-week-body { padding: 8px 16px 4px; gap: 8px; }
 
@@ -505,11 +505,11 @@
       content: "Pickup";
       font-size: 9px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
       padding: 3px 8px; border-radius: 5px;
-      color: var(--del-pickup); background: rgba(96,165,250,.14);
+      color: var(--del-pickup); background: color-mix(in srgb, var(--ia-info) 14%, transparent);
     }
     .del-week-card.is-dropoff::after {
       content: "Dropoff";
-      color: var(--del-dropoff); background: rgba(251,146,60,.14);
+      color: var(--del-dropoff); background: color-mix(in srgb, var(--ia-warn) 14%, transparent);
     }
 
     /* empty-day placeholder: left-aligned, compact */
@@ -582,7 +582,7 @@
       height: 18px;
       padding: 0;
       border-radius: 50%;
-      background: #3B6D11 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M2 5l2 2 4-4' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / 11px 11px;
+      background: var(--ia-accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M2 5l2 2 4-4' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / 11px 11px;
     }
   }
   /* =================== end patch-398 block =================== */
@@ -601,13 +601,13 @@
   .pd-dots{display:flex;gap:3px;margin:6px 0 1px}
   .pd-dots i{flex:1;max-width:26px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--ia-text) 14%,transparent)}
   .pd-dots i.on{background:var(--ia-accent)}
-  .pd-tag{display:inline-block;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:var(--ia-accent);margin-top:4px}
+  .pd-tag{display:inline-block;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:var(--ia-link);margin-top:4px}
   .pd-add{width:100%;padding:7px;border-radius:9px;border:.5px dashed var(--ia-border-strong,var(--ia-border));background:none;color:var(--ia-text-muted);font:inherit;font-size:11.5px;cursor:pointer}
   .pd-add:hover{color:var(--ia-text);border-color:var(--ia-text-muted)}
   .pd-other{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ia-text-muted);padding:6px 2px 0}
   .pd-closed{display:grid;justify-items:center;gap:3px;padding:26px 6px;border-radius:10px;font-size:11px;color:var(--ia-text-muted);background:repeating-linear-gradient(45deg,transparent 0 8px,color-mix(in srgb,var(--ia-text) 5%,transparent) 8px 16px)}
   .pd-closed b{font-size:12.5px;color:var(--ia-text)}
-  .pd-link{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--ia-accent);cursor:pointer}
+  .pd-link{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--ia-link);cursor:pointer}
   .pd-daybar{display:flex;align-items:baseline;gap:10px;margin:14px 0 10px}
   .pd-daybar b{font-size:15px;font-weight:600}
   .pd-daybar span{font-size:12px;color:var(--ia-text-muted)}
@@ -844,7 +844,7 @@
         Add at least one delivery resource (a vehicle, driver lane, or in-shop drop slot) to start scheduling.
       </div>
       <a href="{{ route('tenant.deliveries.resources.index') }}"
-         style="display: inline-flex; margin-top: 14px; gap: 6px; padding: 9px 14px; background: rgba(190,242,100,.08); color: var(--ia-accent, #BEF264); border: 0.5px solid rgba(190,242,100,.2); border-radius: 6px; font-size: 12.5px; font-weight: 600; text-decoration: none;">
+         style="display: inline-flex; margin-top: 14px; gap: 6px; padding: 9px 14px; background: color-mix(in srgb, var(--ia-tint) 8%, transparent); color: var(--ia-link); border: 0.5px solid color-mix(in srgb, var(--ia-tint) 20%, transparent); border-radius: 6px; font-size: 12.5px; font-weight: 600; text-decoration: none;">
         Set up delivery resources &rarr;
       </a>
     </div>
@@ -1117,17 +1117,17 @@
             <strong>Notify by {{ implode(' + ', $channelLabels) }}?</strong>
             <div style="color: var(--ia-text-2, rgba(255,255,255,.78)); margin-top: 2px;">
               Click <em>Save</em> to schedule silently, or <em>Save &amp; notify</em> to send the customer details now.
-              <a href="{{ route('tenant.settings.index') }}#notifications" style="color: var(--ia-accent, #BEF264);">Change channels in settings</a>.
+              <a href="{{ route('tenant.settings.index') }}#notifications" style="color: var(--ia-link);">Change channels in settings</a>.
             </div>
           </div>
         </div>
       @else
-        <div class="del-notify" style="background: rgba(248,113,113,.04); border-color: rgba(248,113,113,.15);">
+        <div class="del-notify" style="background: color-mix(in srgb, var(--ia-bad) 4%, transparent); border-color: color-mix(in srgb, var(--ia-bad) 15%, transparent);">
           <div>
-            <strong style="color: #F87171;">Notifications are off</strong>
+            <strong style="color: var(--ia-bad);">Notifications are off</strong>
             <div style="color: var(--ia-text-2, rgba(255,255,255,.78)); margin-top: 2px;">
               <em>Save &amp; notify</em> won't send anything because both channels are off.
-              <a href="{{ route('tenant.settings.index') }}#notifications" style="color: var(--ia-accent, #BEF264);">Enable in settings</a>.
+              <a href="{{ route('tenant.settings.index') }}#notifications" style="color: var(--ia-link);">Enable in settings</a>.
             </div>
           </div>
         </div>
@@ -1409,7 +1409,7 @@
     var d = document.getElementById('del-date').value;
     var t = document.getElementById('del-time').value;
     if (!d || !t) {
-      alert('Date and time are required.');
+      iaSay('Date and time are required.');
       return false;
     }
     document.getElementById('del-scheduled-at').value = d + ' ' + t + ':00';

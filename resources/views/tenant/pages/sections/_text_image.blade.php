@@ -285,7 +285,7 @@
         @endforeach
       </div>
       <input type="hidden" data-field="img_frame" value="{{ $get('img_frame', 'none') }}">
-      <div class="pb2-field-hint" style="display:block;text-align:left;margin-top:6px">Panel sets the image on a lighter surface with a hairline edge and a faint glow in your accent colour. Browser adds a slim window bar on top, so app screenshots read as the product.</div>
+      <div class="pb2-field-hint" style="display:block;text-align:left;margin-top:6px">Panel sets the image on a lighter surface with a hairline edge and a faint glow in your accent color. Browser adds a slim window bar on top, so app screenshots read as the product.</div>
     </div>
     <div class="pb2-field">
       <label class="pb2-field-label">Address in the bar <span class="pb2-field-hint">Browser frame only</span></label>

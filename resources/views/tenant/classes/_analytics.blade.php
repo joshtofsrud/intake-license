@@ -19,7 +19,7 @@
 .an-m .l{font-size:12px;color:var(--ia-text-muted)}
 .an-m .v{font-size:22px;font-weight:600;margin:2px 0}
 .an-m .d{font-size:12px;color:var(--ia-text-muted)}
-.an-m .d.up{color:#84CC16}.an-m .d.down{color:#F59E0B}
+.an-m .d.up{color:var(--ia-link)}.an-m .d.down{color:var(--ia-warn)}
 .an-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px;padding-bottom:8px;border-bottom:0.5px solid var(--ia-border)}
 .an-h b{font-size:14px}.an-h span{font-size:12.5px;color:var(--ia-text-muted)}
 .an-heat{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));gap:3px;font-size:11.5px;margin-bottom:8px}
@@ -27,7 +27,7 @@
 .an-heat .th{color:var(--ia-text-muted);font-family:ui-monospace,monospace;font-size:11px;align-self:center}
 .an-cell{height:34px;border-radius:5px;padding:4px 6px;font-weight:600;font-size:11.5px}
 .an-cell.e{border:0.5px dashed var(--ia-border)}
-.an-cell.g{background:rgba(34,197,94,.22)}.an-cell.a{background:rgba(245,158,11,.30)}.an-cell.r{background:rgba(239,68,68,.30)}
+.an-cell.g{background:color-mix(in srgb, var(--ia-good) 22%, transparent)}.an-cell.a{background:color-mix(in srgb, var(--ia-warn) 30%, transparent)}.an-cell.r{background:color-mix(in srgb, var(--ia-bad) 30%, transparent)}
 .an-cell small{display:block;font-weight:400;opacity:.7;font-size:10px}
 .an-key{display:flex;gap:14px;font-size:11.5px;color:var(--ia-text-muted);margin-bottom:28px}
 .an-key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
@@ -85,7 +85,7 @@
       @endfor
     @endforeach
   </div>
-  <div class="an-key"><span><i style="background:rgba(34,197,94,.5)"></i>Under 75%</span><span><i style="background:rgba(245,158,11,.6)"></i>75–100%</span><span><i style="background:rgba(239,68,68,.6)"></i>Full, with a waitlist</span></div>
+  <div class="an-key"><span><i style="background:color-mix(in srgb, var(--ia-good) 50%, transparent)"></i>Under 75%</span><span><i style="background:color-mix(in srgb, var(--ia-warn) 60%, transparent)"></i>75–100%</span><span><i style="background:color-mix(in srgb, var(--ia-bad) 60%, transparent)"></i>Full, with a waitlist</span></div>
 @endif
 
 <div class="an-two">

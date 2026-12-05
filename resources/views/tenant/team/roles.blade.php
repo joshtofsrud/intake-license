@@ -24,13 +24,13 @@
 .ra-list-h { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ia-text-dim); font-weight:600; padding:14px 16px 10px; }
 .ra-role { display:flex; align-items:center; gap:10px; padding:11px 16px; border-left:2px solid transparent; color:inherit; text-decoration:none; }
 .ra-role:hover { background:rgba(255,255,255,.025); }
-.ra-role.on { background:var(--ia-accent-soft); border-left-color:var(--ia-accent); }
+.ra-role.on { background:var(--ia-accent-soft); border-left-color:var(--ia-tint); }
 .ra-role .nm { font-size:13.5px; font-weight:600; }
-.ra-role.on .nm { color:var(--ia-accent); }
+.ra-role.on .nm { color:var(--ia-link); }
 .ra-role .ct { font-size:11px; color:var(--ia-text-dim); margin-top:1px; }
 .ra-role .lock { margin-left:auto; font-size:10px; color:var(--ia-text-dim); }
 .ra-add { padding:12px 16px; border-top:0.5px solid var(--ia-border); }
-.ra-add-btn { font-size:12.5px; color:var(--ia-accent); background:none; border:0; cursor:pointer; padding:0; }
+.ra-add-btn { font-size:12.5px; color:var(--ia-link); background:none; border:0; cursor:pointer; padding:0; }
 .ra-add-form { display:none; gap:8px; margin-top:10px; }
 .ra-add-form.open { display:flex; }
 
@@ -38,20 +38,20 @@
 .ra-ehead { display:flex; align-items:center; gap:12px; margin-bottom:4px; }
 .ra-ehead input { font-size:17px; font-weight:600; background:transparent; border:0; color:var(--ia-text); border-bottom:1px solid transparent; padding:2px 0; min-width:0; }
 .ra-ehead input:focus { outline:none; border-bottom-color:var(--ia-accent); }
-.ra-badge { font-size:10.5px; font-weight:600; color:var(--ia-accent); background:var(--ia-accent-soft); border:1px solid var(--ia-accent); border-radius:99px; padding:2px 10px; white-space:nowrap; }
+.ra-badge { font-size:10.5px; font-weight:600; color:var(--ia-link); background:var(--ia-accent-soft); border:1px solid var(--ia-accent); border-radius:99px; padding:2px 10px; white-space:nowrap; }
 .ra-edesc { font-size:12px; color:var(--ia-text-dim); margin-bottom:20px; }
 
 .ra-grp { margin-bottom:18px; }
 .ra-grp-h { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; }
 .ra-grp-h .t { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ia-text-dim); font-weight:600; }
-.ra-grp-h .all { font-size:11px; color:var(--ia-accent); background:none; border:0; cursor:pointer; padding:0; }
+.ra-grp-h .all { font-size:11px; color:var(--ia-link); background:none; border:0; cursor:pointer; padding:0; }
 .ra-secs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 @media(max-width:560px){ .ra-secs { grid-template-columns:1fr; } }
 .ra-sec { display:flex; align-items:center; gap:10px; padding:9px 12px; border:0.5px solid var(--ia-border); border-radius:9px; background:rgba(255,255,255,.02); }
 .ra-sec.off { opacity:.5; }
 .ra-sec .sn { font-size:12.5px; font-weight:500; }
 .ra-tog { appearance:none; -webkit-appearance:none; margin-left:auto; width:34px; height:20px; border-radius:99px; background:rgba(255,255,255,.06); border:1px solid var(--ia-border); position:relative; flex:none; cursor:pointer; transition:.15s; }
-.ra-tog::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#8a8a88; transition:.15s; }
+.ra-tog::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--ia-border-strong); transition:.15s; }
 .ra-tog:checked { background:var(--ia-accent-soft); border-color:var(--ia-accent); }
 .ra-tog:checked::after { left:16px; background:var(--ia-accent); }
 .ra-tog:disabled { cursor:default; opacity:.6; }
@@ -69,7 +69,7 @@
 .ra-ni.hidden { opacity:.28; text-decoration:line-through; }
 .ra-ni-head { font-size:9.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--ia-text-dim); padding:12px 10px 4px; }
 .ra-cap { font-size:11.5px; color:var(--ia-text-dim); max-width:240px; margin-top:6px; }
-.ra-cap b { color:var(--ia-accent); }
+.ra-cap b { color:var(--ia-link); }
 
 /* capability rows. .ra-tog-cap had NO styling, so the
    browser drew a raw native checkbox next to the section switches. Scoped
@@ -86,7 +86,7 @@
   border-radius:99px; background:rgba(255,255,255,.06); border:1px solid var(--ia-border);
   position:relative; flex:none; cursor:pointer; transition:.15s; }
 .ra-tog-cap::after { content:""; position:absolute; top:1px; left:1px; width:12px; height:12px;
-  border-radius:50%; background:#8a8a88; transition:.15s; }
+  border-radius:50%; background:var(--ia-border-strong); transition:.15s; }
 .ra-tog-cap:checked { background:var(--ia-accent-soft); border-color:var(--ia-accent); }
 .ra-tog-cap:checked::after { left:13px; background:var(--ia-accent); }
 .ra-tog-cap:disabled { cursor:default; opacity:.6; }

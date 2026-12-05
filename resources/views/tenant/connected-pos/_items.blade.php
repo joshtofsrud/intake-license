@@ -25,7 +25,7 @@
         @if($readWaiting) Waiting for a worker to start… @elseif($switching) Switching over: reading one last time… @elseif($reading) Reading your catalog… @elseif($ss['stopped'] ?? false) Stopped — automatic reading is paused @elseif(! empty($ss['error'])) The last read stopped with an error @elseif($pc->last_synced_at) Read {{ $pc->last_synced_at->diffForHumans() }} @else Not read yet @endif
         <button type="button" class="ia-tip" aria-label="What this does">i</button><span class="ia-tip-text" hidden>Reads every product, links the ones that are plainly items you already carry, and adds the rest to the Import list. Nothing is created. @if($pc->sync_enabled) New and changed products are picked up about every minute, with a full read each night. @else Automatic reading is off; turn it on under Settings, or read when you need to. @endif</span>
       </div>
-      @if(! empty($ss['error']))<div class="d" style="color:#F26D6D">{{ $ss['error'] }}</div>@endif
+      @if(! empty($ss['error']))<div class="d" style="color:var(--ia-bad)">{{ $ss['error'] }}</div>@endif
       @if($reading && ! $readWaiting)<div class="d">Step: {{ ['stock' => 'reading stock counts', 'link' => 'linking the ones you already carry'][$ss['phase'] ?? ''] ?? 'reading products' }} · page <span data-live="state.pages">{{ $ss['pages'] ?? 0 }}</span></div>@endif
     </div>
     <div class="ctl">

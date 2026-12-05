@@ -77,7 +77,7 @@
               @else Last import finished {{ \Illuminate\Support\Carbon::parse($st['finished_at'])->diffForHumans() }} @endif
             </h2>
             @if($running || $stopped || ! empty($st['error']))<div class="cpx-prog"><i data-bar style="width:{{ $pct }}%"></i></div>@endif
-            @if(! empty($st['error']))<p class="im-sub" style="color:#f0a3a3;margin-bottom:8px">{{ $st['error'] }}</p>@endif
+            @if(! empty($st['error']))<p class="im-sub" style="color:var(--ia-bad);margin-bottom:8px">{{ $st['error'] }}</p>@endif
           </div>
           <div style="display:flex;gap:8px;align-items:center">
             @if($running && ! $stalled)
@@ -402,7 +402,7 @@
       /* MARKER-POS-TWINS: every copy, with its stock, so the choice is an informed one */
       var copies = (r.twins || []).map(function (t) {
         return '<div class="m" style="margin-top:2px">' + esc(t.name) + (t.sku ? ' · SKU ' + esc(t.sku) : '') + ' · ' + (t.stock == null ? 'non-stock' : 'stock ' + t.stock.toLocaleString())
-          + (t.linked ? ' · <span style="color:var(--ia-accent)">your item follows this one now</span>' : ' · waiting') + '</div>';
+          + (t.linked ? ' · <span style="color:var(--ia-link)">your item follows this one now</span>' : ' · waiting') + '</div>';
       }).join('');
       var about = r.item
         ? (r.kind === 'held' ? 'Your item <a href="' + r.item_url + '">' + esc(r.item_name || 'open item') + '</a> follows another copy now.'
@@ -417,7 +417,7 @@
     }
     var cat = r.cat_to ? ' · <span style="color:var(--ia-text-dim)">category: ' + esc(r.cat_to) + '</span>'
       : (r.cat_how === 'uncat' ? ' · <span style="color:var(--ia-text-dim)">lands in Uncategorized, as your map says</span>'
-      : ' · <span style="color:#fbbf24">' + (r.category ? 'you have no category called “' + esc(r.category) + '”: lands in Uncategorized' : 'no category there: lands in Uncategorized') + '</span>'
+      : ' · <span style="color:var(--ia-warn)">' + (r.category ? 'you have no category called “' + esc(r.category) + '”: lands in Uncategorized' : 'no category there: lands in Uncategorized') + '</span>'
         + (r.category ? ' <a href="#cmMap">set it</a>' : ''));
     return 'New item' + cat + (r.stock == null ? '<span class="ip-tag">non-stock</span>' : '');
   }

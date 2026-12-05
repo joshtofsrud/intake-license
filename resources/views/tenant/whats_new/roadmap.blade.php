@@ -13,15 +13,15 @@
 .wn-status-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .wn-status-dot { width: 9px; height: 9px; border-radius: 50%; }
 .wn-status-dot.s-shipped { background: var(--ia-accent); }
-.wn-status-dot.s-in_progress { background: #EF9F27; }
-.wn-status-dot.s-next_up { background: #6EA0FF; }
+.wn-status-dot.s-in_progress { background: var(--ia-warn); }
+.wn-status-dot.s-next_up { background: var(--ia-info); }
 .wn-status-dot.s-considering { background: rgba(255,255,255,.25); }
 .wn-status-name { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .wn-status-count { opacity: .45; font-size: 12px; }
 
 .wn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .wn-card { padding: 16px; background: rgba(255,255,255,.02); border: 0.5px solid var(--ia-border); border-radius: var(--ia-r-lg); }
-.wn-card.s-shipped { border-color: rgba(190,242,100,.18); }
+.wn-card.s-shipped { border-color: color-mix(in srgb, var(--ia-tint) 18%, transparent); }
 
 .wn-card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
 .wn-card-cat { display: inline-block; padding: 2px 6px; background: rgba(255,255,255,.05); border-radius: 4px; font-size: 10px; font-weight: 500; }

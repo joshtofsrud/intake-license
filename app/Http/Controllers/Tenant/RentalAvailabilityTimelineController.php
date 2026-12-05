@@ -76,7 +76,7 @@ class RentalAvailabilityTimelineController extends Controller
                 }
             })
             ->with([
-                'customer:id,first_name,last_name',
+                'customer:id,first_name,last_name,business_name,customer_type',
                 'lines' => fn ($q) => $q->where('kind', 'unit'),
             ])
             ->get();
@@ -134,7 +134,7 @@ class RentalAvailabilityTimelineController extends Controller
                   ->where('season_start', '<', $winEndUtc)
                   ->where('season_end', '>', $winStartUtc);
             })
-            ->with(['lease' => fn ($q) => $q->with('customer:id,first_name,last_name')])
+            ->with(['lease' => fn ($q) => $q->with('customer:id,first_name,last_name,business_name,customer_type')])
             ->get();
 
         foreach ($leaseAssignments as $assignment) {

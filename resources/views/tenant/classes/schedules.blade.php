@@ -43,7 +43,7 @@
 @if($schedules->isEmpty())
   <div class="rs-empty">
     <div style="font-size:15px;font-weight:500;margin-bottom:6px">No repeating classes yet</div>
-    <div style="font-size:13px;color:var(--ia-text-muted)">Set one up once, like Mon, Wed, Fri at 6:00am, and the classes are added for you. <a href="{{ route('tenant.classes.sessions', ['add' => 'weekly']) }}" style="color:var(--ia-accent)">Add a repeating class</a></div>
+    <div style="font-size:13px;color:var(--ia-text-muted)">Set one up once, like Mon, Wed, Fri at 6:00am, and the classes are added for you. <a href="{{ route('tenant.classes.sessions', ['add' => 'weekly']) }}" style="color:var(--ia-link)">Add a repeating class</a></div>
   </div>
 @else
   <table class="rs-table">
@@ -81,7 +81,7 @@
               <span hidden>
                 <label style="font-size:12px;color:var(--ia-text-muted)">Last class on</label>
                 <input type="date" name="last_day" required value="{{ tnow()->toDateString() }}" min="{{ $s->starts_on?->format('Y-m-d') }}">
-                <button type="submit" class="ia-btn ia-btn--ghost ia-btn--sm" style="color:#EF4444">Stop it</button>
+                <button type="submit" class="ia-btn ia-btn--ghost ia-btn--sm" style="color:var(--ia-bad)">Stop it</button>
                 <button type="button" class="ia-btn ia-btn--ghost ia-btn--sm" onclick="this.parentElement.hidden=true;this.parentElement.previousElementSibling.hidden=false">Keep</button>
               </span>
             </form>

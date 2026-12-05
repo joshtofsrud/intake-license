@@ -69,8 +69,8 @@
   letter-spacing: .04em;
 }
 .cm-status-pill.draft     { background: var(--ia-hover); color: var(--ia-text-muted); }
-.cm-status-pill.scheduled { background: rgba(251,191,36,.12); color: #FCD34D; }
-.cm-status-pill.sending   { background: rgba(96,165,250,.12); color: #93C5FD; }
+.cm-status-pill.scheduled { background: color-mix(in srgb, var(--ia-warn) 12%, transparent); color: var(--ia-warn); }
+.cm-status-pill.sending   { background: color-mix(in srgb, var(--ia-info) 12%, transparent); color: var(--ia-info); }
 .cm-status-pill.sent      { background: var(--ia-accent-soft); color: var(--ia-text); }
 
 .cm-empty {

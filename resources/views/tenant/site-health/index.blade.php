@@ -1,6 +1,6 @@
 @extends('layouts.tenant.app')
 {{-- MARKER-SITE-HEALTH: what to fix first so more people find the shop. Drawn in the
-     Studio design: coloured tiles, the list with the picked row's details under it,
+     Studio design: colored tiles, the list with the picked row's details under it,
      and Google's numbers beside them. Help sits behind the (i) marks. --}}
 @section('title', 'Site health')
 @push('styles')

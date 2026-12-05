@@ -258,7 +258,7 @@ class RentalFleetController extends Controller
         $rentals = \App\Models\Tenant\TenantRental::where('tenant_id', $tenant->id)
             ->whereHas('lines', fn ($l) => $l->where('unit_id', $unit->id))
             ->with([
-                'customer:id,first_name,last_name',
+                'customer:id,first_name,last_name,business_name,customer_type',
                 'lines' => fn ($l) => $l->where('unit_id', $unit->id),
                 'conditionChecks' => fn ($c) => $c->where('unit_id', $unit->id),
             ])

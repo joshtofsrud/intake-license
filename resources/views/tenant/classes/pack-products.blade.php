@@ -50,7 +50,7 @@
 .cl-pk-name-m{font-size:15px;font-weight:500;color:var(--ia-text);line-height:1.25;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .cl-pk-name-text-m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cl-pk-chip-m{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;flex-shrink:0}
-.cl-pk-chip-m.credits{background:rgba(117,168,224,.15);color:#75A8E0}
+.cl-pk-chip-m.credits{background:color-mix(in srgb, var(--ia-info) 15%, transparent);color:var(--ia-info)}
 .cl-pk-chip-m.inactive{background:var(--ia-surface-2);color:var(--ia-text-muted);text-transform:uppercase;letter-spacing:.05em;font-size:10px}
 .cl-pk-desc-m{font-size:12px;color:var(--ia-text-muted);margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cl-pk-actions-m{display:flex;gap:4px;flex-shrink:0}
@@ -60,7 +60,7 @@
 .cl-pk-meta-item-m{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cl-pk-meta-label-m{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ia-text-dim,rgba(255,255,255,.38));font-weight:500}
 .cl-pk-meta-value-m{color:var(--ia-text);font-weight:500}
-.cl-pk-meta-value-m.accent{color:var(--ia-accent)}
+.cl-pk-meta-value-m.accent{color:var(--ia-link)}
 @media(max-width:640px){
   .cl-card > .cl-table-head,
   .cl-card > .cl-table-row{display:none}

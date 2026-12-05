@@ -14,8 +14,8 @@
 .av-h { font-size:10px; color:var(--ia-text-muted); text-align:center; padding:4px; text-transform:uppercase; letter-spacing:.04em; }
 .av-d { font-size:11.5px; color:var(--ia-text-muted); display:flex; align-items:center; }
 .av-cell { height:34px; border-radius:6px; background:var(--ia-surface-2,#1a1a1a); border:1px solid var(--ia-border); cursor:pointer; }
-.av-cell[data-p="available"] { background:rgba(190,242,100,.16); border-color:rgba(190,242,100,.45); }
-.av-cell[data-p="prefer"] { background:rgba(96,165,250,.16); border-color:rgba(96,165,250,.45); }
+.av-cell[data-p="available"] { background:color-mix(in srgb, var(--ia-tint) 16%, transparent); border-color:color-mix(in srgb, var(--ia-tint) 45%, transparent); }
+.av-cell[data-p="prefer"] { background:color-mix(in srgb, var(--ia-info) 16%, transparent); border-color:color-mix(in srgb, var(--ia-info) 45%, transparent); }
 .av-cell[data-p="unavailable"] { background:var(--ia-surface-2,#1a1a1a); border-color:var(--ia-border); opacity:.55; }
 .av-leg { display:flex; gap:16px; margin-top:14px; font-size:11px; color:var(--ia-text-muted); align-items:center; flex-wrap:wrap; }
 .av-leg i { display:inline-block; width:13px; height:13px; border-radius:4px; vertical-align:-2px; margin-right:5px; }
@@ -66,8 +66,8 @@
         </div>
       @endforeach
       <div class="av-leg">
-        <span><i style="background:rgba(190,242,100,.4)"></i> Available</span>
-        <span><i style="background:rgba(96,165,250,.4)"></i> Prefers</span>
+        <span><i style="background:color-mix(in srgb, var(--ia-tint) 40%, transparent)"></i> Available</span>
+        <span><i style="background:color-mix(in srgb, var(--ia-info) 40%, transparent)"></i> Prefers</span>
         <span><i style="background:var(--ia-surface-2,#1a1a1a);border:1px solid var(--ia-border)"></i> Unavailable</span>
         <span style="margin-left:auto"><button class="av-btn" type="submit">Save availability</button></span>
       </div>

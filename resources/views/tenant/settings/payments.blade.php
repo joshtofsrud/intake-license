@@ -11,13 +11,13 @@
 .pay-card-sub { font-size: 12px; color: var(--ia-text-dim); font-weight: 400; margin-top: 4px; }
 
 .pay-hero { display: flex; gap: 28px; align-items: center; padding: 8px; }
-.pay-hero-icon { width: 56px; height: 56px; background: var(--ia-accent-soft); border-radius: var(--ia-r-lg); display: flex; align-items: center; justify-content: center; color: var(--ia-accent); flex-shrink: 0; }
+.pay-hero-icon { width: 56px; height: 56px; background: var(--ia-accent-soft); border-radius: var(--ia-r-lg); display: flex; align-items: center; justify-content: center; color: var(--ia-link); flex-shrink: 0; }
 .pay-hero-body { flex: 1; }
 .pay-hero-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 6px; }
 .pay-hero-text { font-size: 13px; color: var(--ia-text-muted); margin: 0 0 16px; line-height: 1.6; max-width: 540px; }
 .pay-features { list-style: none; padding: 0; margin: 14px 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; max-width: 540px; }
 .pay-features li { font-size: 12.5px; color: var(--ia-text-muted); display: flex; align-items: flex-start; gap: 8px; }
-.pay-features svg { width: 14px; height: 14px; color: var(--ia-accent); flex-shrink: 0; margin-top: 3px; }
+.pay-features svg { width: 14px; height: 14px; color: var(--ia-link); flex-shrink: 0; margin-top: 3px; }
 
 .pay-status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 22px; }
 .pay-status-item { background: var(--ia-surface-2); border: 0.5px solid var(--ia-border); border-radius: var(--ia-r-md); padding: 14px 16px; }
@@ -25,18 +25,18 @@
 .pay-status-item-value { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
 
 .pay-warn-banner { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--ia-r-md); margin-bottom: 18px; }
-.pay-warn-banner--warning { background: rgba(251,191,36,.10); border: 0.5px solid rgba(251,191,36,.25); }
-.pay-warn-banner--danger { background: rgba(248,113,113,.10); border: 0.5px solid rgba(248,113,113,.25); }
+.pay-warn-banner--warning { background: color-mix(in srgb, var(--ia-warn) 10%, transparent); border: 0.5px solid color-mix(in srgb, var(--ia-warn) 25%, transparent); }
+.pay-warn-banner--danger { background: color-mix(in srgb, var(--ia-bad) 10%, transparent); border: 0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent); }
 .pay-warn-banner svg { flex-shrink: 0; margin-top: 2px; }
-.pay-warn-banner--warning svg { color: #fbbf24; }
-.pay-warn-banner--danger svg { color: #f87171; }
+.pay-warn-banner--warning svg { color: var(--ia-warn); }
+.pay-warn-banner--danger svg { color: var(--ia-bad); }
 .pay-warn-banner-title { font-size: 13px; font-weight: 500; color: var(--ia-text); margin: 0 0 4px; }
 .pay-warn-banner-body { font-size: 12.5px; color: var(--ia-text-muted); margin: 0; }
 
 .ia-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; font-size: 11px; font-weight: 500; border-radius: 999px; background: var(--ia-surface-2); color: var(--ia-text-muted); border: 0.5px solid var(--ia-border); }
-.ia-pill--success { background: rgba(74,222,128,.10); color: #4ade80; border-color: rgba(74,222,128,.25); }
-.ia-pill--warning { background: rgba(251,191,36,.10); color: #fbbf24; border-color: rgba(251,191,36,.25); }
-.ia-pill--danger { background: rgba(248,113,113,.10); color: #f87171; border-color: rgba(248,113,113,.25); }
+.ia-pill--success { background: color-mix(in srgb, var(--ia-good) 10%, transparent); color: var(--ia-good); border-color: color-mix(in srgb, var(--ia-good) 25%, transparent); }
+.ia-pill--warning { background: color-mix(in srgb, var(--ia-warn) 10%, transparent); color: var(--ia-warn); border-color: color-mix(in srgb, var(--ia-warn) 25%, transparent); }
+.ia-pill--danger { background: color-mix(in srgb, var(--ia-bad) 10%, transparent); color: var(--ia-bad); border-color: color-mix(in srgb, var(--ia-bad) 25%, transparent); }
 .ia-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 .pay-reqs { background: var(--ia-surface-2); border-radius: var(--ia-r-md); padding: 14px 16px; margin: 8px 0 18px; }
@@ -156,7 +156,7 @@
       <form method="POST" action="{{ route('tenant.settings.payments.disconnect') }}" style="display:inline" onsubmit="return confirm('This will undo your in-progress Stripe setup. You can reconnect anytime.');">
         @csrf
         <input type="hidden" name="confirm" value="yes">
-        <button type="submit" class="ia-btn" style="color:#f87171;border-color:rgba(248,113,113,.30)">Disconnect</button>
+        <button type="submit" class="ia-btn" style="color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 30%, transparent)">Disconnect</button>
       </form>
     </div>
   </div>
@@ -256,7 +256,7 @@
       <form method="POST" action="{{ route('tenant.settings.payments.disconnect') }}" style="display:inline" onsubmit="return confirm('Disconnect Stripe?\nCard payments will stop immediately in your register. Cash, check, and store credit will keep working.\nYou can reconnect to the same Stripe account anytime.');">
         @csrf
         <input type="hidden" name="confirm" value="yes">
-        <button type="submit" class="ia-btn" style="color:#f87171;border-color:rgba(248,113,113,.30)">Disconnect</button>
+        <button type="submit" class="ia-btn" style="color:var(--ia-bad);border-color:color-mix(in srgb, var(--ia-bad) 30%, transparent)">Disconnect</button>
       </form>
     </div>
   </div>

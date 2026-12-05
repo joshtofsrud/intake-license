@@ -67,13 +67,13 @@
 @endif
 
 <div class="imp-legend" style="margin-bottom:14px">
-  <b>How a row is recognised.</b> {{ ucfirst($nouns['keys']) }}. A match on anything but the first key —
+  <b>How a row is recognized.</b> {{ ucfirst($nouns['keys']) }}. A match on anything but the first key —
   or on the first key with a {{ $import->type === 'inventory' ? 'different item name' : 'different surname' }} —
   is a <b>possible duplicate</b> and is never merged without your say-so.
 </div>
 
 @if($previewing)
-  <div class="imp-legend" style="border-color:rgba(225,180,94,.35)">
+  <div class="imp-legend" style="border-color:color-mix(in srgb, var(--ia-warn) 35%, transparent)">
     <b>Still working out what will happen.</b> The file is being read and every row matched.
     The counts below fill in as it goes, and this page refreshes itself when it's done — nothing has been
     written and nothing can be until it finishes.
@@ -163,13 +163,13 @@
         <b>{{ number_format($catNew->count()) }}</b> would be new. <b>Nothing is created until you say so</b> —
         anything you leave off still imports, it just lands in Uncategorised with the file's own wording kept,
         so the mapper can suggest from it later.
-        @if($catCapped)<br><b style="color:#f0c46a">More than 2,000 distinct values.</b> That is usually a description column rather than a category column — worth checking the mapping.@endif
+        @if($catCapped)<br><b style="color:var(--ia-warn)">More than 2,000 distinct values.</b> That is usually a description column rather than a category column — worth checking the mapping.@endif
       </div>
 
       <div style="display:flex;gap:26px;align-items:center;flex-wrap:wrap">
         <div><div style="font-size:22px;font-weight:700">{{ number_format($catExisting->count()) }}</div><div class="imp-hint">match existing</div></div>
-        <div><div style="font-size:22px;font-weight:700;color:#f0c46a">{{ number_format($catNew->count()) }}</div><div class="imp-hint">would be new</div></div>
-        <div><div style="font-size:22px;font-weight:700;color:var(--ia-accent)">{{ number_format($willCreate) }}</div><div class="imp-hint">you've approved</div></div>
+        <div><div style="font-size:22px;font-weight:700;color:var(--ia-warn)">{{ number_format($catNew->count()) }}</div><div class="imp-hint">would be new</div></div>
+        <div><div style="font-size:22px;font-weight:700;color:var(--ia-link)">{{ number_format($willCreate) }}</div><div class="imp-hint">you've approved</div></div>
         <div style="margin-left:auto">
           <button type="button" class="ia-btn ia-btn--primary" onclick="document.getElementById('imp-cat-modal').classList.add('open')">
             Review {{ number_format(count($catRows)) }} categories
@@ -224,7 +224,7 @@
                 <td>{{ $row['path'] }}</td>
                 <td style="text-align:right;font-variant-numeric:tabular-nums">{{ number_format($row['rows']) }}</td>
                 <td>
-                  @if($row['new'])<span class="pc-pill" style="color:#f0c46a">New</span>
+                  @if($row['new'])<span class="pc-pill" style="color:var(--ia-warn)">New</span>
                   @else<span class="pc-pill">Exists</span>@endif
                 </td>
                 <td>
@@ -275,7 +275,7 @@
 
 {{-- ================================================ possible duplicates --}}
 @if($dupCount > 0)
-  <form method="POST" action="{{ route('tenant.imports.matches.save', $import->id) }}" class="ia-card" style="margin-top:14px;border-color:rgba(240,196,106,.35)">
+  <form method="POST" action="{{ route('tenant.imports.matches.save', $import->id) }}" class="ia-card" style="margin-top:14px;border-color:color-mix(in srgb, var(--ia-warn) 35%, transparent)">
     @csrf
     <div class="ia-card-head">
       <span class="ia-card-title">Possible duplicates — {{ $undecided }} of {{ $dupCount }} still need a decision</span>
@@ -384,7 +384,7 @@
   @csrf
   <a href="{{ route('tenant.imports.map', $import->id) }}" class="ia-btn ia-btn--secondary">Back to mapping</a>
   @if($undecided > 0)
-    <span style="font-size:12px;color:#f0c46a;align-self:center;text-align:center">
+    <span style="font-size:12px;color:var(--ia-warn);align-self:center;text-align:center">
       {{ $undecided }} possible {{ Str::plural('duplicate', $undecided) }} still {{ $undecided === 1 ? 'needs' : 'need' }} a decision above.
     </span>
     <button type="submit" class="ia-btn ia-btn--primary" disabled>{{ $cta }}</button>

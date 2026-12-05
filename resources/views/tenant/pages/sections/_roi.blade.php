@@ -21,7 +21,7 @@
       <input type="text" class="pb2-input" data-field="heading" value="{{ $get('heading') }}" placeholder="Tools that pay for themselves">
     </div>
     <div class="pb2-field">
-      <label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">part of the heading, in the accent colour</span></label>
+      <label class="pb2-field-label">Highlight phrase <span class="pb2-field-hint">part of the heading, in the accent color</span></label>
       <input type="text" class="pb2-input" data-field="accent_words" value="{{ $get('accent_words') }}" placeholder="pay for themselves">
     </div>
     <div class="pb2-field">

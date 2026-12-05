@@ -53,7 +53,7 @@ class RentalDeskData
                   ->orWhere(fn ($x) => $x->where('status', 'reserved')->where('starts_at', '<', $this->now->copy()->addDays(7)))
                   ->orWhere(fn ($x) => $x->where('status', 'returned')->whereBetween('returned_at', [$todayStart, $todayEnd]));
             })
-            ->with(['customer:id,first_name,last_name,phone', 'lines' => fn ($q) => $q->orderBy('sort_order')])
+            ->with(['customer:id,first_name,last_name,business_name,customer_type,phone', 'lines' => fn ($q) => $q->orderBy('sort_order')])
             ->orderBy('starts_at')
             ->limit(300)
             ->get();

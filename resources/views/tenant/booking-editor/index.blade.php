@@ -50,21 +50,21 @@
 .bke-range-val { font-size: 12px; opacity: .5; min-width: 36px; text-align: right; }
 .bke-section-divider { border-top: 0.5px solid var(--ia-border); margin: 18px 0; }
 
-.bke-status { position: fixed; bottom: 20px; right: 20px; padding: 8px 16px; border-radius: 8px; font-size: 13px; background: #0a0a0a; color: #BEF264; z-index: 9999; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.bke-status { position: fixed; bottom: 20px; right: 20px; padding: 8px 16px; border-radius: 8px; font-size: 13px; background: var(--ia-surface); color: var(--ia-link); z-index: 9999; opacity: 0; transition: opacity .3s; pointer-events: none; }
 
 /* "Best on desktop" notice (patch #41). Form editor is inherently
    3-column with live preview — touch-edit isn't practical. */
 .bke-mobile-notice {
   display: none;
-  background: rgba(250,180,106,.08);
-  border: 0.5px solid rgba(250,180,106,.25);
+  background: color-mix(in srgb, var(--ia-warn) 8%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--ia-warn) 25%, transparent);
   border-radius: var(--ia-r-lg);
   padding: 14px 16px;
   margin: 12px 0 16px;
 }
 .bke-mobile-notice-title {
   font-size: 13px; font-weight: 600;
-  color: #FAB46A;
+  color: var(--ia-warn);
   margin-bottom: 4px;
   display: flex; align-items: center; gap: 6px;
 }

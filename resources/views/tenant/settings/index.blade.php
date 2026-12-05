@@ -213,9 +213,9 @@
   border-radius:20px; font-weight:500; margin-left:8px;
 }
 .domain-badge.basic   { background:var(--ia-surface-2); color:var(--ia-text-muted); }
-.domain-badge.branded { background:#EEEDFE; color:#534AB7; }
-.domain-badge.scale   { background:#E1F5EE; color:#0F6E56; }
-.domain-badge.custom  { background:#EAF3DE; color:#3B6D11; }
+.domain-badge.branded { background:#EEEDFE; color:var(--ia-info); }
+.domain-badge.scale   { background:#E1F5EE; color:var(--ia-good); }
+.domain-badge.custom  { background:#EAF3DE; color:var(--ia-link); }
 
 /* notif-row styles removed — patch-406 (toggles moved to Communication Center) */
 
@@ -237,7 +237,7 @@
 /* Logo previews (branding tab) */
 .logo-preview { height:40px; border-radius:6px; margin-bottom:8px; display:block; }
 .logo-preview-dark {
-  background:#111; padding:6px 10px; border-radius:6px;
+  background:var(--ia-surface); padding:6px 10px; border-radius:6px;
   margin-bottom:8px; display:inline-block;
 }
 .logo-preview-dark img { height:32px; }
@@ -248,8 +248,8 @@
   border-radius:var(--ia-r-md);
   display:none;
 }
-.sms-test-status.success { display:block; background:rgba(120,200,120,.10); color:#78c878; border:0.5px solid rgba(120,200,120,.25); }
-.sms-test-status.error   { display:block; background:rgba(240,149,149,.10); color:#F09595; border:0.5px solid rgba(240,149,149,.25); }
+.sms-test-status.success { display:block; background:color-mix(in srgb, var(--ia-good) 10%, transparent); color:var(--ia-good); border:0.5px solid color-mix(in srgb, var(--ia-good) 25%, transparent); }
+.sms-test-status.error   { display:block; background:color-mix(in srgb, var(--ia-bad) 10%, transparent); color:var(--ia-bad); border:0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent); }
 </style>
 
 <style>
@@ -262,20 +262,20 @@
   .bill-meta{font-size:12px;opacity:.5;margin-left:6px}
   .bill-sub{display:grid;grid-template-columns:1fr auto;gap:16px;padding:11px 0 0;margin-top:6px;
     border-top:.5px solid var(--ia-border);font-size:13.5px;opacity:.75}
-  .bill-disc{display:grid;grid-template-columns:1fr auto;gap:16px;padding:7px 0;font-size:13.5px;color:#8ED98F}
+  .bill-disc{display:grid;grid-template-columns:1fr auto;gap:16px;padding:7px 0;font-size:13.5px;color:var(--ia-good)}
   .bill-why{display:block;font-size:12px;opacity:.55;margin-top:2px;color:var(--ia-text-muted)}
   .bill-total{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;margin-top:12px;
     padding-top:13px;border-top:.5px solid var(--ia-border-strong)}
   .bill-total .t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.5}
   .bill-total .v{font-size:28px;font-weight:700;letter-spacing:-.02em}
   .bill-save{display:flex;align-items:baseline;gap:10px;margin-top:13px;padding:10px 13px;border-radius:var(--ia-r-md);
-    background:rgba(142,217,143,.08);border:.5px solid rgba(142,217,143,.28);flex-wrap:wrap}
-  .bill-save .big{font-weight:700;color:#8ED98F}
+    background:color-mix(in srgb, var(--ia-good) 8%, transparent);border:.5px solid color-mix(in srgb, var(--ia-good) 28%, transparent);flex-wrap:wrap}
+  .bill-save .big{font-weight:700;color:var(--ia-good)}
   .bill-save .cap{font-size:12.5px;opacity:.7}
   .bill-foot{font-size:12px;opacity:.5;line-height:1.55;margin-top:14px;padding-top:12px;
     border-top:.5px solid var(--ia-border)}
-  .bill-pill{font-size:11px;letter-spacing:.05em;text-transform:uppercase;border:.5px solid rgba(142,217,143,.4);
-    border-radius:999px;padding:3px 10px;color:#8ED98F}
+  .bill-pill{font-size:11px;letter-spacing:.05em;text-transform:uppercase;border:.5px solid color-mix(in srgb, var(--ia-good) 40%, transparent);
+    border-radius:999px;padding:3px 10px;color:var(--ia-good)}
 </style>
 @endpush
 
@@ -297,7 +297,7 @@
 
 {{-- success flash removed; the global layout renders it once at the top. --}}
 @if($errors->any())
-<div style="padding:10px 14px;margin-bottom:16px;border-radius:var(--ia-r-md);background:rgba(240,149,149,.10);border:0.5px solid rgba(240,149,149,.25);font-size:13px;color:#F09595">
+<div style="padding:10px 14px;margin-bottom:16px;border-radius:var(--ia-r-md);background:color-mix(in srgb, var(--ia-bad) 10%, transparent);border:0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent);font-size:13px;color:var(--ia-bad)">
   @foreach($errors->all() as $err){{ $err }}<br>@endforeach
 </div>
 @endif
@@ -821,12 +821,12 @@
         </div>
 
         {{-- Mini preview chip — mimics the sidebar logo block --}}
-        <div style="margin-top:14px;background:#0c0c0c;border-radius:var(--ia-r-md);padding:14px 16px;display:flex;align-items:center;gap:10px;min-height:60px">
+        <div style="margin-top:14px;background:var(--ia-surface);border-radius:var(--ia-r-md);padding:14px 16px;display:flex;align-items:center;gap:10px;min-height:60px">
           @if($adminLogo)
             <img id="logo-admin-preview" src="{{ $adminLogo }}" alt="Admin logo preview"
                  style="height:{{ $adminPx }}px;width:auto;border-radius:4px;max-width:160px;object-fit:contain;transition:height .05s linear">
           @else
-            <span style="color:#999;font-size:12px;font-style:italic">Upload a logo above to preview</span>
+            <span style="color:var(--ia-text-muted);font-size:12px;font-style:italic">Upload a logo above to preview</span>
           @endif
         </div>
       </div>
@@ -853,7 +853,7 @@
             <img id="logo-booking-preview" src="{{ $bookLogo }}" alt="Booking logo preview"
                  style="height:{{ $bookingPx }}px;width:auto;border-radius:4px;max-width:240px;object-fit:contain;transition:height .05s linear">
           @else
-            <span style="color:#999;font-size:12px;font-style:italic">Upload a logo above to preview</span>
+            <span style="color:var(--ia-text-muted);font-size:12px;font-style:italic">Upload a logo above to preview</span>
           @endif
         </div>
       </div>
@@ -861,13 +861,13 @@
 
     <div class="ia-card" style="margin-bottom:20px">
       <div class="ia-card-head"><span class="ia-card-title">Colors</span></div>
-      {{-- MARKER-WEB-TEMPLATES: on a template site these columns are the template's colours too --}}
+      {{-- MARKER-WEB-TEMPLATES: on a template site these columns are the template's colors too --}}
       @if($currentTenant->site_template && \App\Models\WebTemplate::cached($currentTenant->site_template))
         <div style="font-size:12px;color:var(--ia-text-muted);line-height:1.5;margin:-4px 0 14px">
           @if($currentTenant->site_mode === 'auto')
-            Your site matches each visitor's device. These are its <b>dark</b> colours, also used on booking and in emails. The light colours are in <a href="{{ route('tenant.templates.index') }}">Website › Templates</a>.
+            Your site matches each visitor's device. These are its <b>dark</b> colors, also used on booking and in emails. The light colors are in <a href="{{ route('tenant.templates.index') }}">Website › Templates</a>.
           @else
-            Your site uses a template. Changing these changes your site's {{ $currentTenant->site_mode === 'light' ? 'light' : 'dark' }} colours too; the rest of its look is in <a href="{{ route('tenant.templates.index') }}">Website › Templates</a>.
+            Your site uses a template. Changing these changes your site's {{ $currentTenant->site_mode === 'light' ? 'light' : 'dark' }} colors too; the rest of its look is in <a href="{{ route('tenant.templates.index') }}">Website › Templates</a>.
           @endif
         </div>
       @endif
@@ -983,7 +983,7 @@
       </div>
 
       {{-- Test send block (no nested form, uses fetch) --}}
-      <div style="margin-top:14px;padding:14px;background:rgba(190,242,100,.06);border:1px solid rgba(190,242,100,.18);border-radius:var(--ia-r-md)" id="email-test-block">
+      <div style="margin-top:14px;padding:14px;background:color-mix(in srgb, var(--ia-tint) 6%, transparent);border:1px solid color-mix(in srgb, var(--ia-tint) 18%, transparent);border-radius:var(--ia-r-md)" id="email-test-block">
         <div style="font-size:13px;font-weight:500;margin-bottom:6px">Test your email setup</div>
         <div style="font-size:12px;color:var(--ia-text-dim);margin-bottom:10px;line-height:1.55">
           Save any changes above first. Then enter a recipient and send a test email to verify the From name and reply-to look right.
@@ -1097,7 +1097,7 @@
       <div class="ia-card-head"><span class="ia-card-title">Customer notifications</span></div>
       <p style="font-size:13px;opacity:.6;margin:0;line-height:1.55">
         Booking, delivery, reminder, and receipt messages are managed in
-        <a href="{{ route('tenant.communication.index') }}" style="color:var(--ia-accent)">Communication</a>.
+        <a href="{{ route('tenant.communication.index') }}" style="color:var(--ia-link)">Communication</a>.
       </p>
     </div>
   </form>
@@ -1147,7 +1147,7 @@
       <div class="ia-card-head"><span class="ia-card-title">Your booking URL</span></div>
       <div style="font-size:14px;font-weight:500;margin-bottom:6px">
         <a href="{{ $currentTenant->bookingUrl() }}" target="_blank" rel="noopener noreferrer"
-           style="color:var(--ia-accent);text-decoration:none;font-family:var(--ia-font-mono);font-size:13px">
+           style="color:var(--ia-link);text-decoration:none;font-family:var(--ia-font-mono);font-size:13px">
           {{ $currentTenant->bookingUrl() }}
         </a>
       </div>
@@ -1761,11 +1761,11 @@
     .wot-switch{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:99px;background:var(--ia-input-bg);border:0.5px solid var(--ia-border);position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;margin:0}
     .wot-switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ia-muted);transition:all .15s}
     .wot-switch:checked{background:var(--ia-accent);border-color:var(--ia-accent)}
-    .wot-switch:checked::after{left:18px;background:#0a0a0a}
+    .wot-switch:checked::after{left:18px;background:var(--ia-surface)}
     .wot-seg{display:flex;gap:6px;background:var(--ia-input-bg);border:0.5px solid var(--ia-border);border-radius:8px;padding:4px;max-width:240px}
     .wot-seg label{flex:1;text-align:center;padding:8px;border-radius:5px;font-size:13px;cursor:pointer;color:var(--ia-muted);position:relative}
     .wot-seg input{position:absolute;opacity:0;pointer-events:none}
-    .wot-seg label:has(input:checked){background:var(--ia-accent);color:#0a0a0a;font-weight:600}
+    .wot-seg label:has(input:checked){background:var(--ia-accent);color:var(--ia-accent-text);font-weight:600}
     .wot-logo-preview{background:#fff;padding:10px 12px;border-radius:8px;display:inline-block;margin-bottom:10px}
     .wot-logo-preview img{max-height:42px;max-width:200px;display:block}
   </style>
@@ -2027,7 +2027,7 @@
         body: JSON.stringify(body),
       }).then(function(r) {
         if (r.ok) window.location.reload();
-        else alert('Could not add method.');
+        else iaSay('Could not add method.');
       });
     });
   }

@@ -131,7 +131,7 @@
     <div class="mfx-pane" id="mfx-words" hidden>
       <div class="mfx-w">
         <div class="mfx-wf" id="mfx-wf"></div>
-        <div class="mfx-wp"><div class="cap">How shoppers see it, with your template's colours and fonts</div><iframe id="mfx-pv" title="Preview"></iframe></div>
+        <div class="mfx-wp"><div class="cap">How shoppers see it, with your template's colors and fonts</div><iframe id="mfx-pv" title="Preview"></iframe></div>
       </div>
     </div>
 

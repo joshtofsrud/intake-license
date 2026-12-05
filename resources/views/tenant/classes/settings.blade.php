@@ -22,7 +22,7 @@
 .cs-row:last-child{border-bottom:none}
 .cs-row-t{font-size:13.5px}
 .cs-row-s{font-size:12px;color:var(--ia-text-muted);margin-top:2px}
-.cs-flag{font-size:12px;color:#EF4444}
+.cs-flag{font-size:12px;color:var(--ia-bad)}
 .cs-save{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 0}
 .cs-legend{font-size:12px;color:var(--ia-text-muted);line-height:1.5;max-width:620px}
 @media(max-width:720px){ .cs-sec{grid-template-columns:1fr} }

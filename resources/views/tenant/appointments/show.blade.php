@@ -823,7 +823,7 @@
      (kept in the page, since the chip and the sheet drive it). */
   .appt-progress-card { display: none !important; }
   .appt-m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  /* MARKER-SCHEDULE-STATUS: the status colours every Schedule screen uses */
+  /* MARKER-SCHEDULE-STATUS: the status colors every Schedule screen uses */
   .appt-m-chip { --st: var(--ia-st-pending); flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px;
     font: 600 12.5px var(--ia-font); cursor: pointer; background: color-mix(in srgb, var(--st) 14%, transparent); color: var(--st);
     border: 0.5px solid color-mix(in srgb, var(--st) 35%, transparent); }

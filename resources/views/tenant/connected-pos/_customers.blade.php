@@ -26,7 +26,7 @@
           <div>Filled in<b data-live="customers.filled">{{ number_format($cs['filled'] ?? 0) }}</b></div>
           <div class="w">Skipped <button type="button" class="ia-tip" aria-label="What this does">i</button><span class="ia-tip-text" hidden>Deleted in your Connected POS, or no name, email or phone to know them by.</span><b data-live="customers.skipped">{{ number_format($cs['skipped'] ?? 0) }}</b></div>
         </div>
-        @if(! empty($cs['error']))<div class="d" style="color:#F26D6D">{{ $cs['error'] }}</div>@endif
+        @if(! empty($cs['error']))<div class="d" style="color:var(--ia-bad)">{{ $cs['error'] }}</div>@endif
       </div>
       <div class="ctl">
         @if($csRunning)

@@ -22,44 +22,44 @@
   .dm-row:last-child { border-bottom:none; padding-bottom:0; }
 
   .dm-icon { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; flex-shrink:0; }
-  .dm-icon.primary  { background:rgba(95,168,220,.12); color:#5fa8dc; }
-  .dm-icon.active   { background:rgba(190,242,100,.12); color:#BEF264; }
-  .dm-icon.pending  { background:rgba(245,158,11,.12); color:#F59E0B; }
-  .dm-icon.error    { background:rgba(248,113,113,.12); color:#F87171; }
+  .dm-icon.primary  { background:color-mix(in srgb, var(--ia-info) 12%, transparent); color:var(--ia-info); }
+  .dm-icon.active   { background:color-mix(in srgb, var(--ia-tint) 12%, transparent); color:var(--ia-link); }
+  .dm-icon.pending  { background:color-mix(in srgb, var(--ia-warn) 12%, transparent); color:var(--ia-warn); }
+  .dm-icon.error    { background:color-mix(in srgb, var(--ia-bad) 12%, transparent); color:var(--ia-bad); }
   .dm-icon.default  { background:rgba(255,255,255,.05); color:var(--ia-text-3,#888); }
 
   .dm-name { font-family:var(--ia-font-mono,monospace); font-size:14px; font-weight:600; color:var(--ia-text); }
   .dm-meta { display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--ia-text-3,#888); margin-top:3px; flex-wrap:wrap; }
   .dm-role-tag { font-size:10px; font-weight:700; padding:1px 7px; border-radius:99px; text-transform:uppercase; letter-spacing:0.04em; }
-  .dm-role-tag.primary { background:rgba(95,168,220,.12); color:#5fa8dc; }
+  .dm-role-tag.primary { background:color-mix(in srgb, var(--ia-info) 12%, transparent); color:var(--ia-info); }
   .dm-role-tag.alias   { background:rgba(255,255,255,.05); color:var(--ia-text-3,#888); }
-  .dm-role-tag.default { background:rgba(190,242,100,.08); color:#BEF264; }
+  .dm-role-tag.default { background:color-mix(in srgb, var(--ia-tint) 8%, transparent); color:var(--ia-link); }
 
   .dm-pill { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:99px; text-transform:uppercase; letter-spacing:0.04em; white-space:nowrap; }
   .dm-pill::before { content:''; width:6px; height:6px; border-radius:50%; }
-  .dm-pill.pending   { background:rgba(245,158,11,.12); color:#F59E0B; }
-  .dm-pill.pending::before { background:#F59E0B; }
-  .dm-pill.verifying { background:rgba(95,168,220,.12); color:#5fa8dc; }
-  .dm-pill.verifying::before { background:#5fa8dc; animation:dm-pulse 1.6s infinite; }
-  .dm-pill.issuing   { background:rgba(167,139,250,.12); color:#A78BFA; }
-  .dm-pill.issuing::before { background:#A78BFA; animation:dm-pulse 1.6s infinite; }
-  .dm-pill.active    { background:rgba(190,242,100,.12); color:#BEF264; }
-  .dm-pill.active::before { background:#BEF264; }
-  .dm-pill.error     { background:rgba(248,113,113,.12); color:#F87171; }
-  .dm-pill.error::before { background:#F87171; }
+  .dm-pill.pending   { background:color-mix(in srgb, var(--ia-warn) 12%, transparent); color:var(--ia-warn); }
+  .dm-pill.pending::before { background:var(--ia-warn); }
+  .dm-pill.verifying { background:color-mix(in srgb, var(--ia-info) 12%, transparent); color:var(--ia-info); }
+  .dm-pill.verifying::before { background:var(--ia-info); animation:dm-pulse 1.6s infinite; }
+  .dm-pill.issuing   { background:color-mix(in srgb, var(--ia-violet) 12%, transparent); color:var(--ia-violet); }
+  .dm-pill.issuing::before { background:var(--ia-violet); animation:dm-pulse 1.6s infinite; }
+  .dm-pill.active    { background:color-mix(in srgb, var(--ia-tint) 12%, transparent); color:var(--ia-link); }
+  .dm-pill.active::before { background:var(--ia-accent); }
+  .dm-pill.error     { background:color-mix(in srgb, var(--ia-bad) 12%, transparent); color:var(--ia-bad); }
+  .dm-pill.error::before { background:var(--ia-bad); }
   .dm-pill.suspended { background:rgba(255,255,255,.05); color:var(--ia-text-3,#888); }
   .dm-pill.suspended::before { background:var(--ia-text-3,#888); }
   @keyframes dm-pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
 
-  .dm-pitch { background:rgba(190,242,100,.03); border:1px solid rgba(190,242,100,.18); border-radius:12px; padding:24px; margin-bottom:16px; }
+  .dm-pitch { background:color-mix(in srgb, var(--ia-tint) 3%, transparent); border:1px solid color-mix(in srgb, var(--ia-tint) 18%, transparent); border-radius:12px; padding:24px; margin-bottom:16px; }
   .dm-pitch-row { display:flex; gap:20px; align-items:flex-start; }
   .dm-pitch-icon { font-size:28px; }
   .dm-pitch-title { font-size:14px; font-weight:700; margin-bottom:6px; }
   .dm-pitch-body { font-size:13px; color:var(--ia-text-2,#c8c8c8); line-height:1.6; margin-bottom:14px; }
 
   .dm-flash { padding:10px 14px; margin-bottom:16px; border-radius:8px; font-size:13px; }
-  .dm-flash.success { background:rgba(120,200,120,.10); border:0.5px solid rgba(120,200,120,.25); color:#78c878; }
-  .dm-flash.error { background:rgba(248,113,113,.10); border:0.5px solid rgba(248,113,113,.25); color:#F87171; }
+  .dm-flash.success { background:color-mix(in srgb, var(--ia-good) 10%, transparent); border:0.5px solid color-mix(in srgb, var(--ia-good) 25%, transparent); color:var(--ia-good); }
+  .dm-flash.error { background:color-mix(in srgb, var(--ia-bad) 10%, transparent); border:0.5px solid color-mix(in srgb, var(--ia-bad) 25%, transparent); color:var(--ia-bad); }
 
   .dm-form-inline { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end; }
   .dm-form-help { font-size:11.5px; color:var(--ia-text-4,#555); margin-top:4px; line-height:1.5; }
@@ -157,7 +157,7 @@
           @elseif($d->status === 'issuing_cert')
             <span>Issuing HTTPS certificate</span>
           @elseif($d->status === 'error')
-            <span style="color:#F87171">{{ $d->last_error_message ?: 'See details to resolve' }}</span>
+            <span style="color:var(--ia-bad)">{{ $d->last_error_message ?: 'See details to resolve' }}</span>
           @elseif($d->status === 'suspended')
             <span>Suspended by platform admin</span>
           @endif

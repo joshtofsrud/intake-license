@@ -78,7 +78,7 @@
   padding: 0 4px;
   color: inherit;
 }
-.cb-block-remove:hover { opacity: .8; color: #ff6b6b; }
+.cb-block-remove:hover { opacity: .8; color: var(--ia-bad); }
 /* reorder handle, move/duplicate buttons */
 .cb-block-row.dragging { opacity: .45; }
 .cb-block-row.drop-target { border-color: var(--ia-accent); border-style: dashed; }
@@ -95,7 +95,7 @@
   background: none; border: none; cursor: pointer; padding: 1px 4px;
   color: var(--ia-text-dim, rgba(255,255,255,.55)); font-size: 11px; line-height: 1;
 }
-.cb-block-act:hover { color: var(--ia-accent); }
+.cb-block-act:hover { color: var(--ia-link); }
 .cb-block-act[disabled] { opacity: .2; cursor: default; }
 
 .cb-add-heading {
@@ -157,7 +157,7 @@
   background: var(--ia-surface-2); border: 0.5px solid var(--ia-border);
   border-radius: var(--ia-r-sm); padding: 8px 10px; margin-bottom: 10px; font-size: 12px;
 }
-.cb-hdr-toggle input { accent-color: var(--ia-accent); cursor: pointer; }
+.cb-hdr-toggle input { accent-color: var(--ia-switch-on); cursor: pointer; }
 .cb-hdr-hint { margin-left: auto; font-size: 10.5px; opacity: .45; }
 /* viewport toggle + merge-tag chips */
 .cb-preview-stage { background: #f4f4f2; display: flex; justify-content: center; overflow: hidden; }
@@ -179,13 +179,13 @@
   font-size: 10px; padding: 3px 9px; background: none; border: none; cursor: pointer;
   color: var(--ia-text-dim, rgba(255,255,255,.55)); text-transform: uppercase; letter-spacing: .06em;
 }
-.cb-vp-btn.on { background: var(--ia-accent); color: #0a0a0a; font-weight: 700; }
+.cb-vp-btn.on { background: var(--ia-accent); color: var(--ia-accent-text); font-weight: 700; }
 .cb-merge { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
 .cb-merge-chip {
   font-size: 10.5px; padding: 3px 8px; border-radius: 999px; cursor: pointer;
   border: .5px solid var(--ia-border); background: none; color: var(--ia-text-dim, rgba(255,255,255,.55));
 }
-.cb-merge-chip:hover { color: var(--ia-accent); border-color: var(--ia-accent); }
+.cb-merge-chip:hover { color: var(--ia-link); border-color: var(--ia-accent); }
 
 /* =============== RIGHT: Settings panel =============== */
 .cb-settings-empty {
@@ -329,7 +329,7 @@
 .cb-tt-editor .ProseMirror p:last-child { margin-bottom: 0; }
 .cb-tt-editor .ProseMirror ul,
 .cb-tt-editor .ProseMirror ol { padding-left: 20px; margin: 0 0 8px; }
-.cb-tt-editor .ProseMirror a { color: var(--ia-accent); text-decoration: underline; }
+.cb-tt-editor .ProseMirror a { color: var(--ia-link); text-decoration: underline; }
 
 /* =============== Image picker modal =============== */
 .cb-modal {
@@ -505,7 +505,7 @@
     $noLightLogo = $emailLogo && $logoChoice === 'light' && empty(tenant()->logo_light_url);
   @endphp
   @if($noLightLogo)
-    <div style="border:1px solid #E0A82E;background:rgba(224,168,46,.08);color:#E0A82E;border-radius:8px;padding:10px 13px;font-size:12.5px;margin-bottom:14px">
+    <div style="border:1px solid var(--ia-warn);background:color-mix(in srgb, var(--ia-warn) 8%, transparent);color:var(--ia-warn);border-radius:8px;padding:10px 13px;font-size:12.5px;margin-bottom:14px">
       Your email header is dark and no light logo is set, so your main logo is being used and may be hard to see.
       Upload a light version under Settings → Branding, or set the email logo there.
     </div>
@@ -1032,7 +1032,7 @@ window.CB = (function() {
       let rows = '';
       imgs.forEach(function (im, i) {
         rows += `<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
-          <div style="width:44px;height:34px;flex:0 0 auto;border-radius:4px;background:#000 center/cover no-repeat;background-image:url('${escapeAttr(im.url)}')"></div>
+          <div style="width:44px;height:34px;flex:0 0 auto;border-radius:4px;background:var(--ia-surface) center/cover no-repeat;background-image:url('${escapeAttr(im.url)}')"></div>
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
             <input type="text" class="cb-field-input" value="${escapeAttr(im.alt || '')}" placeholder="Alt text" oninput="CB.updateGalleryImage(${i}, 'alt', this.value)">
             <input type="text" class="cb-field-input" value="${escapeAttr(im.link || '')}" placeholder="Links to (optional)" oninput="CB.updateGalleryImage(${i}, 'link', this.value)">
@@ -1826,7 +1826,7 @@ window.CB = (function() {
         });
         await Promise.all([loadUsage(), loadImages()]);
       } catch (err) {
-        alert('Delete failed.');
+        iaSay('Delete failed.');
       }
     },
   };
@@ -1891,13 +1891,13 @@ function cbConfirmSend() {
 <style>
   .cbk-row { display:flex; gap:8px; align-items:flex-start; font-size:12px; padding:5px 0; }
   .cbk-dot { width:6px; height:6px; border-radius:50%; margin-top:6px; flex:0 0 auto; }
-  .cbk-ok   .cbk-dot { background:#7BC96F; }
-  .cbk-warn .cbk-dot { background:#E0A82E; }
-  .cbk-fail .cbk-dot { background:#E0573E; }
+  .cbk-ok   .cbk-dot { background:var(--ia-good); }
+  .cbk-warn .cbk-dot { background:var(--ia-warn); }
+  .cbk-fail .cbk-dot { background:var(--ia-bad); }
   .cbk-label { font-weight:600; flex:0 0 auto; }
   .cbk-detail { opacity:.55; min-width:0; }
   .cbk-cost { font-size:12px; padding-top:8px; margin-top:6px; border-top:.5px solid var(--ia-border); }
-  .cbk-blocked { font-size:11.5px; color:#E0573E; margin-top:8px; line-height:1.45; }
+  .cbk-blocked { font-size:11.5px; color:var(--ia-bad); margin-top:8px; line-height:1.45; }
 </style>
 <script>
 (function () {
@@ -1966,14 +1966,14 @@ function cbConfirmSend() {
   .aud-tag.on{border-color:var(--ia-accent);color:var(--ia-text);background:rgba(127,127,127,.08)}
   .aud-tag-empty{font-size:11.5px;color:var(--ia-text-dim);margin-top:8px}
   .aud-rule .x{background:none;border:0;color:var(--ia-text-dim);cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
-  .aud-rule .x:hover{color:#f87171}
+  .aud-rule .x:hover{color:var(--ia-bad)}
   .aud-add{background:none;border:.5px dashed var(--ia-border-strong);color:var(--ia-text-dim);width:100%;
     border-radius:var(--ia-r-sm);padding:7px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
   .aud-add:hover{color:var(--ia-text)}
   .aud-count{margin-top:12px;padding:12px 13px;border-radius:var(--ia-r-sm);background:var(--ia-surface-2);border:.5px solid var(--ia-border)}
   .aud-count .big{font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
   .aud-count .sub2{font-size:12px;color:var(--ia-text-dim);margin-top:4px;line-height:1.5}
-  .aud-count .warn{font-size:11.5px;color:#ffcf8b;margin-top:7px;line-height:1.45}
+  .aud-count .warn{font-size:11.5px;color:var(--ia-warn);margin-top:7px;line-height:1.45}
   .aud-saved-row{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}
   .aud-saved-row .aud-del{margin-left:auto;background:none;border:0;color:var(--ia-text-dim);cursor:pointer;font-size:15px}
   .aud-preview{margin-top:10px;border:.5px solid var(--ia-border);border-radius:var(--ia-r-sm);font-size:12.5px}
@@ -2233,7 +2233,7 @@ function cbConfirmSend() {
     // window.prompt fallback: house rule is no native dialogs.
     IntakeConfirm.prompt({
       title: 'Save this audience',
-      message: 'Give it a name you will recognise on the next campaign.',
+      message: 'Give it a name you will recognize on the next campaign.',
       placeholder: 'Lapsed riders',
       confirmText: 'Save'
     }).then(function (name) {

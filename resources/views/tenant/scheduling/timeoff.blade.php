@@ -18,7 +18,7 @@
 .to-btn { padding:6px 13px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer; border:.5px solid var(--ia-border-2,rgba(255,255,255,.2)); background:transparent; color:var(--ia-text); }
 .to-btn.p { background:var(--ia-accent); color:var(--ia-accent-text); border:none; }
 .to-pill { font-size:10px; text-transform:uppercase; letter-spacing:.04em; border-radius:999px; padding:2px 9px; font-weight:700; }
-.to-pill.g { background:rgba(190,242,100,.12); color:var(--ia-accent); }
+.to-pill.g { background:color-mix(in srgb, var(--ia-tint) 12%, transparent); color:var(--ia-link); }
 .to-empty { padding:24px 15px; text-align:center; color:var(--ia-text-muted); font-size:12px; }
 /* tabs on one scrolling line on phones */
 @media (max-width: 700px) {

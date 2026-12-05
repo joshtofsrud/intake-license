@@ -20,10 +20,10 @@
 /* MARKER-RESOURCE-TYPES: Calendar column + "not on team" rows */
 .tm-cal { display:flex; align-items:center; gap:9px; font-size:12.5px; }
 .tm-cal-dot { width:10px; height:10px; border-radius:3px; flex:none; }
-.tm-orphan td { background:rgba(251,191,36,.035); }
-.tm-orphan-av { width:30px; height:30px; border-radius:50%; border:1px dashed rgba(251,191,36,.55); color:#fbbf24; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0; }
-.tm-orphan-sub { font-size:11px; color:#fbbf24; margin-top:1px; }
-.tm-match { display:none; margin:2px 0 14px; padding:10px 12px; border-radius:var(--ia-r-md); background:rgba(190,242,100,.07); border:0.5px solid rgba(190,242,100,.3); font-size:12.5px; align-items:center; gap:10px; }
+.tm-orphan td { background:color-mix(in srgb, var(--ia-warn) 4%, transparent); }
+.tm-orphan-av { width:30px; height:30px; border-radius:50%; border:1px dashed color-mix(in srgb, var(--ia-warn) 55%, transparent); color:var(--ia-warn); display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0; }
+.tm-orphan-sub { font-size:11px; color:var(--ia-warn); margin-top:1px; }
+.tm-match { display:none; margin:2px 0 14px; padding:10px 12px; border-radius:var(--ia-r-md); background:color-mix(in srgb, var(--ia-tint) 7%, transparent); border:0.5px solid color-mix(in srgb, var(--ia-tint) 30%, transparent); font-size:12.5px; align-items:center; gap:10px; }
 .tm-match.is-on { display:flex; }
 .tm-inv-opt { display:flex; align-items:center; gap:9px; font-size:12.5px; color:var(--ia-text-muted); margin:6px 0 14px; }
 </style>
@@ -113,8 +113,8 @@
 
 {{-- persistent, copyable invite link banner --}}
 @if(session('invite_url'))
-<div style="border:0.5px solid rgba(123,191,106,.4);background:rgba(123,191,106,.10);border-radius:var(--ia-r-lg);padding:16px 20px;margin-bottom:24px">
-  <div style="font-size:13px;font-weight:600;color:#7bbf6a;margin-bottom:6px">&#10003; Invite sent to {{ session('invite_name') }}</div>
+<div style="border:0.5px solid color-mix(in srgb, var(--ia-good) 40%, transparent);background:color-mix(in srgb, var(--ia-good) 10%, transparent);border-radius:var(--ia-r-lg);padding:16px 20px;margin-bottom:24px">
+  <div style="font-size:13px;font-weight:600;color:var(--ia-good);margin-bottom:6px">&#10003; Invite sent to {{ session('invite_name') }}</div>
   <div style="font-size:12.5px;color:var(--ia-text-muted);margin-bottom:12px">We emailed a setup link to {{ session('invite_email') }}. If it doesn't arrive, copy the link and send it to them directly.</div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <input type="text" value="{{ session('invite_url') }}" readonly onclick="this.select()"

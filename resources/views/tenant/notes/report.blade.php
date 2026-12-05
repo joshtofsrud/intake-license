@@ -75,8 +75,8 @@
       @endforeach
     </div>
     <div class="rp-legend">
-      <span><i style="background:#3f3f49"></i>written</span>
-      <span><i style="background:#4ade80"></i>crossed off</span>
+      <span><i style="background:var(--ia-border-strong)"></i>written</span>
+      <span><i style="background:var(--ia-good)"></i>crossed off</span>
     </div>
   </div>
 </div>
@@ -150,16 +150,16 @@
   .np-tabs { display:flex; gap:6px; margin-bottom:16px; }
   .np-tab { padding:6px 13px; border-radius:999px; font-size:12.5px; text-decoration:none;
             border:.5px solid var(--ia-border); color:var(--ia-text-dim); }
-  .np-tab.on { background:#B8860B; border-color:#B8860B; color:#fff; font-weight:650; }
+  .np-tab.on { background:var(--ia-warn); border-color:var(--ia-warn); color:var(--ia-text); font-weight:650; }
 
   .rp-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:11px; margin-bottom:16px; }
   @media (max-width:800px){ .rp-strip { grid-template-columns:repeat(2,1fr); } }
   .rp-stat { border:.5px solid var(--ia-border); border-radius:10px; padding:13px 15px; }
   .rp-stat .n { font-size:25px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
   .rp-stat .l { font-size:11.5px; color:var(--ia-text-dim); margin-top:3px; line-height:1.45; }
-  .rp-stat.warn { border-color:rgba(217,164,65,.45); background:rgba(217,164,65,.08); }
-  .rp-stat.warn .n { color:#d9a441; }
-  .rp-stat.good .n { color:#4ade80; }
+  .rp-stat.warn { border-color:color-mix(in srgb, var(--ia-warn) 45%, transparent); background:color-mix(in srgb, var(--ia-warn) 8%, transparent); }
+  .rp-stat.warn .n { color:var(--ia-warn); }
+  .rp-stat.good .n { color:var(--ia-good); }
 
   .rp-sec { border:.5px solid var(--ia-border); border-radius:11px; margin-bottom:16px; overflow:hidden; }
   .rp-h { padding:11px 15px; border-bottom:.5px solid var(--ia-border); font-size:12.5px; font-weight:600;
@@ -178,8 +178,8 @@
   .rp-trend .wk { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; height:100%; }
   .rp-trend .bars { flex:1; display:flex; align-items:flex-end; gap:3px; justify-content:center; width:100%; }
   .rp-trend .bars i { width:13px; border-radius:3px 3px 0 0; display:block; }
-  .rp-trend .bars .w { background:#3f3f49; }
-  .rp-trend .bars .c { background:#4ade80; }
+  .rp-trend .bars .w { background:var(--ia-border-strong); }
+  .rp-trend .bars .c { background:var(--ia-good); }
   .rp-trend .lb { font-size:10px; color:var(--ia-text-dim); }
   .rp-legend { display:flex; gap:14px; font-size:11.5px; color:var(--ia-text-dim); margin-top:10px; }
   .rp-legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
@@ -190,19 +190,19 @@
   .rp-ppl td { padding:10px; border-bottom:.5px solid var(--ia-border); }
   .rp-ppl tr:last-child td { border-bottom:0; }
   .rp-ppl .num { text-align:right; font-variant-numeric:tabular-nums; }
-  .rp-ppl .lag { color:#d9a441; font-weight:600; }
+  .rp-ppl .lag { color:var(--ia-warn); font-weight:600; }
   .rp-caveat { font-size:11.5px; color:var(--ia-text-dim); line-height:1.6; padding:12px 0 4px; }
 
-  .rp-note { background:#F4ECD8; color:#2A2419; border-radius:9px; padding:11px 12px; margin-bottom:8px;
+  .rp-note { background:var(--ia-warn); color:var(--ia-text-dim); border-radius:9px; padding:11px 12px; margin-bottom:8px;
              display:flex; gap:11px; align-items:flex-start; }
   .rp-box { width:19px; height:19px; border:1.6px solid #8D8267; border-radius:4px; background:#FBF7EC;
             flex:none; margin-top:1px; cursor:pointer; padding:0; }
-  .rp-box:hover { background:#8D8267; }
+  .rp-box:hover { background:var(--ia-border-strong); }
   .rp-nb { flex:1; min-width:0; }
   .rp-nt { font-size:13.5px; line-height:1.5; word-break:break-word; }
-  .rp-nm { display:flex; gap:9px; flex-wrap:wrap; margin-top:5px; font-size:10.5px; color:#7A7159; }
-  .rp-who { background:#DBE6D5; color:#33452C; border-radius:4px; padding:1px 7px; font-weight:600; }
-  .rp-old { color:#A8622A; font-weight:600; }
+  .rp-nm { display:flex; gap:9px; flex-wrap:wrap; margin-top:5px; font-size:10.5px; color:var(--ia-text-dim); }
+  .rp-who { background:#DBE6D5; color:var(--ia-text-dim); border-radius:4px; padding:1px 7px; font-weight:600; }
+  .rp-old { color:var(--ia-warn); font-weight:600; }
   .rp-clear { padding:22px; text-align:center; font-size:13px; color:var(--ia-text-dim); }
 </style>
 

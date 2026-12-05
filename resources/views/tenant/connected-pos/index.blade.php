@@ -41,7 +41,7 @@
           <span>{{ $pos['label'] }} · {{ $pc->external_account_name ?: 'POS account' }} · {{ $pc->status === 'connected' ? 'connected' : 'needs attention' }} · last checked {{ $pc->last_checked_at ? $pc->last_checked_at->diffForHumans() : 'never' }}</span>
           <span class="cpx-mode {{ $twoWay ? '' : 'ro' }}" title="{{ $twoWay ? 'Intake reads from your Connected POS and sends to it.' : 'Intake reads from your Connected POS and sends nothing to it.' }}">{{ $pc->modeLabel() }}</span>
         </div>
-        @if($pc->last_error)<div class="cpx-sub" style="color:#F26D6D">{{ $pc->last_error }}</div>@endif
+        @if($pc->last_error)<div class="cpx-sub" style="color:var(--ia-bad)">{{ $pc->last_error }}</div>@endif
       @else
         <div class="cpx-sub">The POS your shop already uses, connected to Intake. Not the Intake Register.</div>
       @endif

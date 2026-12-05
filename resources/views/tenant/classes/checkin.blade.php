@@ -12,7 +12,7 @@
 .ck-h{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ia-text-muted);font-weight:600;margin-bottom:10px}
 .ck-day a{display:block;padding:11px 12px;border-left:2px solid transparent;text-decoration:none;color:var(--ia-text);border-radius:0 var(--ia-r-md) var(--ia-r-md) 0}
 .ck-day a:hover{background:var(--ia-surface)}
-.ck-day a.on{background:var(--ia-accent-soft);border-left-color:var(--ia-accent)}
+.ck-day a.on{background:var(--ia-accent-soft);border-left-color:var(--ia-tint)}
 .ck-day a.done{opacity:.55}
 .ck-day .t{font-size:12px;color:var(--ia-text-muted)}
 .ck-day .n{font-size:14px;font-weight:600;margin:2px 0}
@@ -30,11 +30,11 @@
 .ck-pass{font-size:12.5px;color:var(--ia-text-muted);margin-top:1px}
 .ck-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .ck-flag{font-size:11px;padding:2px 7px;border-radius:5px}
-.ck-flag.red{background:rgba(239,68,68,.14);color:#F87171}
-.ck-flag.amber{background:rgba(245,158,11,.14);color:#FBBF24}
-.ck-flag.green{background:rgba(132,204,22,.14);color:#A3E635}
+.ck-flag.red{background:color-mix(in srgb, var(--ia-bad) 14%, transparent);color:var(--ia-bad)}
+.ck-flag.amber{background:color-mix(in srgb, var(--ia-warn) 14%, transparent);color:var(--ia-warn)}
+.ck-flag.green{background:color-mix(in srgb, var(--ia-tint) 14%, transparent);color:var(--ia-link)}
 .ck-act{margin-left:auto;flex-shrink:0}
-.ck-in{font-size:12.5px;padding:6px 14px;border-radius:var(--ia-r-md);background:var(--ia-accent-soft);color:var(--ia-accent);font-weight:500}
+.ck-in{font-size:12.5px;padding:6px 14px;border-radius:var(--ia-r-md);background:var(--ia-accent-soft);color:var(--ia-link);font-weight:500}
 .ck-word{padding:10px 0;border-bottom:0.5px solid var(--ia-border)}
 .ck-word .n{font-size:13.5px;font-weight:500}
 .ck-word .f{font-size:12px;margin-top:2px}

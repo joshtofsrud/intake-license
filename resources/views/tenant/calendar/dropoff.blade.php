@@ -47,7 +47,7 @@
 <div class="ia-cal-legend" id="ia-cal-legend" hidden style="margin-bottom:16px">
   <div class="ia-cal-legend-section">
     <div class="ia-cal-legend-heading">Appointment status</div>
-    {{-- MARKER-SCHEDULE-STATUS: the colours every Schedule screen uses --}}
+    {{-- MARKER-SCHEDULE-STATUS: the colors every Schedule screen uses --}}
     <div class="ia-cal-legend-pills">
       <span class="ia-st st-pending">Pending</span><span class="ia-st st-confirmed">Confirmed</span><span class="ia-st st-in_progress">In progress</span><span class="ia-st st-completed">Completed</span>
     </div>
@@ -353,7 +353,7 @@
   font-feature-settings: "tnum";
 }
 .cal-dropoff-card-status { font-size: 11px; padding: 2px 8px; }
-/* status colours: .ia-st in theme-c.css (MARKER-SCHEDULE-STATUS) */
+/* status colors: .ia-st in theme-c.css (MARKER-SCHEDULE-STATUS) */
 
 .cal-dropoff-card-customer {
   font-size: 13px;
