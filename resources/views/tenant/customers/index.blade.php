@@ -167,7 +167,7 @@
   text-decoration: none;
   font-size: 11px;
 }
-.cust-resource-clear:hover { color: var(--ia-accent, #BEF264); }
+.cust-resource-clear:hover { color: var(--ia-link); }
 </style>
 
 {{-- created_after filter chip --}}
@@ -237,10 +237,7 @@
   @endforeach
 </div>
 
-{{-- ========== RESULT COUNT (desktop) ========== --}}
-<p class="ia-result-count cust-desktop-only">
-  <strong>{{ number_format($total) }}</strong> {{ Str::plural('customer', $total) }}
-</p>
+{{-- the count is in the page heading; it was repeated here --}}
 
 <div id="cust-live">
 {{-- ========== MOBILE LIST HEADER (count + current sort) ========== --}}
@@ -274,16 +271,16 @@
       Removing deletes a customer outright only when nothing references them — otherwise their personal details are erased and they're hidden, because sales and bookings still need the record.
     </div>
   @else
-    <div style="font-size:11.5px;opacity:.45;margin-bottom:10px">
-      Marketing consent can be switched off here at any time. Switching it on needs an attestation — ask Intake to open a cleanup window.
-    </div>
   @endif
 
   {{-- drag the border between any two headings to resize.
        The wrapper scrolls, so a column dragged past the screen edge is still
        reachable — before this, the right-hand columns were simply clipped. --}}
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-    <span style="font-size:11px;opacity:.4">Drag between column headings to resize</span>
+    @unless(tenant()->consentCleanupOpen())
+    <span style="font-size:11.5px;color:var(--ia-text-dim)">Marketing can be switched off any time. Switching it on needs a cleanup window from Intake.</span>
+    @endunless
+    <span style="font-size:11px;color:var(--ia-text-dim);margin-left:auto">Drag column edges to resize</span>
     <a href="#" data-reset-columns hidden style="font-size:11px;opacity:.6;text-decoration:underline">Reset columns</a>
   </div>
   <div class="ia-table-wrap cust-desktop-only cust-table-scroll" data-resizable-wrap>
@@ -563,8 +560,8 @@
   }
   .cust-mfilter-iconbtn:active { transform: scale(0.95); }
   .cust-mfilter-iconbtn.is-active {
-    color: var(--ia-accent);
-    border-color: rgba(190,242,100,.3);
+    color: var(--ia-link);
+    border-color: color-mix(in srgb, var(--ia-tint) 30%, transparent);
     background: var(--ia-accent-soft);
   }
   .cust-mfilter-badge {
@@ -681,7 +678,6 @@
   border-radius: 2px;
   margin: 0 auto 12px;
 }
-body.ia-theme-b .cust-sort-handle { background: rgba(0,0,0,.18); }
 .cust-sort-title {
   padding: 0 20px 12px;
   font-size: 11px;
@@ -707,10 +703,9 @@ body.ia-theme-b .cust-sort-handle { background: rgba(0,0,0,.18); }
   -webkit-tap-highlight-color: transparent;
 }
 .cust-sort-row:active { background: rgba(255,255,255,.04); }
-body.ia-theme-b .cust-sort-row:active { background: rgba(0,0,0,.04); }
-.cust-sort-row.is-active { color: var(--ia-accent); }
+.cust-sort-row.is-active { color: var(--ia-link); }
 .cust-sort-check {
-  color: var(--ia-accent);
+  color: var(--ia-link);
   font-weight: 600;
 }
 
@@ -766,8 +761,8 @@ body.ia-theme-b .cust-sort-row:active { background: rgba(0,0,0,.04); }
 
 <style>
   .biz-pill{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;padding:2px 7px;margin-left:6px;border:0.5px solid var(--ia-border);color:var(--ia-text-muted);vertical-align:1px}
-  .biz-pill.exempt{border-color:rgba(232,163,61,.4);color:#E8A33D}
-  .biz-pill.acct-pill{border-color:var(--ia-accent);color:var(--ia-accent)}
+  .biz-pill.exempt{border-color:color-mix(in srgb, var(--ia-warn) 40%, transparent);color:var(--ia-warn)}
+  .biz-pill.acct-pill{border-color:var(--ia-accent);color:var(--ia-link)}
 </style>
 
 @endsection
@@ -826,7 +821,7 @@ function cmToggle(el, id) {
     font-size: 11px; padding: 3px 9px; border-radius: 5px; cursor: pointer;
     border: 0.5px solid var(--ia-border); background: none; color: var(--ia-text-dim, rgba(255,255,255,.55));
   }
-  .cm-remove:hover { border-color: #E0573E; color: #E0573E; }
+  .cm-remove:hover { border-color: var(--ia-bad); color: var(--ia-bad); }
 </style>
 <script>
 // Ask the server what removal would actually do, then say so plainly before

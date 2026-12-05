@@ -402,12 +402,25 @@ html.ia-sb-collapsed .ia-sidebar { padding-top: 10px; }
 /* --------------------------------------------------------------------------
    Panels, numbers and tables
    -------------------------------------------------------------------------- */
+/* MARKER-FLAT-SECTIONS: the shared "card" is a flat section now: a rule above, a
+   plain heading, no box. Pages were a wall of boxes; this is the one place that
+   changes all of them. A page that truly needs a boxed panel uses .ia-card--box. */
 .ia-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ia-border);
+  border-radius: 0;
+  padding: 20px 0 8px;
+}
+.ia-card--tight { padding: 16px 0 6px; }
+.ia-card--box {
   background: color-mix(in srgb, var(--ia-surface) 72%, transparent);
   border: 1px solid var(--ia-border);
+  border-radius: var(--ia-r-lg);
+  padding: 20px 24px;
 }
-.ia-card-head { border-bottom: 1px solid var(--ia-border); }
-.ia-card-title { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--ia-text-muted); }
+.ia-card-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 14px; }
+.ia-card-title { font-size: 15px; font-weight: 600; letter-spacing: -.005em; text-transform: none; color: var(--ia-text); }
 
 .ia-stat {
   background: color-mix(in srgb, var(--ia-surface) 72%, transparent);

@@ -213,7 +213,7 @@
                     <form method="POST" action="{{ route('tenant.customers.contacts.destroy', ['customerId' => $customer->id, 'contactId' => $bc->id]) }}"
                           onsubmit="return confirm('Remove {{ addslashes($bc->name) }}?')">
                       @csrf @method('DELETE')
-                      <button type="submit" class="ia-btn ia-btn--ghost ia-btn--sm" style="color:#F09595">Remove</button>
+                      <button type="submit" class="ia-btn ia-btn--ghost ia-btn--sm" style="color:var(--ia-bad)">Remove</button>
                     </form>
                   </div>
                 </div>
@@ -422,7 +422,7 @@
             Add note
           </button>
         </div>
-        <p id="cust-note-error" style="font-size:12px;color:#E24B4A;margin-top:4px;display:none"></p>
+        <p id="cust-note-error" style="font-size:12px;color:var(--ia-bad);margin-top:4px;display:none"></p>
       </div>
 
       {{-- Notes list --}}
@@ -495,7 +495,7 @@
         <input type="text" id="cust-mp-modal-note" class="ia-input" placeholder="e.g. Comp for referral, manager comp, etc.">
       </div>
 
-      <div id="cust-mp-modal-error" style="display:none;color:#EF4444;font-size:12px;margin-bottom:10px"></div>
+      <div id="cust-mp-modal-error" style="display:none;color:var(--ia-bad);font-size:12px;margin-bottom:10px"></div>
 
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button type="button" class="ia-btn ia-btn--ghost" onclick="closeGrantModal()">Cancel</button>
@@ -514,7 +514,7 @@
   .biz-contact-acts{display:flex;gap:6px;flex:none}
   .biz-contact-acts form{margin:0}
   .biz-pill{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;padding:2px 7px;margin-left:6px;border:0.5px solid var(--ia-border);color:var(--ia-text-muted);vertical-align:1px}
-  .biz-pill.primary{border-color:color-mix(in srgb, var(--ia-accent) 45%, transparent);color:var(--ia-accent)}
+  .biz-pill.primary{border-color:color-mix(in srgb, var(--ia-accent) 45%, transparent);color:var(--ia-link)}
 </style>
 
 @endsection

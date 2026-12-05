@@ -159,11 +159,11 @@
   background: var(--ia-surface-2);
   color: var(--ia-text-muted);
 }
-.act-icon--sale               { background: rgba(190,242,100,.15); color: var(--ia-accent); }
-.act-icon--appointment        { background: rgba(250,180,106,.18); color: #FAB46A; }
-.act-icon--class_registration { background: rgba(117,168,224,.18); color: #75A8E0; }
-.act-icon--pack_grant         { background: rgba(190,242,100,.15); color: var(--ia-accent); }
-.act-icon--membership_grant   { background: rgba(244,115,115,.15); color: #F47373; }
+.act-icon--sale               { background: color-mix(in srgb, var(--ia-tint) 15%, transparent); color: var(--ia-link); }
+.act-icon--appointment        { background: color-mix(in srgb, var(--ia-warn) 18%, transparent); color: var(--ia-warn); }
+.act-icon--class_registration { background: color-mix(in srgb, var(--ia-info) 18%, transparent); color: var(--ia-info); }
+.act-icon--pack_grant         { background: color-mix(in srgb, var(--ia-tint) 15%, transparent); color: var(--ia-link); }
+.act-icon--membership_grant   { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
 .act-icon--pos_sale           { background: var(--ia-hover); color: var(--ia-text-muted); } /* MARKER-POS-SALES-HISTORY */
 .act-date {
   font-size: 11px; color: var(--ia-text-muted);
@@ -180,9 +180,9 @@
   font-size: 10px; padding: 2px 7px; border-radius: 20px;
   white-space: nowrap;
 }
-.act-pill--success  { background: rgba(190,242,100,.15); color: var(--ia-accent); }
-.act-pill--warning  { background: rgba(250,180,106,.15); color: #FAB46A; }
-.act-pill--danger   { background: rgba(244,115,115,.15); color: #F47373; }
+.act-pill--success  { background: color-mix(in srgb, var(--ia-tint) 15%, transparent); color: var(--ia-link); }
+.act-pill--warning  { background: color-mix(in srgb, var(--ia-warn) 15%, transparent); color: var(--ia-warn); }
+.act-pill--danger   { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
 .act-pill--neutral  { background: var(--ia-surface-2); color: var(--ia-text-muted); }
 .act-amount {
   font-size: 13px; font-weight: 500; min-width: 65px; text-align: right;
@@ -200,16 +200,16 @@
   gap: 4px;
   padding: 3px 8px;
   border-radius: 99px;
-  background: rgba(245,158,11,.10);
-  color: #F59E0B;
-  border: 0.5px solid rgba(245,158,11,.30);
+  background: color-mix(in srgb, var(--ia-warn) 10%, transparent);
+  color: var(--ia-warn);
+  border: 0.5px solid color-mix(in srgb, var(--ia-warn) 30%, transparent);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .04em;
   vertical-align: middle;
   margin-left: 8px;
 }
-.cust-vip-badge svg { color: #F59E0B; }
+.cust-vip-badge svg { color: var(--ia-warn); }
 
 .cust-vip-toggle-desktop {
   display: inline-flex !important;
@@ -217,16 +217,16 @@
   gap: 5px;
 }
 .cust-vip-toggle-desktop.is-on {
-  color: #F59E0B !important;
-  border-color: rgba(245,158,11,.30) !important;
-  background: rgba(245,158,11,.06) !important;
+  color: var(--ia-warn) !important;
+  border-color: color-mix(in srgb, var(--ia-warn) 30%, transparent) !important;
+  background: color-mix(in srgb, var(--ia-warn) 6%, transparent) !important;
 }
 
 /* portal account state on the detail header */
 .cust-acct-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
 .cust-acct-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.07em;
   text-transform:uppercase;border-radius:100px;padding:3px 9px;border:.5px solid var(--ia-border);color:var(--ia-text-dim)}
-.cust-acct-badge.on{border-color:var(--ia-accent);color:var(--ia-accent)}
+.cust-acct-badge.on{border-color:var(--ia-accent);color:var(--ia-link)}
 /* marketing consent state, same pill shape.
    A chip that can be changed is a <button>; a fixed state stays a <span>. */
 .cust-mk-chip{display:inline-flex;align-items:center;font:inherit;font-size:10px;font-weight:800;
@@ -263,16 +263,16 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
   padding:9px 16px;font:inherit;font-size:13.5px;color:var(--ia-text-muted);cursor:pointer}
 .mk-dlg-cancel:hover{color:var(--ia-text)}
 .mk-dlg-go{appearance:none;border:none;border-radius:9px;padding:9px 18px;font:inherit;font-size:13.5px;
-  font-weight:640;background:var(--ia-accent);color:#141414;cursor:pointer}
-.cust-mk-chip.yes{border-color:var(--ia-accent);color:var(--ia-accent)}
-.cust-mk-chip.no{border-color:rgba(220,120,120,.55);color:rgba(220,120,120,.9)}
+  font-weight:640;background:var(--ia-accent);color:var(--ia-accent-text);cursor:pointer}
+.cust-mk-chip.yes{border-color:var(--ia-accent);color:var(--ia-link)}
+.cust-mk-chip.no{border-color:color-mix(in srgb, var(--ia-bad) 55%, transparent);color:color-mix(in srgb, var(--ia-bad) 90%, transparent)}
 .cust-acct-btn{background:none;border:0;padding:0;font:inherit;font-size:12px;font-weight:600;
   color:var(--ia-text-muted);cursor:pointer;border-bottom:1px solid currentColor}
 .cust-acct-btn:hover{color:var(--ia-text)}
 
 /* Customer list — small ★ next to VIP customer names */
 .vip-list-star {
-  color: #F59E0B;
+  color: var(--ia-warn);
   margin-left: 6px;
   font-size: 12px;
   vertical-align: middle;
@@ -327,9 +327,9 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
     -webkit-tap-highlight-color: transparent;
   }
   .cmd-vip-btn.is-on {
-    color: #F59E0B;
-    border-color: rgba(245,158,11,.30);
-    background: rgba(245,158,11,.08);
+    color: var(--ia-warn);
+    border-color: color-mix(in srgb, var(--ia-warn) 30%, transparent);
+    background: color-mix(in srgb, var(--ia-warn) 8%, transparent);
   }
   .cmd-vip-btn:active { transform: scale(0.95); }
   .cmd-edit-btn {
@@ -364,9 +364,9 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
     width: 6px; height: 6px; border-radius: 50%;
   }
   .cmd-pill--member {
-    background: rgba(190,242,100,.10);
-    color: var(--ia-accent);
-    border: 0.5px solid rgba(190,242,100,.25);
+    background: color-mix(in srgb, var(--ia-tint) 10%, transparent);
+    color: var(--ia-link);
+    border: 0.5px solid color-mix(in srgb, var(--ia-tint) 25%, transparent);
   }
   .cmd-pill--member .cmd-pill-dot { background: var(--ia-accent); }
   .cmd-pill--neutral {
@@ -394,7 +394,7 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .cmd-tile svg { color: var(--ia-accent); }
+  .cmd-tile svg { color: var(--ia-link); }
   .cmd-tile:active { transform: scale(0.97); }
   .cmd-tile-label {
     font-size: 11px;
@@ -472,7 +472,7 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
   .cmd-mb-card {
     background: var(--ia-surface);
     border: 0.5px solid var(--ia-border);
-    border-left: 3px solid var(--ia-accent);
+    border-left: 3px solid var(--ia-tint);
     border-radius: 10px;
     padding: 14px;
   }
@@ -523,10 +523,10 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
     margin-top: 2px;
     background: var(--ia-surface-2);
   }
-  .cmd-act-icon--appt { background: rgba(250,180,106,.18); }
-  .cmd-act-icon--sale { background: rgba(190,242,100,.15); }
-  .cmd-act-icon--class { background: rgba(117,168,224,.18); }
-  .cmd-act-icon--member { background: rgba(244,115,115,.15); }
+  .cmd-act-icon--appt { background: color-mix(in srgb, var(--ia-warn) 18%, transparent); }
+  .cmd-act-icon--sale { background: color-mix(in srgb, var(--ia-tint) 15%, transparent); }
+  .cmd-act-icon--class { background: color-mix(in srgb, var(--ia-info) 18%, transparent); }
+  .cmd-act-icon--member { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); }
   .cmd-act-date {
     grid-column: 2;
     grid-row: 1;
@@ -578,9 +578,9 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
     white-space: nowrap;
     justify-self: end;
   }
-  .cmd-act-pill--success { background: rgba(190,242,100,.15); color: var(--ia-accent); }
-  .cmd-act-pill--warning { background: rgba(245,158,11,.15); color: #F59E0B; }
-  .cmd-act-pill--danger { background: rgba(244,115,115,.15); color: #F47373; }
+  .cmd-act-pill--success { background: color-mix(in srgb, var(--ia-tint) 15%, transparent); color: var(--ia-link); }
+  .cmd-act-pill--warning { background: color-mix(in srgb, var(--ia-warn) 15%, transparent); color: var(--ia-warn); }
+  .cmd-act-pill--danger { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
 
   /* Notes */
   .cmd-note {
@@ -663,7 +663,6 @@ button.cust-mk-chip:hover{color:var(--ia-text);border-color:var(--ia-text-muted)
   margin: 12px auto 8px;
   flex-shrink: 0;
 }
-body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
 
 .cust-edit-header {
   display: flex;
@@ -773,10 +772,10 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
 .cust-edit-error {
   margin-top: 10px;
   padding: 8px 12px;
-  background: rgba(244,115,115,.10);
-  border: 0.5px solid rgba(244,115,115,.30);
+  background: color-mix(in srgb, var(--ia-bad) 10%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--ia-bad) 30%, transparent);
   border-radius: 8px;
-  color: #F47373;
+  color: var(--ia-bad);
   font-size: 13px;
 }
 
@@ -843,8 +842,8 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
   cursor: pointer;
 }
 .asset-tile .asset-action:hover { background: var(--ia-surface-3, rgba(255,255,255,0.04)); color: var(--ia-text); }
-.asset-tile .asset-action.danger:hover { color: #f87171; background: rgba(248,113,113,0.08); }
-.asset-tile .asset-action.success:hover { color: var(--ia-accent, #BEF264); background: rgba(190,242,100,0.06); }
+.asset-tile .asset-action.danger:hover { color: var(--ia-bad); background: color-mix(in srgb, var(--ia-bad) 8%, transparent); }
+.asset-tile .asset-action.success:hover { color: var(--ia-link); background: color-mix(in srgb, var(--ia-tint) 6%, transparent); }
 .asset-empty {
   padding: 24px;
   text-align: center;
@@ -1344,7 +1343,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
     </div>
     <div data-biz-only style="display:none">
       <div class="cust-edit-field">
-        <label class="cust-edit-label">Business name <span style="color:#F47373">*</span></label>
+        <label class="cust-edit-label">Business name <span style="color:var(--ia-bad)">*</span></label>
         <input type="text" name="business_name" class="cust-edit-input" value="{{ $customer->business_name }}">
       </div>
       <div class="cust-edit-field">
@@ -1375,11 +1374,11 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
     </div>
 
     <div class="cust-edit-field">
-      <label class="cust-edit-label"><span data-biz-namelabel>First name</span> <span style="color:#F47373" data-biz-req>*</span></label>
+      <label class="cust-edit-label"><span data-biz-namelabel>First name</span> <span style="color:var(--ia-bad)" data-biz-req>*</span></label>
       <input type="text" name="first_name" class="cust-edit-input" required value="{{ $customer->first_name }}" data-biz-name>
     </div>
     <div class="cust-edit-field">
-      <label class="cust-edit-label">Last name <span style="color:#F47373" data-biz-req>*</span></label>
+      <label class="cust-edit-label">Last name <span style="color:var(--ia-bad)" data-biz-req>*</span></label>
       <input type="text" name="last_name" class="cust-edit-input" required value="{{ $customer->last_name }}" data-biz-name>
     </div>
     <div class="cust-edit-field">
@@ -1715,7 +1714,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
                     @if($mem->pause_until && $mem->status !== 'paused') · pauses at renewal until {{ $mem->pause_until->format('M j') }} @endif
                   </div>
                   @if($mem->status === 'past_due')
-                    <div class="cust-mp-row-sub" style="color:#F5C56B">
+                    <div class="cust-mp-row-sub" style="color:var(--ia-warn)">
                       {{ $mem->last_charge_error }} @if($mem->next_retry_at) · {{ $mem->billing_mode === 'card' ? 'next try' : 'ends if unpaid' }} {{ $mem->next_retry_at->format('M j') }} @endif · they can still book until then
                     </div>
                   @endif
@@ -1901,12 +1900,12 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
         font-size: 10.5px; font-weight: 600;
         text-transform: uppercase; letter-spacing: 0.05em;
       }
-      .so-status--needed   { background: rgba(167,139,250,0.10); color: #A78BFA; }
-      .so-status--ordered  { background: rgba(96,165,250,0.10);  color: #60A5FA; }
-      .so-status--arrived  { background: rgba(190,242,100,0.10); color: var(--ia-accent); }
+      .so-status--needed   { background: color-mix(in srgb, var(--ia-violet) 10%, transparent); color: var(--ia-violet); }
+      .so-status--ordered  { background: color-mix(in srgb, var(--ia-info) 10%, transparent);  color: var(--ia-info); }
+      .so-status--arrived  { background: color-mix(in srgb, var(--ia-tint) 10%, transparent); color: var(--ia-link); }
       .so-status--pulled   { background: rgba(200,200,200,0.06); color: var(--ia-text-muted); }
-      .so-status--cancelled{ background: rgba(248,113,113,0.10); color: #F87171; text-decoration: line-through; }
-      .so-status--overdue  { background: rgba(248,113,113,0.15); color: #F87171; }
+      .so-status--cancelled{ background: color-mix(in srgb, var(--ia-bad) 10%, transparent); color: var(--ia-bad); text-decoration: line-through; }
+      .so-status--overdue  { background: color-mix(in srgb, var(--ia-bad) 15%, transparent); color: var(--ia-bad); }
       </style>
       @endpush
     @endisset
@@ -2051,7 +2050,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
             Add note
           </button>
         </div>
-        <p id="cust-note-error" style="font-size:12px;color:#E24B4A;margin-top:4px;display:none"></p>
+        <p id="cust-note-error" style="font-size:12px;color:var(--ia-bad);margin-top:4px;display:none"></p>
       </div>
 
       {{-- Notes list --}}
@@ -2124,7 +2123,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
         <input type="text" id="cust-mp-modal-note" class="ia-input" placeholder="e.g. Comp for referral, manager comp, etc.">
       </div>
 
-      <div id="cust-mp-modal-error" style="display:none;color:#EF4444;font-size:12px;margin-bottom:10px"></div>
+      <div id="cust-mp-modal-error" style="display:none;color:var(--ia-bad);font-size:12px;margin-bottom:10px"></div>
 
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button type="button" class="ia-btn ia-btn--ghost" onclick="closeGrantModal()">Cancel</button>
@@ -2167,7 +2166,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
             if (window.IntakeConfirm && IntakeConfirm.alert) {
               IntakeConfirm.alert({ title: 'Couldn\'t toggle VIP', message: 'Please try again.' });
             } else {
-              alert('Could not toggle VIP. Please try again.');
+              iaSay('Could not toggle VIP. Please try again.');
             }
             return;
           }
@@ -2187,7 +2186,7 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
         })
         .catch(function () {
           btn.disabled = false;
-          alert('Could not toggle VIP. Please try again.');
+          iaSay('Could not toggle VIP. Please try again.');
         });
       });
     });
@@ -2218,10 +2217,10 @@ body.ia-theme-b .cust-edit-handle { background: rgba(0,0,0,.18); }
             // Soft reload to reflect new note. Could splice in DOM but page is short.
             window.location.reload();
           } else {
-            alert(data && data.message ? data.message : 'Could not add note.');
+            iaSay(data && data.message ? data.message : 'Could not add note.');
           }
         })
-        .catch(function () { btn.disabled = false; alert('Could not add note.'); });
+        .catch(function () { btn.disabled = false; iaSay('Could not add note.'); });
     });
   }
 
